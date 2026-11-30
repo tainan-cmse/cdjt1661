@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>森之生活誌</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, an exhibition guide read on a phone while walking the park
+   IDEA the panels re-set as a pocket field guide: water at the top, forest at the bottom, each chapter one ring of time
+   PICTURE the exhibition's own artwork: 蔣元樞〈新建鯽魚潭圖〉 as the opening scene, then maps and photos beside each chapter
+   COLOUR paper ground, ink brown-black, lake blue leading, leaf green supporting, lantern amber accent
+   TYPE Noto Serif TC display + Noto Sans TC text
+   LAYOUT laptop: title over full-width painting, chapters in two columns (text | images); phone: stacked, sticky chapter chips */
+:root{color-scheme:light dark;--bg:light-dark(#f6f2ea,#121815);--paper:light-dark(#fffdf8,#1a221e);--ink:light-dark(#1f2620,#e9eee6);--mute:light-dark(#5b6459,#a8b2a6);--line:light-dark(#ddd5c6,#2d3832);--lake:light-dark(#1f5f86,#7cbbe0);--lakebg:light-dark(#e3eef4,#16303d);--leaf:light-dark(#2f6b3a,#86c58f);--leafbg:light-dark(#e6efe1,#1b2d20);--amber:light-dark(#b8661c,#f0a95a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--bg);color:var(--ink);font:17px/1.8 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3,.serif{font-family:"Noto Serif TC",serif}
+h1,h2,h3{line-height:1.25;letter-spacing:.01em;margin:0}
+p{margin:0 0 1em}
+a{color:var(--lake)}
+img{display:block;width:100%;height:auto;border-radius:6px;background:var(--line)}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.hero{position:relative;color:#fff;background:#0f2a36}
+.hero img{border-radius:0;width:100%;height:min(78svh,720px);object-fit:cover;opacity:.92}
+.hero .cap{position:absolute;inset:auto 0 0 0;padding-block:clamp(24px,6vw,56px);background:linear-gradient(transparent,rgba(8,22,30,.88) 45%)}
+.hero h1{font-size:clamp(44px,9vw,88px);font-weight:900}
+.hero .sub{font-size:clamp(18px,3vw,24px);font-family:"Noto Serif TC",serif;margin:.3em 0 .6em}
+.hero .lede{max-width:34em;font-size:16px;color:#e4ecef;margin:0}
+.hero small{display:block;margin-top:14px;font-size:13px;color:#b9c9cf}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+nav .wrap{display:flex;gap:8px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:99px;background:var(--paper);white-space:nowrap}
+nav a.on{background:var(--lake);border-color:var(--lake);color:#fff}
+section{padding-block:clamp(40px,7vw,88px);border-bottom:1px solid var(--line)}
+.ch{font-size:14px;color:var(--lake);font-weight:700;margin-bottom:6px}
+h2{font-size:clamp(30px,5vw,46px);font-weight:900;margin-bottom:.4em}
+.deck{font-family:"Noto Serif TC",serif;font-size:clamp(18px,2.4vw,22px);color:var(--mute);max-width:32em;margin-bottom:1.4em}
+h3{font-size:22px;margin:1.6em 0 .5em}
+.two{display:grid;gap:clamp(20px,4vw,48px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.two{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}.two.rev>:first-child{order:2}}
+figure{margin:0 0 22px}
+figcaption{font-size:13.5px;color:var(--mute);line-height:1.6;margin-top:8px}
+.quote{border-left:3px solid var(--amber);padding:4px 0 4px 16px;font-family:"Noto Serif TC",serif;font-size:18px;margin:1.2em 0}
+.quote cite{display:block;font:13.5px/1.6 "Noto Sans TC",sans-serif;color:var(--mute);font-style:normal;margin-top:6px}
+.note{background:var(--lakebg);border-radius:10px;padding:16px 18px;font-size:15.5px;margin:1.2em 0}
+.note.g{background:var(--leafbg)}
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--lake)}
+.tl>li{position:relative;padding:0 0 34px 24px}
+.tl>li::before{content:"";position:absolute;left:-8px;top:10px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:3px solid var(--lake)}
+.tl .yr{font-family:"Noto Serif TC",serif;font-weight:900;font-size:30px;color:var(--lake);line-height:1.2}
+.tl .era{font-size:14px;color:var(--mute)}
+.tl h3{margin:.2em 0 .5em}
+.tl .pics{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:10px}
+.people{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.person{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.person img{border-radius:0;aspect-ratio:4/3;object-fit:cover;object-position:center 60%}
+.person .b{padding:16px 18px 20px}
+.person .y{font-family:"Noto Serif TC",serif;font-weight:900;font-size:26px;color:var(--lake);line-height:1.1}
+.person .n{font-family:"Noto Serif TC",serif;font-weight:700;font-size:21px}
+.person .r{font-size:14px;color:var(--mute)}
+.person .say{display:inline-block;background:var(--leafbg);color:var(--leaf);font-weight:700;font-size:14.5px;border-radius:8px;padding:4px 10px;margin:10px 0}
+.person .d{font-size:13.5px;color:var(--mute);margin-top:4px}
+.person p{font-size:15.5px;line-height:1.75;margin:.3em 0 .6em}
+.tags{font-size:13px;color:var(--leaf)}
+.poems{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));margin-top:10px}
+.poem{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.poem h4{font-family:"Noto Serif TC",serif;font-size:19px;margin:0}
+.poem .who{font-size:14px;color:var(--mute);margin-bottom:10px}
+.poem .v{font-family:"Noto Serif TC",serif;font-size:18px;line-height:2;margin:0 0 10px}
+.poem .v span{display:block}
+.poem .m{font-size:13.5px;color:var(--mute);line-height:1.6}
+.facts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));margin:1.2em 0}
+.facts div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.facts b{display:block;font-family:"Noto Serif TC",serif;font-size:28px;color:var(--lake);line-height:1.2;white-space:nowrap}
+.facts span{font-size:14px;color:var(--mute)}
+.mini{list-style:none;padding:0;margin:0}
+.mini li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:15.5px}
+.mini b{font-family:"Noto Serif TC",serif;color:var(--lake);white-space:nowrap}
+.rings{display:grid;gap:10px}
+.rings div{border-radius:10px;padding:12px 16px;color:#fff;font-size:15px}
+.ask{background:var(--leafbg);border-radius:14px;padding:20px 22px}
+.ask ol{margin:.4em 0;padding-left:1.3em}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--lake);font-weight:700;font-size:15px}
+.ans{font-size:14.5px;color:var(--mute);margin-top:6px}
+.end{background:#14352a;color:#e8f1ea;border:0}
+.end h2{color:#fff}
+.end .deck{color:#bcd3c4}
+.end .opts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
+.end .opts span{border:1px solid #4f7a63;border-radius:99px;padding:5px 12px;font-size:14.5px}
+.src{font-size:14px;color:var(--mute)}
+.src li{margin-bottom:4px}
+footer{padding-block:28px;font-size:13px;color:var(--mute)}
+</style>
+<style>body{margin:0}img{max-width:100%}</style>
+</head>
+<body>
+
+
+<header class="hero">
+  <img src="img/jiangyuanshu.jpg" alt="蔣元樞〈新建鯽魚潭圖〉：潭畔官廳、虹橋、湖心亭與潭上竹筏">
+  <div class="cap"><div class="wrap">
+    <h1>森之生活誌</h1>
+    <div class="sub">翻閱三百年的時光誌</div>
+    <p class="lede">水流沉澱為森林，波光幻化為樹影。數百年前，永康探索教育公園這片土地，還是一座名叫「鯽魚潭」的湖。這是一部由水轉綠的生活誌。</p>
+    <small>封面：蔣元樞〈新建鯽魚潭圖〉（局部），《重修臺郡各建築圖說》，國立故宮博物院藏</small>
+  </div></div>
+</header>
+
+<nav aria-label="單元"><div class="wrap" id="chips">
+  <a href="#here">序・埔姜頭</a><a href="#time">歲月樹痕</a><a href="#people">七個人</a><a href="#water">潭之北源</a><a href="#poets">先賢與詩</a><a href="#school">農校與公園</a><a href="#industry">產業演義</a><a href="#you">你的森之生活</a>
+</div></nav>
+
+<main>
+<section id="here"><div class="wrap two">
+  <div>
+    <div class="ch">序</div>
+    <h2>古鯽魚潭北段・埔姜頭</h2>
+    <p class="deck">我們所在的地方，位於臺南市永康區永康里，南接網寮里、北接龍潭里，是鯽魚潭的北段。</p>
+    <p>數百年前，這裡是一片水潭，名為「鯽魚潭」。潭的北岸長滿埔姜樹，這片土地的古地名就叫「埔姜頭」，意思是「水邊長滿埔姜的平地」，也有一說是「水邊有鹿群的平地」。這是今天永康的市鎮起點，也是永康最早的地名；到了東寧王國時期，改名為「永康里」。</p>
+    <p>根據永康區公所的資料，鯽魚潭的北岸在永康里一帶，東邊到西勢、大灣、崑山，西邊到網寮、復國、建國，南邊一直延伸到仁德。湖的形狀南北長、東西窄，像一個布袋。</p>
+    <div class="note g">從前的潭澤，變成了圍繞身旁的萬坪樹海；潭面閃耀的波光，化作穿過樹梢的晨光；漁人吹奏的笛音，成了公園裡親子的笑聲。「森之生活誌」，邀請你放慢腳步，走進這段從潭水到森林的生活故事。</div>
+  </div>
+  <div>
+    <figure><img loading="lazy" src="img/map1644overlay.jpg" alt="1644年赤崁耕地圖疊合現代地圖"><figcaption>1644 年赤崁耕地圖疊合現代地圖的推測。綠色是當時已開墾的稻田和甘蔗園，藍色長條是鯽魚潭。繪製：雲海龍吟 陳君豪</figcaption></figure>
+    <figure><img loading="lazy" src="img/yongkangmap.jpg" alt="臺南市永康區行政區域圖"><figcaption>臺南市永康區行政區域圖。圓圈是展場所在的永康里，藍色區塊為推測的鯽魚潭範圍。</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="time"><div class="wrap">
+  <div class="ch">第一單元</div>
+  <h2>歲月樹痕</h2>
+  <p class="deck">時間在土地上劃下年輪，水退陸浮，波光化作了樹影。地圖會隨時代改寫，但土地對生活的影響從未改變。</p>
+  <ol class="tl">
+    <li><div class="yr">4500 年前</div><div class="era">新石器時代中期</div><h3>網寮遺址：此地已有人煙</h3>
+      <p>網寮遺址屬牛稠子文化，距今約 4500–3500 年，是迄今臺南臺地發現最早的遺址，開啟了永康的歷史文化，也可能是臺南文化的源頭。約三百多年前，永康有一半位在「鯽魚潭」中。</p>
+      <div class="pics"><figure><img loading="lazy" src="img/sites.jpg" alt="臺灣史前遺址分布圖"><figcaption>資料來源：國史館臺灣文獻館</figcaption></figure></div></li>
+    <li><div class="yr">1644</div><div class="era">荷治時期（1624–1662）</div><h3>最早詳細畫出鯽魚潭的地圖</h3>
+      <p>1644 年，行政長官卡隆（F. Caron）招募 500 名漢人修築道路。〈赤崁耕地圖〉以黃線標示多條牛車運貨的道路：自赤崁筆直通往新港及蕭壠，另有通往鯽魚潭、南往清水溪等路線。潭的右下方畫著鹿群，反映當時臺灣鹿皮外銷日本、鹿肉銷往福建的豐厚利潤。</p>
+      <div class="pics">
+        <figure><img loading="lazy" src="img/chikan1644.jpg" alt="1644年赤崁耕地圖"><figcaption>1644 年〈赤崁耕地圖〉。資料來源：台江內海地區跨領域研究群</figcaption></figure>
+        <figure><img loading="lazy" src="img/devera.jpg" alt="1626年 P. de Vera 地圖"><figcaption>1626 年 P. de Vera〈描述艾爾摩沙島荷蘭人港口圖〉，尚未見到鯽魚潭。圖中水深標示 4 噚（約 6.7 公尺）。</figcaption></figure>
+        <figure><img loading="lazy" src="img/vingboons.jpg" alt="Vingboons 福爾摩沙島全圖"><figcaption>Johannes Vingboons〈福爾摩沙島全圖〉，形狀已相當接近臺灣原貌。</figcaption></figure>
+      </div></li>
+    <li><div class="yr">1664</div><div class="era">明鄭、東寧王國時期（1661–1683）</div><h3>「永康」之名出現</h3>
+      <p>鄭經繼位，改東都為東寧，設立「四坊二十四里」，其中武定里全部，以及永康里、長興里、廣儲里的一部分，都在今天的永康區境內，隸屬萬年州。劃設「永康里」，取「永保安康」之意，並推動軍屯開墾（如「王田」「網寮」一帶）。沈光文〈臺灣賦〉稱鯽魚潭「可饒千金之利」；網寮的二王廟，也留下鄭經的信仰足跡。</p>
+      <div class="pics"><figure><img loading="lazy" src="img/mingzheng.jpg" alt="明鄭時期行政區劃示意圖"><figcaption>明鄭時期行政區劃示意圖。資料來源：中央研究院臺灣史研究所，王祿驊整理</figcaption></figure></div></li>
+    <li><div class="yr">1685</div><div class="era">清國時期（1683–1895）</div><h3>「萬戶燈紅居似織」的潭邊生活</h3>
+      <p>1683 年，相傳一向不竭的鯽魚潭竟然乾枯；同年施琅率清軍攻臺，明鄭政權結束。1685 年，蔣毓英《臺灣府志》第一次以文字記下這座潭：</p>
+      <div class="quote">鯽仔潭：在永康里東南，周圍大十里餘，深不可測。潭生鯽魚甚多，年有徵稅。<cite>蔣毓英《臺灣府志》</cite></div>
+      <p>1695 年前後，林慶旺〈東湖即景〉以「萬戶燈紅居似織」描繪潭畔繁華；1752 年「鯽潭霽月」列入臺邑八景。嘉慶年間（1796–1820），鯽魚潭的水稅高達 160 兩，高居府城之冠。</p>
+      <div class="pics"><figure><img loading="lazy" src="img/dili.jpg" alt="臺灣地里圖"><figcaption>〈臺灣地里圖〉，清康熙中期（1684 年後）。資料來源：數位方輿</figcaption></figure></div></li>
+    <li><div class="yr">1823</div><div class="era">清道光三年</div><h3>漁採轉農耕的沃野時代</h3>
+      <p>連日豪雨讓曾文溪改道、鹽水溪山洪爆發，大量泥沙阻斷了原本向北注入蔦松溪的出水口，水流「反從埔姜頭南流」。潭水漸漸消失，居民順勢開掘疏濬、灌溉農田，鯽魚潭化為肥沃的平原、良田與溝渠水系（三爺宮溪的起源）。土地的使命，從「漁採」轉為「農耕」。</p>
+      <div class="pics">
+        <figure><img loading="lazy" src="img/libao.jpg" alt="臺灣里堡圖"><figcaption>〈臺灣里堡圖〉，清嘉慶 24 年至道光 9 年間（1819–1829）。資料來源：數位方輿</figcaption></figure>
+        <figure><img loading="lazy" src="img/qianhoushan.jpg" alt="全臺前後山輿圖"><figcaption>〈全臺前後山輿圖〉，清光緒四年（1878）。資料來源：數位方輿</figcaption></figure>
+      </div></li>
+    <li><div class="yr">1939</div><div class="era">日治時期（1895–1945）</div><h3>綠意生根與「臺南農校」的耕耘</h3>
+      <p>1939 年，臺南州立臺南農業學校在此創立。師生廣植林木、涵養綠意，把歷史上的水文肥力轉化為鬱閉的校園綠林，為永康種下「由水轉綠」的基因。</p>
+      <div class="pics"><figure><img loading="lazy" src="img/map1944.jpg" alt="1944年美軍地形圖"><figcaption>美軍二萬五千分之一地形圖（1944）。資料來源：臺南市百年歷史地圖</figcaption></figure></div></li>
+    <li><div class="yr">2000s</div><div class="era">現代</div><h3>綠意是水文的另一種延伸</h3>
+      <p>隨著都市計畫演進，永康探索教育公園取代了昔日的潭水，成為漫天綠蔭、草坪與林蔭步道，是居民運動、親子漫步、學習教育的自然生活場景。</p>
+      <div class="pics"><figure><img loading="lazy" src="img/air2003.jpg" alt="2003年鹽水溪航照"><figcaption>鹽水溪航照影像（2003）。資料來源：臺南市百年歷史地圖</figcaption></figure></div></li>
+  </ol>
+</div></section>
+
+<section id="people"><div class="wrap">
+  <div class="ch">第二單元</div>
+  <h2>七個人的生活誌</h2>
+  <p class="deck">從荷蘭時期到民國，七位虛構人物用日記寫下他們在潭邊的一天。</p>
+  <div class="people" id="peopleList"></div>
+</div></section>
+
+<section id="water"><div class="wrap two">
+  <div>
+    <div class="ch">第三單元</div>
+    <h2>潭之北源・文教綠脊</h2>
+    <p class="deck">我們的基地，是鯽魚潭的北端。翻開清代古地圖與聚落紋理，可以這樣標記三個庄：</p>
+    <ul class="mini">
+      <li><b>上・龍潭里</b><span>古蜈蜞潭。昔日鯽魚潭水向北匯入舊河道的出水口，承接浩瀚水勢與豐沛漁撈。</span></li>
+      <li><b>中・永康里</b><span>古埔姜頭。掌控水脈轉折與聚落核心的樞紐，是永康人文發展的源頭。</span></li>
+      <li><b>下・網寮里</b><span>古網寮、土虱堀。漁民曬網修補、歡慶豐收的後勤基地。</span></li>
+    </ul>
+    <h3>擇高而棲、擇水而居</h3>
+    <p>從地形剖面看：展場所在的埔姜頭位於臺南臺地延伸出的高程階地，標高約 9–9.2 公尺，比東側低地高 2–3 公尺；往東逐步降到約 6.3 公尺，就是古鯽魚潭底、大灣低地與三爺宮溪一帶，歷史上的積水區。</p>
+    <h3>由水轉綠的三個轉折</h3>
+    <p><b>1823 年・水退沃野。</b>洪水改道後，潭水向南退去，低窪處浮覆為平原與水圳，高臺區則成為永康早期的聚落與農耕區。</p>
+    <p><b>日治時期・蔗田綠浪。</b>鯽魚潭北端有三崁店製糖所，南端有車路墘製糖所（今仁德糖廠）。為了糖業原料，官方大規模排水開墾，殘潭濕地成了甘蔗園與水稻田。</p>
+    <p><b>民國 71–78 年（1982–1989）・都市重劃。</b>永康工業區設立、人口暴增，政府在永康舊市集南方推動都市計畫，特別保留了一整片仍有水塘與低地的空地，成為今天的學校用地與萬坪探索教育公園。</p>
+  </div>
+  <div>
+    <figure><img loading="lazy" src="img/hydro.jpg" alt="鯽魚潭北端水文示意圖"><figcaption>鯽魚潭北端水文與水流方向示意。資料來源／繪製：雲海龍吟 陳君豪</figcaption></figure>
+    <figure><img loading="lazy" src="img/air1947.jpg" alt="1947年永康航照"><figcaption>永康地區航照圖（1947.03.25），中央研究院人文社會科學研究中心；原件典藏：工業技術研究院能環所（47-m0910-189）。臺南大學附中提供</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="poets"><div class="wrap">
+  <div class="ch">第四單元</div>
+  <h2>先賢與文教的足跡</h2>
+  <p class="deck">文字記錄了土地的波光，樹木深耕了歲月的綠意。</p>
+  <div class="two">
+    <div>
+      <p>鯽魚潭位於今天臺南永康到仁德一帶。王必昌總纂的《重修臺灣縣志》（1752）記載：</p>
+      <div class="quote">鯽魚潭在永康、長興、廣儲三里之界，匯納眾流，修而不廣，計長可三十餘里。多生鯽魚，年有徵稅；三里之田，資以灌溉。一名龍潭，旱時禱雨於此。位府治之東，又名東湖，最宜霽月，為邑治八景之一。<cite>魯鼎梅修、王必昌纂《重修臺灣縣志》</cite></div>
+      <p>從 1695 年林慶旺的〈東湖即景〉，到嘉慶年間的〈重遊鯽魚潭〉，一百多年間有十幾位詩人為它留下作品。</p>
+      <ul class="mini">
+        <li><b>1661</b><span>明鄭在潭中畜魚，沈光文寫「千金之利」</span></li>
+        <li><b>1685</b><span>「鯽仔潭」之名首度見於《臺灣府志》</span></li>
+        <li><b>1695</b><span>林慶旺寫〈東湖即景〉，最早的詠潭詩</span></li>
+        <li><b>1720</b><span>「龍潭夜月」列入臺灣縣六景</span></li>
+        <li><b>1752</b><span>「鯽潭霽月」列入臺邑八景</span></li>
+        <li><b>1777</b><span>蔣元樞建官廳、虹橋、湖心亭</span></li>
+        <li><b>1784</b><span>章甫等五人月夜泛舟，寫下遊記與詩</span></li>
+        <li><b>1820s</b><span>道光初年開始乾涸，今存崑山湖</span></li>
+      </ul>
+    </div>
+    <div>
+      <figure><img loading="lazy" src="img/bajing.jpg" alt="臺邑八景鯽潭霽月圖"><figcaption>〈鯽潭霽月〉，1752 年（乾隆 17 年）臺邑八景。資料來源：《重修臺灣縣志》</figcaption></figure>
+      <div class="note">
+        <b>明鄭・千金之利。</b>朱仕玠《小琉球漫誌》說：「鯽魚潭……偽鄭時常畜魚於此」。沈光文〈臺灣賦〉寫「鯽魚潭可饒千金之利」；同句的「三倍之財」寫的是打鼓澳（今高雄），與鯽魚潭無關。清代臺灣縣的水餉，近兩成徵自鯽魚潭。
+      </div>
+      <div class="note g">
+        <b>禱雨之地。</b>臺灣知縣陳璸到任次年遇上大旱，除了設壇祈雨，還「往鯽魚潭迎水；徒步往返四十里，不覺其倦」，鯽魚潭從此成為官方禱雨之地。
+      </div>
+    </div>
+  </div>
+  <h3>蔣元樞的潭畔園林（1777–1778）</h3>
+  <div class="two">
+    <div>
+      <p>海防同知朱景英稱讚鯽魚潭是海外勝境，可惜「所少者嘉樹垂陰，且無亭榭可憩耳」。知府蔣元樞於是在潭畔蓋起官廳五楹、箭亭、虹橋，潭中築湖心亭「掬月亭」，以竹筏為船，讓官紳真正能登臨泛舟。</p>
+      <div class="quote">……元樞既修海會寺以供遊涉，又於此地面潭建屋五楹為官廳。……由橋而東，架以虹橋。潭中，構湖心亭一座。以竹筏為船，蕩漾潭中，可觴可咏。<cite>蔣元樞〈新建鯽魚潭圖說〉，《重修臺郡各建築圖說》，國立故宮博物院藏</cite></div>
+      <p>1784 年三月十六日，府城文士章甫與友人五人夜遊，「破煙蘿、穿屋舍、過虹橋」，走過的正是蔣元樞留下的設施。</p>
+    </div>
+    <figure><img loading="lazy" src="img/jiangyuanshu.jpg" alt="新建鯽魚潭圖"><figcaption>蔣元樞〈新建鯽魚潭圖〉（局部），國立故宮博物院藏（平圖021023）。圖中可見官廳、虹橋、湖心亭與潭上竹筏。資料來源：《故宮文物月刊》421 期</figcaption></figure>
+  </div>
+  <h3>詩裡的鯽魚潭</h3>
+  <div class="poems" id="poemList"></div>
+  <h3>消逝的潭</h3>
+  <p>鯽魚潭從道光初年開始淤積乾涸，潭面逐漸變成農田與聚落。崑山科技大學校內的崑山湖，是鯽魚潭僅存的一池；網寮、大灣、西灣、南灣等地名，仍標記著舊日潭岸的位置。</p>
+</div></section>
+
+<section id="school"><div class="wrap">
+  <div class="ch">第五單元</div>
+  <h2>臺南農校與探索教育公園</h2>
+  <p class="deck">鯽魚潭化為沃土。1939 年，臺南州在這裡創立了當時全臺唯一設有農業土木科的農業學校。</p>
+  <div class="facts">
+    <div><b>3 科</b><span>農業科・農業土木科・畜產科</span></div>
+    <div><b>130 名</b><span>首屆招收學生</span></div>
+    <div><b>5 年</b><span>州立中等學校修業年限</span></div>
+    <div><b>唯一</b><span>全臺農校中唯一的農業土木科</span></div>
+  </div>
+  <div class="two">
+    <div>
+      <p>日治時期，總督府以「農業臺灣，工業日本」為方針，各州陸續設立五年制的州立農業學校。臺南農校的定位與其他農校不同，專門培養農業土木與畜產獸醫人才。</p>
+      <div class="note g"><b>農業土木學什麼？</b>據第四屆校友呂榮進回憶，農業土木科學的是土地改良、灌溉排水、蓄水池與水庫、防洪治水、荒地開墾。它不教種作物，而是用土木技術管好「水」，也就是今天說的農田水利。</div>
+      <ul class="mini">
+        <li><b>1939</b><span>4 月 1 日創立，首任校長井上千代司。校舍未完工，先借臺南市寶公學校（今立人國小）上課。</span></li>
+        <li><b>1940</b><span>遷入新豐郡永康庄現址；學生在永康機場練習滑翔機。清晨全校練劍道，低年級每週一個下午到實習農場耕作。</span></li>
+        <li><b>1941</b><span>農業土木科主任後藤定年帶學員到鹽水溪做流量測定實習。</span></li>
+        <li><b>1943</b><span>校長及主任級宿舍群完工。後藤入伍前，為第一屆農業土木科上了最後一堂「水利構造學」。</span></li>
+        <li><b>1944</b><span>因兵源不足，學制改為四年。日治時期共培育四屆畢業生。</span></li>
+        <li><b>1945</b><span>改名「臺灣省立臺南農業職業學校」。</span></li>
+        <li><b>1959</b><span>改名「臺灣省立臺南高級農業職業學校」，簡稱「南農」。</span></li>
+        <li><b>2004</b><span>更名「國立臺南大學附屬高級中學」。</span></li>
+        <li><b>2009</b><span>「原臺南農校日式宿舍群」登錄為歷史建築。</span></li>
+        <li><b>2024</b><span>5 月 13 日修復工程動土，修復 4 棟 8 戶。</span></li>
+        <li><b>2027</b><span>預計修復完工，活化為永康的文化觀光據點。</span></li>
+      </ul>
+    </div>
+    <div>
+      <figure><img loading="lazy" src="img/founding.jpg" alt="創校時教職員合影"><figcaption>創校時教職員合影，攝於暫借上課的寶公學校玄關前。植田粂男持有，校友呂榮進提供</figcaption></figure>
+      <figure><img loading="lazy" src="img/principal.jpg" alt="首任校長井上千代司伉儷"><figcaption>首任校長井上千代司伉儷，攝於校門對面的校長宿舍（約 1943–1945 年），就是今天「原臺南農校日式宿舍群」的位置。</figcaption></figure>
+      <figure><img loading="lazy" src="img/flow.jpg" alt="鹽水溪流量測定實習"><figcaption>鹽水溪流量測定實習（1941–1944）。後藤定年持有</figcaption></figure>
+    </div>
+  </div>
+  <div class="tl pics" style="border:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:8px">
+    <figure><img loading="lazy" src="img/glider.jpg" alt="滑翔機訓練"><figcaption>滑翔機飛行訓練，場地在永康機場。《永康市志》照7-2-1</figcaption></figure>
+    <figure><img loading="lazy" src="img/kendo.jpg" alt="清晨劍道訓練"><figcaption>清晨劍道訓練。第四屆校友呂榮進提供</figcaption></figure>
+    <figure><img loading="lazy" src="img/lastclass.jpg" alt="入伍前的最後一課"><figcaption>入伍前的最後一課，農業土木科五年級教室。後藤定年持有</figcaption></figure>
+    <figure><img loading="lazy" src="img/gate30.jpg" alt="民國30年代校門"><figcaption>民國 30 年代校門，大道兩側種滿大王椰子。資料來源：國家文化記憶庫</figcaption></figure>
+  </div>
+  <h3>從實習農場到城市綠洲</h3>
+  <div class="two">
+    <div>
+      <p>永康探索教育公園由永康區公所與南大附中合作，把原臺南高農的實習農場開發為以探索教育為主題的公園綠地。公園約 6.6 公頃，連同南大附中管理的探索教育場地，全區約 8 公頃，設有高空、低空探索設施共 52 項。</p>
+      <ul class="mini">
+        <li><b>約1778</b><span>漁人撐筏撒網的鯽魚潭，年年繳納漁稅。</span></li>
+        <li><b>1823</b><span>新港溪（今鹽水溪）大水灌入，潭地逐漸淤積成田。1904 年《臺灣堡圖》上，這裡已是埔姜頭庄南方的農田。</span></li>
+        <li><b>1939</b><span>農校創立，周邊農田成為實習農場。</span></li>
+        <li><b>1947</b><span>戰後航照中，永康仍是一片棋盤狀的田野。</span></li>
+        <li><b>1974</b><span>人口快速成長，但臺南高農一帶仍被農地包圍。</span></li>
+        <li><b>1999</b><span>一度有遷校之議，最後學校留在原址，綠地也保留下來。</span></li>
+        <li><b>2009</b><span>在校地內原「文中用地」建設探索教育場地，保留印度紫檀林。</span></li>
+        <li><b>2027</b><span>預計設置乾式滯洪池，可容納約 1.1 萬立方公尺雨水。昔日鯽魚潭畔的這片土地，再次擔起調節水患的角色。</span></li>
+      </ul>
+    </div>
+    <div>
+      <figure><img loading="lazy" src="img/plough.jpg" alt="實習農場水牛犁田"><figcaption>實習農場的水牛犁田（1940–1944），植田粂男教諭指導學生。植田粂男持有，《走過·歷史·記憶：鏡頭下的永康》</figcaption></figure>
+      <figure><img loading="lazy" src="img/bao1904.jpg" alt="1904年臺灣堡圖"><figcaption>1904 年《臺灣堡圖》：今天的探索教育公園一帶（約略位置），當時是埔姜頭聚落南方的農田。圖資取自中央研究院人社中心「臺灣百年歷史地圖」</figcaption></figure>
+      <figure><img loading="lazy" src="img/ropes.jpg" alt="高空探索設施"><figcaption>園區內的高空探索設施。資料來源：臺南大學附中學務處</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<section id="industry"><div class="wrap">
+  <div class="ch">第六單元</div>
+  <h2>產業演義</h2>
+  <p class="deck">從千金漁獲到科技綠脊。像樹的年輪，越裡面越久遠。</p>
+  <div class="rings">
+    <div style="background:#1f5f86">清國水域　1685–1870 年代・漁獲、水運</div>
+    <div style="background:#8a6a2a">沃野糖甘　1823–1945・蔗田、稻田、製糖</div>
+    <div style="background:#5e6b45">工業起飛　1960–1980 年代・工商業區</div>
+    <div style="background:#2f6b3a">科技宜居　1990 年代–今日・科技園區、交通建設</div>
+  </div>
+  <h3>潭邊的地名</h3>
+  <div class="two">
+    <div>
+      <p>「網寮」是漁人捕魚後搭寮曬網的地方；「土虱堀」在鯽魚潭西畔，早年水塘溝渠盛產土虱。1904 年的《臺灣堡圖》上，兩個地名都還清楚可見。</p>
+      <p>地方相傳，許縣溪舊河道曾流經王田北方，形成渡口聚落，商旅雲集、貨物「好銷」，稱為「好銷店」；後來一場大火延燒整排木造店鋪，才以諧音改稱「火燒店」。許縣溪改道後，渡口沒落，聚落如今已經消失。</p>
+      <div class="ask"><b>地名尋寶</b>：這些地名怎麼來的？
+        <ol><li>網寮</li><li>土虱堀</li><li>埔姜頭</li><li>火燒店</li></ol>
+        <details><summary>看答案</summary><p class="ans">網寮：漁人搭寮曬網。土虱堀：水塘溝渠盛產土虱。埔姜頭：潭岸長滿黃荊（埔姜）。火燒店：大火燒掉整排店鋪，原名「好銷店」。</p></details>
+      </div>
+    </div>
+    <figure><img loading="lazy" src="img/huoshao.jpg" alt="1904與1921年地圖對照"><figcaption>同一帶的前後對照：1904 年火燒店還在車行與王田之間；1921 年已不再標示，許縣溪改流經王田東側。左：1904 年《臺灣堡圖》；右：1921 年 1/25000 地形圖。圖資取自中央研究院人社中心「臺灣百年歷史地圖」</figcaption></figure>
+  </div>
+  <h3>蔗田與糖香（1906–1945）</h3>
+  <div class="two">
+    <div>
+      <p>1823 年的大水把鯽魚潭化為良田，接下來的一百年，這片沃土長出了蔗田、稻田與製糖工場。1906 年，英商系統的商會在鯽魚潭北方的三崁店設立製糖場，1911 年由臺灣製糖株式會社接收，改稱「三崁店製糖所」；南邊的仁德也在 1909 年設立「車路墘製糖所」（今仁德糖廠）。</p>
+      <p>戰後七十年間，這些農田幾乎全部開發為住宅區，只有網寮聚落南側還保留少數農地。</p>
+    </div>
+    <div>
+      <figure><img loading="lazy" src="img/sankandian.jpg" alt="三崁店工場全景"><figcaption>三崁店工場全景（1915）。《臺灣製糖株式會社創立十五週年記念》，公有領域（Wikimedia Commons）</figcaption></figure>
+      <figure><img loading="lazy" src="img/cheluqian.jpg" alt="車路墘製糖所"><figcaption>臺灣製糖車路墘製糖所（約 1930 年代），今仁德糖廠前身。公有領域（Wikimedia Commons）</figcaption></figure>
+    </div>
+  </div>
+  <h3>田野裡的工廠（1960–1980 年代）</h3>
+  <div class="two">
+    <div>
+      <p>1960 至 70 年代臺灣經濟起飛，永康的產業重心從農業轉向加工製造業。1967 年，統一企業在永康創立，從麵粉與飼料起家，總部至今仍設在永康。1977 年 9 月到 1980 年 6 月，臺南縣政府在車行一帶開發 75 公頃的永康工業區，大約是 9 個多探索教育公園（以全區約 8 公頃計）。</p>
+      <h3>小古華，我的家</h3>
+      <p>1970 年代初，屏東縣春日鄉古華部落（Kuabar）的排灣族人陸續到永康的工廠工作；1972 年莉泰颱風重創原鄉，更多族人帶著家人北上，以親族關係彼此照應，形成都市原住民聚落「小古華」。族人租住在三合院紅磚房，三合院前的廣場，延續了傳統部落家戶相通、交互幫工的生活方式。</p>
+      <p class="src">參考：黃瀞瑩、林君玲、邱宗怡《Vusam a kemasi Kuabar 從古華到永康：當代排灣族人的遷徙記事影音專刊》（臺南市政府原住民族事務委員會，2020）</p>
+    </div>
+    <div>
+      <figure><img loading="lazy" src="img/tongyi.jpg" alt="統一企業總部彩繪筒倉"><figcaption>統一企業總部的彩繪筒倉（2017）。攝影：Lovetainan，CC BY-SA 4.0（Wikimedia Commons）</figcaption></figure>
+      <figure><img loading="lazy" src="img/kuabar.jpg" alt="古華部落"><figcaption>出自《Vusam a kemasi Kuabar 從古華到永康》（臺南市政府原住民族事務委員會，2020）</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<section id="you" class="end"><div class="wrap">
+  <div class="ch" style="color:#9fd0b0">結語</div>
+  <h2>水退之後</h2>
+  <p class="deck">一條貫穿兩百多年的線索：水。</p>
+  <ul class="mini" style="--line:#2f5a45">
+    <li><b style="color:#9fd0e8">約1778</b><span>漁人撐筏撒網，年年繳納漁稅。</span></li>
+    <li><b style="color:#9fd0e8">1823</b><span>泥沙填平水潭，長出蔗田與稻田。</span></li>
+    <li><b style="color:#9fd0e8">1939</b><span>全臺唯一的農業土木科，培養「管水的人」。</span></li>
+    <li><b style="color:#9fd0e8">2027</b><span>乾式滯洪池，為城市接住雨水。</span></li>
+  </ul>
+  <h3 style="color:#fff">你心中的森之生活</h3>
+  <p>你希望這裡是什麼樣的地方？</p>
+  <div class="opts"><span>安靜悠閒</span><span>熱鬧有活力</span><span>綠意盎然</span><span>有歷史感</span><span>親近水</span><span>適合親子</span><span>可以學習</span><span>有藝文氣息</span></div>
+  <p>你最想在這裡做什麼？</p>
+  <div class="opts"><span>散步・運動</span><span>親子遊戲</span><span>野餐・休憩</span><span>參觀老宿舍</span><span>市集・藝文活動</span><span>戶外探索教育</span></div>
+  <p style="color:#bcd3c4">到展場，用圓點貼紙投下你的答案。</p>
+</div></section>
+
+<section><div class="wrap">
+  <h3 style="margin-top:0">資料來源</h3>
+  <ul class="src">
+    <li>史料方志：蔣毓英《臺灣府志》；高拱乾《臺灣府志》；陳文達《臺灣縣志》；魯鼎梅修、王必昌纂《重修臺灣縣志》；范咸《重修臺灣府志》；薛志亮《續修臺灣縣志》；朱仕玠《小琉球漫誌》；朱景英《海東札記》；蔣元樞《重修臺郡各建築圖說》（國立故宮博物院藏）；章甫《半崧集》；連橫《臺灣詩乘》</li>
+    <li>專書期刊：《永康市志》；戴文鋒《走過·歷史·記憶：鏡頭下的永康》（2008）；《南大附中創校八五周年暨改隸二十周年紀念》（2024）；《故宮文物月刊》421 期；《Vusam a kemasi Kuabar 從古華到永康》（2020）；《臺灣日日新報》（1939）</li>
+    <li>地圖航照：數位方輿；中央研究院人社中心「臺灣百年歷史地圖」「臺南市百年歷史地圖」；台江內海地區跨領域研究群；水利空間資訊服務平台</li>
+    <li>網路資料：全臺詩知識庫；國家文化記憶庫；Wikimedia Commons；國立臺南大學附屬高級中學</li>
+    <li>老照片：植田粂男、後藤定年持有；校友呂榮進、南大附中校史室提供</li>
+  </ul>
+</div></section>
+</main>
+<footer><div class="wrap">《森之生活誌》概念展　數位導覽版｜誠美社會企業</div></footer>
+
+<script>{
+const P=[
+ ['p1','1645','荷蘭時期','穆申雅','在家中負責農耕與織布','狹長的潭水是新港社與大目降社之間的天然邊界','1645年12月26日　陰','在紅毛人到來之前，我和家人時常在埔姜頭（永康舊稱）獵鹿、跟漢人以物換物，最常換取布料；現在紅毛人來了，把這套叫做「贌社」的制度套在我們頭上，賺的錢都被紅毛人和大贌商拿走，我們反而變成了在自己土地上被剝削的人。','#荷蘭時期 #西拉雅族 #以物換物 #獵場 #水鹿'],
+ ['p2','1670','明鄭時期','謝松福','明鄭時期將軍','移居東畔，一磚一瓦開墾家園','1670年10月20日　雨','我隨軍隊從漳州、泉州一帶來到此處，因此地汲水容易、灌溉方便，我決定在此開拓荒地，建起謝姓家族的家園。這潭如黃金，可滿足生活所需，也能捕魚，我與弟兄們長年在此，徵收港潭稅、採捕小船，有時遇上旱災，為了灌溉農地，我們便向上天祈雨，為果腹求生存啊！','#明鄭時期 #東寧王國 #將軍 #開墾 #聚落 #港潭稅收'],
+ ['p3','1685','清國時期','阿發','漁夫、漁網設備出租與維護','看吧，這都是我捕捉的鯽魚！','1685年8月6日　晴','我住在網寮附近，靠著捕捉鯽魚維生，最近政府官員開始向我收取稅金，日子越來越艱辛！不過，幫忙其他漁民搭建魚寮、曬漁網，倒是不用繳稅。','#清國時期 #漁夫 #鯽魚稅 #網寮'],
+ ['p4','1778','清國時期','林朝甫','詩人','臺邑八景的風景太美了！','1777年3月6日　寒','自從水心亭修葺完，我與朋友們時常到鯽魚潭「釣月」，白日與夜晚的風景截然不同，我不禁感慨，世上竟有如此壯觀、動人的絕妙風景，偉哉，簡直是臺邑絕景、臺灣府第一景色！','#清國時期 #文人雅士 #湖心亭'],
+ ['p5','1918','日本時代','田中健郎','蔗農','我們蔗埕的土質非常好，製糖一定很棒！','1918年7月10日　暑','（原文為日文，以下為中譯）我原本種植五穀雜糧，在政策推動下，日本政府鼓勵我來到這裡種植甘蔗，土壤十分肥沃，是一塊寶地。收成後的甘蔗，會交由製糖會社，由糖鐵送至糖廠，希望收成順利！','#日本時代 #農夫 #甘蔗 #臺江內海浮覆'],
+ ['p6','1940','日本時代','倉木可彥','臺南農校老師','我的學生將會是農業生產人才！','1940年1月1日　寒','（原文為日文，以下為中譯）新年快樂！遠方的家人，您們好嗎？第一次在臺灣過新年，自從去年我來到臺南農校教書，發現臺灣農業發展的現況，需要透過教育來改善。請別擔心我，學校提供我日式宿舍居住，像是在家鄉那樣。最近，我帶領學生一起植樹造林，將學校周圍的荒地化為綠地，希望您們可以來看看！','#日本時代 #農校 #宿舍'],
+ ['p7','1990','民國時期','陳建功','崑山國小總務處職員','千年草籽，萬年魚卵','1990年11月30日　陰','第一期校舍興工之日，機具喧囂，頗有敲鑼打鼓的熱鬧。方才開掘，地底的泉水便如噴泉般湧出。此情此景，驀地喚起我心中居民所傳誦的俗諺：「千年草籽，萬年魚卵。」按捺不住心意，我旋即與李憲三校長同往工地察看。俯身凝視，那湧動的水光中，依稀見得細微的身影在自在游動。正如俗諺所云，生氣蓬勃的景象映入眼簾。','#民國時期 #大灣 #崑山國小 #創校']
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('peopleList').innerHTML=P.map(p=>`<article class="person"><img loading="lazy" src="img/${p[0]}.jpg" alt="${esc(p[3])}的插畫"><div class="b"><div class="y">${p[1]}</div><div class="r">${esc(p[2])}</div><div class="n">${esc(p[3])}</div><div class="r">${esc(p[4])}</div><div class="say">${esc(p[5])}</div><div class="d">生活誌｜${esc(p[6])}</div><p>${esc(p[7])}</p><div class="tags">${esc(p[8])}</div></div></article>`).join('');
+const Q=[
+ ['〈東湖即景〉','林慶旺｜不晚於 1696 年','東流嫵媚好逍遙，春樹斜橫佳致饒。|十里潭光天際映，四時野色水中描。|竹枝蔓衍拖青帶，霓影紛披漾采橋。|萬戶燈紅居似織，灣波岸上看鶯嬌。','最早的詠潭詩。作者自註：「臺灣東郊有鯽仔潭，今改名東湖，文學吟詠頗多。」出處：高拱乾《臺灣府志》〈藝文〉'],
+ ['〈龍潭夜月〉','李雰｜約 1746 年','月皎寒潭清，夜深秋露白。|驪龍自在眠，雲影蕩天碧。','陳文達《臺灣縣志》列臺灣縣六景，「龍潭夜月」下註「即鯽仔潭也」。出處：六十七《使署閒情》；范咸《重修臺灣府志》'],
+ ['〈臺陽八景詩・鯽潭霽月〉','錢琦｜巡臺御史','宿雨初收夜氣妍，空靈色相妙難詮。|澄來止水壺中月，洗淨浮雲水底天。|鮫女靜開霜匣照，驪龍冷抱寶珠眠。|冰心徹底誰憐取，留得清光在海邊。','《重修臺灣縣志》〈藝文〉收有六首〈鯽潭霽月〉同題詩，此為其一。'],
+ ['〈鯽魚潭〉','朱仕玠｜1763–1765 年','府東萬丈潭，水族紛窟宅。|百泓沸重幽，膽破下臨黑。|連峰亘東迴，環照崨嶫色。|戢戢穿薲苽，潎潎弄浟湙。|氣各挾波濤，隱忍困偪仄。|偽鄭饕口腹，銀鱗出潑剌。|膾下金絲盤，細聽霜刀騞。|自從罷施罛，長時劍空碧。|勿輕鬐鬣微，溟漲迫脅腋。|會當雷雨交，騰踔安可測。','「偽鄭饕口腹，銀鱗出潑剌」呼應鄭氏在潭中畜魚的記載。出處：《小琉球漫誌》卷二〈海東紀勝〉'],
+ ['〈夏日偕唐璞亭司馬杜春墅邱瑤圃廣文陳瑤階山長邱愛廬硯長遊鯽魚潭留飲潭上書室〉','曾中立｜1783 年前後','東海淵渟別一湖，偕遊竟日足歡娛。|微風蹙浪清如許，遠岫籠雲淡欲無。|自得錦鱗時在藻，翩然淺瀨起飛鳧。|倚闌共詠溪山勝，寫入新詩當畫圖。','乾隆四十八年（1783）掌海東書院。出處：薛志亮《續修臺灣縣志》〈藝文〉'],
+ ['〈鯽潭月夜泛舟〉','章甫｜1784 年三月夜遊','十里寒潭凈碧流，歌聲風送月明舟。|雲山倒挂千層畫，天水交融一色秋。|宿鷺連拳圍玉鏡，躍魚噴沫碎金毬。|江亭上下隨波去，人在冰輪轉處遊。','第七句作者自註：「琴川蔣太守結彩亭于舟上，名江上水心亭。」琴川指常熟，即蔣元樞。出處：章甫《半崧集》'],
+ ['〈鯽魚潭〉','陳廷璧｜乾隆末至嘉慶年間','共許尋幽到鯽潭，茫然一帶注東南。|湖光不斷清如拭，野色全收綠正酣。|鷗鷺忘機閒出沒，菰蒲隨意長差參。|臺陽好景真成畫，幾度騷人取次探。','出處：陳廷瑜《選贈和齋詩集》'],
+ ['〈鯽魚潭有作〉','謝金鑾｜1804 年來臺後','層城曉出度巖扃，喜見潭光照眼青。|煙樹人家湖上店，沙洲官澳渡邊亭。|山從烏頂分東郡，水到鯤身達北溟。|但說鯽魚鱗甲薄，一天風雨是龍靈。','末句作者自註：「潭亦名龍潭，旱時禱雨輒應。」出處：薛志亮《續修臺灣縣志》〈藝文〉']
+];
+document.getElementById('poemList').innerHTML=Q.map(q=>`<article class="poem"><h4>${esc(q[0])}</h4><div class="who">${esc(q[1])}</div><p class="v">${q[2].split('|').map(l=>`<span>${esc(l)}</span>`).join('')}</p><div class="m">${esc(q[3])}</div></article>`).join('');
+const chips=[...document.querySelectorAll('#chips a')];
+const secs=chips.map(a=>document.querySelector(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);chips.forEach((c,j)=>c.classList.toggle('on',j===i));const bar=document.getElementById('chips');bar.scrollTo({left:chips[i].offsetLeft-bar.clientWidth/2+chips[i].offsetWidth/2,behavior:'smooth'});}})},{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>s&&io.observe(s));
+}</script>
+
+</body>
+</html>
