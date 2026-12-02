@@ -70,25 +70,57 @@ footer{padding-block:28px;font-size:13px;color:var(--mute)}
 .qa{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
 .qa b{display:block;font-family:"Noto Serif TC",serif;color:var(--sea);font-size:17px;margin-bottom:6px}
 .qa p{margin:0;font-size:16px}
+.hero2{background:light-dark(#f2ede3,#1d2226);padding-block:max(12px,env(safe-area-inset-top,0px)) 26px;border-bottom:1px solid var(--line)}
+.hero2 img{max-width:860px;margin:0 auto;border-radius:0;background:transparent;cursor:zoom-in}
+.hero2 .lede{text-align:center;max-width:30em;margin:14px auto 18px;font-size:15.5px;color:var(--mute)}
+.era{display:flex;align-items:center;max-width:560px;margin:0 auto;position:relative}
+.era::before{content:"";position:absolute;left:8px;right:8px;top:14px;height:2px;background:var(--sea)}
+.era a,.era i{flex:1;position:relative;text-decoration:none;color:var(--ink);font-style:normal;display:flex;flex-direction:column;align-items:flex-start;padding-top:0}
+.era i{flex:0 0 auto;align-items:flex-end}
+.era b{font-family:"Noto Serif TC",serif;font-size:15px;background:light-dark(#f2ede3,#1d2226);padding-right:8px;line-height:30px;color:var(--sea)}
+.era i b{padding:0 0 0 8px}
+.era a span{font-size:15px;font-weight:700;margin-top:2px;border-bottom:2px solid var(--amber);line-height:1.5}
+.part{background:transparent;padding-block:clamp(36px,7vw,72px)}
+.part .phead{max-width:520px;margin-top:16px}
+.gh{font-size:19px;margin:34px 0 12px;padding-left:10px;border-left:4px solid var(--amber)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,158px),1fr));gap:12px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}}
+.card{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.card:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.card .tb{display:block;aspect-ratio:4/3;background:light-dark(#ece6da,#252c31);padding:6px}
+.card .tb img{width:100%;height:100%;object-fit:contain;background:transparent;border-radius:2px}
+.card b{font-family:"Noto Serif TC",serif;font-size:15.5px;line-height:1.4;padding:10px 12px 4px}
+.card>span:last-child{font-size:13px;line-height:1.55;color:var(--mute);padding:0 12px 12px}
+#dv{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column}
+#dv[hidden]{display:none}
+.dbar{display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 8px) max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line);background:var(--bg)}
+.dbar button{font:inherit;font-size:15px;font-weight:700;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:8px 16px;min-height:44px;cursor:pointer;flex:none}
+.dbar span{font-size:13.5px;color:var(--sea);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dsc{flex:1;overflow-y:auto;overscroll-behavior:contain;padding-block:20px calc(env(safe-area-inset-bottom,0px) + 40px)}
+#dtitle{font-size:clamp(24px,5vw,34px)}
+#lb{z-index:60}
 </style>
 <style>body{margin:0}img{max-width:100%}</style>
 </head>
 <body>
 
-<header class="hero"><img src="img/cover2.jpg" alt="洲仔尾四百年二部曲主視覺：飛機、糖廠煙囪、交流道與老照片拼貼"><div class="wrap cap"><p class="kick">台江最大尾</p><h1>洲仔尾四百年</h1><p class="en">Tâi-kang Tsiu-á-bué 400th Anniversary</p><p class="lede">誠美社會企業在鹽行舉辦的兩檔文史展：首部曲 1623–1823、二部曲 1823–2023。這裡把展板上的文字與圖片整理成手機好讀的版本，點任何圖片都能看完整大圖。</p></div></header>
-<nav><div class="wrap" id="chips"><a href="#p1" class="pt">首部曲</a><a href="#p1a">前言</a><a href="#p1b">時空紀事</a><a href="#p1c">歷史人物</a><a href="#p1d">信仰與傳說</a><a href="#p1e">產業興替</a><a href="#p1f">11個問答</a><a href="#p2" class="pt">二部曲</a><a href="#p2a">總說</a><a href="#p2b">時間軸</a><a href="#p2c">清國</a><a href="#p2d">日治</a><a href="#p2e">戰後</a><a href="#p2f">地方史</a></div></nav>
+<header class="hero2"><div class="wrap"><img src="img/hero1.jpg" alt="台江最大尾・洲仔尾四百年主視覺：荷蘭船隻、鄭軍、古地圖與鹽民拼貼成的島嶼"><p class="lede">誠美社會企業在鹽行舉辦的兩檔文史展。點任何一張展板，就能看完整大圖和文字。</p>
+<div class="era"><a href="#p1"><b>1623</b><span>首部曲</span></a><a href="#p2"><b>1823</b><span>二部曲</span></a><i><b>2023</b></i></div></div></header>
 <main>
-<header class="part" id="p1"><div class="wrap"><div class="ch">首部曲</div><h2>台江最大尾 1623–1823</h2><p class="deck">從荷蘭、東寧王國到清國中葉，洲仔尾站在台江內海邊上的兩百年。</p><img src="img/p1head.jpg" alt="台江最大尾 1623–1823主視覺" class="phead"></div></header><section id="p1a"><div class="wrap read"><div class="ch">首部曲・前言</div><h2>洲仔尾展前言──風華重現</h2>
-<figure class="panel"><img loading="lazy" src="img/ov_p1_intro_1.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
+<section class="part" id="p1"><div class="wrap"><div class="ch">首部曲</div><h2>台江最大尾 1623–1823</h2><p class="deck">荷蘭、東寧王國到清國中葉，洲仔尾站在台江內海邊上的兩百年。</p><h3 class="gh">前言</h3><div class="grid"><a class="card" href="#/p1_intro_1"><span class="tb"><img loading="lazy" src="img/th/p1_intro_1.jpg" alt=""></span><b>洲仔尾展前言：風華重現</b><span>鹽水溪口到德慶溪口之間，近海漂沙積成的老地名。</span></a></div><h3 class="gh">時空紀事</h3><div class="grid"><a class="card" href="#/p1_time_1"><span class="tb"><img loading="lazy" src="img/th/p1_time_1.jpg" alt=""></span><b>1623–1823 時空發展紀事</b><span>從拓墾與戰略要點，到鹽務商業樞紐的兩百年。</span></a><a class="card" href="#/p1_time_2"><span class="tb"><img loading="lazy" src="img/th/p1_time_2.jpg" alt=""></span><b>荷蘭時期・明鄭時期</b><span>荷蘭人治理與漢人移民，讓洲仔尾逐漸成為漢人聚落。</span></a><a class="card" href="#/p1_time_3"><span class="tb"><img loading="lazy" src="img/th/p1_time_3.jpg" alt=""></span><b>清國時期・古地圖上的洲仔尾</b><span>乾隆23年洲北鹽場遭暴雨損毀，鹽民遷往安定里一帶。</span></a></div><h3 class="gh">歷史人物</h3><div class="grid"><a class="card" href="#/p1_ppl1_1"><span class="tb"><img loading="lazy" src="img/th/p1_ppl1_1.jpg" alt=""></span><b>內海四方英雄豪傑</b><span>二百年間往來洲仔尾的人物，與這裡的地理位置密不可分。</span></a><a class="card" href="#/p1_ppl1_2"><span class="tb"><img loading="lazy" src="img/th/p1_ppl1_2.jpg" alt=""></span><b>消失的鄭克臧墓</b><span>鄭氏祖孫三代曾葬於此，人稱「白馬穴」的風水寶地。</span></a><a class="card" href="#/p1_ppl1_3"><span class="tb"><img loading="lazy" src="img/th/p1_ppl1_3.jpg" alt=""></span><b>「宣毅前鎮」陳澤</b><span>水鬼部隊大戰荷軍佩德爾的英勇事蹟。</span></a><a class="card" href="#/p1_ppl1_4"><span class="tb"><img loading="lazy" src="img/th/p1_ppl1_4.jpg" alt=""></span><b>海上霸王蔡牽</b><span>從彈棉花到海盜，曾在洲仔尾一帶構築水寨。</span></a><a class="card" href="#/p1_ppl1_5"><span class="tb"><img loading="lazy" src="img/th/p1_ppl1_5.jpg" alt=""></span><b>知府蔣允焄、蔣元樞</b><span>乾隆年間修築塭岸、橋樑，整建鹽場。</span></a><a class="card" href="#/p1_ppl2_1"><span class="tb"><img loading="lazy" src="img/th/p1_ppl2_1.jpg" alt=""></span><b>鄭經築花園逸事</b><span>鄭經在洲仔尾興建一座華麗的花園。</span></a><a class="card" href="#/p1_ppl2_2"><span class="tb"><img loading="lazy" src="img/th/p1_ppl2_2.jpg" alt=""></span><b>鄭軍登陸之地</b><span>鄭成功登臺時需要居高臨下的駐紮點，洲仔尾花園高地是可能的地點。</span></a></div><h3 class="gh">信仰與傳說</h3><div class="grid"><a class="card" href="#/p1_legend_1"><span class="tb"><img loading="lazy" src="img/th/p1_legend_1.jpg" alt=""></span><b>內海傳奇</b><span>從文獻、文物與廟宇，一窺洲仔尾當年的繁榮。</span></a><a class="card" href="#/p1_legend_2"><span class="tb"><img loading="lazy" src="img/th/p1_legend_2.jpg" alt=""></span><b>洲仔尾的廟宇</b><span>保寧宮、鹽行天后宮等在地信仰中心。</span></a><a class="card" href="#/p1_legend_3"><span class="tb"><img loading="lazy" src="img/th/p1_legend_3.jpg" alt=""></span><b>保寧宮與天后宮的傳說</b><span>乩身鬥神仙、童乩墓、二大帝金身獲救。</span></a><a class="card" href="#/p1_legend_4"><span class="tb"><img loading="lazy" src="img/th/p1_legend_4.jpg" alt=""></span><b>鄭成功墓的傳說</b><span>墳墓真假之辯、雙珠穴、林投樹下的風水寶地。</span></a><a class="card" href="#/p1_legend_5"><span class="tb"><img loading="lazy" src="img/th/p1_legend_5.jpg" alt=""></span><b>姑婆廟與白蟶仔報</b><span>花園裡的丫嬛修道成神，地方集資建廟。</span></a><a class="card" href="#/p1_legend_6"><span class="tb"><img loading="lazy" src="img/th/p1_legend_6.jpg" alt=""></span><b>白馬仔墓</b><span>「不驚千軍萬馬過，只怕銅針烏狗血」。</span></a><a class="card" href="#/p1_legend_7"><span class="tb"><img loading="lazy" src="img/th/p1_legend_7.jpg" alt=""></span><b>樹下產子破樹神</b><span>通往府城小徑旁的大榕樹，與神明鬥醫術。</span></a></div><h3 class="gh">產業興替</h3><div class="grid"><a class="card" href="#/p1_ind_1"><span class="tb"><img loading="lazy" src="img/th/p1_ind_1.jpg" alt=""></span><b>漁鹽之利好洲美（尾）</b><span>洲仔尾的歷史，與「鹽」的起落密不可分。</span></a><a class="card" href="#/p1_ind_2"><span class="tb"><img loading="lazy" src="img/th/p1_ind_2.jpg" alt=""></span><b>洲仔尾鹽場的開闢</b><span>洲北場、洲南場與「鹽格星屯」的盛況。</span></a><a class="card" href="#/p1_ind_3"><span class="tb"><img loading="lazy" src="img/th/p1_ind_3.jpg" alt=""></span><b>官制抑價致興盛，民變則受創</b><span>雍正前已與瀨北、瀨南並列臺灣四大鹽場。</span></a><a class="card" href="#/p1_ind_4"><span class="tb"><img loading="lazy" src="img/th/p1_ind_4.jpg" alt=""></span><b>遷徙沒落與臺江浮覆</b><span>泥沙淤積與暴雨，讓鹽場一路遷徙。</span></a><a class="card" href="#/p1_ind_5"><span class="tb"><img loading="lazy" src="img/th/p1_ind_5.jpg" alt=""></span><b>關於洲仔尾的11個問答</b><span>鄭經為何在這裡設花園？白馬仔墓是誰的墓？</span></a></div></div></section><section class="part" id="p2"><div class="wrap"><div class="ch">二部曲</div><h2>臺江最大尾 1823–2023</h2><p class="deck">台江陸浮之後，鹽田、蔗田、糖廠、機場，一路走到工業區與科學園區。</p><img class="phead" src="img/cover2.jpg" alt="二部曲主視覺：飛機、糖廠煙囪與老照片拼貼"><h3 class="gh">總說</h3><div class="grid"><a class="card" href="#/p2_intro_1"><span class="tb"><img loading="lazy" src="img/th/p2_intro_1.jpg" alt=""></span><b>總說</b><span>1823年台江陸浮，是臺南與臺灣地理的鉅變；2023年正好滿200週年。</span></a></div><h3 class="gh">時間軸</h3><div class="grid"><a class="card" href="#/p2_time_1"><span class="tb"><img loading="lazy" src="img/th/p2_time_1.jpg" alt=""></span><b>四百年時間軸（一）</b><span>荷蘭、東寧王國到清國。</span></a><a class="card" href="#/p2_time_3"><span class="tb"><img loading="lazy" src="img/th/p2_time_3.jpg" alt=""></span><b>四百年時間軸（二）</b><span>糖廠、鐵道與神社的年代。</span></a><a class="card" href="#/p2_time_4"><span class="tb"><img loading="lazy" src="img/th/p2_time_4.jpg" alt=""></span><b>四百年時間軸（三）</b><span>從農耕變工商，到南部科學園區。</span></a></div><h3 class="gh">清國 1823–1895</h3><div class="grid"><a class="card" href="#/p2_qing_1"><span class="tb"><img loading="lazy" src="img/th/p2_qing_1.jpg" alt=""></span><b>台江浮覆與鹽場遷徙</b><span>道光年間海嘯與陸浮，洲仔尾鹽田跟著遷移。</span></a><a class="card" href="#/p2_qing_2"><span class="tb"><img loading="lazy" src="img/th/p2_qing_2.jpg" alt=""></span><b>浮覆後的開拓與再興</b><span>內海變平埔、平埔成鹽園，吸引移民入墾。</span></a><a class="card" href="#/p2_qing_3"><span class="tb"><img loading="lazy" src="img/th/p2_qing_3.jpg" alt=""></span><b>台江海岸線古今疊圖</b><span>17世紀與21世紀的海岸線疊在一起看。</span></a></div><h3 class="gh">日治 1895–1945</h3><div class="grid"><a class="card" href="#/p2_jp2_1"><span class="tb"><img loading="lazy" src="img/th/p2_jp2_1.jpg" alt=""></span><b>糖：縱貫四百年的經濟作物</b><span>1895年日本治臺前，臺灣糖有九成賣往日本。</span></a><a class="card" href="#/p2_jp3_1"><span class="tb"><img loading="lazy" src="img/th/p2_jp3_1.jpg" alt=""></span><b>三崁店製糖所</b><span>台江浮覆後，昔日鹽業重鎮轉向糖業。</span></a><a class="card" href="#/jp_ed2_1"><span class="tb"><img loading="lazy" src="img/th/jp_ed2_1.jpg" alt=""></span><b>縱貫橫豎通四方</b><span>縱貫鐵路與五分車，讓鹽行重新接上四方。</span></a><a class="card" href="#/p2_jp6_1"><span class="tb"><img loading="lazy" src="img/th/p2_jp6_1.jpg" alt=""></span><b>永康機場</b><span>只存在7年（1940–1947）的永康飛行場。</span></a><a class="card" href="#/p2_jp7_1"><span class="tb"><img loading="lazy" src="img/th/p2_jp7_1.jpg" alt=""></span><b>三村國小</b><span>從三崁店公學校到三村國小。</span></a></div><h3 class="gh">戰後 1945–今</h3><div class="grid"><a class="card" href="#/WAR"><span class="tb"><img loading="lazy" src="img/th/WAR.jpg" alt=""></span><b>戰後：從糖廠到科學園區</b><span>永康糖廠、台南家專、交流道、工業區到南科（內文待補）。</span></a></div><h3 class="gh">地方史</h3><div class="grid"><a class="card" href="#/p2_inter_1"><span class="tb"><img loading="lazy" src="img/th/p2_inter_1.jpg" alt=""></span><b>唸一次就記住的地方史</b><span>俗諺裡的洲仔尾：「學甲廟，洲仔尾轎」。</span></a><a class="card" href="#/p2_inter_2"><span class="tb"><img loading="lazy" src="img/th/p2_inter_2.jpg" alt=""></span><b>古地名冷知識</b><span>蔦松、烏鬼橋、大竹林……地名從哪裡來。</span></a></div></div></section>
+</main>
+<footer><div class="wrap">台江最大尾──洲仔尾四百年｜誠美社會企業<br>本頁依展覽校對稿整理，部分文字與送印版可能略有出入。</div></footer>
+<div id="dv" hidden><div class="dbar"><button type="button" id="back">← 返回</button><span id="dpart"></span></div><div class="dsc"><div class="wrap read"><h2 id="dtitle"></h2><div id="dbody"></div></div></div></div>
+<div id="lb" hidden><div class="bar"><button type="button" id="lbx">關閉 ✕</button></div><div class="sc"><img id="lbi" alt=""></div><p id="lbc"></p></div>
+<template id="t-p1_intro_1" data-title="洲仔尾展前言：風華重現" data-part="首部曲・前言"><figure class="panel"><img loading="lazy" src="img/ov_p1_intro_1.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
 <h3>洲仔尾展前言─風華重現</h3>
 <p>洲仔尾，一段位於19世紀初期以前鹽水溪出海口（昔稱新港溪）至德慶溪出海口（昔稱水仔尾），近海漂沙所積聚而成的淺灘地帶，也是一個曾關係臺灣早期發展至鉅的老地名。</p>
 <p>為何關係臺灣早期發展至鉅？荷蘭東印度公司在臺時，此處部份地區即屬「赤嵌耕地」範圍，顯見開發極早；公司「長官的別墅」也設於此區，作為召集全臺各地原住民族頭目的「集會所」，接受降服並授予權杖；而臺灣漢人最喜歡談的鄭成功開臺，就是由此登陸本島，揮軍赤嵌；甚至鄭成功之子鄭經爭奪王位的首戰，也是由此地開始，一戰定江山。</p>
 <p>雖然它是淺灘地區，但因為位居府城沿海最高丘陵─嵌頂山的西側，由此可迅速登上嵌頂山脊（「馬房山」及「花園」高地），擁有絕佳視野可俯視整個臺江內海，所以鄭經命近臣在此築花園，以供遊樂並掌控整個臺江內海形勢；甚至從鄭成功以下祖、父、孫三代，均葬於洲仔尾，十分鍾情此處風水。</p>
 <p>進入清代以後，洲仔尾重要性有稍減嗎？並沒有！從明鄭時期開始，百姓發現此處風平浪靜且海沙已沉澱，實為開闢鹽場的天然良地，因此開始有了「洲仔尾鹽場」。至雍正4年（1726）後，鹽場甚至一分為二，分別稱為「洲北鹽場」與「洲南鹽場」，當時臺灣只有四個鹽場，洲仔尾就獨佔其二，實則是臺灣規模最大的鹽產地。而鹽產不只關係「民生」甚大，對於「國計」也影響甚鉅！清代臺灣鹽稅所得扣除必要開銷外，餘均作為軍餉，直接關係官府庫充裕，府庫不裕，軍紀就壞，民變自然無法鎮壓，甚至一再興起，禍延全島，此連鎖關係連清朝第一代在臺官員都早已洞悉，所以稱臺灣鹽場能「制患裕民」，其重要性可見一般。</p>
 <p>官方知道這道理，民間當然也知道！所以乾隆年間「林爽文民變」時，鹽場成了劫掠目標，洲南鹽場受創尤重；到了嘉慶初年，海賊王蔡牽打算以臺灣作為根據地，更是直接將大寨建於洲仔尾，由此外控當時臺灣最大港口「鹿耳門」，往南又可圍逼最大城市「臺灣府城」，且又坐享漁、鹽之利，縱觀當時臺灣全島，又有何地比得上洲仔尾如此地理條件？</p>
-<p>後來臺江內海陸浮，洲仔尾漁、鹽之利盡失，曾一度窮敗到公廟「洲仔尾媽祖宮」倒塌百年，也無力整建。但風水總是輪流轉的，時至今日，位居永康、安南及北區交界處的洲仔尾，不但境內有二所大學、一間醫療教學中心，南北還有二座火車站.（永康、大橋）及臺南系統交流道位居其中，星級飯店林立，鄰近還座落國家級博物館與市立總圖書館，又緊靠總產值達1兆949億新臺幣的「臺南科學園區」（2022年10月資料），可謂所有最好的區位發展要素都集中此地，展望過去，回顧將來，洲仔尾再次展現風華的年代已來到，勢將重成為關係臺南甚至臺灣發展最重要的地區之一，引領下一個百年風騷。</p>
-</div></section><section id="p1b"><div class="wrap read"><div class="ch">首部曲・時空紀事</div><h2>百年見證風起雲湧：洲仔尾時空發展紀事</h2>
-<figure class="panel"><img loading="lazy" src="img/ov_p1_time_1.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
+<p>後來臺江內海陸浮，洲仔尾漁、鹽之利盡失，曾一度窮敗到公廟「洲仔尾媽祖宮」倒塌百年，也無力整建。但風水總是輪流轉的，時至今日，位居永康、安南及北區交界處的洲仔尾，不但境內有二所大學、一間醫療教學中心，南北還有二座火車站.（永康、大橋）及臺南系統交流道位居其中，星級飯店林立，鄰近還座落國家級博物館與市立總圖書館，又緊靠總產值達1兆949億新臺幣的「臺南科學園區」（2022年10月資料），可謂所有最好的區位發展要素都集中此地，展望過去，回顧將來，洲仔尾再次展現風華的年代已來到，勢將重成為關係臺南甚至臺灣發展最重要的地區之一，引領下一個百年風騷。</p></template><template id="t-p1_time_1" data-title="1623–1823 時空發展紀事" data-part="首部曲・時空紀事"><figure class="panel"><img loading="lazy" src="img/ov_p1_time_1.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
 <h3>1623-1823</h3>
 <p>臺灣四百年的歷史發展當中，歷經多次的政權交替與轉移，這座座落在太平洋中的婆娑之島，百年來歷經來自四方的文化交融與更迭；洲仔尾地區位處昔日鹿耳門港運樞紐，作為彼時南臺灣登陸本島的第一站，其歷史意義著實重大。</p>
 <p>從荷治時期的開墾，奠定東印度公司的發展勢力；明鄭時期的政權奠基與鹽業萌芽，清領時期鹽業發展隆興，歷史上著名的朱一貴、林爽文事件等大型民變，都與該地區有密不可分的關係；洲仔尾地區得天獨厚的地理條件，縱橫在臺灣歷史的發展軸線之間，每一次的政權交替，都擁有其屬於該時代變化萬千的樣貌。</p>
@@ -111,8 +143,7 @@ footer{padding-block:28px;font-size:13px;color:var(--mute)}
 <p>下，洲仔尾的鹽田規模達到鼎盛。同時，海禁政策也逐漸鬆綁，使得這一片緊鄰臺江內海的</p>
 <p>地區，湧入大量來臺灣進行貿易或是定居的漢人移民，洲仔尾也因此迅速發展成為最繁榮的</p>
 <p>地方。洲仔尾憑藉著得天獨厚的地理條件，加上政策推動變成了府城北郊重要的鹽產地。</p>
-<figure><img loading="lazy" src="img/p1_time_1_03.jpg" alt="康熙 59 年(1720)《台灣縣志》中所繪輿圖，可見洲仔尾與主要幹道皆有相互連"><figcaption>康熙 59 年(1720)《台灣縣志》中所繪輿圖，可見洲仔尾與主要幹道皆有相互連接，形成緊密的聯絡網。<br>荷人Domckens所繪的《赤崁耕地圖》，下方海域為當時洲仔尾海域<br>1662年德人阿爾布烈．赫波特（Albrecht Herport）所<br>清雍正年間（1723-1725）年間繪製《雍正朝臺灣圖• 附澎湖群島圖》（國立故宮博物院）<br>清乾隆21至 24年（1756-1759）年間繪製《臺灣輿圖》（國立故宮博物院）</figcaption></figure>
-<figure class="panel"><img loading="lazy" src="img/ov_p1_time_2.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
+<figure><img loading="lazy" src="img/p1_time_1_03.jpg" alt="康熙 59 年(1720)《台灣縣志》中所繪輿圖，可見洲仔尾與主要幹道皆有相互連"><figcaption>康熙 59 年(1720)《台灣縣志》中所繪輿圖，可見洲仔尾與主要幹道皆有相互連接，形成緊密的聯絡網。<br>荷人Domckens所繪的《赤崁耕地圖》，下方海域為當時洲仔尾海域<br>1662年德人阿爾布烈．赫波特（Albrecht Herport）所<br>清雍正年間（1723-1725）年間繪製《雍正朝臺灣圖• 附澎湖群島圖》（國立故宮博物院）<br>清乾隆21至 24年（1756-1759）年間繪製《臺灣輿圖》（國立故宮博物院）</figcaption></figure></template><template id="t-p1_time_2" data-title="荷蘭時期・明鄭時期" data-part="首部曲・時空紀事"><figure class="panel"><img loading="lazy" src="img/ov_p1_time_2.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
 <h3>荷蘭時期</h3>
 <h3>1624 - 1661</h3>
 <p>受到荷蘭人的積極統治及大量移民漢人來台拓墾的影響，使得洲仔尾一帶已逐漸轉變成為漢人的移民聚落與荷蘭時期開發的漢人農業區之一。</p>
@@ -147,8 +178,7 @@ footer{padding-block:28px;font-size:13px;color:var(--mute)}
 <h3>1726</h3>
 <p>雍正4年，臺灣頒布鹽業新制，洲仔尾鹽場因規模宏大，為便於鹽務管理，依新港溪（今蔦松溪）為界，將「洲仔尾」鹽場二分為「洲北」與「洲南」兩個鹽場。</p>
 <figure><img loading="lazy" src="img/p1_time_2_05.jpg" alt="朱一貴大破清軍"><figcaption>朱一貴大破清軍<br>國立臺灣歷史博物館</figcaption></figure>
-<figure><img loading="lazy" src="img/p1_time_2_06.jpg" alt="展板圖片"></figure>
-<figure class="panel"><img loading="lazy" src="img/ov_p1_time_3.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
+<figure><img loading="lazy" src="img/p1_time_2_06.jpg" alt="展板圖片"></figure></template><template id="t-p1_time_3" data-title="清國時期・古地圖上的洲仔尾" data-part="首部曲・時空紀事"><figure class="panel"><img loading="lazy" src="img/ov_p1_time_3.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
 <h3>清國時期</h3>
 <h3>1684－1894年</h3>
 <p>臺灣被納入滿清版圖後，社會秩序日益安靖，使洲仔尾的農業開發大不同於荷鄭時期。</p>
@@ -190,14 +220,11 @@ footer{padding-block:28px;font-size:13px;color:var(--mute)}
 <p class="small">清軍圍堵林爽文於大里杙</p>
 <h3>1823</h3>
 <p>大豪雨造成灣裡溪（今曾文溪）改道，臺江內海浮覆，洲仔尾失去港口機能。</p>
-<figure><img loading="lazy" src="img/p1_time_3_10.jpg" alt="18與19世紀台江內海地理變遷圖(來源：臺江國家公園)"><figcaption>18與19世紀台江內海地理變遷圖(來源：臺江國家公園)</figcaption></figure>
-</div></section><section id="p1c"><div class="wrap read"><div class="ch">首部曲・歷史人物</div><h2>內海四方英雄豪傑：洲仔尾歷史人物誌</h2>
-<figure class="panel"><img loading="lazy" src="img/ov_p1_ppl1_1.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
+<figure><img loading="lazy" src="img/p1_time_3_10.jpg" alt="18與19世紀台江內海地理變遷圖(來源：臺江國家公園)"><figcaption>18與19世紀台江內海地理變遷圖(來源：臺江國家公園)</figcaption></figure></template><template id="t-p1_ppl1_1" data-title="內海四方英雄豪傑" data-part="首部曲・歷史人物"><figure class="panel"><img loading="lazy" src="img/ov_p1_ppl1_1.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
 <p>洲仔尾地區的歷史，是臺灣發展400年的縮影，而曾經活躍於洲仔尾地區的人物，也是洲仔尾地區發展另一種視角的歷史見證。</p>
 <p>在臺江陸浮前的二百年之前（1624~1823），洲仔尾地區成為強權者登島第一站，二百年間往來於此的英雄豪傑也與該地的地理環境及地區位置有著密不可分的關係。包括鄭氏王朝的鄭成功、鄭經與鄭克塽，以及幫助鄭軍入臺，協助軍隊成功登陸洲仔尾的陳澤大將軍；清領時期的海上霸王蔡牽，不單只有在淡水自封為王，也曾經在洲仔尾一帶構築水寨，包圍洲仔尾，企圖吞噬臺灣，在在顯示洲仔尾在戰略地理位置的重要性。</p>
 <p>除此之外，清代發展繁盛的鹽業，也造就了彼時政要人物的傳奇軼事，其中最著名者，首推蔣允焄與蔣元樞，為了利於該地的鹽業發展，兩蔣前後修築塭岸、橋樑，整建鹽場，因應當時的地理環境與產業發展需求，立下了功不可沒的佳話，而臺南至今仍傳頌的「蔣公子傳奇」也正是這兩位的奇聞軼事。</p>
-<p>翻開洲仔尾百年來的歷史發展，臺江陸浮之前的洲仔尾地區可「謂」炙手可熱的兵家必爭之地，透過歷史人物的傳奇事蹟、奇聞軼事來理解洲仔尾地區的歷史發展，也提供另一種閱讀臺灣百年歷史樣貌的視角。</p>
-<figure class="panel"><img loading="lazy" src="img/ov_p1_ppl1_2.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
+<p>翻開洲仔尾百年來的歷史發展，臺江陸浮之前的洲仔尾地區可「謂」炙手可熱的兵家必爭之地，透過歷史人物的傳奇事蹟、奇聞軼事來理解洲仔尾地區的歷史發展，也提供另一種閱讀臺灣百年歷史樣貌的視角。</p></template><template id="t-p1_ppl1_2" data-title="消失的鄭克臧墓" data-part="首部曲・歷史人物"><figure class="panel"><img loading="lazy" src="img/ov_p1_ppl1_2.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
 <h3>鄭氏三代父孫葬身地</h3>
 <h3>消失的鄭克墓</h3>
 <p>鄭克臧（土）（1662−1681）</p>
@@ -210,8 +237,7 @@ footer{padding-block:28px;font-size:13px;color:var(--mute)}
 <figure><img loading="lazy" src="img/p1_ppl1_2_04.jpg" alt="石萬壽等人在鄭其仁墓挖出的石馬，現藏於鹽行天后宮，前腳可看出修補痕跡，相傳該石馬"><figcaption>石萬壽等人在鄭其仁墓挖出的石馬，現藏於鹽行天后宮，前腳可看出修補痕跡，相傳該石馬常深夜破壞農民莊稼，於是農民便斷其雙足，石馬也不再作亂。</figcaption></figure>
 <p>因為以埋葬地理位置而論，鄭其仁墓距離昔日臺江沿岸咫尺之遙，而郁永河《偽鄭紀略》提到鄭克臧土夫妻之墓位於「洲仔尾海岸間」，兩者位置頗為相符。另外，鄭其仁墓前所立之石馬有夜間踩踏莊稼之說，傳說該石馬原係鄭克臧土墓所有，因不願為鄭其仁守靈，故夜間化為精怪出走，踩踏農作。</p>
 <p>因此，綜合傳說及文獻記載，鄭其仁墓位於鄭克臧土夫婦墓可能性較大。至於鄭成功父子之墓可能的位置，學者認為可能是在白馬穴北邊地區，即當地人稱「虎仔墓」之地（虎穴）。</p>
-<p>縱然鄭氏祖孫三代葬於洲仔尾一事只有文字記載，但隨著鄭其仁墓的考古研究成果，顯然有關鄭氏三代墓地的存在並非空穴來風，日後若能持續進行相關研究，或許能給後人更多的解答。</p>
-<figure class="panel"><img loading="lazy" src="img/ov_p1_ppl1_3.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
+<p>縱然鄭氏祖孫三代葬於洲仔尾一事只有文字記載，但隨著鄭其仁墓的考古研究成果，顯然有關鄭氏三代墓地的存在並非空穴來風，日後若能持續進行相關研究，或許能給後人更多的解答。</p></template><template id="t-p1_ppl1_3" data-title="「宣毅前鎮」陳澤" data-part="首部曲・歷史人物"><figure class="panel"><img loading="lazy" src="img/ov_p1_ppl1_3.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
 <h3>﹁宣毅前鎭﹂陳澤英勇事蹟</h3>
 <h3>水鬼部隊大戰荷軍佩德爾</h3>
 <p>陳澤（1618−1674）</p>
@@ -258,8 +284,7 @@ footer{padding-block:28px;font-size:13px;color:var(--mute)}
 <p>槍迎擊，藉以分散荷軍注意力，接著組織水鬼部隊從後方水路進行包抄，成功在背後伏擊荷軍，最終將荷軍包圍殲滅，佩德爾也在此役陣亡。</p>
 <p>同年8月，荷軍派遣支援艦隊再次向鄭軍發動襲擊，前鋒部隊陳澤依然一馬當先，出兵將荷軍艦隊擊敗，讓荷人「自是甲板永不敢</p>
 <p>犯」。接連兩役立下大功，後來深獲鄭經的賞識，被晉升成鄭軍的總兵官。</p>
-<p>陳澤逝世之後獲封贈「統領」，所以在下大埕（今臺南市永福路二段一五二巷二十號）的故宅也被尊稱為「明統領府」，後來九世孫陳焜中在中試貢生後，聯合其它陳氏子孫將統領府修建為家廟，庇蔭陳氏後代，也讓陳澤功名永傳後世。</p>
-<figure class="panel"><img loading="lazy" src="img/ov_p1_ppl1_4.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
+<p>陳澤逝世之後獲封贈「統領」，所以在下大埕（今臺南市永福路二段一五二巷二十號）的故宅也被尊稱為「明統領府」，後來九世孫陳焜中在中試貢生後，聯合其它陳氏子孫將統領府修建為家廟，庇蔭陳氏後代，也讓陳澤功名永傳後世。</p></template><template id="t-p1_ppl1_4" data-title="海上霸王蔡牽" data-part="首部曲・歷史人物"><figure class="panel"><img loading="lazy" src="img/ov_p1_ppl1_4.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
 <figure><img loading="lazy" src="img/p1_ppl1_4_01.jpg" alt="展板圖片"></figure>
 <p>福建同安人，一開始以「彈棉花」維生，34歲（1795年）時，加入海盜隊伍，而且迅速在當時清國東南沿海嶄露頭角，數年內變成海盜大頭目之一，甚至被清廷官方稱為「巨盜蔡牽」。</p>
 <p>在蔡牽43歲（1804年）時，其勢力橫跨中國東南海峽，並以武力進佔臺灣。隔一年，蔡牽在臺灣淡水自封為王，並且在臺南洲仔尾一帶構築水寨，此時也是蔡牽勢力最鼎盛的時期，勢力包含中國東部整個沿海、臺灣及東南亞地區。</p>
@@ -277,8 +302,7 @@ footer{padding-block:28px;font-size:13px;color:var(--mute)}
 <p>嘉慶11年（1806）一月，清國水師進攻洲仔尾，並焚燒蔡牽麾下數百艘船隻，王得祿等水師將領也深入臺江內海，準備活擒蔡牽，但蔡牽仍透過臺江內海深夜漲潮的機會，最後成功逃出鹿耳門。</p>
 <p>相傳他本人所穿的蟒袍卻被鹿耳門波浪沖上岸邊，儘管逃出生天，顯然此役造成蔡牽的勢力衰微。在清國水師一波波的圍攻與追捕下，最終引爆船上炮管自沉主船，戲劇性地結束一生。</p>
 <p>駐紮洲仔尾到造成臺灣各地動盪，是蔡牽勢力巔峰及野心的展現；敗走鹿耳門和連夜從洲仔尾遁逃，是他權力下滑的開端。</p>
-<p>曾經叱吒臺灣海峽的巨盜蔡牽，在洲仔尾經歷了他一生最為劇烈的權力變遷，蔡牽運用地理優勢所進行的戰術，也成了敵方葬送自己的手段，洲仔尾無疑為這個傳奇盜賊的盛與衰，進行了最深刻的見證。</p>
-<figure class="panel"><img loading="lazy" src="img/ov_p1_ppl1_5.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
+<p>曾經叱吒臺灣海峽的巨盜蔡牽，在洲仔尾經歷了他一生最為劇烈的權力變遷，蔡牽運用地理優勢所進行的戰術，也成了敵方葬送自己的手段，洲仔尾無疑為這個傳奇盜賊的盛與衰，進行了最深刻的見證。</p></template><template id="t-p1_ppl1_5" data-title="知府蔣允焄、蔣元樞" data-part="首部曲・歷史人物"><figure class="panel"><img loading="lazy" src="img/ov_p1_ppl1_5.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
 <h3>發展洲仔尾的臺灣知府</h3>
 <figure><img loading="lazy" src="img/p1_ppl1_5_01.jpg" alt="展板圖片"></figure>
 <p>蔣允焄（1713−未知）</p>
@@ -314,8 +338,7 @@ footer{padding-block:28px;font-size:13px;color:var(--mute)}
 <p>時，因看到堤岸再度崩落，橋樑損壞，便捐出自己的俸祿，重新修</p>
 <p>建。歷時一年多，洲仔尾塭岸橋終於竣工，當代百姓為感念蔣允焄對</p>
 <p>這條要道的經營，為他立了功德碑，頌揚其「千古罕有之功德也」，</p>
-<p>而該碑至今也被稱作「蔣公堤功德碑」。</p>
-<figure class="panel"><img loading="lazy" src="img/ov_p1_ppl2_1.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
+<p>而該碑至今也被稱作「蔣公堤功德碑」。</p></template><template id="t-p1_ppl2_1" data-title="鄭經築花園逸事" data-part="首部曲・歷史人物"><figure class="panel"><img loading="lazy" src="img/ov_p1_ppl2_1.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
 <h3>鄭經築花園逸事</h3>
 <p>鄭經（1642−1681）</p>
 <p>提到鄭氏王朝末期歷史，一定會談論鄭經在洲仔尾興建一座華麗的花園，並在內縱情花酒。清國治臺初期杜臻《澎湖臺灣紀略》及江日昇《臺灣外記》內均提到「（鄭經）退閒居於洲仔尾，築游觀之地」或是「遂於洲仔尾澤地，令李景監造園亭，種植花木」。至於為甚麼鄭經要將花園興建在洲仔尾？而花園的身世背後又有甚麼樣的歷史？過往的文獻或許能為之解答。</p>
@@ -326,8 +349,7 @@ footer{padding-block:28px;font-size:13px;color:var(--mute)}
 <p>而且據連雅堂《雅堂文集》內所言，這個花園面積廣達兩百畝以上，而且鄭經是在陳永華過世隔年才命李景在洲仔尾築「游觀之地」，以洲仔尾地理環境和時空背景來看，陳氏花園跟鄭經花園是不太可能並存的。</p>
 <p>推論可能是清初民變多以「反清復明」為號召，當地人民為了減輕政府疑慮，才將此園邸稱之為「陳氏花園」。「花園」地名首次出現在乾隆24年（1759）《乾隆輿圖》中，成為洲仔尾地區內的一處地名。</p>
 <p>或許初期在鄭氏治理下，該花園是凡人不得駐足之地，但隨著時間推移和鄭氏衰敗，花園地區也成為人民居住的地方，而「花園」地名在洲仔尾已傳承了三百餘年，一直至今日，老一輩的鹽行人還能明確指出「花園」位於何處。永康鹽行天后宮現任主委黃國隆先生（現年76歲）小時曾在「花園」放牧牛隻，親眼目睹土地中仍存有不少磚、瓦等建築遺構，所以仍能明確指出「花園」位於何處。</p>
-<p>然而，受到乾隆時期後來的文獻影響，該處也被口耳相傳成「陳永華」的花園，鄭經在洲仔尾的花園與這段歷史也逐漸被人淡忘。</p>
-<figure class="panel"><img loading="lazy" src="img/ov_p1_ppl2_2.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
+<p>然而，受到乾隆時期後來的文獻影響，該處也被口耳相傳成「陳永華」的花園，鄭經在洲仔尾的花園與這段歷史也逐漸被人淡忘。</p></template><template id="t-p1_ppl2_2" data-title="鄭軍登陸之地" data-part="首部曲・歷史人物"><figure class="panel"><img loading="lazy" src="img/ov_p1_ppl2_2.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
 <figure><img loading="lazy" src="img/p1_ppl2_2_01.jpg" alt="展板圖片"></figure>
 <p>1661年，臺灣正處荷治時期，鄭成功軍隊此時也面臨清國的海禁圍堵政策，在糧食緊缺的處境下，鄭成功採納了何斌的建議，決定東進臺灣。有關鄭軍登陸臺灣本島地點，過往史家有許多看法，例如荷蘭文獻指出鄭軍由士美村（Smeerdrop）登陸，對照鄭軍戶官楊英《從征實錄》中記載鄭軍自禾寮港的登陸，再對照清國相關地圖，會發現兩者相當吻合。</p>
 <p class="small">鄭荷海戰圖，鄭軍站在洲仔尾高地，足以傳達出此處是戰略上重要位置。</p>
@@ -337,13 +359,10 @@ footer{padding-block:28px;font-size:13px;color:var(--mute)}
 <p>從普城以北到新港溪這段範圍，符合文獻紀錄的山坡地，共有兩處，一處在柴頭港溪下游的馬房大山，另一處則是洲仔尾東側的花園高地，考慮到馬房大山地勢最高、視野最佳且距離府城街坊不遠，位在洲仔尾的馬房大山靠近海岸處或許就是鄭軍主力選擇登陸之處，該地也鄰近禾寮港及士美村。</p>
 <figure><img loading="lazy" src="img/p1_ppl2_2_03.jpg" alt="推測為清代康熙中期以後所繪的《臺灣地里圖》中洲仔尾和武定里上方地界"><figcaption>推測為清代康熙中期以後所繪的《臺灣地里圖》中洲仔尾和武定里上方地界</figcaption></figure>
 <p>如果將這樣的文字敘述放進 1 6 6 4</p>
-<p>於砲擊範圍有限，也有學者因此認為位於普城市鎮旁的「禾寮港</p>
-</div></section><section id="p1d"><div class="wrap read"><div class="ch">首部曲・信仰與傳說</div><h2>內海傳奇：洲仔尾地方信仰與傳說</h2>
-<figure class="panel"><img loading="lazy" src="img/ov_p1_legend_1.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
+<p>於砲擊範圍有限，也有學者因此認為位於普城市鎮旁的「禾寮港</p></template><template id="t-p1_legend_1" data-title="內海傳奇" data-part="首部曲・信仰與傳說"><figure class="panel"><img loading="lazy" src="img/ov_p1_legend_1.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
 <p>歷史悠久的洲仔尾，開發時間與聚落形成甚早，除了透過歷史文獻、文物以及祭祀廟宇，得以一窺彼時洲仔尾的繁榮景象，也能透過該地傳說故事的軌跡，一探洲仔尾的地方歷史樣貌。</p>
 <p>洲仔尾位於昔日之鹿耳門港運樞紐，在傳說故事當中的《白蟶仔報》可以見到洲仔尾地區在臺江內海陸浮之前，早期先民的生活意象；該地區也現存許多歷史悠久的廟宇，除了保佑在地信眾安居樂業，也作為開墾先民來台後的心靈依託，常民生活與信仰之間更是有著密不可分的關聯性，也因而流傳著許多神靈顯神威的傳奇故事，包括講述媽祖顯靈的《童乩墓》、講述姑婆祖顯靈的《姑婆廟的故事》等。</p>
-<p>這些傳奇故事與在地信仰的發展軌跡，與臺灣歷史上改朝換代的時間線並肩齊行，也與現存的歷史文物相互對話，應證洲仔尾地方悠久的發展脈絡⸺從居民到神明、從「花園宮殿」到凡間的來往追溯、從王爺自家私神明的信仰轉化至洲仔尾鹽民公神明信仰，可見證洲仔尾曾經的富庶榮景，從地方傳奇口述當中，更能夠帶領觀者一同想像百年前的常民生活樣貌。</p>
-<figure class="panel"><img loading="lazy" src="img/ov_p1_legend_2.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
+<p>這些傳奇故事與在地信仰的發展軌跡，與臺灣歷史上改朝換代的時間線並肩齊行，也與現存的歷史文物相互對話，應證洲仔尾地方悠久的發展脈絡⸺從居民到神明、從「花園宮殿」到凡間的來往追溯、從王爺自家私神明的信仰轉化至洲仔尾鹽民公神明信仰，可見證洲仔尾曾經的富庶榮景，從地方傳奇口述當中，更能夠帶領觀者一同想像百年前的常民生活樣貌。</p></template><template id="t-p1_legend_2" data-title="洲仔尾的廟宇" data-part="首部曲・信仰與傳說"><figure class="panel"><img loading="lazy" src="img/ov_p1_legend_2.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
 <h3>10</h3>
 <h3>鹽行天后宮</h3>
 <p>天后宮香火鼎旺，每逢媽祖聖誕，信徒即以船隻裝載神輿航返福建湄洲謁祖參香，並恭請祖神香火，返境後還要遶遊鹽堤。然而，清國期間因天災人禍頻頻，洲仔尾衰退致使廟宇亦年久失修，清同治2年（1863）臺南大地震，廟毀坍塌，而廟內神明金身因無處安置，故移奉至禹帝宮奉祀，並由四大庄頭輪奉。</p>
@@ -441,8 +460,7 @@ footer{padding-block:28px;font-size:13px;color:var(--mute)}
 <h4>據廟碑記載，該廟保生大帝祭祀源於清國嘉慶元年（1796年），起初奉祀香火於民宅內，至日本時代大正9年（1920年），因曾乾、曾襟、陳發、陳根等士紳提倡及境民捐金，才建立公厝。</h4>
 <h3>w40 xh80</h3>
 <h3>w40 xh80</h3>
-<h3>w40 xh80</h3>
-<figure class="panel"><img loading="lazy" src="img/ov_p1_legend_3.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
+<h3>w40 xh80</h3></template><template id="t-p1_legend_3" data-title="保寧宮與天后宮的傳說" data-part="首部曲・信仰與傳說"><figure class="panel"><img loading="lazy" src="img/ov_p1_legend_3.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
 <h3>乩身鬥神仙</h3>
 <p class="small">另參照陳加生(水龍)、何傳發及何清山等人說法，指和保寧宮童乩鬥法的是鹽行天后宮的媽祖乩身，並不是北港朝天宮的媽祖乩身，且情節略有不同，鹽行天后宮媽祖與洲仔尾保寧宮大道公鬥法，媽祖乩身以刀劃開腸肚、彰顯道法，時大道公化為鷹仔去啄媽祖乩身，但乩身卻安然無恙;換大道公乩身時，則以利斧自剖其頭拚陣，媽祖則化身老婦通報乩身家人......下同上述本文。另據二人印象，小時均曾親見﹁童乩墓﹂，只是後來廟地週圍連年淹水，地方決定將地基填高(保寧宮前的臺階原有十四階，民國五十六年整建經填土夯高後，只剩三階)，在填地的過程中，童乩墓也被整平填掉了(但據口述人判斷，墓頭石碑應該還保存在廟內)。</p>
 <h3>童乩墓</h3>
@@ -455,8 +473,7 @@ footer{padding-block:28px;font-size:13px;color:var(--mute)}
 <h3>保寧宮保生大帝</h3>
 <p>口述人：林吉井、許漢卿</p>
 <p>傳說保寧宮內的主神─保生大帝眼睛是鑽石做，但因價値匪淺，引起竊賊肖想，某日，大帝爺雙眼真的就被竊賊偷挖走，據大帝爺事後降乩說明，是一個頭戴四角帽，身披黑袈紗（有一說是頭戴斗笠、身穿棕簑衣，神明形容為「毛仔叢叢」）的人做，那個賊偷為了不留下足跡，也怕被神明認出何人所為導致事後降下惡運，還以手代腳、一路倒退走的方式，偷偷摸摸潛入廟內竊走神明的眼睛，可惜的是，即使神明降乩說明事情本末，不過竊賊仍然逍遙法外，神明的鑽石眼睛一直沒被找回來。</p>
-<p>而保寧宮內的二大帝，在日本推行皇民化，大肆消滅本土宗教的時代，日本人曾打算把二大帝抬去燒掉，但因對神佛認識不清，後被地方人士以朱府千歲（傳說就是鄭成功的化身，地方人士託言「朱府千歲」）頂替，代替二大帝被日本人抬去燒掉，而原來的二大帝則被庄民藏起來。</p>
-<figure class="panel"><img loading="lazy" src="img/ov_p1_legend_4.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
+<p>而保寧宮內的二大帝，在日本推行皇民化，大肆消滅本土宗教的時代，日本人曾打算把二大帝抬去燒掉，但因對神佛認識不清，後被地方人士以朱府千歲（傳說就是鄭成功的化身，地方人士託言「朱府千歲」）頂替，代替二大帝被日本人抬去燒掉，而原來的二大帝則被庄民藏起來。</p></template><template id="t-p1_legend_4" data-title="鄭成功墓的傳說" data-part="首部曲・信仰與傳說"><figure class="panel"><img loading="lazy" src="img/ov_p1_legend_4.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
 <h3>鄭成功墓的傳說</h3>
 <p>口述人：陳加生（水龍）</p>
 <h3>墳墓真假之辯</h3>
@@ -469,8 +486,7 @@ footer{padding-block:28px;font-size:13px;color:var(--mute)}
 <p class="small">有關雙珠穴的傳說在洲仔尾地區流傳甚廣,版本差異不大。穴位地點，均指向今﹁洲尾街一〇九號﹂紡紗工廠處，即舊第六公墓西側土地(今鄭成功史蹟館公園)。</p>
 <p>洲仔尾之前有一養鴨人，常趕鴨至庄內某林投樹下歇息，日子一久，發現其歇息之地夏天不熱、冬天不冷，而且有時還會浮現雙龍搶珠嬉戲異象，養鴨人心知這是塊寶地，暗暗交待家中子孫，待百年之後，就把他葬在這塊寶地，必能庇蔭家族。</p>
 <p>後養鴨人逝，家人打算照其遺言將其安葬於林投樹下寶地，結果當地庄廟保寧宮大帝知悉此事後，請廟方派人跟養鴨人家協調，希望其前進三步或退後三步安葬先人，不但對其家族好，也同時蔭及全庄，奈何養鴨人家貪心，一味堅持要葬於原預定地，後來保生大帝一氣之下，請人插七星寶劍與烏狗血於穴位上破風水，劍插下去時，剎時從地下噴出海砂，四周都是黑霧，伸手不見五指，之後湧出血水，全庄雞不啼、狗不叫達3個月，一個好好的雙珠穴就這麼被破了。</p>
-<p>而地方上盛傳此事件後，全庄運勢日趨低下，甚至後來發生的「白蟶仔報」，庄民都認為是受此事件影響所導致的災難。</p>
-<figure class="panel"><img loading="lazy" src="img/ov_p1_legend_5.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
+<p>而地方上盛傳此事件後，全庄運勢日趨低下，甚至後來發生的「白蟶仔報」，庄民都認為是受此事件影響所導致的災難。</p></template><template id="t-p1_legend_5" data-title="姑婆廟與白蟶仔報" data-part="首部曲・信仰與傳說"><figure class="panel"><img loading="lazy" src="img/ov_p1_legend_5.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
 <h3>姑婆廟</h3>
 <p>口述人：王全福</p>
 <h3>行俠仗義野魂魄</h3>
@@ -482,8 +498,7 @@ footer{padding-block:28px;font-size:13px;color:var(--mute)}
 <h3>四月廿二，買冇豆干作忌</h3>
 <p class="small">當地人有種說法是直指道光元年時發生的﹁白蟶仔報﹂慘案與洲仔尾的衰敗有關。而洲仔尾庄不若往日繁華應是與台江陸浮，致洲仔尾失去航運之利有關。究台江陸浮肇始於道光三年一八二三年)曾文溪汜濫，大量泥沙沖入台江內海，造成台江漸淤積消逝，致沿岸各村也漸失航運之利，可能因此緣故，所以有了上述說法。</p>
 <p>在一、二百年前，洲仔尾這裡曾發生一件慘案，當地曾濱臨臺江內海，春夏時，海邊盛產「白蟶」，當地不少居民會到海邊撈捕以補貼家用。清國時代的道光元年（1821年）4月22日，當天全村不少人都下海去撈捕白蟶，突然海邊捲起巨浪（瘋狗浪），一下子就把海邊採蟶的村人吞掉，甚至沖毀海邊屋舍，居民死傷無數。</p>
-<p>由於該次事件造成村內不少人家裡親人喪生，以致到來年忌日時，因太多人同日作忌，市場內豆干、酸菜等當地祭拜先人常用的食物被先來者買賣一空，致使後來者買不到上述菜餚祭拜先人，故當地後來就流傳一句順口溜：「四月廿二，買冇豆干作忌」。當地父老更認定此事為洲仔尾氣數將盡徵兆，又因此事跟撈捕白蟶有關，故當地針對此事亦稱「白蟶仔報」。</p>
-<figure class="panel"><img loading="lazy" src="img/ov_p1_legend_6.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
+<p>由於該次事件造成村內不少人家裡親人喪生，以致到來年忌日時，因太多人同日作忌，市場內豆干、酸菜等當地祭拜先人常用的食物被先來者買賣一空，致使後來者買不到上述菜餚祭拜先人，故當地後來就流傳一句順口溜：「四月廿二，買冇豆干作忌」。當地父老更認定此事為洲仔尾氣數將盡徵兆，又因此事跟撈捕白蟶有關，故當地針對此事亦稱「白蟶仔報」。</p></template><template id="t-p1_legend_6" data-title="白馬仔墓" data-part="首部曲・信仰與傳說"><figure class="panel"><img loading="lazy" src="img/ov_p1_legend_6.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
 <h3>白馬仔墓</h3>
 <p>口述人：王全福</p>
 <h3>不驚千軍萬馬過，只怕銅針烏狗血</h3>
@@ -495,8 +510,7 @@ footer{padding-block:28px;font-size:13px;color:var(--mute)}
 <p>口述人：陳加生夫婦</p>
 <h3>滅庄頭</h3>
 <p class="small">北管庄、花園庄現多外地人之語係王全福先生補充說明。</p>
-<p>早期在洲仔尾多賊馬出入，賊馬多從西北方向庄頭而來，賊眾則是臨時聚集而成，聚集方式頗特殊，取拿竹枝一截，在竹枝尾端綁上一塊豬肉，沿街吆喝，有意當賊馬的人則跟隨帶頭拿竹枝的人走，等到人聚集得差不多時，在一陣飲酒作樂後，即一路敲鑼打鼓前往預定搶劫的庄頭行搶，搶劫的庄頭多以蜈蜞潭、車行、花園庄等富庶庄頭為目標，也因此緣故，洲仔尾的花園庄因不堪多次搶劫而滅庄；另洲仔尾地區的北管庄雖稱不上富庶，但是因位經賊馬搶劫的必經路線之一，某次賊馬欲借道北管庄而過，但庄民不允，令賊馬群十分氣憤，就動手把北管庄一起滅掉，後來北管庄很長一段時間變成荒蕪之地。這是為何今之北管庄（今鹽洲里北側，蔦松里三民社區南側、中正北路以西，西以鹽水溪為界之地）、花園庄（鹽行里正南三街至鹽和街一帶）都是外地人的原因，因滅庄後，原住民早已搬遷殆盡。</p>
-<figure class="panel"><img loading="lazy" src="img/ov_p1_legend_7.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
+<p>早期在洲仔尾多賊馬出入，賊馬多從西北方向庄頭而來，賊眾則是臨時聚集而成，聚集方式頗特殊，取拿竹枝一截，在竹枝尾端綁上一塊豬肉，沿街吆喝，有意當賊馬的人則跟隨帶頭拿竹枝的人走，等到人聚集得差不多時，在一陣飲酒作樂後，即一路敲鑼打鼓前往預定搶劫的庄頭行搶，搶劫的庄頭多以蜈蜞潭、車行、花園庄等富庶庄頭為目標，也因此緣故，洲仔尾的花園庄因不堪多次搶劫而滅庄；另洲仔尾地區的北管庄雖稱不上富庶，但是因位經賊馬搶劫的必經路線之一，某次賊馬欲借道北管庄而過，但庄民不允，令賊馬群十分氣憤，就動手把北管庄一起滅掉，後來北管庄很長一段時間變成荒蕪之地。這是為何今之北管庄（今鹽洲里北側，蔦松里三民社區南側、中正北路以西，西以鹽水溪為界之地）、花園庄（鹽行里正南三街至鹽和街一帶）都是外地人的原因，因滅庄後，原住民早已搬遷殆盡。</p></template><template id="t-p1_legend_7" data-title="樹下產子破樹神" data-part="首部曲・信仰與傳說"><figure class="panel"><img loading="lazy" src="img/ov_p1_legend_7.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
 <h3>樹下產子破樹神</h3>
 <p>口述人：毛三寶</p>
 <h3>榕樹之死產婦瘋癲</h3>
@@ -505,13 +519,10 @@ footer{padding-block:28px;font-size:13px;color:var(--mute)}
 <p class="small">這個故事與之前採錄﹁媽祖、大道公乩童鬥法﹂的意義雷同，雖然情景轉為二方神明討論如何救人，但在救人過程中所顯露的識見高低,又隱約有互別高下的意思。最終是媽祖宮麾下的趙府元帥方法奏效，表示即使媽祖真身不必出面，下屬(趙府元帥)與大道公間的﹁文鬥﹂，媽祖乙派仍可佔上風，藉以突顯出媽祖法力高強一面。</p>
 <h3>談生論死</h3>
 <p>口述人：毛三寶</p>
-<p>某日鹽行媽祖宮的趙府元帥與洲仔尾保生大帝在討論某人的生死，其人已近彌留狀態，且素有醫神之稱的保生大帝也認為其人無望救活，但趙府元帥則認為只要藥能灌得下去，人就有機會被救活，後來就依趙府元帥的想法，重新煎藥，把藥灌入其人口中，藥水果然發生奇效，被灌藥之人竟漸漸好轉，終於被救活。</p>
-</div></section><section id="p1e"><div class="wrap read"><div class="ch">首部曲・產業興替</div><h2>漁鹽之利好洲美（尾）：洲仔尾產業興替</h2>
-<figure class="panel"><img loading="lazy" src="img/ov_p1_ind_1.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
+<p>某日鹽行媽祖宮的趙府元帥與洲仔尾保生大帝在討論某人的生死，其人已近彌留狀態，且素有醫神之稱的保生大帝也認為其人無望救活，但趙府元帥則認為只要藥能灌得下去，人就有機會被救活，後來就依趙府元帥的想法，重新煎藥，把藥灌入其人口中，藥水果然發生奇效，被灌藥之人竟漸漸好轉，終於被救活。</p></template><template id="t-p1_ind_1" data-title="漁鹽之利好洲美（尾）" data-part="首部曲・產業興替"><figure class="panel"><img loading="lazy" src="img/ov_p1_ind_1.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
 <p>洲仔尾的歷史與「鹽」產業的起落，有密不可分的關係，洲仔尾屬臺江內海的一個重要節點。具有發展鹽業的先天條件，因為近海、淺灘、潮汐穩定；另由於位居府城的北郊，有南通北往的交通要地，助長洲仔尾的產業聚落形成。</p>
 <p>洲仔尾的鹽業發展，更是嘉南、高雄等地的製鹽興源，現代大家對嘉義布袋、臺南北門及高雄永安這些地方的產鹽印象，都源自於洲仔尾在清雍正時期即有的洲南場與洲北場等兩大鹽場。</p>
-<p>鹽，不只是民生必需，更是清國在台灣歷經盛衰起落的見證：官鹽價格居高不下、私鹽伺機發展，面對彼時三年一小反、五年一大亂的局勢，軍兵圖利荒於正事，面對民變自然疲軟。這些突顯了洲仔尾因產業德盛，富可興地壯勢，窮可敗業衰代。</p>
-<figure class="panel"><img loading="lazy" src="img/ov_p1_ind_2.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
+<p>鹽，不只是民生必需，更是清國在台灣歷經盛衰起落的見證：官鹽價格居高不下、私鹽伺機發展，面對彼時三年一小反、五年一大亂的局勢，軍兵圖利荒於正事，面對民變自然疲軟。這些突顯了洲仔尾因產業德盛，富可興地壯勢，窮可敗業衰代。</p></template><template id="t-p1_ind_2" data-title="洲仔尾鹽場的開闢" data-part="首部曲・產業興替"><figure class="panel"><img loading="lazy" src="img/ov_p1_ind_2.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
 <h3>一</h3>
 <h3>二</h3>
 <h3>洲仔尾鹽場的開闢</h3>
@@ -533,8 +544,7 @@ footer{padding-block:28px;font-size:13px;color:var(--mute)}
 <p class="small">「圖片來源：臺灣中央研究院數位文化中心【數位方輿】網站」</p>
 <p class="small">以現今Google地圖看當時洲仔尾範圍，橘色部分為洲仔尾地界，紅色和棕色圈處即為原來的洲南和州北鹽場（本圖僅示意，並不代表鹽場的面積與方向僅此）。</p>
 <p class="small">(來源：李志祥老師繪製)</p>
-<figure><img loading="lazy" src="img/p1_ind_2_06.jpg" alt="原圖與來源：臺灣中央研究院數位文化中心【數位方輿】網站"><figcaption>原圖與來源：臺灣中央研究院數位文化中心【數位方輿】網站</figcaption></figure>
-<figure class="panel"><img loading="lazy" src="img/ov_p1_ind_3.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
+<figure><img loading="lazy" src="img/p1_ind_2_06.jpg" alt="原圖與來源：臺灣中央研究院數位文化中心【數位方輿】網站"><figcaption>原圖與來源：臺灣中央研究院數位文化中心【數位方輿】網站</figcaption></figure></template><template id="t-p1_ind_3" data-title="官制抑價致興盛，民變則受創" data-part="首部曲・產業興替"><figure class="panel"><img loading="lazy" src="img/ov_p1_ind_3.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
 <h3>三</h3>
 <h3>官制抑價致興盛，民變則受創</h3>
 <p>清雍正前，洲北、洲南場與瀨北、瀨南場已並列號稱臺灣四大鹽場。而洲北與洲南場二處鹽場的整體規模，相較於最早的瀨北場及瀨南場，規模更為宏大，為當時臺地最大的製鹽產鹽區，可見其製鹽之繁榮與地理位置的重要性。</p>
@@ -551,8 +561,7 @@ footer{padding-block:28px;font-size:13px;color:var(--mute)}
 <figure><img loading="lazy" src="img/p1_ind_3_04.jpg" alt="《臺灣府汛塘望寮圖》（約繪製於清乾隆40年至乾隆51年間），屬於「洲南場」鹽埕格"><figcaption>《臺灣府汛塘望寮圖》（約繪製於清乾隆40年至乾隆51年間），屬於「洲南場」鹽埕格數清晰可見，在林爽文事變中被焚劫最嚴重。<br>「圖片來源：臺灣中央研究院數位文化中心【數位方輿】網站」</figcaption></figure>
 <figure><img loading="lazy" src="img/p1_ind_3_05.jpg" alt="《清朝臺灣得勝圖》中清軍生擒林爽文的景象。( 來源：故宮博物院)"><figcaption>《清朝臺灣得勝圖》中清軍生擒林爽文的景象。( 來源：故宮博物院)<br>黃叔璥〈赤嵌筆談．物產〉，《台海使槎錄》，臺北市：臺灣銀行經濟研究室，1957年，頁70。該文內曾記載：府鹽埕二千七百四十三格，臺邑鹽埕一千四百二十一格，鳳邑鹽埕一千三百二十一格，每格廣狹不一……雖然每格廣狹不一，但若單以鹽埕格數而論，洲仔尾鹽場總規模可能大於「瀨北」加「瀨南」鹽場，可謂當時臺地最大的產鹽區。</figcaption></figure>
 <figure><img loading="lazy" src="img/p1_ind_3_06.jpg" alt="《臺灣府汛塘望寮圖》原圖與來源：臺灣中央研究院數位文化中心【數位方輿】網站"><figcaption>《臺灣府汛塘望寮圖》原圖與來源：臺灣中央研究院數位文化中心【數位方輿】網站</figcaption></figure>
-<figure><img loading="lazy" src="img/p1_ind_3_07.jpg" alt="《臺灣汛塘圖》"><figcaption>《臺灣汛塘圖》<br>原圖與來源：臺灣中央研究院數位文化中心【數位方輿】網站</figcaption></figure>
-<figure class="panel"><img loading="lazy" src="img/ov_p1_ind_4.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
+<figure><img loading="lazy" src="img/p1_ind_3_07.jpg" alt="《臺灣汛塘圖》"><figcaption>《臺灣汛塘圖》<br>原圖與來源：臺灣中央研究院數位文化中心【數位方輿】網站</figcaption></figure></template><template id="t-p1_ind_4" data-title="遷徙沒落與臺江浮覆" data-part="首部曲・產業興替"><figure class="panel"><img loading="lazy" src="img/ov_p1_ind_4.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
 <h3>四</h3>
 <h3>遷徙沒落與臺江浮覆</h3>
 <p>洲仔尾鹽場位於臺江內海一帶，數百年來的泥沙泥沙淤積與沖刷，乾隆23年（1758）時，「洲北場」大部份被溪流沖毀且可能已取水不易，鹽民逐漸遷往今七股區大寮里及佳里區通興里埔頂一帶，原址慢慢廢晒。</p>
@@ -560,11 +569,7 @@ footer{padding-block:28px;font-size:13px;color:var(--mute)}
 <p>總計洲仔尾鹽場自康熙23年起始，至乾隆53年為止，前後至少持續104年以上生產臺地用鹽（1684～1788年），同時不管就康熙時期臺灣四大鹽場，或是乾隆時期六大鹽場而論，「洲北場」與「洲南場」合計產量，都足以堪稱為彼時臺灣鹽場之牛耳。</p>
 <p>洲仔尾地區除了鹽業發展興盛之外，也是一個典型的港口漁村。洲仔尾濱臺江內海，春夏時節盛產「白蟶」，當地居民會到海邊捕撈以貼補家用。道光年間，海嘯與颶風暴雨侵襲洲仔尾，造成許多村民因此覆沒於巨浪之中，「四月廿二，買冇豆干作忌」這句俗諺講述的便是該次災情造成太多人都在同日做忌，市場內豆干、酸菜等當地祭拜先人常用的食物被先來者買賣一空的情形，而此次事件更被在地鄉親認為是氣數將盡的徵兆。</p>
 <p>從鹽民的遷徙、天災的降臨以及戰火的摧殘，昔日鹽業盛況不復見，也失去港口漁村之機能，如今惟透過廟宇與歷史傳說細細推敲，方能一窺洲仔尾聚落曾經熙來攘往的熱鬧光景。</p>
-<figure><img loading="lazy" src="img/p1_ind_4_01.jpg" alt="洲北和洲南鹽場如今皆已轉型成觀光鹽田。（來源：文化部／嘉義縣文化觀光局）"><figcaption>洲北和洲南鹽場如今皆已轉型成觀光鹽田。（來源：文化部／嘉義縣文化觀光局）</figcaption></figure>
-</div></section><section id="p1f"><div class="wrap read"><div class="ch">首部曲・11個問答</div><h2>關於洲仔尾的11個問答</h2>
-<figure class="panel"><img loading="lazy" src="img/ov_p1_ind_5.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure><div class="qa"><b>1. 為何鄭經要在洲仔尾設立花園？</b><p>因為這裡是城外第二制高點，利於防禦監視。</p></div><div class="qa"><b>2. 清代以前的鹿耳門港道，曾有什麼樣的稱號？</b><p>鹿耳門港道因水路彎來扭去而且潮水漲退落差甚大，讓人難以計算，故有「天險」之稱。</p></div><div class="qa"><b>3. 洲仔尾傳說的「白馬仔墓」指的是何者？</b><p>清國乾隆年間義民首領「鄭其仁之墓」，1970年代於南良實業公司（永康市鹽州里洲尾街41巷 10號）大門右側一帶發現該墓與其中一批白石馬，另一批則是於日本時代出土。</p></div><div class="qa"><b>4. 清康熙時期，臺灣府南北兩大鹽場分別是？</b><p>洲仔尾鹽場（北）與瀨口鹽場（南）。洲北場幾經遷移，最終落腳於今臺南北門地區，洲南場則是經臺南七股後最終落腳於嘉義布袋鎭海岸一帶。兩大鹽場前後分別於西元2000年與2001年廢曬。</p></div><div class="qa"><b>5. 自明鄭至清代晚期，鹽場的鹽格總數是否增加？</b><p>否，鹽格總數基本不變。但鹽格面積擴大，因此產量亦有增加。</p></div><div class="qa"><b>6. 陳德聚堂昔日為何人的故居？</b><p>陳澤，是霞藔陳氏宗族的開臺始祖，也是歷經鄭成功、鄭經兩代主公的重要武將。</p></div><div class="qa"><b>7. 「蔣公子傳奇」所指何人？</b><p>清乾隆時期的臺灣知府—蔣允焄、蔣元樞。</p></div><div class="qa"><b>8. 「蔣公子傳奇」中的兩蔣，為何被稱作蔣公子？</b><p>蔣公子傳奇為地方盛傳的人物軼事，「蔣公子」為在地人給予的暱稱，其中更有些許調侃之意味。</p></div><div class="qa"><b>9. 日治時期因皇民化運動大舉消滅本土宗教，保寧宮的二大帝是否安然無恙？</b><p>地方人士以朱府千歲頂替之，二大帝得以倖免而不被燒毀。</p></div><div class="qa"><b>10. 有「學甲廟,洲仔尾轎」之俗諺的廟宇為何？</b><p>保寧宮。在「有廟就有轎」的傳統下,傳說建廟時之王轎乃由鱷魚、鳳凰、龍、獅子及蓮花、牡丹、梅、菊等動植物所雕刻裝飾而成,與同一時期興築華麗之學甲慈濟宮(乾隆 9 年落成,亦主祀保生大帝)齊名。</p></div><div class="qa"><b>11. 清同治二年台南大地震，天后宮因年久失修故廟毀坍塌，廟內金身神明移至何處安奉？</b><p>清同治2年（1863年）台南大地震，廟毀坍塌，而廟內神明金身因無處安置，故移奉至禹帝宮奉祀，並由四大庄頭輪奉。</p></div>
-</div></section><header class="part" id="p2"><div class="wrap"><div class="ch">二部曲</div><h2>臺江最大尾 1823–2023</h2><p class="deck">台江陸浮之後，從鹽田、蔗田、糖廠、機場，一路走到工業區與科學園區的兩百年。</p></div></header><section id="p2a"><div class="wrap read"><div class="ch">二部曲・總說</div><h2>總說</h2>
-<figure class="panel"><img loading="lazy" src="img/ov_p2_intro_1.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
+<figure><img loading="lazy" src="img/p1_ind_4_01.jpg" alt="洲北和洲南鹽場如今皆已轉型成觀光鹽田。（來源：文化部／嘉義縣文化觀光局）"><figcaption>洲北和洲南鹽場如今皆已轉型成觀光鹽田。（來源：文化部／嘉義縣文化觀光局）</figcaption></figure></template><template id="t-p1_ind_5" data-title="關於洲仔尾的11個問答" data-part="首部曲・產業興替"><figure class="panel"><img loading="lazy" src="img/ov_p1_ind_5.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure><div class="qa"><b>1. 為何鄭經要在洲仔尾設立花園？</b><p>因為這裡是城外第二制高點，利於防禦監視。</p></div><div class="qa"><b>2. 清代以前的鹿耳門港道，曾有什麼樣的稱號？</b><p>鹿耳門港道因水路彎來扭去而且潮水漲退落差甚大，讓人難以計算，故有「天險」之稱。</p></div><div class="qa"><b>3. 洲仔尾傳說的「白馬仔墓」指的是何者？</b><p>清國乾隆年間義民首領「鄭其仁之墓」，1970年代於南良實業公司（永康市鹽州里洲尾街41巷 10號）大門右側一帶發現該墓與其中一批白石馬，另一批則是於日本時代出土。</p></div><div class="qa"><b>4. 清康熙時期，臺灣府南北兩大鹽場分別是？</b><p>洲仔尾鹽場（北）與瀨口鹽場（南）。洲北場幾經遷移，最終落腳於今臺南北門地區，洲南場則是經臺南七股後最終落腳於嘉義布袋鎭海岸一帶。兩大鹽場前後分別於西元2000年與2001年廢曬。</p></div><div class="qa"><b>5. 自明鄭至清代晚期，鹽場的鹽格總數是否增加？</b><p>否，鹽格總數基本不變。但鹽格面積擴大，因此產量亦有增加。</p></div><div class="qa"><b>6. 陳德聚堂昔日為何人的故居？</b><p>陳澤，是霞藔陳氏宗族的開臺始祖，也是歷經鄭成功、鄭經兩代主公的重要武將。</p></div><div class="qa"><b>7. 「蔣公子傳奇」所指何人？</b><p>清乾隆時期的臺灣知府—蔣允焄、蔣元樞。</p></div><div class="qa"><b>8. 「蔣公子傳奇」中的兩蔣，為何被稱作蔣公子？</b><p>蔣公子傳奇為地方盛傳的人物軼事，「蔣公子」為在地人給予的暱稱，其中更有些許調侃之意味。</p></div><div class="qa"><b>9. 日治時期因皇民化運動大舉消滅本土宗教，保寧宮的二大帝是否安然無恙？</b><p>地方人士以朱府千歲頂替之，二大帝得以倖免而不被燒毀。</p></div><div class="qa"><b>10. 有「學甲廟,洲仔尾轎」之俗諺的廟宇為何？</b><p>保寧宮。在「有廟就有轎」的傳統下,傳說建廟時之王轎乃由鱷魚、鳳凰、龍、獅子及蓮花、牡丹、梅、菊等動植物所雕刻裝飾而成,與同一時期興築華麗之學甲慈濟宮(乾隆 9 年落成,亦主祀保生大帝)齊名。</p></div><div class="qa"><b>11. 清同治二年台南大地震，天后宮因年久失修故廟毀坍塌，廟內金身神明移至何處安奉？</b><p>清同治2年（1863年）台南大地震，廟毀坍塌，而廟內神明金身因無處安置，故移奉至禹帝宮奉祀，並由四大庄頭輪奉。</p></div></template><template id="t-p2_intro_1" data-title="總說" data-part="二部曲・總說"><figure class="panel"><img loading="lazy" src="img/ov_p2_intro_1.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
 <p>1823年是臺南與臺灣地理的鉅變。</p>
 <p>洲仔尾這個17世紀座落在台江邊上的村落，以地理位置而言，參照康</p>
 <p>《臺江最大尾－洲仔尾400年》首部曲盤點了1624年至1823年（荷蘭時</p>
@@ -620,9 +625,7 @@ footer{padding-block:28px;font-size:13px;color:var(--mute)}
 <p>廠房取代農作的聚落轉型契機，發展成為工商繁榮的聚落，未來更將</p>
 <p>是文化長廊亦是生活長巷的通道裡，除了更加認識自己的土地，也更</p>
 <p>邁向綠能科技城市。</p>
-<p>確信洲仔尾、鹽行紮實的城鎮發展潛力。</p>
-</div></section><section id="p2b"><div class="wrap read"><div class="ch">二部曲・時間軸</div><h2>洲仔尾四百年時間軸</h2>
-<figure class="panel"><img loading="lazy" src="img/ov_p2_time_1_1.jpg" alt="展板全圖"><img loading="lazy" src="img/ov_p2_time_1_2.jpg" alt="展板全圖"><img loading="lazy" src="img/ov_p2_time_1_3.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
+<p>確信洲仔尾、鹽行紮實的城鎮發展潛力。</p></template><template id="t-p2_time_1" data-title="四百年時間軸（一）" data-part="二部曲・時間軸"><figure class="panel"><img loading="lazy" src="img/ov_p2_time_1_1.jpg" alt="展板全圖"><img loading="lazy" src="img/ov_p2_time_1_2.jpg" alt="展板全圖"><img loading="lazy" src="img/ov_p2_time_1_3.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
 <figure><img loading="lazy" src="img/p2_time_1_01.jpg" alt="展板圖片"></figure>
 <figure><img loading="lazy" src="img/p2_time_1_02.jpg" alt="展板圖片"></figure>
 <p>受到荷蘭人的積極統治及大量移民漢人來台拓墾的影響，使得洲仔尾一帶已逐漸轉變成為漢人的移民聚落與荷蘭時期開發的漢人農業區之一。</p>
@@ -650,37 +653,7 @@ footer{padding-block:28px;font-size:13px;color:var(--mute)}
 <p>毀損倒塌，百年後，直至民國 5 6 年</p>
 <p>（1967），始重建於今廟地（臺1線省道旁），並更名為「鹽行天后宮」。</p>
 <p class="small">光緒十年(1884)，發生中法戰爭。經歷此役之後，清廷體認到</p>
-<p class="small">光緒十三年(1887)正式設立臺灣省，劃分為(1889)三府、一直</p>
-<figure class="panel"><img loading="lazy" src="img/ov_p2_time_2_1.jpg" alt="展板全圖"><img loading="lazy" src="img/ov_p2_time_2_2.jpg" alt="展板全圖"><img loading="lazy" src="img/ov_p2_time_2_3.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
-<figure><img loading="lazy" src="img/p2_time_2_01.jpg" alt="展板圖片"></figure>
-<figure><img loading="lazy" src="img/p2_time_2_02.jpg" alt="展板圖片"></figure>
-<p>受到荷蘭人的積極統治及大量移民漢人來台拓墾的影響，使得洲仔尾一帶已逐漸轉變成為漢人的移民聚落與荷蘭時期開發的漢人農業區之一。</p>
-<p>洲仔尾一帶等地方可以說是當時台灣土地開發最先進、最積極的農墾區之一，當然也成為台灣首起農民起義事件的相關範圍之一(1652年郭懷一事件)。</p>
-<p class="small">「郭懷一事件」後,在台灣的荷蘭人企圖透過調整可見洲仔尾在當時已有人開墾，是赤嵌耕地</p>
-<p class="small">漢人聚落的「贌社」制度(1654)、新墾地五年免稅的一部分。</p>
-<p class="small">大井頭一帶建立了普羅岷西亞城(fort Provintia,赤</p>
-<figure><img loading="lazy" src="img/p2_time_2_03.jpg" alt="展板圖片"></figure>
-<p>永曆十五年五月十八日(1661年6月14日)，鄭成功來臺且政權穩定後，將臺灣的赤嵌地方定為「東都明京」，並設立了一府二縣，府即承天府，和天興、萬年二縣(州)，現在的鹽行即是屬於天興縣(州)武定里的治理範疇。</p>
-<p>鄭氏政權積極嚴密的管控，因此包含鄭氏父子的墓園、陳永華花園、鄭經別墅等都在洲仔尾一帶。</p>
-<p class="small">中央研究院，《臺灣歷史文化地圖系統》第一版，（台北，中央研究院，2003年9月）</p>
-<p class="small">隔年，鄭經與其子鄭克臧土薨逝，鄭成</p>
-<figure><img loading="lazy" src="img/p2_time_2_04.jpg" alt="展板圖片"></figure>
-<p>臺灣被納入滿清版圖後，社會秩序日益安靖，使洲仔尾的農業開發大不同於荷鄭時期。</p>
-<p>康熙末將北路官道在此設塘汛駐兵，洲仔尾躍為軍經重地。雍正4年(1726)，頒佈鹽制，「洲仔尾鹽田」的開闢，讓地方逐漸興盛，也成為地方發展的關鍵。</p>
-<p>乾隆53年(1788)8月以後，洲仔尾鹽產明顯減少，於是因鹽業而繁榮的洲仔尾，亦隨著鹽業的遷移而趨於平淡。</p>
-<p class="small">清乾隆11 年(1746)《閩省鹽場全圖》（四大）鹽場圖，可清楚看到洲</p>
-<figure><img loading="lazy" src="img/p2_time_2_05.jpg" alt="展板圖片"></figure>
-<figure><img loading="lazy" src="img/p2_time_2_06.jpg" alt="康熙25年（1686）《臺灣與澎湖列島圖》「圖片來源：【數位方輿】網站」"><figcaption>康熙25年（1686）《臺灣與澎湖列島圖》「圖片來源：【數位方輿】網站」<br>雍正年間（1723-1725）繪製《雍正朝臺灣圖• 附澎湖群島圖》（國立故宮博物院）</figcaption></figure>
-<figure><img loading="lazy" src="img/p2_time_2_07.jpg" alt="展板圖片"></figure>
-<figure><img loading="lazy" src="img/p2_time_2_08.jpg" alt="展板圖片"></figure>
-<p>大豪雨造成灣裡溪（今曾文溪）改道，台江內海浮覆，洲仔尾失去港口機能。</p>
-<figure><img loading="lazy" src="img/p2_time_2_09.jpg" alt="展板圖片"></figure>
-<figure><img loading="lazy" src="img/p2_time_2_10.jpg" alt="展板圖片"></figure>
-<p>毀損倒塌，百年後，直至民國 5 6 年</p>
-<p>（1967），始重建於今廟地（臺1線省道旁），並更名為「鹽行天后宮」。</p>
-<p class="small">光緒十年(1884)，發生中法戰爭。經歷此役之後，清廷體認到</p>
-<p class="small">光緒十三年(1887)正式設立臺灣省，劃分為(1889)三府、一直</p>
-<figure class="panel"><img loading="lazy" src="img/ov_p2_time_3_1.jpg" alt="展板全圖"><img loading="lazy" src="img/ov_p2_time_3_2.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
+<p class="small">光緒十三年(1887)正式設立臺灣省，劃分為(1889)三府、一直</p></template><template id="t-p2_time_3" data-title="四百年時間軸（二）" data-part="二部曲・時間軸"><figure class="panel"><img loading="lazy" src="img/ov_p2_time_3_1.jpg" alt="展板全圖"><img loading="lazy" src="img/ov_p2_time_3_2.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
 <figure><img loading="lazy" src="img/p2_time_3_01.jpg" alt="展板圖片"></figure>
 <figure><img loading="lazy" src="img/p2_time_3_02.jpg" alt="展板圖片"></figure>
 <figure><img loading="lazy" src="img/p2_time_3_03.jpg" alt="展板圖片"></figure>
@@ -697,8 +670,7 @@ footer{padding-block:28px;font-size:13px;color:var(--mute)}
 <p class="small">重要道路撰定ニ付各廳長ニ意見照會ノ</p>
 <p class="small">纂》，國史館臺灣文獻館，典藏號 :</p>
 <p class="small">美軍空照圖（1944~1945年間），機場的黑點為美軍轟炸所造成之彈坑</p>
-<p class="small">圖為1940年代美軍繪製（可見EIKO AIRFIELD與跑道）</p>
-<figure class="panel"><img loading="lazy" src="img/ov_p2_time_4_1.jpg" alt="展板全圖"><img loading="lazy" src="img/ov_p2_time_4_2.jpg" alt="展板全圖"><img loading="lazy" src="img/ov_p2_time_4_3.jpg" alt="展板全圖"><img loading="lazy" src="img/ov_p2_time_4_4.jpg" alt="展板全圖"><img loading="lazy" src="img/ov_p2_time_4_5.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
+<p class="small">圖為1940年代美軍繪製（可見EIKO AIRFIELD與跑道）</p></template><template id="t-p2_time_4" data-title="四百年時間軸（三）" data-part="二部曲・時間軸"><figure class="panel"><img loading="lazy" src="img/ov_p2_time_4_1.jpg" alt="展板全圖"><img loading="lazy" src="img/ov_p2_time_4_2.jpg" alt="展板全圖"><img loading="lazy" src="img/ov_p2_time_4_3.jpg" alt="展板全圖"><img loading="lazy" src="img/ov_p2_time_4_4.jpg" alt="展板全圖"><img loading="lazy" src="img/ov_p2_time_4_5.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
 <figure><img loading="lazy" src="img/p2_time_4_01.jpg" alt="展板圖片"></figure>
 <figure><img loading="lazy" src="img/p2_time_4_02.jpg" alt="展板圖片"></figure>
 <figure><img loading="lazy" src="img/p2_time_4_03.jpg" alt="展板圖片"></figure>
@@ -744,103 +716,7 @@ footer{padding-block:28px;font-size:13px;color:var(--mute)}
 <p>康區中華路路橋，全長為7.2公里的鐵路改為地下化，原址改建大橋車站、永康車站</p>
 <p>為地下車站。此外，在兩站之間增設康橋車站，可行性研究評估已於2019年4月16</p>
 <figure><img loading="lazy" src="img/p2_time_4_17.jpg" alt="展板圖片"></figure>
-<figure><img loading="lazy" src="img/p2_time_4_18.jpg" alt="展板圖片"></figure>
-<figure class="panel"><img loading="lazy" src="img/ov_p2_time_5_1.jpg" alt="展板全圖"><img loading="lazy" src="img/ov_p2_time_5_2.jpg" alt="展板全圖"><img loading="lazy" src="img/ov_p2_time_5_3.jpg" alt="展板全圖"><img loading="lazy" src="img/ov_p2_time_5_4.jpg" alt="展板全圖"><img loading="lazy" src="img/ov_p2_time_5_5.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
-<figure><img loading="lazy" src="img/p2_time_5_01.jpg" alt="展板圖片"></figure>
-<figure><img loading="lazy" src="img/p2_time_5_02.jpg" alt="展板圖片"></figure>
-<figure><img loading="lazy" src="img/p2_time_5_03.jpg" alt="展板圖片"></figure>
-<figure><img loading="lazy" src="img/p2_time_5_04.jpg" alt="展板圖片"></figure>
-<figure><img loading="lazy" src="img/p2_time_5_05.jpg" alt="展板圖片"></figure>
-<figure><img loading="lazy" src="img/p2_time_5_06.jpg" alt="展板圖片"></figure>
-<figure><img loading="lazy" src="img/p2_time_5_07.jpg" alt="展板圖片"></figure>
-<figure><img loading="lazy" src="img/p2_time_5_08.jpg" alt="展板圖片"></figure>
-<figure><img loading="lazy" src="img/p2_time_5_09.jpg" alt="展板圖片"></figure>
-<figure><img loading="lazy" src="img/p2_time_5_10.jpg" alt="展板圖片"></figure>
-<figure><img loading="lazy" src="img/p2_time_5_11.jpg" alt="展板圖片"></figure>
-<h3>台江舊聚落一帶續以務農為生,三崁店則外加糖業進駐。自民國三十八起永康糖廠開始引入器械操作,始農耕由原始操作開始進入機械時代</h3>
-<h3>1963 年完成鹽水溪支線許縣溪的堤防整修,使居民農產量增,並不再為水患所困擾,能安居樂業。</h3>
-<h3>1951-1971民國四十年開始農耕變工商發展,民國六十年以後由於工廠及販厝的大量興建,因此農地每年逐漸減少,特別是台南台地的旱地,今日大都規劃為住宅或工業區</h3>
-<p>(1946)新化地震，歷史記錄照片（中央氣象局地震測報中心）</p>
-<p>影劇三村598戶的配置圖，藍線區域是1962年增建的82戶，左側「附1-16號」是自稱成</p>
-<p>功新村(未被軍方承認)的眷村，後來也併入影劇三村。(圖文：私人部落格)</p>
-<p>來自鹽份地帶學甲的董事長吳修齊、總經理高清愿帶領82名員工，</p>
-<p>以「三好一公道」為經營理念，「誠實苦幹」為企業精神，於台南創立統一企業。</p>
-<p>民國54年創校之初，直到民國59年育樂館竣工前，當時僅興建教學大樓一</p>
-<p>民國36年（1947)戰後更名的三村國民學校畢業記念照，即是現在的三村國小</p>
-<p>第一屆「家專生」於操場舉行開學典禮的情形，人數稀少的師生、簡易鐵架搭</p>
-<p>(2005)開闢「十鼓文創園區」，保留了舊日元素，成為知名的產業文化觀光體驗園區。</p>
-<p>黃杰主席視察的地點為臺南新市、永康和安南的豐化橋和太平橋，兩座</p>
-<p>橋各自連結了臺南新市、永康，以及安南和臺南市區的主要交通往來，</p>
-<p>地屬網寮村，後來與四分子劃做復興村，後來區域的人口數增加，再被劃分成建國與</p>
-<p>堤防工程歷時三年，長達四十餘公里。鹽水溪河水含沙量高、下游出海</p>
-<p>光復兩村，最近的身分是永康區光復里辦公室。(圖文：私人部落格)</p>
-<p>口多魚塭和沙洲，雨季排水不易，易造成水患，舊堤防一但潰堤，將造</p>
-<p>成交通中斷，居民僅能以竹筏渡河。（國家文化記憶庫，建檔：國家電</p>
-<figure><img loading="lazy" src="img/p2_time_5_12.jpg" alt="展板圖片"></figure>
-<figure><img loading="lazy" src="img/p2_time_5_13.jpg" alt="展板圖片"></figure>
-<figure><img loading="lazy" src="img/p2_time_5_14.jpg" alt="展板圖片"></figure>
-<figure><img loading="lazy" src="img/p2_time_5_15.jpg" alt="展板圖片"></figure>
-<figure><img loading="lazy" src="img/p2_time_5_16.jpg" alt="展板圖片"></figure>
-<h3>南部科學園區臺南園區核定三期基地，定位為經建會將永康市列為，最富裕</h3>
-<p>計畫開發完成後，往北將串聯鹽行地區，往南則串聯二王市地重劃區域，</p>
-<p>民國八十四年一月二十八日拍攝的照片。地點位於臺南中西區永福路的新生態藝術環境舉辦「新生態『市民開</p>
-<p>除可大幅紓解永康中心區域交通車流量；未來配合鐵路地下化及捷運計畫</p>
-<p>接通東區直達平實營區，將與毗鄰平實營區市地重劃區相輔相成，共構永</p>
-<p>以北續接臺南計劃，計畫北起永康車站以北1.5公里，南至臺南計劃起點（臺南市永</p>
-<p>照片中由左至右，第一位是成大都市計劃系教授黃崑山，中央是都計研究所所長姜渝生教授，右邊是節目主持</p>
-<p>康區中華路路橋，全長為7.2公里的鐵路改為地下化，原址改建大橋車站、永康車站</p>
-<p>為地下車站。此外，在兩站之間增設康橋車站，可行性研究評估已於2019年4月16</p>
-<figure><img loading="lazy" src="img/p2_time_5_17.jpg" alt="展板圖片"></figure>
-<figure><img loading="lazy" src="img/p2_time_5_18.jpg" alt="展板圖片"></figure>
-<figure class="panel"><img loading="lazy" src="img/ov_p2_time_6_1.jpg" alt="展板全圖"><img loading="lazy" src="img/ov_p2_time_6_2.jpg" alt="展板全圖"><img loading="lazy" src="img/ov_p2_time_6_3.jpg" alt="展板全圖"><img loading="lazy" src="img/ov_p2_time_6_4.jpg" alt="展板全圖"><img loading="lazy" src="img/ov_p2_time_6_5.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
-<figure><img loading="lazy" src="img/p2_time_6_01.jpg" alt="展板圖片"></figure>
-<figure><img loading="lazy" src="img/p2_time_6_02.jpg" alt="展板圖片"></figure>
-<figure><img loading="lazy" src="img/p2_time_6_03.jpg" alt="展板圖片"></figure>
-<figure><img loading="lazy" src="img/p2_time_6_04.jpg" alt="展板圖片"></figure>
-<figure><img loading="lazy" src="img/p2_time_6_05.jpg" alt="展板圖片"></figure>
-<figure><img loading="lazy" src="img/p2_time_6_06.jpg" alt="展板圖片"></figure>
-<figure><img loading="lazy" src="img/p2_time_6_07.jpg" alt="展板圖片"></figure>
-<figure><img loading="lazy" src="img/p2_time_6_08.jpg" alt="展板圖片"></figure>
-<figure><img loading="lazy" src="img/p2_time_6_09.jpg" alt="展板圖片"></figure>
-<figure><img loading="lazy" src="img/p2_time_6_10.jpg" alt="展板圖片"></figure>
-<figure><img loading="lazy" src="img/p2_time_6_11.jpg" alt="展板圖片"></figure>
-<h3>台江舊聚落一帶續以務農為生,三崁店則外加糖業進駐。自民國三十八起永康糖廠開始引入器械操作,始農耕由原始操作開始進入機械時代</h3>
-<h3>1963 年完成鹽水溪支線許縣溪的堤防整修,使居民農產量增,並不再為水患所困擾,能安居樂業。</h3>
-<h3>1951-1971民國四十年開始農耕變工商發展,民國六十年以後由於工廠及販厝的大量興建,因此農地每年逐漸減少,特別是台南台地的旱地,今日大都規劃為住宅或工業區</h3>
-<p>(1946)新化地震，歷史記錄照片（中央氣象局地震測報中心）</p>
-<p>影劇三村598戶的配置圖，藍線區域是1962年增建的82戶，左側「附1-16號」是自稱成</p>
-<p>功新村(未被軍方承認)的眷村，後來也併入影劇三村。(圖文：私人部落格)</p>
-<p>來自鹽份地帶學甲的董事長吳修齊、總經理高清愿帶領82名員工，</p>
-<p>以「三好一公道」為經營理念，「誠實苦幹」為企業精神，於台南創立統一企業。</p>
-<p>民國54年創校之初，直到民國59年育樂館竣工前，當時僅興建教學大樓一</p>
-<p>民國36年（1947)戰後更名的三村國民學校畢業記念照，即是現在的三村國小</p>
-<p>第一屆「家專生」於操場舉行開學典禮的情形，人數稀少的師生、簡易鐵架搭</p>
-<p>(2005)開闢「十鼓文創園區」，保留了舊日元素，成為知名的產業文化觀光體驗園區。</p>
-<p>黃杰主席視察的地點為臺南新市、永康和安南的豐化橋和太平橋，兩座</p>
-<p>橋各自連結了臺南新市、永康，以及安南和臺南市區的主要交通往來，</p>
-<p>地屬網寮村，後來與四分子劃做復興村，後來區域的人口數增加，再被劃分成建國與</p>
-<p>堤防工程歷時三年，長達四十餘公里。鹽水溪河水含沙量高、下游出海</p>
-<p>光復兩村，最近的身分是永康區光復里辦公室。(圖文：私人部落格)</p>
-<p>口多魚塭和沙洲，雨季排水不易，易造成水患，舊堤防一但潰堤，將造</p>
-<p>成交通中斷，居民僅能以竹筏渡河。（國家文化記憶庫，建檔：國家電</p>
-<figure><img loading="lazy" src="img/p2_time_6_12.jpg" alt="展板圖片"></figure>
-<figure><img loading="lazy" src="img/p2_time_6_13.jpg" alt="展板圖片"></figure>
-<figure><img loading="lazy" src="img/p2_time_6_14.jpg" alt="展板圖片"></figure>
-<figure><img loading="lazy" src="img/p2_time_6_15.jpg" alt="展板圖片"></figure>
-<figure><img loading="lazy" src="img/p2_time_6_16.jpg" alt="展板圖片"></figure>
-<h3>南部科學園區臺南園區核定三期基地，定位為經建會將永康市列為，最富裕</h3>
-<p>計畫開發完成後，往北將串聯鹽行地區，往南則串聯二王市地重劃區域，</p>
-<p>民國八十四年一月二十八日拍攝的照片。地點位於臺南中西區永福路的新生態藝術環境舉辦「新生態『市民開</p>
-<p>除可大幅紓解永康中心區域交通車流量；未來配合鐵路地下化及捷運計畫</p>
-<p>接通東區直達平實營區，將與毗鄰平實營區市地重劃區相輔相成，共構永</p>
-<p>以北續接臺南計劃，計畫北起永康車站以北1.5公里，南至臺南計劃起點（臺南市永</p>
-<p>照片中由左至右，第一位是成大都市計劃系教授黃崑山，中央是都計研究所所長姜渝生教授，右邊是節目主持</p>
-<p>康區中華路路橋，全長為7.2公里的鐵路改為地下化，原址改建大橋車站、永康車站</p>
-<p>為地下車站。此外，在兩站之間增設康橋車站，可行性研究評估已於2019年4月16</p>
-<figure><img loading="lazy" src="img/p2_time_6_17.jpg" alt="展板圖片"></figure>
-<figure><img loading="lazy" src="img/p2_time_6_18.jpg" alt="展板圖片"></figure>
-</div></section><section id="p2c"><div class="wrap read"><div class="ch">二部曲・清國</div><h2>清國時期 1823–1895：清道光三年台江浮覆後的洲仔尾</h2>
-<figure class="panel"><img loading="lazy" src="img/ov_p2_qing_1.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
+<figure><img loading="lazy" src="img/p2_time_4_18.jpg" alt="展板圖片"></figure></template><template id="t-p2_qing_1" data-title="台江浮覆與鹽場遷徙" data-part="二部曲・清國 1823–1895"><figure class="panel"><img loading="lazy" src="img/ov_p2_qing_1.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
 <h3>清道光三年江</h3>
 <h3>台</h3>
 <h3>浮覆后的洲仔尾</h3>
@@ -889,8 +765,7 @@ footer{padding-block:28px;font-size:13px;color:var(--mute)}
 <p class="small">年▶嘉義縣布袋鎮</p>
 <p class="small">年▶佳里區外渡頭</p>
 <p class="small">年▶北門區井仔腳</p>
-<p class="small">年▶徙瀨南場併曬而廢</p>
-<figure class="panel"><img loading="lazy" src="img/ov_p2_qing_2.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
+<p class="small">年▶徙瀨南場併曬而廢</p></template><template id="t-p2_qing_2" data-title="浮覆後的開拓與再興" data-part="二部曲・清國 1823–1895"><figure class="panel"><img loading="lazy" src="img/ov_p2_qing_2.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
 <h3>浮覆後的開拓與再興</h3>
 <h4>浮覆地由內海變為平埔、由平埔成為鹽園、再由鹽園變為良園</h4>
 <h4>台江浮覆地卻仍不斷吸引著眾多移民入墾，也進一步加速了台江浮覆地的開發，最後連僅存在浮覆地周圍的溪流及水塘，亦逐漸消失殆盡。</h4>
@@ -924,16 +799,13 @@ footer{padding-block:28px;font-size:13px;color:var(--mute)}
 <p>溪頂寮可能為耆老口中的芒草埔一帶，是日治時期蔗場所在，離近迦南廟（推測為今之六甲頂鎮南宮）。台江菅仔埔到洲仔尾的這一段糖路船道，從舊和順與洲仔尾隔著鹽水溪相望的地緣關係來看，有做名為八號橋的橋樑連接通往洲仔尾。總的來說，19世紀末開始，陸浮的鹽埔地因著產甘蔗製糖，農業經濟也從小農轉向大資本的糖業經營。</p>
 <p class="small">節錄:吳茂成,《臺江內海及其庄社──大洪水裡的小地方記憶》臺南市政府文化局2013</p>
 <p class="small">大正10年(1921)《日治二萬分之一臺灣堡圖》(大正版)</p>
-<p class="small">「圖片來源：中央研究院地理資訊科學研究中心」</p>
-<figure class="panel"><img loading="lazy" src="img/ov_p2_qing_3.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
+<p class="small">「圖片來源：中央研究院地理資訊科學研究中心」</p></template><template id="t-p2_qing_3" data-title="台江海岸線古今疊圖" data-part="二部曲・清國 1823–1895"><figure class="panel"><img loading="lazy" src="img/ov_p2_qing_3.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
 <figure><img loading="lazy" src="img/p2_qing_3_01.jpg" alt="展板圖片"></figure>
 <figure><img loading="lazy" src="img/p2_qing_3_02.jpg" alt="展板圖片"></figure>
 <p>道光 3 年(1823)以前,武定里範圍並無太大變動,臺江浮覆後,浮覆地劃歸武定</p>
 <p>里,因之武定里範圍擴增。光緒13年(1887),武定里分為內外,外武定里主為今日臺南市安南區,內武定里則與臺江浮覆前大致相當,北部三崁店地區擴張較大。由於臺江浮覆,陸路交通成為日後府城與洲仔尾兩地關係發展的主軸。</p>
 <h3>17世紀台江海岸線古今地圖疊合(荷明清)19世紀台江海岸線古今地圖疊合(日)</h3>
-<h3>21世紀台江海岸線古今地圖疊合(現代地圖)</h3>
-</div></section><section id="p2d"><div class="wrap read"><div class="ch">二部曲・日治</div><h2>日治時期 1895–1945</h2>
-<figure class="panel"><img loading="lazy" src="img/ov_p2_jp2_1.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
+<h3>21世紀台江海岸線古今地圖疊合(現代地圖)</h3></template><template id="t-p2_jp2_1" data-title="糖：縱貫四百年的經濟作物" data-part="二部曲・日治 1895–1945"><figure class="panel"><img loading="lazy" src="img/ov_p2_jp2_1.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
 <h3>縱貫臺灣四百年歷史的經濟作物</h3>
 <h3>臺灣糖業發展重點略述</h3>
 <h3>糖</h3>
@@ -959,8 +831,7 @@ footer{padding-block:28px;font-size:13px;color:var(--mute)}
 <p class="small">是日本第一位農學博士，曾留學美國、德國的學者，在後藤新平擔任臺灣民政長</p>
 <p class="small">官時期，為了解決治臺財政窘迫問題，歷經多次向新渡戶稻造遊說，於1901年來到臺灣。</p>
 <p class="small">新渡戶稻造博士經過三週的環島實地考察，1901年，提出了在臺灣經濟史上具有</p>
-<p class="small">相當重要地位的《糖業改良意見書》，主張進行「蔗作農業生產過程」與「製糖工業過程」的現代化，總督府隨即在隔年通過了《糖業獎勵規則》，不到五年時間，臺灣總督府已經達成財政獨立，不用再依賴日本本土挹注資金。</p>
-<figure class="panel"><img loading="lazy" src="img/ov_p2_jp3_1.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
+<p class="small">相當重要地位的《糖業改良意見書》，主張進行「蔗作農業生產過程」與「製糖工業過程」的現代化，總督府隨即在隔年通過了《糖業獎勵規則》，不到五年時間，臺灣總督府已經達成財政獨立，不用再依賴日本本土挹注資金。</p></template><template id="t-p2_jp3_1" data-title="三崁店製糖所" data-part="二部曲・日治 1895–1945"><figure class="panel"><img loading="lazy" src="img/ov_p2_jp3_1.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
 <h3>鹹甜滋味的百年餘韻</h3>
 <p>1823年台江浮覆，原先曾為臺灣鹽業重鎮的洲仔尾一帶已不復往日的產量與盛況；1895年乙未割台後，日本殖民政府來到臺灣，實行「工業日本、農業臺灣」政策，以振興產業為殖民政策之一，在政策的改革引導之下，洲仔尾一帶逐漸轉型為以民生工業為主，包括糖業、肥料、電力等，根據臺灣總督府殖產局所出版的《工廠名簿》，1906~1938年間，臺南州新豐郡永康庄的工廠就有43家，包括煉瓦業、食品工業以及其他工業（如製繩業）等。</p>
 <p>除了上述的產業與工廠之外，日治時期臺灣總督府頒布糖業政策，獎勵設立大規模的新式製糖工廠，明治35年（1902）臺灣製糖株式會社於橋頭興建臺灣第一家新式製糖工廠，而後陸續在臺灣各地興建製糖工廠。</p>
@@ -1043,8 +914,7 @@ footer{padding-block:28px;font-size:13px;color:var(--mute)}
 <p class="small">(1904)日治二萬分之一台灣堡圖(明治版)洲仔尾、鹽行、三崁店一帶，地理位置關係圖</p>
 <p class="small">1945[06航照(SUGAR PLANT AT EIKO)]</p>
 <p class="small">「來源：中央研究院地理資訊科學研究中心」</p>
-<p>三崁店製糖所，工廠為鋼骨結構，製糖機械為英國製。</p>
-<figure class="panel"><img loading="lazy" src="img/ov_jp_ed2_1.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
+<p>三崁店製糖所，工廠為鋼骨結構，製糖機械為英國製。</p></template><template id="t-jp_ed2_1" data-title="縱貫橫豎通四方" data-part="二部曲・日治 1895–1945"><figure class="panel"><img loading="lazy" src="img/ov_jp_ed2_1.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
 <figure><img loading="lazy" src="img/jp_ed2_1_01.jpg" alt="展板圖片"></figure>
 <p>自東寧王國時期以來三百年，鹽行地區的聚落發展路線與水路一脈相承，1823年台江陸</p>
 <p>糖鐵，地方或稱五分車、五分仔車，是為配合臺灣糖業需要而興建的專用鐵路。以</p>
@@ -1108,8 +978,7 @@ footer{padding-block:28px;font-size:13px;color:var(--mute)}
 <p>2014年，發現三崁店糖廠於日治時期建設的棒球場遺跡，經專家學者初步判</p>
 <p>定確定為日治時期文物，雖僅剩下棒球場看台，但被認為是全臺唯一僅存日治</p>
 <p>2016年被選入「臺灣棒球名人堂」的方水泉教練出生於1930年，他50多年的</p>
-<p class="small">» 隸屬卷名: 明治三十九年臺灣總督府公文類纂十五年保存第十二卷地方» 本件日期:1906-04-01</p>
-<figure class="panel"><img loading="lazy" src="img/ov_p2_jp6_1.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
+<p class="small">» 隸屬卷名: 明治三十九年臺灣總督府公文類纂十五年保存第十二卷地方» 本件日期:1906-04-01</p></template><template id="t-p2_jp6_1" data-title="永康機場" data-part="二部曲・日治 1895–1945"><figure class="panel"><img loading="lazy" src="img/ov_p2_jp6_1.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
 <figure><img loading="lazy" src="img/p2_jp6_1_01.jpg" alt="展板圖片"></figure>
 <h4>都附著著時光的記憶。而今喚起記憶的歷史現場已經消失，只存在於地圖之上的線索與當時親眼見過的居民，清晰又難以證實的故事裡。</h4>
 <h4>臺南永康機場的歷史只有短暫的７年︵一九四〇-一九四七︶，卻曾肩負臺島內線與離島線的重要節點、歷經二戰無情的洗禮，戰後政府的撤廢，與一度被劃為招至地方人士反對的監獄預定地，再到一九六五年牽動地方發展的</h4>
@@ -1165,8 +1034,7 @@ footer{padding-block:28px;font-size:13px;color:var(--mute)}
 <p>但他們對於永康機場的歷史沿革，卻也因年代久遠而不甚知悉。</p>
 <figure><img loading="lazy" src="img/p2_jp6_1_06.jpg" alt="展板圖片"></figure>
 <figure><img loading="lazy" src="img/p2_jp6_1_07.jpg" alt="永康機場位置圖（美軍1944繪製的兩萬五千分之一比例臺灣地圖）"><figcaption>永康機場位置圖（美軍1944繪製的兩萬五千分之一比例臺灣地圖）</figcaption></figure>
-<figure><img loading="lazy" src="img/p2_jp6_1_08.jpg" alt="對應機場形狀與周邊道路位置，，同"><figcaption>對應機場形狀與周邊道路位置，，同<br>時可確認機場與周邊聚落、土地使<br>美軍1945年空照圖(機場區域中的白色直線為地圖摺痕，機場內的白點為飛機，統計約有19架)<br>防衛省防研圖書館所藏之永康機場簡圖<br>來源：杜正宇、吳建昇，〈日治下臺南永康機場的時空記〉（2012）<br>來源：杜正宇、吳建昇，〈日治下臺南永康機場的時空記〉（2012）</figcaption></figure>
-<figure class="panel"><img loading="lazy" src="img/ov_p2_jp7_1.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
+<figure><img loading="lazy" src="img/p2_jp6_1_08.jpg" alt="對應機場形狀與周邊道路位置，，同"><figcaption>對應機場形狀與周邊道路位置，，同<br>時可確認機場與周邊聚落、土地使<br>美軍1945年空照圖(機場區域中的白色直線為地圖摺痕，機場內的白點為飛機，統計約有19架)<br>防衛省防研圖書館所藏之永康機場簡圖<br>來源：杜正宇、吳建昇，〈日治下臺南永康機場的時空記〉（2012）<br>來源：杜正宇、吳建昇，〈日治下臺南永康機場的時空記〉（2012）</figcaption></figure></template><template id="t-p2_jp7_1" data-title="三村國小" data-part="二部曲・日治 1895–1945"><figure class="panel"><img loading="lazy" src="img/ov_p2_jp7_1.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
 <h3>三村國小</h3>
 <p>三村國民小學位於永康市塩行路2號，校地原址最早可追溯至鄭氏時期。</p>
 <h3>永康庄，出菜脯。上好呷，土豆酥。</h3>
@@ -1182,16 +1050,12 @@ footer{padding-block:28px;font-size:13px;color:var(--mute)}
 <h4>1968-</h4>
 <figure><img loading="lazy" src="img/p2_jp7_1_01.jpg" alt="展板圖片"></figure>
 <figure><img loading="lazy" src="img/p2_jp7_1_02.jpg" alt="展板圖片"></figure>
-<figure><img loading="lazy" src="img/p2_jp7_1_03.jpg" alt="昭和15 年(1940)永康公學校第二十七屆卒業式（畢業典禮）"><figcaption>昭和15 年(1940)永康公學校第二十七屆卒業式（畢業典禮）<br>TAINAN KAWAMURA （臺南川村）照片提供：陳清水</figcaption></figure>
-</div></section><section id="p2e"><div class="wrap read"><div class="ch">二部曲・戰後</div><h2>戰後 1945–今</h2>
-<p class="note">戰後這一區的送印完稿檔還在 iCloud、尚未下載到電腦，下面先放展板縮圖與各主題的標題年份，內文等完稿檔下載後補上。</p>
+<figure><img loading="lazy" src="img/p2_jp7_1_03.jpg" alt="昭和15 年(1940)永康公學校第二十七屆卒業式（畢業典禮）"><figcaption>昭和15 年(1940)永康公學校第二十七屆卒業式（畢業典禮）<br>TAINAN KAWAMURA （臺南川村）照片提供：陳清水</figcaption></figure></template><template id="t-WAR" data-title="戰後：從糖廠到科學園區" data-part="二部曲・戰後 1945–今"><p class="note">戰後這一區的送印完稿檔還在 iCloud、尚未下載到電腦，下面先放展板縮圖與各主題的標題年份，內文等完稿檔下載後補上。</p>
 <figure><img loading="lazy" src="img/war_panels.jpg" alt="戰後四座展板"><figcaption>戰後展區四座展板（送印縮圖，點圖可放大）</figcaption></figure>
 <h3>戰後糖業發展興衰</h3><ul class="mini"><li><b>1947–48</b>永康糖廠</li></ul>
 <h3>台南應用科技大學帶動地方發展</h3><ul class="mini"><li><b>1965</b>台南家專</li></ul>
 <h3>鐵公路網絡連結下的便利交通</h3><ul class="mini"><li><b>1978</b>國道一號中山高速公路</li><li><b>1978</b>高速公路永康交流道附近特定區計畫</li><li><b>1979</b>臺一線省道拓建</li></ul>
-<h3>知名企業進駐帶動地方活絡・製造業群聚新象</h3><ul class="mini"><li><b>1979</b>永康工業區</li><li><b>1995</b>南部科學園區設立</li><li><b>2004</b>永康科技工業區</li></ul>
-</div></section><section id="p2f"><div class="wrap read"><div class="ch">二部曲・地方史</div><h2>唸一次就記住的地方史・古地名冷知識</h2>
-<figure class="panel"><img loading="lazy" src="img/ov_p2_inter_1.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
+<h3>知名企業進駐帶動地方活絡・製造業群聚新象</h3><ul class="mini"><li><b>1979</b>永康工業區</li><li><b>1995</b>南部科學園區設立</li><li><b>2004</b>永康科技工業區</li></ul></template><template id="t-p2_inter_1" data-title="唸一次就記住的地方史" data-part="二部曲・地方史"><figure class="panel"><img loading="lazy" src="img/ov_p2_inter_1.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
 <h3>的地方史</h3>
 <h3>唸一次就記住</h3>
 <h4>俗諺相傳於口耳之間，也是地方歷史發展的另類詮釋，也提供觀者另一種更加貼近在地風情的視角，一同想像百年前的常民生活樣貌。</h4>
@@ -1213,8 +1077,7 @@ footer{padding-block:28px;font-size:13px;color:var(--mute)}
 <h3>送阿送，送去二王食肉粽</h3>
 <h3>大岡山，十八面</h3>
 <h3>大)</h3>
-<h3>轎</h3>
-<figure class="panel"><img loading="lazy" src="img/ov_p2_inter_2.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
+<h3>轎</h3></template><template id="t-p2_inter_2" data-title="古地名冷知識" data-part="二部曲・地方史"><figure class="panel"><img loading="lazy" src="img/ov_p2_inter_2.jpg" alt="展板全圖"><figcaption>展板全圖・點圖可放大</figcaption></figure>
 <figure><img loading="lazy" src="img/p2_inter_2_01.jpg" alt="展板圖片"></figure>
 <figure><img loading="lazy" src="img/p2_inter_2_02.jpg" alt="展板圖片"></figure>
 <p>位於「永康糖廠」西南邊鹽水溪畔，昔為台江沿岸庄頭，早年因庄內有三間小店而得其名，另有一說Sakan是西拉雅族語「漁港」、</p>
@@ -1287,26 +1150,25 @@ footer{padding-block:28px;font-size:13px;color:var(--mute)}
 <figure><img loading="lazy" src="img/p2_inter_2_47.jpg" alt="展板圖片"></figure>
 <p>因位處許縣溪之西的較高之地故名。「勢」即是以某地為準所趨方向之地。</p>
 <figure><img loading="lazy" src="img/p2_inter_2_48.jpg" alt="展板圖片"></figure>
-<figure><img loading="lazy" src="img/p2_inter_2_49.jpg" alt="展板圖片"></figure>
-</div></section>
-</main>
-<footer><div class="wrap">台江最大尾──洲仔尾四百年｜誠美社會企業<br>本頁依展覽校對稿整理，部分文字與送印版可能略有出入。</div></footer>
-<div id="lb" hidden><div class="bar"><button type="button" id="lbx">關閉 ✕</button></div><div class="sc"><img id="lbi" alt=""></div><p id="lbc"></p></div>
-<script>{const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc');
-const close=()=>{lb.hidden=true;lbi.src='';lbi.classList.remove('big');document.body.style.overflow=''};
-document.addEventListener('click',e=>{const im=e.target.closest('main img, header img');if(!im)return;
-  lbi.src=im.currentSrc||im.src;lbi.alt=im.alt;
-  const fc=im.closest('figure')?.querySelector('figcaption');lbc.textContent=fc?fc.textContent:im.alt;
-  lb.hidden=false;document.body.style.overflow='hidden'});
+<figure><img loading="lazy" src="img/p2_inter_2_49.jpg" alt="展板圖片"></figure></template>
+<script>{const $=id=>document.getElementById(id);
+const lb=$('lb'),lbi=$('lbi'),lbc=$('lbc'),dv=$('dv');
+const closeLb=()=>{lb.hidden=true;lbi.src='';lbi.classList.remove('big')};
+document.addEventListener('click',e=>{const im=e.target.closest('#dbody img, .hero2 img, .phead');if(!im)return;
+  lbi.src=im.currentSrc||im.src;lbi.alt=im.alt;const fc=im.closest('figure')?.querySelector('figcaption');lbc.textContent=fc?fc.textContent:im.alt;lb.hidden=false});
 lbi.addEventListener('click',e=>{e.stopPropagation();lbi.classList.toggle('big')});
-document.getElementById('lbx').addEventListener('click',close);
-lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('sc'))close()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)close()});
-const chips=[...document.querySelectorAll('#chips a')];
-const secs=chips.map(a=>document.querySelector(a.getAttribute('href')));
-const bar=document.getElementById('chips');
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);chips.forEach((c,j)=>c.classList.toggle('on',j===i));bar.scrollTo({left:chips[i].offsetLeft-bar.clientWidth/2+chips[i].offsetWidth/2,behavior:'smooth'});}})},{rootMargin:'-45% 0px -50% 0px'});
-secs.forEach(s=>s&&io.observe(s));
+$('lbx').addEventListener('click',closeLb);
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('sc'))closeLb()});
+let opened=false, lastY=0;
+function route(){const m=location.hash.match(/^#\/(.+)$/);const t=m&&document.getElementById('t-'+decodeURIComponent(m[1]));
+  if(t){if(dv.hidden)lastY=scrollY;$('dtitle').textContent=t.dataset.title;$('dpart').textContent=t.dataset.part;
+    const b=$('dbody');b.replaceChildren(t.content.cloneNode(true));dv.hidden=false;dv.querySelector('.dsc').scrollTop=0;document.body.style.overflow='hidden';$('back').focus({preventScroll:true});}
+  else if(!dv.hidden){dv.hidden=true;document.body.style.overflow='';closeLb();window.scrollTo(0,lastY);}}
+addEventListener('hashchange',()=>{route()});
+document.addEventListener('click',e=>{const a=e.target.closest('a.card');if(a)opened=true});
+$('back').addEventListener('click',()=>{if(opened){history.back();opened=false}else{location.hash='';}});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!lb.hidden)closeLb();else if(!dv.hidden)$('back').click()});
+route();
 }</script>
 
 </body>
