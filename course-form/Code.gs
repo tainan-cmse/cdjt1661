@@ -15,6 +15,39 @@ const IMAGE_FOLDER = '課程填報圖片';
 
 const SHEET_ALL = '所有版本';
 const SHEET_LATEST = '最新版本';
+const SHEET_ROSTER = '預計課程';
+
+// 「預計課程」分頁第一次建立時放入的清單；之後直接在試算表裡增刪即可
+const ROSTER_SEED = [
+  ['kanjikawa', '聲音迴響（ft.早川徹）', ''],
+  ['原本藝術', '茶蟲', ''],
+  ['原本藝術', '憨番2', ''],
+  ['原本藝術', '用陳德聚堂的植物創作', ''],
+  ['蓬萊齋', '彩繪新生培訓專場', '共 3 場'],
+  ['導覽協會', '臺灣歌謠（陳德聚堂的故事！用唱的給你聽）', ''],
+  ['Grace', '茶席工作坊', ''],
+  ['誠美社企', '府城廟宇背後的東寧史走廟', ''],
+  ['誠美社企', '做自己的二胡', ''],
+  ['誠美社企', '南山公墓走讀', ''],
+  ['（未定）', '解謎遊戲', ''],
+];
+
+function getRoster_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName(SHEET_ROSTER);
+  if (!sh) {
+    sh = ss.insertSheet(SHEET_ROSTER);
+    sh.appendRow(['單位', '預計課程', '備註']);
+    sh.setFrozenRows(1);
+    sh.getRange(1, 1, 1, 3).setFontWeight('bold').setBackground('#f3e9d8');
+    sh.getRange(2, 1, ROSTER_SEED.length, 3).setValues(ROSTER_SEED);
+  }
+  const n = sh.getLastRow() - 1;
+  if (n < 1) return [];
+  return sh.getRange(2, 1, n, 3).getDisplayValues()
+    .filter(r => r[0] || r[1])
+    .map(r => ({ unit: r[0].trim(), course: r[1].trim(), note: r[2].trim() }));
+}
 
 // 系統欄位
 const META = [
@@ -24,6 +57,8 @@ const META = [
 ];
 // 表單欄位（key 要和網頁表單的 name 一致）
 const FIELDS = [
+  ['unit',        '單位'],
+  ['planned',     '對應預計課程'],
   ['teacher',     '講師／進駐藝術家姓名'],
   ['title',       '課程名稱或活動名稱'],
   ['date',        '日期'],
@@ -178,6 +213,7 @@ function doPost(e) {
 function doGet(e) {
   const p = (e && e.parameter) || {};
   if (p.action === 'list') return listPublic_();
+  if (p.action === 'roster') return json_({ ok: true, roster: getRoster_() });
   if (!p.id) return json_({ ok: true, message: '課程填報接收程式運作中' });
   const latest = getSheet_(SHEET_LATEST);
   const rowNo = findLatestRow_(latest, String(p.id));
@@ -200,13 +236,13 @@ function doGet(e) {
 
 // 儀表板用：公開的開課清單（不需密碼）
 // 只回傳 PUBLIC_FIELDS 裡的欄位；修改連結、建議票價、備註等內部資料不會公開。
-const PUBLIC_FIELDS = ['id', 'version', 'timestamp', 'teacher', 'title', 'date', 'sessions', 'series',
+const PUBLIC_FIELDS = ['unit', 'planned', 'id', 'version', 'timestamp', 'teacher', 'title', 'date', 'sessions', 'series',
   'startTime', 'endTime', 'sessionText', 'location', 'audience', 'intro', 'teacherBio', 'capacity', 'imageUrl', 'missing'];
 
 function listPublic_() {
   const latest = getSheet_(SHEET_LATEST);
   const n = latest.getLastRow() - 1;
-  if (n < 1) return json_({ ok: true, courses: [] });
+  if (n < 1) return json_({ ok: true, courses: [], roster: getRoster_() });
   const range = latest.getRange(2, 1, n, COLS.length);
   const rows = range.getDisplayValues(), raw = range.getValues();
   const courses = rows.map((r, i) => {
@@ -221,7 +257,7 @@ function listPublic_() {
     });
     return o;
   });
-  return json_({ ok: true, courses });
+  return json_({ ok: true, courses, roster: getRoster_() });
 }
 
 function json_(obj) {

@@ -3,62 +3,78 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>在陳德聚堂學工藝｜預計開課清單</title>
+<title>在陳德聚堂學工藝｜開課儀表板</title>
 <style>
 /* VOICE: 安靜、透明的公告欄
-   IDEA: 祠堂前的公告板，一張張課程卡依日期排好
-   PICTURE: 大日期牌 + 課程卡清單本身
-   COLOUR: 朱紅主色、米白底、深墨字
-   TYPE/LAYOUT: Noto Sans TC；單欄卡片，手機優先 */
+   IDEA: 祠堂前的公告板：上面是日期表，下面是各單位的進度與課程卡
+   PICTURE: 日期表本身（大日期、每一堂一行，撞期標紅）
+   COLOUR: 朱紅主色、米白底、深墨字；琥珀色標待補
+   TYPE/LAYOUT: Noto Sans TC；單欄，手機優先 */
 :root{color-scheme:light dark;
   --bg:light-dark(#faf6ef,#1b1714);--card:light-dark(#fff,#26201c);--ink:light-dark(#2b2420,#f1e9df);
   --muted:light-dark(#7a6e64,#b3a698);--line:light-dark(#e3d8c8,#3d342d);--accent:light-dark(#9c3b2c,#e0806c);
-  --accent-ink:#fff;--soft:light-dark(#f3e9d8,#33291f)}
+  --soft:light-dark(#f3e9d8,#33291f);--warn:light-dark(#8a5a12,#e6b66a);--warnbg:light-dark(#fdf3df,#3a2d18);
+  --ok:light-dark(#235c1c,#8fd18a);--okbg:light-dark(#e8f3e6,#1f3320);--no:light-dark(#8a2a1c,#f0a090);--nobg:light-dark(#fbe9e6,#3a201b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
-header{background:#9c3b2c;color:#fff;padding:28px max(5vw,16px) 22px}
-header .in{max-width:880px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between}
+header{background:#9c3b2c;color:#fff;padding:26px max(5vw,16px) 20px}
+header .in{max-width:920px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between}
 h1{margin:0;font-size:clamp(24px,5vw,34px);line-height:1.15;text-wrap:balance}
 header p{margin:4px 0 0;opacity:.9;font-size:15px}
 .cta{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:#fff;color:#9c3b2c;font-weight:700;text-decoration:none;white-space:nowrap}
-main{max-width:880px;margin:0 auto;padding:18px 12px 60px}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 16px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{max-width:920px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:6px 12px}
+nav a{flex:none;padding:8px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px;white-space:nowrap}
+nav a:hover{background:var(--soft)}
+main{max-width:920px;margin:0 auto;padding:16px 12px 60px}
+html{scroll-padding-top:60px}
+section{margin:0 0 26px}
+h2{font-size:20px;margin:0 0 4px}
+.sub{font-size:14px;color:var(--muted);margin:0 0 10px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 22px}
 @media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.stat b{display:block;font-size:clamp(24px,6vw,32px);line-height:1.1;color:var(--accent)}
+.stat b{display:block;font-size:clamp(24px,6vw,32px);line-height:1.1;font-variant-numeric:tabular-nums}
 .stat span{font-size:13px;color:var(--muted)}
-.months{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 16px}
-.months h2,.list-h{font-size:16px;margin:0 0 8px}
-.mrow{display:grid;grid-template-columns:4.5em minmax(0,1fr) 2.5em;gap:8px;align-items:center;font-size:14px;margin:4px 0}
-.mbar{height:12px;border-radius:6px;background:var(--soft);overflow:hidden}
-.mbar i{display:block;height:100%;background:var(--accent);border-radius:6px}
-.mrow .n{text-align:right;font-variant-numeric:tabular-nums}
-.todo{background:var(--card);border:1px solid var(--line);border-left:4px solid #d08a2a;border-radius:12px;padding:12px 14px;margin:0 0 16px}
-.todo h2{font-size:16px;margin:0 0 2px}.todo-sub{font-size:13px;color:var(--muted);margin:0 0 8px}
-.trow{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:4px 12px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
-.trow:first-child{border-top:0}.trow b{display:block}.trow small{color:var(--muted)}
-.trow .miss{color:light-dark(#8a5a12,#e6b66a)}
-@media(max-width:600px){.trow{grid-template-columns:minmax(0,1fr)}}
-.tag.warn{background:light-dark(#fdf3df,#3a2d18);color:light-dark(#8a5a12,#e6b66a)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+/* 日期表 */
+.mon{padding:8px 14px;background:var(--soft);font-weight:700;color:var(--accent);font-size:15px}
+.day{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:10px 14px;border-top:1px solid var(--line)}
+.day.clash{background:var(--nobg)}
+.dnum{text-align:center;line-height:1.1}
+.dnum b{display:block;font-size:26px}
+.dnum span{font-size:13px;color:var(--muted)}
+.slot{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:2px 10px;padding:3px 0;font-size:15px}
+.slot .t{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted)}
+.slot .u{font-size:13px;color:var(--muted)}
+.clashnote{grid-column:1/-1;font-size:13px;color:var(--no);font-weight:700}
+@media(max-width:600px){.slot{grid-template-columns:minmax(0,1fr)}.day{grid-template-columns:52px minmax(0,1fr)}}
+/* 進度 */
+.unit{padding:10px 14px;border-top:1px solid var(--line)}
+.unit:first-child{border-top:0}
+.unit h3{margin:0 0 4px;font-size:16px}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:6px 0;align-items:start}
+.prow .c{font-size:15px}
+.prow .d{grid-column:1/-1;font-size:13px;color:var(--muted)}
+.prow .d.miss{color:var(--warn)}
+.pill{font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;white-space:nowrap}
+.p-no{background:var(--nobg);color:var(--no)}.p-warn{background:var(--warnbg);color:var(--warn)}.p-ok{background:var(--okbg);color:var(--ok)}
+/* 課程卡 */
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 .tools input{flex:1 1 220px;min-height:44px;padding:10px 12px;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
 .seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
 .seg button{min-height:44px;padding:0 14px;font:inherit;font-size:15px;border:0;background:none;color:var(--ink);cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);font-weight:700}
+.seg button[aria-pressed=true]{background:var(--accent);color:#fff;font-weight:700}
 button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #e0b9a0;outline-offset:2px}
-.note{font-size:13px;color:var(--muted);margin:0 0 12px}
-.card{display:grid;grid-template-columns:72px minmax(0,1fr) 96px;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px}
-@media(max-width:600px){.card{grid-template-columns:60px minmax(0,1fr)}.card .pic{grid-column:1/-1;width:100%;height:160px;order:-1}}
-.dt{text-align:center;border-radius:10px;background:var(--soft);padding:8px 4px;align-self:start}
-.dt .m{font-size:13px;color:var(--accent);font-weight:700}
-.dt .d{font-size:28px;line-height:1.05;font-weight:700}
-.dt .w{font-size:13px;color:var(--muted)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px}
+@media(max-width:600px){.card{grid-template-columns:minmax(0,1fr)}.card .pic{width:100%;height:160px;order:-1}}
 .card h3{margin:0 0 2px;font-size:18px;line-height:1.35}
 .who{color:var(--muted);font-size:15px;margin:0 0 6px}
 .meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin:0 0 6px}
 .meta span{white-space:nowrap}
 .tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--soft);color:var(--accent);font-weight:700;margin-left:6px;vertical-align:2px}
+.tag.warn{background:var(--warnbg);color:var(--warn)}
 .pic{width:96px;height:96px;border-radius:10px;object-fit:cover;background:var(--soft)}
 details{font-size:15px}
 summary{cursor:pointer;color:var(--accent);min-height:32px;display:flex;align-items:center}
@@ -66,33 +82,50 @@ details p{margin:6px 0;white-space:pre-line}
 details h4{margin:10px 0 2px;font-size:14px;color:var(--muted)}
 .upd{font-size:12px;color:var(--muted);margin-top:6px}
 .past{opacity:.6}
-.empty{text-align:center;color:var(--muted);padding:40px 10px}
+.empty{text-align:center;color:var(--muted);padding:28px 10px}
+.note{font-size:13px;color:var(--muted);margin:0 0 12px}
 footer{text-align:center;font-size:13px;color:var(--muted);padding:0 16px 30px}
 </style>
 </head>
 <body>
 <header><div class="in">
-  <div><h1>預計開課清單</h1><p>在陳德聚堂學工藝｜講師／進駐藝術家課程一覽</p></div>
+  <div><h1>開課儀表板</h1><p>在陳德聚堂學工藝｜講師／進駐藝術家課程一覽</p></div>
   <a class="cta" href="../">＋ 我要填報課程</a>
 </div></header>
+<nav><div class="in"><a href="#dates">日期表</a><a href="#progress">各單位進度</a><a href="#courses">課程內容</a></div></nav>
 <main>
+  <p class="note" id="note">載入中…</p>
   <div class="stats" id="stats"></div>
-  <section class="todo" id="todo" hidden>
-    <h2>資料待補 <span id="todoN"></span></h2>
-    <p class="todo-sub">以下課程還有欄位沒填，講師／藝術家可隨時用自己的修改連結回來補。</p>
-    <div id="todoList"></div>
-  </section>
-  <section class="months" id="months" hidden><h2>各月份場次</h2><div id="mrows"></div></section>
-  <div class="tools">
-    <input id="q" type="search" placeholder="搜尋課程、講師、地點" aria-label="搜尋">
-    <div class="seg" role="group" aria-label="篩選">
-      <button type="button" data-v="up" aria-pressed="true">即將開課</button>
-      <button type="button" data-v="past" aria-pressed="false">已結束</button>
+
+  <section id="dates">
+    <h2>日期表</h2>
+    <p class="sub">每一堂一行，依日期排列。同一天有兩堂以上會標紅提醒。</p>
+    <div class="seg" role="group" aria-label="日期範圍" style="display:inline-flex;margin:0 0 10px" id="dseg">
+      <button type="button" data-v="up" aria-pressed="true">今天以後</button>
       <button type="button" data-v="all" aria-pressed="false">全部</button>
     </div>
-  </div>
-  <p class="note" id="note">載入中…</p>
-  <div id="list"></div>
+    <div class="box" id="dateBox"></div>
+  </section>
+
+  <section id="progress">
+    <h2>各單位進度</h2>
+    <p class="sub">預計課程清單與填報狀況。未填、待補的課程，講師／藝術家可隨時回來填。</p>
+    <div class="box" id="progBox"></div>
+  </section>
+
+  <section id="courses">
+    <h2>課程內容</h2>
+    <p class="sub">已填報的課程，依日期排列。</p>
+    <div class="tools">
+      <input id="q" type="search" placeholder="搜尋課程、講師、單位、地點" aria-label="搜尋">
+      <div class="seg" role="group" aria-label="篩選" id="cseg">
+        <button type="button" data-v="up" aria-pressed="true">即將開課</button>
+        <button type="button" data-v="past" aria-pressed="false">已結束</button>
+        <button type="button" data-v="all" aria-pressed="false">全部</button>
+      </div>
+    </div>
+    <div id="list"></div>
+  </section>
 </main>
 <footer>資料由講師／進駐藝術家填報，票價與名額最終由陳德聚堂統籌決定。</footer>
 <script>
@@ -100,10 +133,15 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 16px 30px}
   // ▼ 與填報表相同的 Apps Script 網址
   const ENDPOINT = 'PASTE_APPS_SCRIPT_URL_HERE';
 
+  const SAMPLE_ROSTER = [
+    ['kanjikawa','聲音迴響（ft.早川徹）'],['原本藝術','茶蟲'],['原本藝術','憨番2'],['原本藝術','用陳德聚堂的植物創作'],
+    ['蓬萊齋','彩繪新生培訓專場','共 3 場'],['導覽協會','臺灣歌謠（陳德聚堂的故事！用唱的給你聽）'],['Grace','茶席工作坊'],
+    ['誠美社企','府城廟宇背後的東寧史走廟'],['誠美社企','做自己的二胡'],['誠美社企','南山公墓走讀'],['（未定）','解謎遊戲'],
+  ].map(([unit, course, note]) => ({ unit, course, note: note || '' }));
   const SAMPLE = [
-    { id:'S1', version:'1', timestamp:'2026-12-01 10:00', teacher:'李志祥', title:'鯽魚潭庄頭走學', date:'2026-12-20', sessions:'1', series:'否', startTime:'09:00', endTime:'12:00', sessionText:'', location:'陳德聚堂', audience:'國小以上、親子', intro:'走讀鯽魚潭周邊庄頭，認識地方信仰與聚落變遷。', teacherBio:'長期投入台南地方文史調查。', capacity:'25', imageUrl:'', missing:'活動流程、費用包含、宣傳圖片' },
-    { id:'S3', version:'1', timestamp:'2026-12-06 09:30', teacher:'示範講師', title:'剪黏小品', date:'2027-02-13', sessions:'1', series:'否', startTime:'', endTime:'', sessionText:'', location:'', audience:'', intro:'', teacherBio:'', capacity:'', imageUrl:'', missing:'開始時間、結束時間、地點、適合對象、課程簡介、講師介紹、活動流程、費用包含、建議票價、建議招收人數、宣傳圖片' },
-    { id:'S2', version:'2', timestamp:'2026-12-05 21:10', teacher:'示範藝術家', title:'竹編入門：小提籃', date:'2027-01-09', sessions:'3', series:'是', startTime:'14:00', endTime:'17:00', sessionText:'第1堂 2027-01-09 14:00–17:00 認識竹材\n第2堂 2027-01-16 14:00–17:00 編底\n第3堂 2027-01-23 14:00–17:00 收邊與提把', location:'陳德聚堂', audience:'成人', intro:'三堂連貫課程，完成一只日常可用的小提籃。', teacherBio:'', capacity:'12', imageUrl:'', missing:'講師介紹、建議票價、宣傳圖片' },
+    { unit:'蓬萊齋', planned:'彩繪新生培訓專場', teacher:'示範講師', title:'彩繪新生培訓專場', date:'2027-01-09', sessions:'3', series:'是', startTime:'14:00', endTime:'17:00', sessionText:'第1堂 2027-01-09 14:00–17:00 認識彩繪\n第2堂 2027-01-16 14:00–17:00 打底\n第3堂 2027-01-23 14:00–17:00 上彩', location:'陳德聚堂', audience:'成人', intro:'三場連貫的彩繪培訓。', teacherBio:'', capacity:'12', imageUrl:'', missing:'講師介紹、宣傳圖片', version:'2', timestamp:'2026-12-05 21:10' },
+    { unit:'Grace', planned:'茶席工作坊', teacher:'Grace', title:'茶席工作坊', date:'2027-01-16', sessions:'1', series:'否', startTime:'10:00', endTime:'12:00', sessionText:'', location:'陳德聚堂', audience:'成人', intro:'在祠堂裡佈一席茶。', teacherBio:'茶人。', capacity:'10', imageUrl:'', missing:'', version:'1', timestamp:'2026-12-06 09:30' },
+    { unit:'誠美社企', planned:'做自己的二胡', teacher:'示範講師', title:'做自己的二胡', date:'2027-02-13', sessions:'1', series:'否', startTime:'', endTime:'', sessionText:'', location:'', audience:'', intro:'', teacherBio:'', capacity:'', imageUrl:'', missing:'開始時間、結束時間、地點、適合對象、課程簡介、講師介紹、活動流程、費用包含、建議票價、建議招收人數、宣傳圖片', version:'1', timestamp:'2026-12-06 10:00' },
   ];
 
   const $ = s => document.querySelector(s);
@@ -111,45 +149,96 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 16px 30px}
   const WEEK = ['日','一','二','三','四','五','六'];
   const today = (() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); })();
   const parseDate = s => { const m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(s || ''); return m ? new Date(+m[1], m[2]-1, +m[3]) : null; };
-  // 多堂課以最後一堂的日期判斷是否已結束
-  const lastDate = c => {
-    const ds = [...String(c.sessionText || '').matchAll(/(\d{4}-\d{2}-\d{2})/g)].map(m => parseDate(m[1])).filter(Boolean);
-    const d = parseDate(c.date); if (d) ds.push(d);
-    return ds.length ? new Date(Math.max(...ds)) : null;
-  };
+  const ymd = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
   const driveId = u => { const m = String(u).match(/\/d\/([\w-]+)/) || String(u).match(/id=([\w-]+)/); return m ? m[1] : ''; };
+  const missN = c => c.missing ? c.missing.split('、').filter(Boolean).length : 0;
 
-  let courses = [], view = 'up';
+  // 把一門課拆成每一堂
+  function sessionsOf(c) {
+    const lines = String(c.sessionText || '').split('\n').filter(Boolean);
+    const out = lines.map(l => {
+      const m = /^第(\d+)堂\s*(\d{4}-\d{2}-\d{2})?\s*([\d:]*)(?:–([\d:]+))?\s*(.*)$/.exec(l.trim());
+      return m ? { n: +m[1], date: m[2] || '', start: m[3] || '', end: m[4] || '', topic: m[5] || '' } : null;
+    }).filter(Boolean);
+    if (!out.length) out.push({ n: 1, date: c.date, start: c.startTime, end: c.endTime, topic: '' });
+    const total = parseInt(c.sessions, 10) || out.length;
+    return out.map(s => Object.assign(s, { total, c }));
+  }
+  const lastDate = c => { const ds = sessionsOf(c).map(s => parseDate(s.date)).filter(Boolean); return ds.length ? new Date(Math.max(...ds)) : null; };
 
-  function stats(list) {
-    const up = list.filter(c => { const d = lastDate(c); return !d || d >= today; });
-    const teachers = new Set(up.map(c => c.teacher).filter(Boolean)).size;
-    const sess = up.reduce((a, c) => a + (parseInt(c.sessions, 10) || 1), 0);
-    $('#stats').innerHTML = [
-      [up.length, '即將開課'], [teachers, '講師／藝術家'], [sess, '總堂數'], [list.filter(c => c.missing).length, '資料待補'],
-    ].map(([n, l]) => '<div class="stat"><b>' + esc(n) + '</b><span>' + esc(l) + '</span></div>').join('');
-    const byMonth = {};
-    up.forEach(c => { const d = parseDate(c.date); if (d) { const k = d.getFullYear() + '/' + String(d.getMonth()+1).padStart(2,'0'); byMonth[k] = (byMonth[k] || 0) + 1; } });
-    const keys = Object.keys(byMonth).sort();
-    $('#months').hidden = keys.length < 2;
-    const max = Math.max(1, ...Object.values(byMonth));
-    $('#mrows').innerHTML = keys.map(k => '<div class="mrow"><span>' + esc(k) + '</span><div class="mbar"><i style="width:' + (byMonth[k]/max*100) + '%"></i></div><span class="n">' + byMonth[k] + '</span></div>').join('');
+  let courses = [], roster = [], dview = 'up', cview = 'up';
+
+  // 預計課程 ↔ 已填報 對應
+  function matchRoster() {
+    const used = new Set();
+    const rows = roster.map(r => {
+      const c = courses.find(c => !used.has(c) && c.planned === r.course && (c.unit === r.unit || r.unit === '（未定）' || !c.unit))
+        || courses.find(c => !used.has(c) && !c.planned && String(c.title).includes(r.course));
+      if (c) used.add(c);
+      return { r, c };
+    });
+    const extra = courses.filter(c => !used.has(c));
+    return { rows, extra };
   }
 
-  function todo(list) {
-    const t = list.filter(c => c.missing).filter(c => { const d = lastDate(c); return !d || d >= today; })
-      .sort((a, b) => b.missing.split('、').length - a.missing.split('、').length);
-    $('#todo').hidden = !t.length;
-    $('#todoN').textContent = '（' + t.length + ' 門）';
-    $('#todoList').innerHTML = t.map(c => '<div class="trow"><div><b>' + esc(c.teacher) + '</b><small>' + esc(c.title) + '</small></div>' +
-      '<div class="miss">缺 ' + c.missing.split('、').length + ' 項：' + esc(c.missing) + '</div></div>').join('');
+  function renderStats(m) {
+    const done = m.rows.filter(x => x.c && !missN(x.c)).length;
+    const part = m.rows.filter(x => x.c && missN(x.c)).length;
+    const none = m.rows.filter(x => !x.c).length;
+    $('#stats').innerHTML = [
+      [m.rows.length, '預計課程', ''], [done, '已完成', 'var(--ok)'], [part, '待補', 'var(--warn)'], [none, '未填', 'var(--no)'],
+    ].map(([n, l, col]) => '<div class="stat"><b style="color:' + (col || 'var(--accent)') + '">' + n + '</b><span>' + l + '</span></div>').join('');
+  }
+
+  function renderDates() {
+    const all = courses.flatMap(sessionsOf);
+    const dated = all.filter(s => parseDate(s.date)).filter(s => dview === 'all' || parseDate(s.date) >= today);
+    const undated = all.filter(s => !parseDate(s.date));
+    const byDay = {};
+    dated.forEach(s => (byDay[s.date] = byDay[s.date] || []).push(s));
+    const days = Object.keys(byDay).sort();
+    let html = '', mon = '';
+    days.forEach(k => {
+      const d = parseDate(k), mk = d.getFullYear() + ' 年 ' + (d.getMonth()+1) + ' 月';
+      if (mk !== mon) { html += '<div class="mon">' + mk + '</div>'; mon = mk; }
+      const list = byDay[k].sort((a, b) => (a.start || '99').localeCompare(b.start || '99'));
+      const clash = list.length > 1;
+      html += '<div class="day' + (clash ? ' clash' : '') + '"><div class="dnum"><b>' + d.getDate() + '</b><span>週' + WEEK[d.getDay()] + '</span></div><div>' +
+        list.map(s => '<div class="slot"><span class="t">' + (s.start ? esc(s.start) + (s.end ? '–' + esc(s.end) : '') : '時間未定') + '</span><span>' +
+          esc(s.c.title) + (s.total > 1 ? '（第 ' + s.n + '／' + s.total + ' 堂）' : '') +
+          '<span class="u"> · ' + esc([s.c.unit, s.c.teacher].filter(Boolean).join('／')) + (s.topic ? ' · ' + esc(s.topic) : '') + '</span></span></div>').join('') +
+        (clash ? '<div class="clashnote">同一天有 ' + list.length + ' 堂，請確認場地與時間</div>' : '') + '</div></div>';
+    });
+    if (undated.length) {
+      html += '<div class="mon">日期未定</div><div class="day"><div class="dnum"><b>?</b></div><div>' +
+        undated.map(s => '<div class="slot"><span class="t">—</span><span>' + esc(s.c.title) + '<span class="u"> · ' + esc([s.c.unit, s.c.teacher].filter(Boolean).join('／')) + '</span></span></div>').join('') + '</div></div>';
+    }
+    $('#dateBox').innerHTML = html || '<div class="empty">目前還沒有排定日期的課程</div>';
+  }
+
+  function renderProgress(m) {
+    const units = [...new Set(m.rows.map(x => x.r.unit))];
+    let html = units.map(u => '<div class="unit"><h3>' + esc(u) + '</h3>' + m.rows.filter(x => x.r.unit === u).map(({ r, c }) => {
+      const n = c ? missN(c) : 0;
+      const pill = !c ? '<span class="pill p-no">未填</span>' : n ? '<span class="pill p-warn">待補 ' + n + ' 項</span>' : '<span class="pill p-ok">完成</span>';
+      const d = !c ? (r.note ? esc(r.note) : '') : n ? '<span class="d miss">' + esc(c.teacher) + '｜缺：' + esc(c.missing) + '</span>' : esc(c.teacher) + (c.date ? '｜' + esc(c.date) : '');
+      return '<div class="prow"><span class="c">' + esc(r.course) + (c && c.title !== r.course ? '<br><small>填報名稱：' + esc(c.title) + '</small>' : '') + '</span>' + pill +
+        (d ? (d.startsWith('<span') ? d : '<span class="d">' + d + (r.note && c ? '｜' + esc(r.note) : '') + '</span>') : '') + '</div>';
+    }).join('') + '</div>').join('');
+    if (m.extra.length) {
+      html += '<div class="unit"><h3>其他（不在預計清單）</h3>' + m.extra.map(c => {
+        const n = missN(c);
+        return '<div class="prow"><span class="c">' + esc(c.title) + '</span>' + (n ? '<span class="pill p-warn">待補 ' + n + ' 項</span>' : '<span class="pill p-ok">完成</span>') +
+          '<span class="d">' + esc([c.unit, c.teacher].filter(Boolean).join('／')) + '</span></div>';
+      }).join('') + '</div>';
+    }
+    $('#progBox').innerHTML = html || '<div class="empty">尚無預計課程</div>';
   }
 
   function card(c) {
-    const d = parseDate(c.date), ld = lastDate(c), past = ld && ld < today;
-    const dt = d ? '<div class="m">' + (d.getMonth()+1) + '月</div><div class="d">' + d.getDate() + '</div><div class="w">週' + WEEK[d.getDay()] + '</div>' : '<div class="d">?</div><div class="w">日期未定</div>';
+    const ld = lastDate(c), past = ld && ld < today;
     const time = c.startTime ? esc(c.startTime) + (c.endTime ? '–' + esc(c.endTime) : '') : '';
-    const n = parseInt(c.sessions, 10) || 1;
+    const n = parseInt(c.sessions, 10) || 1, mn = missN(c);
     const img = String(c.imageUrl || '').split(/\s+/).filter(Boolean)[0];
     const pic = img ? '<img class="pic" loading="lazy" alt="" src="https://drive.google.com/thumbnail?id=' + esc(driveId(img)) + '&sz=w400">' : '';
     const more = [
@@ -157,11 +246,12 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 16px 30px}
       n > 1 && c.sessionText && '<h4>各堂日期</h4><p>' + esc(c.sessionText) + '</p>',
       c.teacherBio && '<h4>講師介紹</h4><p>' + esc(c.teacherBio) + '</p>',
     ].filter(Boolean).join('');
-    return '<article class="card' + (past ? ' past' : '') + '">' +
-      '<div class="dt">' + dt + '</div>' +
-      '<div><h3>' + esc(c.title) + (c.series === '是' ? '<span class="tag">系列課程</span>' : '') + (c.missing ? '<span class="tag warn">待補 ' + c.missing.split('、').length + ' 項</span>' : '') + '</h3>' +
-      '<p class="who">' + esc(c.teacher) + '</p>' +
-      '<div class="meta">' + (time ? '<span>🕘 ' + time + '</span>' : '') + '<span>共 ' + n + ' 堂</span>' +
+    const d = parseDate(c.date);
+    return '<article class="card' + (past ? ' past' : '') + '"><div>' +
+      '<h3>' + esc(c.title) + (c.series === '是' ? '<span class="tag">系列課程</span>' : '') + (mn ? '<span class="tag warn">待補 ' + mn + ' 項</span>' : '') + '</h3>' +
+      '<p class="who">' + esc([c.unit, c.teacher].filter(Boolean).join('／')) + '</p>' +
+      '<div class="meta">' + (d ? '<span>📅 ' + (d.getMonth()+1) + '/' + d.getDate() + '（' + WEEK[d.getDay()] + '）</span>' : '<span>📅 日期未定</span>') +
+      (time ? '<span>🕘 ' + time + '</span>' : '') + '<span>共 ' + n + ' 堂</span>' +
       (c.location ? '<span>📍 ' + esc(c.location) + '</span>' : '') +
       (c.capacity ? '<span>招收 ' + esc(c.capacity) + ' 人</span>' : '') +
       (c.audience ? '<span>適合：' + esc(c.audience) + '</span>' : '') + '</div>' +
@@ -170,42 +260,44 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 16px 30px}
       pic + '</article>';
   }
 
-  function render() {
+  function renderCards() {
     const q = $('#q').value.trim().toLowerCase();
-    let list = courses.filter(c => {
+    const list = courses.filter(c => {
       const ld = lastDate(c), past = ld && ld < today;
-      if (view === 'up' && past) return false;
-      if (view === 'past' && !past) return false;
-      if (!q) return true;
-      return [c.title, c.teacher, c.location, c.audience, c.intro].join(' ').toLowerCase().includes(q);
-    });
-    list.sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999'));
-    if (view === 'past') list.reverse();
-    $('#list').innerHTML = list.length ? list.map(card).join('') : '<div class="empty">' + (q ? '找不到符合的課程' : (view === 'past' ? '還沒有已結束的課程' : '目前還沒有預計開課的課程')) + '</div>';
+      if (cview === 'up' && past) return false;
+      if (cview === 'past' && !past) return false;
+      return !q || [c.title, c.teacher, c.unit, c.location, c.audience, c.intro].join(' ').toLowerCase().includes(q);
+    }).sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999'));
+    if (cview === 'past') list.reverse();
+    $('#list').innerHTML = list.length ? list.map(card).join('') : '<div class="empty">' + (q ? '找不到符合的課程' : '目前沒有課程') + '</div>';
   }
 
-  document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
-    view = b.dataset.v;
-    document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
-    render();
-  }));
-  $('#q').addEventListener('input', render);
+  function seg(id, set) {
+    document.querySelectorAll(id + ' button').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll(id + ' button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      set(b.dataset.v);
+    }));
+  }
+  seg('#dseg', v => { dview = v; renderDates(); });
+  seg('#cseg', v => { cview = v; renderCards(); });
+  $('#q').addEventListener('input', renderCards);
 
   async function load() {
     if (ENDPOINT.startsWith('PASTE')) {
-      courses = SAMPLE; $('#note').textContent = '這是示範資料，接上 Google 試算表後會顯示實際填報的課程。';
+      courses = SAMPLE; roster = SAMPLE_ROSTER;
+      $('#note').textContent = '這是示範資料（課程內容為假設），接上 Google 試算表後會顯示實際填報狀況。';
     } else {
       try {
-        const res = await fetch(ENDPOINT + '?action=list');
-        const out = await res.json();
+        const out = await (await fetch(ENDPOINT + '?action=list')).json();
         if (!out.ok) throw new Error(out.error || '讀取失敗');
-        courses = out.courses || [];
-        $('#note').textContent = '共 ' + courses.length + ' 門課程，資料即時讀取自填報表。';
+        courses = out.courses || []; roster = out.roster || [];
+        $('#note').textContent = '資料即時讀取自填報表，最後讀取 ' + new Date().toLocaleString('zh-TW', { hour12: false }) + '。';
       } catch (e) {
         $('#note').textContent = '暫時無法讀取課程資料（' + e.message + '），請稍後重新整理。';
       }
     }
-    stats(courses); todo(courses); render();
+    const m = matchRoster();
+    renderStats(m); renderDates(); renderProgress(m); renderCards();
   }
   load();
 }

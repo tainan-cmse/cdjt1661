@@ -61,11 +61,18 @@
 <form id="f" novalidate>
   <fieldset>
     <legend>講師／進駐藝術家資料</legend>
+    <label>單位
+      <select name="unit" id="unit"><option value="">請選擇</option></select>
+    </label>
+    <label id="unitOtherL" hidden>單位名稱<input id="unitOther" placeholder="請填寫單位名稱"></label>
     <label>講師／進駐藝術家姓名<span class="req">*</span><input name="teacher" required autocomplete="name"></label>
   </fieldset>
 
   <fieldset>
     <legend>課程基本資訊</legend>
+    <label id="plannedL" hidden>對應的預計課程<small>選了會自動帶入課程名稱，可再修改</small>
+      <select name="planned" id="planned"></select>
+    </label>
     <label>課程名稱或活動名稱<span class="req">*</span><input name="title" required placeholder="例：2026/12/20 鯽魚潭庄頭走學"></label>
     <div class="row">
       <label>堂數<input name="sessions" id="sessions" type="number" min="1" max="30" inputmode="numeric" value="1"></label>
@@ -125,6 +132,49 @@
 
   function show(text, cls){ msg.textContent = text; msg.className = cls; }
   function editLink(id, key){ return location.origin + location.pathname + '?id=' + encodeURIComponent(id) + '&key=' + encodeURIComponent(key); }
+
+  // ── 單位與預計課程（清單來自試算表「預計課程」分頁）──
+  const FALLBACK_ROSTER = [
+    ['kanjikawa','聲音迴響（ft.早川徹）'],['原本藝術','茶蟲'],['原本藝術','憨番2'],['原本藝術','用陳德聚堂的植物創作'],
+    ['蓬萊齋','彩繪新生培訓專場'],['導覽協會','臺灣歌謠（陳德聚堂的故事！用唱的給你聽）'],['Grace','茶席工作坊'],
+    ['誠美社企','府城廟宇背後的東寧史走廟'],['誠美社企','做自己的二胡'],['誠美社企','南山公墓走讀'],['（未定）','解謎遊戲'],
+  ].map(([unit, course]) => ({ unit, course }));
+  let roster = FALLBACK_ROSTER;
+  const unitSel = document.getElementById('unit'), plannedSel = document.getElementById('planned');
+  const unitOther = document.getElementById('unitOther');
+  function fillUnits(keep){
+    const units = [...new Set(roster.map(r => r.unit).filter(Boolean))];
+    unitSel.innerHTML = '<option value="">請選擇</option>' + units.map(u => '<option></option>').join('') + '<option value="__other">其他</option>';
+    units.forEach((u, i) => { const o = unitSel.options[i + 1]; o.value = u; o.textContent = u; });
+    if (keep !== undefined) setUnit(keep);
+  }
+  function setUnit(v){
+    if (!v) { unitSel.value = ''; }
+    else if ([...unitSel.options].some(o => o.value === v)) unitSel.value = v;
+    else { unitSel.value = '__other'; unitOther.value = v; }
+    onUnit();
+  }
+  function onUnit(){
+    const other = unitSel.value === '__other';
+    document.getElementById('unitOtherL').hidden = !other;
+    const list = roster.filter(r => r.unit === unitSel.value);
+    plannedSel.innerHTML = '<option value="">請選擇</option>' + list.map(() => '<option></option>').join('') + '<option value="__new">其他／新課程</option>';
+    list.forEach((r, i) => { const o = plannedSel.options[i + 1]; o.value = r.course; o.textContent = r.course; });
+    document.getElementById('plannedL').hidden = !list.length;
+  }
+  unitSel.addEventListener('change', onUnit);
+  plannedSel.addEventListener('change', () => {
+    const v = plannedSel.value;
+    if (v && v !== '__new' && !f.elements.title.value.trim()) f.elements.title.value = v;
+  });
+  fillUnits();
+  const rosterReady = (async () => {
+    if (ENDPOINT.startsWith('PASTE')) return;
+    try {
+      const out = await (await fetch(ENDPOINT + '?action=roster')).json();
+      if (out.ok && out.roster && out.roster.length) { const cur = unitSel.value === '__other' ? unitOther.value : unitSel.value; roster = out.roster; fillUnits(cur); }
+    } catch {}
+  })();
 
   // ── 圖片上傳：自動縮小後一起送出 ──
   const MAX_PICS = 5, picIn = document.getElementById('pics'), thumbs = document.getElementById('thumbs');
@@ -234,6 +284,7 @@
       if (!out.ok) throw new Error(out.error || '載入失敗');
       for (const [k, v] of Object.entries(out.data)) { if (f.elements[k] && f.elements[k].tagName) f.elements[k].value = v; }
       renderSessions(); fillSessions(out.data.sessionJson);
+      await rosterReady; setUnit(out.data.unit || ''); plannedSel.value = out.data.planned || '';
       pics = String(out.data.imageUrl || '').split(/\s+/).filter(Boolean).map(url => ({ url })); renderPics();
       document.getElementById('sub').textContent = '修改課程資料（目前第 ' + out.data.version + ' 版，舊版本會保留）';
       btn.textContent = '送出修改';
@@ -252,6 +303,8 @@
     if (ENDPOINT.startsWith('PASTE')) { show('表單尚未設定接收網址，請聯絡管理者。', 'err'); return; }
     const data = Object.fromEntries(new FormData(f).entries());
     collectSessions(data);
+    if (data.unit === '__other') data.unit = unitOther.value.trim();
+    if (data.planned === '__new') data.planned = '';
     data.keepImages = pics.filter(p => p.url).map(p => p.url);
     data.newImages = pics.filter(p => p.data).map(p => ({ name: p.name, data: p.data }));
     if (editId) { data.id = editId; data.key = editKey; }
