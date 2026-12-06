@@ -60,10 +60,11 @@
 <p class="hint">標 * 的單位和課程名稱填了就能先送出，其他沒填完的，之後隨時可以用修改連結回來補。</p>
 <form id="f" novalidate>
   <fieldset>
-    <legend>單位</legend>
-    <label>單位<span class="req">*</span><small>清單裡沒有你的單位，請聯絡陳德聚堂新增</small>
+    <legend>單位資料</legend>
+    <label>單位簡稱<span class="req">*</span><small>清單裡沒有的話，請選最下面的「還沒有我的單位」</small>
       <select name="unit" id="unit" required><option value="">請選擇</option></select>
     </label>
+    <label id="newUnitL" hidden>新單位簡稱<span class="req">*</span><small>送出後陳德聚堂會把你的單位加進清單</small><input id="newUnit" placeholder="例：○○工作室"></label>
   </fieldset>
 
   <fieldset>
@@ -149,17 +150,20 @@
   const unitSel = document.getElementById('unit'), plannedSel = document.getElementById('planned');
   function fillUnits(keep){
     const units = [...new Set(roster.map(r => r.unit).filter(Boolean))];
-    unitSel.innerHTML = '<option value="">請選擇</option>' + units.map(u => '<option></option>').join('');
+    unitSel.innerHTML = '<option value="">請選擇</option>' + units.map(u => '<option></option>').join('') + '<option value="__new">還沒有我的單位</option>';
     units.forEach((u, i) => { const o = unitSel.options[i + 1]; o.value = u; o.textContent = u; });
     if (keep !== undefined) setUnit(keep);
   }
   function setUnit(v){
     if (!v) { unitSel.value = ''; }
     else if ([...unitSel.options].some(o => o.value === v)) unitSel.value = v;
-    else { const o = new Option(v, v); unitSel.add(o); unitSel.value = v; }
+    else { unitSel.value = '__new'; document.getElementById('newUnit').value = v; }
     onUnit();
   }
   function onUnit(){
+    const isNew = unitSel.value === '__new';
+    document.getElementById('newUnitL').hidden = !isNew;
+    if (isNew) setTimeout(() => document.getElementById('newUnit').focus(), 0);
     const list = roster.filter(r => r.unit === unitSel.value && r.course);
     plannedSel.innerHTML = '<option value="">請選擇</option>' + list.map(() => '<option></option>').join('') + '<option value="__new">其他／新課程</option>';
     list.forEach((r, i) => { const o = plannedSel.options[i + 1]; o.value = r.course; o.textContent = r.course; });
@@ -175,7 +179,7 @@
     if (ENDPOINT.startsWith('PASTE')) return;
     try {
       const out = await (await fetch(ENDPOINT + '?action=roster')).json();
-      if (out.ok && out.roster && out.roster.length) { const cur = unitSel.value; roster = out.roster; fillUnits(cur); }
+      if (out.ok && out.roster && out.roster.length) { const cur = unitSel.value === '__new' ? document.getElementById('newUnit').value : unitSel.value; roster = out.roster; fillUnits(cur); }
     } catch {}
   })();
 
@@ -302,10 +306,12 @@
   f.addEventListener('submit', async (e) => {
     e.preventDefault();
     const missing = [...f.querySelectorAll('[required]')].filter(el => !el.value.trim());
-    if (missing.length) { missing[0].focus(); missing[0].scrollIntoView({ block:'center' }); show('請選擇單位並填寫課程名稱。', 'err'); return; }
+    if (unitSel.value === '__new' && !document.getElementById('newUnit').value.trim()) missing.unshift(document.getElementById('newUnit'));
+    if (missing.length) { missing[0].focus(); missing[0].scrollIntoView({ block:'center' }); show('請選擇（或填寫）單位簡稱，並填寫課程名稱。', 'err'); return; }
     if (ENDPOINT.startsWith('PASTE')) { show('表單尚未設定接收網址，請聯絡管理者。', 'err'); return; }
     const data = Object.fromEntries(new FormData(f).entries());
     collectSessions(data);
+    if (data.unit === '__new') { data.unit = document.getElementById('newUnit').value.trim(); data.planned = ''; }
     if (data.planned === '__new') data.planned = '';
     data.keepImages = pics.filter(p => p.url).map(p => p.url);
     data.newImages = pics.filter(p => p.data).map(p => ({ name: p.name, data: p.data }));

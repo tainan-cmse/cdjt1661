@@ -208,7 +208,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 16px 30px}
     const used = new Set();
     const rows = roster.map(r => {
       if (!r.course) return { r, c: null, empty: true };
-      const c = courses.find(c => !used.has(c) && c.planned === r.course && (c.unit === r.unit || r.unit === '（未定）' || !c.unit))
+      const c = courses.find(c => !used.has(c) && c.planned === r.course && (c.unit === r.unit || !c.unit))
         || courses.find(c => !used.has(c) && !c.planned && String(c.title).includes(r.course));
       if (c) used.add(c);
       return { r, c };
@@ -264,10 +264,10 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 16px 30px}
         (d ? (d.startsWith('<span') ? d : '<span class="d">' + d + (r.note && c ? '｜' + esc(r.note) : '') + '</span>') : '') + '</div>';
     }).join('') + '</div>').join('');
     if (m.extra.length) {
-      html += '<div class="unit"><h3>其他（不在預計清單）</h3>' + m.extra.map(c => {
+      html += '<div class="unit"><h3>新單位／不在預計清單的課程</h3><p class="sub" style="margin:0 0 4px">可用「編輯預計課程」把它們加進清單。</p>' + m.extra.map(c => {
         const n = missN(c);
         return '<div class="prow"><span class="c">' + esc(c.title) + '</span>' + (n ? '<span class="pill p-warn">待補 ' + n + ' 項</span>' : '<span class="pill p-ok">完成</span>') +
-          '<span class="d">' + esc(c.unit || '') + '</span></div>';
+          '<span class="d">' + esc(c.unit || '') + (roster.some(r => r.unit === c.unit) ? '' : ' <span class="pill p-warn">新單位</span>') + '</span></div>';
       }).join('') + '</div>';
     }
     $('#progBox').innerHTML = html || '<div class="empty">尚無預計課程</div>';
