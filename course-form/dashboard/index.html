@@ -263,7 +263,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 16px 30px}
     let html = m.rows.map(x => '<div class="unit"><div class="prow"><h3 style="margin:0">' + esc(x.unit) + '</h3>' +
       (x.done.length ? '<span class="pill p-ok">已填 ' + x.done.length + ' 門</span>' : '<span class="pill p-no">未填</span>') + '</div>' +
       x.done.map(courseRow).join('') +
-      (x.planned.length ? '<p class="d" style="font-size:13px;color:var(--muted);margin:4px 0 0">原預計（參考）：' + esc(x.planned.map(r => r.course + (r.note ? '（' + r.note + '）' : '')).join('、')) + '</p>' : '') +
+      (!x.done.length && x.planned.length ? '<p class="d" style="font-size:13px;color:var(--muted);margin:4px 0 0">原預計（參考）：' + esc(x.planned.map(r => r.course + (r.note ? '（' + r.note + '）' : '')).join('、')) + '</p>' : '') +
       '</div>').join('');
     const newUnits = [...new Set(m.extra.map(c => c.unit))];
     html += newUnits.map(u => '<div class="unit"><div class="prow"><h3 style="margin:0">' + esc(u || '（未填單位）') + '</h3><span class="pill p-warn">新單位</span></div>' +
