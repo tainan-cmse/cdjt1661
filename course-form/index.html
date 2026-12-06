@@ -69,7 +69,7 @@
 
   <fieldset>
     <legend>課程基本資訊</legend>
-    <label id="plannedL" hidden>對應的預計課程<small>選了會自動帶入課程名稱，可再修改</small>
+    <label id="plannedL" hidden>選擇你的課程<small>從你單位的預計課程裡選一門，下面的課程名稱會自動帶入；清單裡沒有就選最後一項，自己填課程名稱</small>
       <select name="planned" id="planned"></select>
     </label>
     <label>課程名稱或活動名稱<span class="req">*</span><input name="title" required placeholder="例：2026/12/20 鯽魚潭庄頭走學"></label>
@@ -165,7 +165,7 @@
     document.getElementById('newUnitL').hidden = !isNew;
     if (isNew) setTimeout(() => document.getElementById('newUnit').focus(), 0);
     const list = roster.filter(r => r.unit === unitSel.value && r.course);
-    plannedSel.innerHTML = '<option value="">請選擇</option>' + list.map(() => '<option></option>').join('') + '<option value="__new">其他／新課程</option>';
+    plannedSel.innerHTML = '<option value="">請選擇</option>' + list.map(() => '<option></option>').join('') + '<option value="__new">清單沒有我的課程（自行填寫）</option>';
     list.forEach((r, i) => { const o = plannedSel.options[i + 1]; o.value = r.course; o.textContent = r.course; });
     document.getElementById('plannedL').hidden = !list.length;
   }
