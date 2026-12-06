@@ -327,6 +327,7 @@
     const data = Object.fromEntries(new FormData(f).entries());
     collectSessions(data);
     if (data.unit === '__new') { data.unit = document.getElementById('newUnit').value.trim(); data.planned = ''; }
+    data.teacher = data.unit; // 相容舊版 Apps Script（舊版要求姓名欄）
     if (data.planned === '__new') data.planned = '';
     data.keepImages = pics.filter(p => p.url).map(p => p.url);
     data.newImages = pics.filter(p => p.data).map(p => ({ name: p.name, data: p.data }));
