@@ -20,9 +20,8 @@
    - 誰可以存取：**所有人**
    按「部署」，第一次會要求授權，照畫面允許（會要求雲端硬碟權限，用來存上傳的圖片）。
 4. **複製網址**：部署完成會出現「網頁應用程式網址」（`https://script.google.com/macros/s/…/exec`）。
-5. **貼進網頁**：打開 `index.html`，把 `PASTE_APPS_SCRIPT_URL_HERE` 換成剛剛的網址，推上 GitHub。
-6. **開 GitHub Pages**：repo 的 Settings → Pages → Source 選 `main` 分支、根目錄，存檔。一兩分鐘後會出現網站網址。
-7. **回填網站網址**：把 Pages 網址貼到 `Code.gs` 最上面的 `FORM_URL`，然後「部署 → 管理部署作業 → 編輯 → 版本選『新版本』→ 部署」。這樣試算表裡才會有修改連結，填寫者弄丟時你才查得到。
+5. **貼進網頁**：打開 repo 裡的 `course-form/index.html`，把 `PASTE_APPS_SCRIPT_URL_HERE` 換成剛剛的網址，存檔（GitHub 網頁上按鉛筆圖示就能直接改）。
+6. 一兩分鐘後，表單網址 https://tainan-cmse.github.io/cdjt1661/course-form/ 就能用了。`Code.gs` 裡的 `FORM_URL` 已經填好這個網址。
 
 ## 圖片
 
