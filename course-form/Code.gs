@@ -32,7 +32,30 @@ const ROSTER_SEED = [
   ['（未定）', '歷史遊戲', ''],
 ];
 
-function getRoster_() {
+// 儀表板「編輯預計課程」：需要管理密碼
+// 管理密碼設在 Apps Script「專案設定 → 指令碼屬性」，屬性名稱 ADMIN_KEY
+// （不要寫在程式裡，因為這份程式碼放在公開的 GitHub）
+function checkAdmin_(admin) {
+  const real = PropertiesService.getScriptProperties().getProperty('ADMIN_KEY');
+  if (!real) return '尚未設定管理密碼（ADMIN_KEY），請看 README';
+  if (String(admin || '') !== real) { Utilities.sleep(1000); return '管理密碼不正確'; }
+  return '';
+}
+
+function saveRoster_(data) {
+  const err = checkAdmin_(data.admin);
+  if (err) return json_({ ok: false, error: err });
+  const rows = (Array.isArray(data.roster) ? data.roster : [])
+    .map(r => [clean_(r.unit).trim(), clean_(r.course).trim(), clean_(r.note).trim()])
+    .filter(r => r[0] || r[1]).slice(0, 300);
+  const sh = getRosterSheet_();
+  const n = sh.getLastRow() - 1;
+  if (n > 0) sh.getRange(2, 1, n, 3).clearContent();
+  if (rows.length) sh.getRange(2, 1, rows.length, 3).setValues(rows);
+  return json_({ ok: true, roster: getRoster_() });
+}
+
+function getRosterSheet_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let sh = ss.getSheetByName(SHEET_ROSTER);
   if (!sh) {
@@ -42,6 +65,11 @@ function getRoster_() {
     sh.getRange(1, 1, 1, 3).setFontWeight('bold').setBackground('#f3e9d8');
     sh.getRange(2, 1, ROSTER_SEED.length, 3).setValues(ROSTER_SEED);
   }
+  return sh;
+}
+
+function getRoster_() {
+  const sh = getRosterSheet_();
   const n = sh.getLastRow() - 1;
   if (n < 1) return [];
   return sh.getRange(2, 1, n, 3).getDisplayValues()
@@ -157,6 +185,7 @@ function doPost(e) {
   lock.waitLock(20000);
   try {
     const data = JSON.parse((e.postData && e.postData.contents) || '{}');
+    if (data.action === 'saveRoster') return saveRoster_(data);
     if (data.website) return json_({ ok: true }); // 防機器人欄位
     if (!data.teacher || !data.title) {
       return json_({ ok: false, error: '請至少填寫姓名與課程名稱' });
