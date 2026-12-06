@@ -40,6 +40,9 @@
   .th button { position:absolute; top:2px; right:2px; width:28px; height:28px; padding:0; border-radius:50%; font-size:16px; line-height:28px; background:rgba(0,0,0,.6); }
   .upbtn { display:inline-block; padding:12px 18px; border:2px dashed var(--accent); border-radius:10px; color:var(--accent); font-weight:700; cursor:pointer; margin:0; }
   .hint { background:#fdf3df; color:#6b4a12; border-radius:10px; padding:10px 14px; margin:0 0 16px; font-size:.95rem; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .chips:empty { display:none; }
+  .chips button { width:auto; min-height:36px; padding:4px 12px; font-size:14px; font-weight:400; background:var(--bg); color:var(--accent); border:1px solid var(--accent); border-radius:99px; }
   .sess { border-left:3px solid var(--line); padding-left:12px; margin:0 0 14px; }
   .sess-h { font-weight:700; color:var(--accent); margin:0 0 8px; }
   #mine { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 18px; margin:0 0 18px; display:none; }
@@ -70,11 +73,12 @@
 
   <fieldset>
     <legend>課程基本資訊</legend>
-    <label id="titleL">課程名稱或活動名稱<span class="req">*</span><small>請填正式的課程名稱，會用在活動頁上</small><input name="title" required placeholder="例：做自己的二胡"></label>
-    <div class="row">
+    <label id="titleL">課程名稱或活動名稱<span class="req">*</span><small>可點下面的建議帶入再修改，或直接輸入正式名稱（會用在活動頁上）</small><input name="title" required list="titleList" autocomplete="off" placeholder="例：做自己的二胡"><datalist id="titleList"></datalist><span id="chips" class="chips"></span></label>
+    <div class="row" style="align-items:start">
       <label>堂數<input name="sessions" id="sessions" type="number" min="1" max="30" inputmode="numeric" value="1"></label>
-      <label>是否為系列課程<small>各堂內容前後連貫，需全部參加</small>
+      <label>是否為系列課程
         <select name="series"><option value="">請選擇</option><option>是</option><option>否</option></select>
+        <small style="margin-top:4px">各堂內容前後連貫，需全部參加</small>
       </label>
     </div>
     <div class="sess">
@@ -162,6 +166,16 @@
     const isNew = unitSel.value === '__new';
     document.getElementById('newUnitL').hidden = !isNew;
     if (isNew) setTimeout(() => document.getElementById('newUnit').focus(), 0);
+    // 這個單位原預計的課程 → 建議選項（點一下帶入，可再修改）
+    const list = roster.filter(r => r.unit === unitSel.value && r.course).map(r => r.course);
+    const dl = document.getElementById('titleList'), chips = document.getElementById('chips');
+    dl.innerHTML = ''; chips.innerHTML = '';
+    list.forEach(c => {
+      dl.append(new Option(c, c));
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = c;
+      b.onclick = () => { f.elements.title.value = c; f.elements.title.focus(); };
+      chips.append(b);
+    });
   }
   unitSel.addEventListener('change', onUnit);
   fillUnits();
