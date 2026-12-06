@@ -87,7 +87,6 @@ const META = [
 const FIELDS = [
   ['unit',        '單位'],
   ['planned',     '對應預計課程'],
-  ['teacher',     '講師／進駐藝術家姓名'],
   ['title',       '課程名稱或活動名稱'],
   ['date',        '日期'],
   ['sessions',    '堂數'],
@@ -128,6 +127,14 @@ const IDX = Object.fromEntries(COLS.map(([k], i) => [k, i]));
 function getSheet_(name) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let sh = ss.getSheetByName(name);
+  // 欄位改過時：舊分頁改名保留，另開新分頁，避免欄位錯位
+  if (sh && sh.getLastRow() > 0) {
+    const head = sh.getRange(1, 1, 1, sh.getLastColumn()).getDisplayValues()[0];
+    if (head.join('|') !== COLS.map(c => c[1]).join('|')) {
+      sh.setName(name + '（舊欄位 ' + Utilities.formatDate(new Date(), 'Asia/Taipei', 'MMdd-HHmm') + '）');
+      sh = null;
+    }
+  }
   if (!sh) sh = ss.insertSheet(name);
   if (sh.getLastRow() === 0) {
     sh.appendRow(COLS.map(c => c[1]));
@@ -187,8 +194,8 @@ function doPost(e) {
     const data = JSON.parse((e.postData && e.postData.contents) || '{}');
     if (data.action === 'saveRoster') return saveRoster_(data);
     if (data.website) return json_({ ok: true }); // 防機器人欄位
-    if (!data.teacher || !data.title) {
-      return json_({ ok: false, error: '請至少填寫姓名與課程名稱' });
+    if (!data.unit || !data.title) {
+      return json_({ ok: false, error: '請選擇單位並填寫課程名稱' });
     }
     const all = getSheet_(SHEET_ALL);
     const latest = getSheet_(SHEET_LATEST);
@@ -265,7 +272,7 @@ function doGet(e) {
 
 // 儀表板用：公開的開課清單（不需密碼）
 // 只回傳 PUBLIC_FIELDS 裡的欄位；修改連結、建議票價、備註等內部資料不會公開。
-const PUBLIC_FIELDS = ['unit', 'planned', 'id', 'version', 'timestamp', 'teacher', 'title', 'date', 'sessions', 'series',
+const PUBLIC_FIELDS = ['unit', 'planned', 'id', 'version', 'timestamp', 'title', 'date', 'sessions', 'series',
   'startTime', 'endTime', 'sessionText', 'location', 'audience', 'intro', 'teacherBio', 'capacity', 'imageUrl', 'missing'];
 
 function listPublic_() {

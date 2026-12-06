@@ -148,7 +148,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 16px 30px}
     <h2>課程內容</h2>
     <p class="sub">已填報的課程，依日期排列。</p>
     <div class="tools">
-      <input id="q" type="search" placeholder="搜尋課程、講師、單位、地點" aria-label="搜尋">
+      <input id="q" type="search" placeholder="搜尋課程、單位、地點" aria-label="搜尋">
       <div class="seg" role="group" aria-label="篩選" id="cseg">
         <button type="button" data-v="up" aria-pressed="true">即將開課</button>
         <button type="button" data-v="past" aria-pressed="false">已結束</button>
@@ -243,12 +243,12 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 16px 30px}
       html += '<div class="day' + (clash ? ' clash' : '') + '"><div class="dnum"><b>' + d.getDate() + '</b><span>週' + WEEK[d.getDay()] + '</span></div><div>' +
         list.map(s => '<div class="slot"><span class="t">' + (s.start ? esc(s.start) + (s.end ? '–' + esc(s.end) : '') : '時間未定') + '</span><span>' +
           esc(s.c.title) + (s.total > 1 ? '（第 ' + s.n + '／' + s.total + ' 堂）' : '') +
-          '<span class="u"> · ' + esc([s.c.unit, s.c.teacher].filter(Boolean).join('／')) + (s.topic ? ' · ' + esc(s.topic) : '') + '</span></span></div>').join('') +
+          '<span class="u"> · ' + esc(s.c.unit || '') + (s.topic ? ' · ' + esc(s.topic) : '') + '</span></span></div>').join('') +
         (clash ? '<div class="clashnote">同一天有 ' + list.length + ' 堂，請確認場地與時間</div>' : '') + '</div></div>';
     });
     if (undated.length) {
       html += '<div class="mon">日期未定</div><div class="day"><div class="dnum"><b>?</b></div><div>' +
-        undated.map(s => '<div class="slot"><span class="t">—</span><span>' + esc(s.c.title) + '<span class="u"> · ' + esc([s.c.unit, s.c.teacher].filter(Boolean).join('／')) + '</span></span></div>').join('') + '</div></div>';
+        undated.map(s => '<div class="slot"><span class="t">—</span><span>' + esc(s.c.title) + '<span class="u"> · ' + esc(s.c.unit || '') + '</span></span></div>').join('') + '</div></div>';
     }
     $('#dateBox').innerHTML = html || '<div class="empty">尚無講師／藝術家填寫日期</div>';
   }
@@ -259,7 +259,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 16px 30px}
       if (!r.course) return '<div class="prow"><span class="c" style="color:var(--muted)">（尚未列出課程）</span></div>';
       const n = c ? missN(c) : 0;
       const pill = !c ? '<span class="pill p-no">未填</span>' : n ? '<span class="pill p-warn">待補 ' + n + ' 項</span>' : '<span class="pill p-ok">完成</span>';
-      const d = !c ? (r.note ? esc(r.note) : '') : n ? '<span class="d miss">' + esc(c.teacher) + '｜缺：' + esc(c.missing) + '</span>' : esc(c.teacher) + (c.date ? '｜' + esc(c.date) : '');
+      const d = !c ? (r.note ? esc(r.note) : '') : n ? '<span class="d miss">缺：' + esc(c.missing) + '</span>' : (c.date ? esc(c.date) : '');
       return '<div class="prow"><span class="c">' + esc(r.course) + (c && c.title !== r.course ? '<br><small>填報名稱：' + esc(c.title) + '</small>' : '') + '</span>' + pill +
         (d ? (d.startsWith('<span') ? d : '<span class="d">' + d + (r.note && c ? '｜' + esc(r.note) : '') + '</span>') : '') + '</div>';
     }).join('') + '</div>').join('');
@@ -267,7 +267,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 16px 30px}
       html += '<div class="unit"><h3>其他（不在預計清單）</h3>' + m.extra.map(c => {
         const n = missN(c);
         return '<div class="prow"><span class="c">' + esc(c.title) + '</span>' + (n ? '<span class="pill p-warn">待補 ' + n + ' 項</span>' : '<span class="pill p-ok">完成</span>') +
-          '<span class="d">' + esc([c.unit, c.teacher].filter(Boolean).join('／')) + '</span></div>';
+          '<span class="d">' + esc(c.unit || '') + '</span></div>';
       }).join('') + '</div>';
     }
     $('#progBox').innerHTML = html || '<div class="empty">尚無預計課程</div>';
@@ -287,7 +287,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 16px 30px}
     const d = parseDate(c.date);
     return '<article class="card' + (past ? ' past' : '') + '"><div>' +
       '<h3>' + esc(c.title) + (c.series === '是' ? '<span class="tag">系列課程</span>' : '') + (mn ? '<span class="tag warn">待補 ' + mn + ' 項</span>' : '') + '</h3>' +
-      '<p class="who">' + esc([c.unit, c.teacher].filter(Boolean).join('／')) + '</p>' +
+      '<p class="who">' + esc(c.unit || '') + '</p>' +
       '<div class="meta">' + (d ? '<span>📅 ' + (d.getMonth()+1) + '/' + d.getDate() + '（' + WEEK[d.getDay()] + '）</span>' : '<span>📅 日期未定</span>') +
       (time ? '<span>🕘 ' + time + '</span>' : '') + '<span>共 ' + n + ' 堂</span>' +
       (c.location ? '<span>📍 ' + esc(c.location) + '</span>' : '') +
@@ -304,7 +304,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 16px 30px}
       const ld = lastDate(c), past = ld && ld < today;
       if (cview === 'up' && past) return false;
       if (cview === 'past' && !past) return false;
-      return !q || [c.title, c.teacher, c.unit, c.location, c.audience, c.intro].join(' ').toLowerCase().includes(q);
+      return !q || [c.title, c.unit, c.location, c.audience, c.intro].join(' ').toLowerCase().includes(q);
     }).sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999'));
     if (cview === 'past') list.reverse();
     $('#list').innerHTML = list.length ? list.map(card).join('') : '<div class="empty">' + (q ? '找不到符合的課程' : '尚無講師／藝術家填寫') + '</div>';

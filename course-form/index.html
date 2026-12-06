@@ -57,15 +57,13 @@
 </header>
 <main>
 <section id="mine"><h2>這個裝置填過的課程（點選可修改）</h2><ul id="mineList"></ul></section>
-<p class="hint">標 * 的姓名和課程名稱填了就能先送出，其他沒填完的，之後隨時可以用修改連結回來補。</p>
+<p class="hint">標 * 的單位和課程名稱填了就能先送出，其他沒填完的，之後隨時可以用修改連結回來補。</p>
 <form id="f" novalidate>
   <fieldset>
-    <legend>講師／進駐藝術家資料</legend>
-    <label>單位
-      <select name="unit" id="unit"><option value="">請選擇</option></select>
+    <legend>單位</legend>
+    <label>單位<span class="req">*</span><small>清單裡沒有你的單位，請聯絡陳德聚堂新增</small>
+      <select name="unit" id="unit" required><option value="">請選擇</option></select>
     </label>
-    <label id="unitOtherL" hidden>單位名稱<input id="unitOther" placeholder="請填寫單位名稱"></label>
-    <label>講師／進駐藝術家姓名<span class="req">*</span><input name="teacher" required autocomplete="name"></label>
   </fieldset>
 
   <fieldset>
@@ -149,22 +147,19 @@
   ].map(([unit, course]) => ({ unit, course }));
   let roster = FALLBACK_ROSTER;
   const unitSel = document.getElementById('unit'), plannedSel = document.getElementById('planned');
-  const unitOther = document.getElementById('unitOther');
   function fillUnits(keep){
     const units = [...new Set(roster.map(r => r.unit).filter(Boolean))];
-    unitSel.innerHTML = '<option value="">請選擇</option>' + units.map(u => '<option></option>').join('') + '<option value="__other">其他</option>';
+    unitSel.innerHTML = '<option value="">請選擇</option>' + units.map(u => '<option></option>').join('');
     units.forEach((u, i) => { const o = unitSel.options[i + 1]; o.value = u; o.textContent = u; });
     if (keep !== undefined) setUnit(keep);
   }
   function setUnit(v){
     if (!v) { unitSel.value = ''; }
     else if ([...unitSel.options].some(o => o.value === v)) unitSel.value = v;
-    else { unitSel.value = '__other'; unitOther.value = v; }
+    else { const o = new Option(v, v); unitSel.add(o); unitSel.value = v; }
     onUnit();
   }
   function onUnit(){
-    const other = unitSel.value === '__other';
-    document.getElementById('unitOtherL').hidden = !other;
     const list = roster.filter(r => r.unit === unitSel.value && r.course);
     plannedSel.innerHTML = '<option value="">請選擇</option>' + list.map(() => '<option></option>').join('') + '<option value="__new">其他／新課程</option>';
     list.forEach((r, i) => { const o = plannedSel.options[i + 1]; o.value = r.course; o.textContent = r.course; });
@@ -180,7 +175,7 @@
     if (ENDPOINT.startsWith('PASTE')) return;
     try {
       const out = await (await fetch(ENDPOINT + '?action=roster')).json();
-      if (out.ok && out.roster && out.roster.length) { const cur = unitSel.value === '__other' ? unitOther.value : unitSel.value; roster = out.roster; fillUnits(cur); }
+      if (out.ok && out.roster && out.roster.length) { const cur = unitSel.value; roster = out.roster; fillUnits(cur); }
     } catch {}
   })();
 
@@ -307,11 +302,10 @@
   f.addEventListener('submit', async (e) => {
     e.preventDefault();
     const missing = [...f.querySelectorAll('[required]')].filter(el => !el.value.trim());
-    if (missing.length) { missing[0].focus(); missing[0].scrollIntoView({ block:'center' }); show('請至少填寫姓名和課程名稱。', 'err'); return; }
+    if (missing.length) { missing[0].focus(); missing[0].scrollIntoView({ block:'center' }); show('請選擇單位並填寫課程名稱。', 'err'); return; }
     if (ENDPOINT.startsWith('PASTE')) { show('表單尚未設定接收網址，請聯絡管理者。', 'err'); return; }
     const data = Object.fromEntries(new FormData(f).entries());
     collectSessions(data);
-    if (data.unit === '__other') data.unit = unitOther.value.trim();
     if (data.planned === '__new') data.planned = '';
     data.keepImages = pics.filter(p => p.url).map(p => p.url);
     data.newImages = pics.filter(p => p.data).map(p => ({ name: p.name, data: p.data }));
