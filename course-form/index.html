@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>在陳德聚堂學工藝｜講師／進駐藝術家課程填報</title>
+<style>
+  :root { --ink:#2b2420; --muted:#7a6e64; --line:#e3d8c8; --bg:#faf6ef; --card:#fff; --accent:#9c3b2c; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+  header { background:var(--accent); color:#fff; padding:28px 20px; text-align:center; }
+  header h1 { margin:0 0 6px; font-size:1.5rem; letter-spacing:.05em; }
+  header p { margin:0; opacity:.9; font-size:.95rem; }
+  main { max-width:760px; margin:0 auto; padding:16px 12px 110px; }
+  .bar { position:fixed; left:0; right:0; bottom:0; padding:10px 12px calc(10px + env(safe-area-inset-bottom)); background:rgba(250,246,239,.96); border-top:1px solid var(--line); }
+  .bar > div { max-width:760px; margin:0 auto; }
+  fieldset { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 18px 8px; margin:0 0 18px; }
+  legend { font-size:1.05rem; font-weight:700; padding:0 6px; color:var(--accent); }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:0 14px; align-items:end; }
+  @media (max-width:560px){ .row { grid-template-columns:1fr; } }
+  label { display:block; margin:0 0 16px; font-size:1rem; }
+  label span.req { color:var(--accent); margin-left:2px; }
+  small { display:block; color:var(--muted); font-size:.8rem; }
+  input, select, textarea { width:100%; margin-top:6px; padding:12px 14px; min-height:48px; font-size:16px; font-family:inherit; border:1px solid var(--line); border-radius:8px; background:#fff; }
+  input:focus, select:focus, textarea:focus { outline:2px solid #e0b9a0; border-color:var(--accent); }
+  textarea { min-height:96px; resize:vertical; }
+  .hp { position:absolute; left:-9999px; }
+  button { display:block; width:100%; padding:14px; font:inherit; font-size:1.05rem; font-weight:700; color:#fff; background:var(--accent); border:0; border-radius:10px; cursor:pointer; }
+  button:disabled { opacity:.6; cursor:wait; }
+  #msg { margin-top:14px; padding:12px 14px; border-radius:8px; display:none; }
+  #msg.ok { display:block; background:#e8f3e6; color:#235c1c; }
+  .linkbox { margin-top:10px; padding:8px; border:2px dashed #235c1c; border-radius:10px; background:#fff; display:flex; gap:8px; }
+  .linkbox input { margin:0; font-size:14px; }
+  .linkbox button { width:auto; padding:0 16px; font-size:.95rem; }
+  .up { margin:0 0 16px; }
+  #thumbs { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0; }
+  .th { position:relative; width:88px; height:88px; border-radius:8px; overflow:hidden; border:1px solid var(--line); background:#f4efe6; }
+  .th img { width:100%; height:100%; object-fit:cover; }
+  .th button { position:absolute; top:2px; right:2px; width:28px; height:28px; padding:0; border-radius:50%; font-size:16px; line-height:28px; background:rgba(0,0,0,.6); }
+  .upbtn { display:inline-block; padding:12px 18px; border:2px dashed var(--accent); border-radius:10px; color:var(--accent); font-weight:700; cursor:pointer; margin:0; }
+  .sess { border-left:3px solid var(--line); padding-left:12px; margin:0 0 14px; }
+  .sess-h { font-weight:700; color:var(--accent); margin:0 0 8px; }
+  #mine { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 18px; margin:0 0 18px; display:none; }
+  #mine h2 { font-size:1rem; margin:0 0 6px; color:var(--accent); }
+  #mine li { margin:4px 0; }
+  #mine a { color:var(--ink); }
+  #msg.info { display:block; background:#fdf3df; color:#6b4a12; }
+  #msg.err { display:block; background:#fbe9e6; color:#8a2a1c; }
+</style>
+</head>
+<body>
+<header>
+  <h1>在陳德聚堂學工藝</h1>
+  <p id="sub">講師／進駐藝術家 課程／活動資訊填報表</p>
+</header>
+<main>
+<section id="mine"><h2>這個裝置填過的課程（點選可修改）</h2><ul id="mineList"></ul></section>
+<form id="f" novalidate>
+  <fieldset>
+    <legend>講師／進駐藝術家資料</legend>
+    <label>講師／進駐藝術家姓名<span class="req">*</span><input name="teacher" required autocomplete="name"></label>
+  </fieldset>
+
+  <fieldset>
+    <legend>課程基本資訊</legend>
+    <label>課程名稱或活動名稱<span class="req">*</span><input name="title" required placeholder="例：2026/12/20 鯽魚潭庄頭走學"></label>
+    <div class="row">
+      <label>堂數<input name="sessions" id="sessions" type="number" min="1" max="30" inputmode="numeric" value="1"></label>
+      <label>是否為系列課程<small>各堂內容前後連貫，需全部參加</small>
+        <select name="series"><option value="">請選擇</option><option>是</option><option>否</option></select>
+      </label>
+    </div>
+    <div class="sess">
+      <div class="sess-h" id="s1h" hidden>第 1 堂</div>
+      <label>日期<span class="req">*</span><input name="date" type="date" required></label>
+      <div class="row">
+        <label>開始時間<input name="startTime" type="time"></label>
+        <label>結束時間<input name="endTime" type="time"></label>
+      </div>
+      <label id="s1topic" hidden>本堂主題<input name="topic1" placeholder="選填"></label>
+    </div>
+    <div id="moreSessions"></div>
+    <label>地點<input name="location" placeholder="例：陳德聚堂（台南市中西區永福路二段152巷20號）"></label>
+    <label>適合對象<input name="audience" placeholder="例：國小以上、親子"></label>
+  </fieldset>
+
+  <fieldset>
+    <legend>內容</legend>
+    <label>課程簡介<textarea name="intro"></textarea></label>
+    <label>講師介紹<textarea name="teacherBio" style="min-height:70px"></textarea></label>
+    <label>活動流程<small>每一段一行，例：09:00 集合報到</small><textarea name="schedule"></textarea></label>
+  </fieldset>
+
+  <fieldset>
+    <legend>報名與費用</legend>
+    <div class="row">
+      <label>票價（講師請先建議，元）<small>最終由陳德聚堂統籌決定</small><input name="price" type="number" min="0" inputmode="numeric"></label>
+      <label>建議招收人數<input name="capacity" type="number" min="0" inputmode="numeric"></label>
+    </div>
+    <label>費用包含<input name="includes" placeholder="例：材料、講師費、保險"></label>
+    <div class="up">
+      <div>宣傳圖片<small>請上傳講師個人照或本次活動有相關的照片，供統一製作宣傳使用。最多 5 張，可直接拍照或從相簿選。</small></div>
+      <div id="thumbs"></div>
+      <label class="upbtn">＋ 上傳圖片<input id="pics" type="file" accept="image/*" multiple hidden></label>
+    </div>
+    <label>注意事項／退費說明（選填）<textarea name="policy" style="min-height:70px"></textarea></label>
+    <label>備註（選填）<textarea name="notes" style="min-height:70px"></textarea></label>
+  </fieldset>
+
+  <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div id="msg" role="status"></div>
+  <div class="bar"><div><button type="submit" id="btn">送出</button></div></div>
+</form>
+</main>
+<script>
+  // ▼ 部署 Apps Script 後，把網頁應用程式網址貼在這裡
+  const ENDPOINT = 'PASTE_APPS_SCRIPT_URL_HERE';
+
+  const f = document.getElementById('f'), btn = document.getElementById('btn'), msg = document.getElementById('msg');
+  const params = new URLSearchParams(location.search);
+  let editId = params.get('id'), editKey = params.get('key');
+
+  function show(text, cls){ msg.textContent = text; msg.className = cls; }
+  function editLink(id, key){ return location.origin + location.pathname + '?id=' + encodeURIComponent(id) + '&key=' + encodeURIComponent(key); }
+
+  // ── 圖片上傳：自動縮小後一起送出 ──
+  const MAX_PICS = 5, picIn = document.getElementById('pics'), thumbs = document.getElementById('thumbs');
+  let pics = []; // { url: 既有雲端連結 } 或 { name, data(base64), preview }
+  function driveId(u){ const m = String(u).match(/\/d\/([\w-]+)/) || String(u).match(/id=([\w-]+)/); return m ? m[1] : ''; }
+  function renderPics(){
+    thumbs.innerHTML = '';
+    pics.forEach((p, i) => {
+      const d = document.createElement('div'); d.className = 'th';
+      const img = document.createElement('img');
+      img.src = p.preview || ('https://drive.google.com/thumbnail?id=' + driveId(p.url) + '&sz=w200');
+      img.alt = '圖片 ' + (i + 1);
+      const x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', '移除');
+      x.onclick = () => { pics.splice(i, 1); renderPics(); };
+      d.append(img, x); thumbs.append(d);
+    });
+    document.querySelector('.upbtn').style.display = pics.length >= MAX_PICS ? 'none' : '';
+  }
+  function shrink(file){
+    return new Promise((ok, bad) => {
+      const img = new Image(), url = URL.createObjectURL(file);
+      img.onload = () => {
+        const max = 1600, r = Math.min(1, max / Math.max(img.width, img.height));
+        const c = document.createElement('canvas'); c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        const dataUrl = c.toDataURL('image/jpeg', 0.85);
+        ok({ name: file.name.replace(/\.[^.]+$/, '') + '.jpg', data: dataUrl.split(',')[1], preview: dataUrl });
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); bad(new Error('無法讀取圖片 ' + file.name)); };
+      img.src = url;
+    });
+  }
+  picIn.addEventListener('change', async () => {
+    const files = [...picIn.files].slice(0, MAX_PICS - pics.length);
+    for (const file of files) { try { pics.push(await shrink(file)); } catch (e) { show(e.message, 'err'); } }
+    picIn.value = ''; renderPics();
+  });
+
+  // ── 多堂課：依堂數自動增加填寫欄 ──
+  const sessIn = document.getElementById('sessions'), more = document.getElementById('moreSessions');
+  function sessionBlock(n){
+    const d = document.createElement('div'); d.className = 'sess'; d.dataset.n = n;
+    d.innerHTML = '<div class="sess-h">第 ' + n + ' 堂</div>' +
+      '<label>日期<input type="date" data-k="date"></label>' +
+      '<div class="row"><label>開始時間<input type="time" data-k="startTime"></label>' +
+      '<label>結束時間<input type="time" data-k="endTime"></label></div>' +
+      '<label>本堂主題<input data-k="topic" placeholder="選填"></label>';
+    return d;
+  }
+  function renderSessions(){
+    let n = Math.min(30, Math.max(1, parseInt(sessIn.value, 10) || 1));
+    const multi = n > 1;
+    document.getElementById('s1h').hidden = !multi;
+    document.getElementById('s1topic').hidden = !multi;
+    while (more.children.length > n - 1) more.lastElementChild.remove();
+    while (more.children.length < n - 1) more.append(sessionBlock(more.children.length + 2));
+  }
+  sessIn.addEventListener('input', renderSessions);
+  function collectSessions(data){
+    const list = [{ date: data.date, startTime: data.startTime, endTime: data.endTime, topic: data.topic1 || '' }];
+    more.querySelectorAll('.sess').forEach(b => {
+      const o = {}; b.querySelectorAll('[data-k]').forEach(el => o[el.dataset.k] = el.value); list.push(o);
+    });
+    delete data.topic1;
+    data.sessionJson = JSON.stringify(list);
+  }
+  function fillSessions(json){
+    let list = []; try { list = JSON.parse(json || '[]'); } catch {}
+    if (!list.length) return;
+    f.elements.topic1.value = list[0].topic || '';
+    sessIn.value = Math.max(parseInt(sessIn.value, 10) || 1, list.length); renderSessions();
+    list.slice(1).forEach((o, i) => {
+      const b = more.children[i]; if (!b) return;
+      b.querySelectorAll('[data-k]').forEach(el => el.value = o[el.dataset.k] || '');
+    });
+  }
+
+  // 記住這個裝置填過的課程，方便之後修改
+  const STORE = 'cdjt-course-form';
+  function getMine(){ try { return JSON.parse(localStorage.getItem(STORE) || '[]'); } catch { return []; } }
+  function saveMine(item){
+    const list = getMine().filter(x => x.id !== item.id); list.unshift(item);
+    try { localStorage.setItem(STORE, JSON.stringify(list.slice(0, 50))); } catch {}
+  }
+  function renderMine(){
+    const list = getMine(); if (!list.length || editId) return;
+    const ul = document.getElementById('mineList');
+    list.forEach(x => {
+      const li = document.createElement('li'); const a = document.createElement('a');
+      a.href = editLink(x.id, x.key); a.textContent = x.title + '（' + (x.date || '') + '，第 ' + x.version + ' 版）';
+      li.append(a); ul.append(li);
+    });
+    document.getElementById('mine').style.display = 'block';
+  }
+  renderMine();
+
+  // 修改模式：載入原本填的內容
+  async function loadForEdit() {
+    if (!editId || !editKey) return;
+    if (ENDPOINT.startsWith('PASTE')) return;
+    show('正在載入您之前填的資料…', 'info');
+    btn.disabled = true;
+    try {
+      const res = await fetch(ENDPOINT + '?id=' + encodeURIComponent(editId) + '&key=' + encodeURIComponent(editKey));
+      const out = await res.json();
+      if (!out.ok) throw new Error(out.error || '載入失敗');
+      for (const [k, v] of Object.entries(out.data)) { if (f.elements[k] && f.elements[k].tagName) f.elements[k].value = v; }
+      renderSessions(); fillSessions(out.data.sessionJson);
+      pics = String(out.data.imageUrl || '').split(/\s+/).filter(Boolean).map(url => ({ url })); renderPics();
+      document.getElementById('sub').textContent = '修改課程資料（目前第 ' + out.data.version + ' 版，舊版本會保留）';
+      btn.textContent = '送出修改';
+      msg.className = ''; msg.textContent = '';
+    } catch (err) {
+      show('無法載入舊資料：' + err.message + '。送出會建立新的一筆。', 'err');
+      editId = editKey = null;
+    } finally { btn.disabled = false; }
+  }
+  loadForEdit();
+
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const missing = [...f.querySelectorAll('[required]')].filter(el => !el.value.trim());
+    if (missing.length) { missing[0].focus(); missing[0].scrollIntoView({ block:'center' }); show('請填寫標示 * 的欄位。', 'err'); return; }
+    if (ENDPOINT.startsWith('PASTE')) { show('表單尚未設定接收網址，請聯絡管理者。', 'err'); return; }
+    const data = Object.fromEntries(new FormData(f).entries());
+    collectSessions(data);
+    data.keepImages = pics.filter(p => p.url).map(p => p.url);
+    data.newImages = pics.filter(p => p.data).map(p => ({ name: p.name, data: p.data }));
+    if (editId) { data.id = editId; data.key = editKey; }
+    const label = btn.textContent;
+    btn.disabled = true; btn.textContent = data.newImages.length ? '上傳圖片中…' : '送出中…';
+    try {
+      const res = await fetch(ENDPOINT, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body: JSON.stringify(data) });
+      const out = await res.json();
+      if (!out.ok) throw new Error(out.error || '送出失敗');
+      editId = out.id; editKey = out.key;
+      saveMine({ id: out.id, key: out.key, title: data.title, date: data.date, version: out.version });
+      document.getElementById('mine').style.display = 'none';
+      const link = editLink(out.id, out.key);
+      history.replaceState(null, '', link);
+      document.getElementById('sub').textContent = '修改課程資料（目前第 ' + out.version + ' 版，舊版本會保留）';
+      btn.textContent = '送出修改';
+      msg.className = 'ok';
+      msg.innerHTML = '';
+      const p = document.createElement('div');
+      p.textContent = '已送出，謝謝您！（課程編號 ' + out.id + '，第 ' + out.version + ' 版）' +
+        '之後要修改，請用下面這個專屬連結。請務必複製存到手機備忘錄、LINE 記事本或加入書籤，這個連結不會另外寄送。';
+      const box = document.createElement('div'); box.className = 'linkbox';
+      const inp = document.createElement('input'); inp.readOnly = true; inp.value = link;
+      const cp = document.createElement('button'); cp.type = 'button'; cp.textContent = '複製';
+      cp.onclick = async () => { try { await navigator.clipboard.writeText(link); } catch { inp.select(); document.execCommand('copy'); } cp.textContent = '已複製'; };
+      box.append(inp, cp);
+      const again = document.createElement('a'); again.href = location.pathname; again.textContent = '再填另一門課';
+      again.style.cssText = 'display:inline-block;margin-top:10px;color:inherit';
+      msg.append(p, box, again);
+      msg.scrollIntoView({ behavior:'smooth', block:'center' });
+      btn.disabled = false;
+      return;
+    } catch (err) {
+      show('送出失敗：' + err.message + '。請稍後再試，或聯絡管理者。', 'err');
+      btn.textContent = label;
+    }
+    btn.disabled = false;
+  });
+</script>
+</body>
+</html>
