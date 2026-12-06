@@ -8,7 +8,7 @@
  */
 
 // ▼ GitHub Pages 表單網址（設定好 Pages 後填入，用來產生「修改連結」）
-const FORM_URL = 'PASTE_GITHUB_PAGES_URL_HERE';
+const FORM_URL = 'https://tainan-cmse.github.io/cdjt1661/course-form/';
 
 // ▼ 圖片存放的雲端硬碟資料夾名稱（第一次上傳時自動建立）
 const IMAGE_FOLDER = '課程填報圖片';
