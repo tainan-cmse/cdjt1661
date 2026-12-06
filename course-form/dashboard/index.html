@@ -68,6 +68,8 @@ h2{font-size:20px;margin:0 0 4px}
 .editor{padding:12px 14px}
 .editor input{width:100%;min-height:44px;padding:8px 10px;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .pw{display:block;font-size:14px;margin:0 0 10px}
+.newunit{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin:0 0 10px;padding:10px;border-radius:10px;background:var(--soft)}
+.newunit label{flex:1 1 200px;font-size:14px}
 .erow{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) minmax(0,8em) 44px;gap:6px;padding:6px 0;border-top:1px solid var(--line)}
 .erow .del{min-height:44px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--no);font-size:18px;cursor:pointer}
 @media(max-width:600px){.erow{grid-template-columns:minmax(0,1fr) 44px}.erow .course,.erow .enote{grid-column:1}.erow .del{grid-row:1;grid-column:2}}
@@ -126,6 +128,11 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 16px 30px}
     <div class="box" id="progBox"></div>
     <div class="box editor" id="editor" hidden>
       <label class="pw">管理密碼<input id="pw" type="password" autocomplete="current-password"></label>
+      <div class="newunit">
+        <label>新增單位<input id="newUnit" placeholder="輸入新單位名稱"></label>
+        <button type="button" class="primary" id="addUnit">＋ 新增單位</button>
+      </div>
+      <datalist id="unitList"></datalist>
       <div id="erows"></div>
       <div class="ebar">
         <button type="button" class="ghost" id="addRow">＋ 新增一門</button>
@@ -192,6 +199,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 16px 30px}
   function matchRoster() {
     const used = new Set();
     const rows = roster.map(r => {
+      if (!r.course) return { r, c: null, empty: true };
       const c = courses.find(c => !used.has(c) && c.planned === r.course && (c.unit === r.unit || r.unit === '（未定）' || !c.unit))
         || courses.find(c => !used.has(c) && !c.planned && String(c.title).includes(r.course));
       if (c) used.add(c);
@@ -202,6 +210,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 16px 30px}
   }
 
   function renderStats(m) {
+    m = Object.assign({}, m, { rows: m.rows.filter(x => !x.empty) });
     const done = m.rows.filter(x => x.c && !missN(x.c)).length;
     const part = m.rows.filter(x => x.c && missN(x.c)).length;
     const none = m.rows.filter(x => !x.c).length;
@@ -239,6 +248,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 16px 30px}
   function renderProgress(m) {
     const units = [...new Set(m.rows.map(x => x.r.unit))];
     let html = units.map(u => '<div class="unit"><h3>' + esc(u) + '</h3>' + m.rows.filter(x => x.r.unit === u).map(({ r, c }) => {
+      if (!r.course) return '<div class="prow"><span class="c" style="color:var(--muted)">（尚未列出課程）</span></div>';
       const n = c ? missN(c) : 0;
       const pill = !c ? '<span class="pill p-no">未填</span>' : n ? '<span class="pill p-warn">待補 ' + n + ' 項</span>' : '<span class="pill p-ok">完成</span>';
       const d = !c ? (r.note ? esc(r.note) : '') : n ? '<span class="d miss">' + esc(c.teacher) + '｜缺：' + esc(c.missing) + '</span>' : esc(c.teacher) + (c.date ? '｜' + esc(c.date) : '');
@@ -306,7 +316,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 16px 30px}
   const editor = $('#editor'), erows = $('#erows'), emsg = $('#emsg');
   function erow(r) {
     const d = document.createElement('div'); d.className = 'erow';
-    d.innerHTML = '<input class="unit" placeholder="單位" aria-label="單位"><input class="course" placeholder="預計課程" aria-label="預計課程">' +
+    d.innerHTML = '<input class="unit" placeholder="單位" aria-label="單位" list="unitList"><input class="course" placeholder="預計課程" aria-label="預計課程">' +
       '<input class="enote" placeholder="備註（選填）" aria-label="備註"><button type="button" class="del" aria-label="刪除">×</button>';
     d.querySelector('.unit').value = r.unit || ''; d.querySelector('.course').value = r.course || ''; d.querySelector('.enote').value = r.note || '';
     d.querySelector('.del').onclick = () => d.remove();
@@ -315,7 +325,19 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 16px 30px}
   $('#editBtn').addEventListener('click', () => {
     erows.innerHTML = ''; roster.forEach(r => erows.append(erow(r)));
     try { $('#pw').value = sessionStorage.getItem('cdjt-admin') || ''; } catch {}
-    emsg.textContent = ''; editor.hidden = false; $('#progBox').hidden = true; $('#editBtn').hidden = true;
+    emsg.textContent = ''; refreshUnitList(); editor.hidden = false; $('#progBox').hidden = true; $('#editBtn').hidden = true;
+  });
+  function refreshUnitList() {
+    const us = [...new Set([...erows.querySelectorAll('.unit')].map(i => i.value.trim()).filter(Boolean))];
+    $('#unitList').innerHTML = us.map(u => '<option value="' + esc(u) + '"></option>').join('');
+  }
+  erows.addEventListener('change', refreshUnitList);
+  $('#addUnit').addEventListener('click', () => {
+    const u = $('#newUnit').value.trim();
+    if (!u) { $('#newUnit').focus(); return; }
+    const r = erow({ unit: u }); erows.append(r); $('#newUnit').value = '';
+    refreshUnitList(); r.querySelector('.course').focus();
+    emsg.style.color = 'var(--muted)'; emsg.textContent = '已加入「' + u + '」，請填它的預計課程（可先空著），記得按儲存。';
   });
   $('#addRow').addEventListener('click', () => { const r = erow({}); erows.append(r); r.querySelector('.unit').focus(); });
   function closeEditor() { editor.hidden = true; $('#progBox').hidden = false; $('#editBtn').hidden = false; }

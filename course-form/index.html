@@ -157,7 +157,7 @@
   function onUnit(){
     const other = unitSel.value === '__other';
     document.getElementById('unitOtherL').hidden = !other;
-    const list = roster.filter(r => r.unit === unitSel.value);
+    const list = roster.filter(r => r.unit === unitSel.value && r.course);
     plannedSel.innerHTML = '<option value="">請選擇</option>' + list.map(() => '<option></option>').join('') + '<option value="__new">其他／新課程</option>';
     list.forEach((r, i) => { const o = plannedSel.options[i + 1]; o.value = r.course; o.textContent = r.course; });
     document.getElementById('plannedL').hidden = !list.length;
