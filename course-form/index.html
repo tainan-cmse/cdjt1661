@@ -91,8 +91,10 @@
       <label id="s1topic" hidden>本堂主題<input name="topic1" placeholder="選填"></label>
     </div>
     <div id="moreSessions"></div>
-    <label>地點<input name="location" placeholder="例：陳德聚堂（台南市中西區永福路二段152巷20號）"></label>
-    <label>適合對象<input name="audience" placeholder="例：國小以上、親子"></label>
+    <label>地點<select class="pick" data-for="location"><option value="">請選擇</option><option>陳德聚堂</option><option value="__other">其他</option></select></label>
+    <label hidden>其他地點<input name="location" placeholder="請填地點名稱與地址"></label>
+    <label>適合對象<select class="pick" data-for="audience"><option value="">請選擇</option><option>不限</option><option value="__other">其他</option></select></label>
+    <label hidden>其他對象<input name="audience" placeholder="例：國小以上、親子"></label>
   </fieldset>
 
   <fieldset>
@@ -236,6 +238,23 @@
     picIn.value = ''; renderPics();
   });
 
+  // ── 地點／適合對象：下拉選單，選「其他」才出現填寫欄 ──
+  const picks = [...document.querySelectorAll('.pick')];
+  function syncPick(sel){
+    const inp = f.elements[sel.dataset.for], other = sel.value === '__other';
+    inp.closest('label').hidden = !other;
+    if (!other) inp.value = sel.value;
+    else if ([...sel.options].some(o => o.value && o.value === inp.value)) inp.value = '';
+  }
+  picks.forEach(sel => sel.addEventListener('change', () => { syncPick(sel); if (sel.value === '__other') f.elements[sel.dataset.for].focus(); }));
+  function loadPicks(){
+    picks.forEach(sel => {
+      const v = f.elements[sel.dataset.for].value;
+      sel.value = !v ? '' : ([...sel.options].some(o => o.value === v) ? v : '__other');
+      f.elements[sel.dataset.for].closest('label').hidden = sel.value !== '__other';
+    });
+  }
+
   // ── 多堂課：依堂數自動增加填寫欄 ──
   const sessIn = document.getElementById('sessions'), more = document.getElementById('moreSessions');
   function sessionBlock(n){
@@ -306,6 +325,7 @@
       if (!out.ok) throw new Error(out.error || '載入失敗');
       for (const [k, v] of Object.entries(out.data)) { if (f.elements[k] && f.elements[k].tagName) f.elements[k].value = v; }
       renderSessions(); fillSessions(out.data.sessionJson);
+      loadPicks();
       await rosterReady; setUnit(out.data.unit || '');
       const t = out.data.title || '';
       titleSel.value = [...titleSel.options].some(o => o.value === t && t) ? t : (t ? '__upd' : '');
