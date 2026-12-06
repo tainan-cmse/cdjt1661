@@ -138,11 +138,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 16px 30px}
     ['蓬萊齋','彩繪新生培訓專場','共 3 場'],['導覽協會','臺灣歌謠（陳德聚堂的故事！用唱的給你聽）'],['Grace','茶席工作坊'],
     ['誠美社企','府城廟宇背後的東寧史走廟'],['誠美社企','做自己的二胡'],['誠美社企','南山公墓走讀'],['（未定）','解謎遊戲'],
   ].map(([unit, course, note]) => ({ unit, course, note: note || '' }));
-  const SAMPLE = [
-    { unit:'蓬萊齋', planned:'彩繪新生培訓專場', teacher:'示範講師', title:'彩繪新生培訓專場', date:'2027-01-09', sessions:'3', series:'是', startTime:'14:00', endTime:'17:00', sessionText:'第1堂 2027-01-09 14:00–17:00 認識彩繪\n第2堂 2027-01-16 14:00–17:00 打底\n第3堂 2027-01-23 14:00–17:00 上彩', location:'陳德聚堂', audience:'成人', intro:'三場連貫的彩繪培訓。', teacherBio:'', capacity:'12', imageUrl:'', missing:'講師介紹、宣傳圖片', version:'2', timestamp:'2026-12-05 21:10' },
-    { unit:'Grace', planned:'茶席工作坊', teacher:'Grace', title:'茶席工作坊', date:'2027-01-16', sessions:'1', series:'否', startTime:'10:00', endTime:'12:00', sessionText:'', location:'陳德聚堂', audience:'成人', intro:'在祠堂裡佈一席茶。', teacherBio:'茶人。', capacity:'10', imageUrl:'', missing:'', version:'1', timestamp:'2026-12-06 09:30' },
-    { unit:'誠美社企', planned:'做自己的二胡', teacher:'示範講師', title:'做自己的二胡', date:'2027-02-13', sessions:'1', series:'否', startTime:'', endTime:'', sessionText:'', location:'', audience:'', intro:'', teacherBio:'', capacity:'', imageUrl:'', missing:'開始時間、結束時間、地點、適合對象、課程簡介、講師介紹、活動流程、費用包含、建議票價、建議招收人數、宣傳圖片', version:'1', timestamp:'2026-12-06 10:00' },
-  ];
+  const SAMPLE = [];
 
   const $ = s => document.querySelector(s);
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -213,7 +209,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 16px 30px}
       html += '<div class="mon">日期未定</div><div class="day"><div class="dnum"><b>?</b></div><div>' +
         undated.map(s => '<div class="slot"><span class="t">—</span><span>' + esc(s.c.title) + '<span class="u"> · ' + esc([s.c.unit, s.c.teacher].filter(Boolean).join('／')) + '</span></span></div>').join('') + '</div></div>';
     }
-    $('#dateBox').innerHTML = html || '<div class="empty">目前還沒有排定日期的課程</div>';
+    $('#dateBox').innerHTML = html || '<div class="empty">尚無講師／藝術家填寫日期</div>';
   }
 
   function renderProgress(m) {
@@ -269,7 +265,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 16px 30px}
       return !q || [c.title, c.teacher, c.unit, c.location, c.audience, c.intro].join(' ').toLowerCase().includes(q);
     }).sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999'));
     if (cview === 'past') list.reverse();
-    $('#list').innerHTML = list.length ? list.map(card).join('') : '<div class="empty">' + (q ? '找不到符合的課程' : '目前沒有課程') + '</div>';
+    $('#list').innerHTML = list.length ? list.map(card).join('') : '<div class="empty">' + (q ? '找不到符合的課程' : '尚無講師／藝術家填寫') + '</div>';
   }
 
   function seg(id, set) {
@@ -285,7 +281,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 16px 30px}
   async function load() {
     if (ENDPOINT.startsWith('PASTE')) {
       courses = SAMPLE; roster = SAMPLE_ROSTER;
-      $('#note').textContent = '這是示範資料（課程內容為假設），接上 Google 試算表後會顯示實際填報狀況。';
+      $('#note').textContent = '尚未連上填報表，目前還沒有講師／藝術家填寫，所以全部顯示「未填」。';
     } else {
       try {
         const out = await (await fetch(ENDPOINT + '?action=list')).json();
