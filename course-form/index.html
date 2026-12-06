@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>在陳德聚堂學工藝第二季（202701~202704）｜講師／進駐藝術家課程填報</title>
 <style>
+  [hidden] { display:none !important; }
   :root { --ink:#2b2420; --muted:#7a6e64; --line:#e3d8c8; --bg:#faf6ef; --card:#fff; --accent:#9c3b2c; }
   * { box-sizing:border-box; }
   body { margin:0; font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
@@ -57,22 +58,22 @@
 </header>
 <main>
 <section id="mine"><h2>這個裝置填過的課程（點選可修改）</h2><ul id="mineList"></ul></section>
-<p class="hint">標 * 的單位和課程名稱填了就能先送出，其他沒填完的，之後隨時可以用修改連結回來補。</p>
+<p class="hint">標 * 的單位和課程填了就能先送出，其他沒填完的，之後隨時可以用修改連結回來補。</p>
 <form id="f" novalidate>
   <fieldset>
-    <legend>單位資料</legend>
-    <label>單位簡稱<span class="req">*</span><small>清單裡沒有的話，請選最下面的「還沒有我的單位」</small>
+    <legend>單位與課程</legend>
+    <label>單位簡稱<span class="req">*</span><small>沒有的話選最下面的「還沒有我的單位」</small>
       <select name="unit" id="unit" required><option value="">請選擇</option></select>
     </label>
     <label id="newUnitL" hidden>新單位簡稱<span class="req">*</span><small>送出後陳德聚堂會把你的單位加進清單</small><input id="newUnit" placeholder="例：○○工作室"></label>
+    <label id="plannedL" hidden>這次要開哪一門課？<span class="req">*</span>
+      <select name="planned" id="planned"></select>
+    </label>
   </fieldset>
 
   <fieldset>
     <legend>課程基本資訊</legend>
-    <label id="plannedL" hidden>選擇你的課程<small>從你單位的預計課程裡選一門，下面的課程名稱會自動帶入；清單裡沒有就選最後一項，自己填課程名稱</small>
-      <select name="planned" id="planned"></select>
-    </label>
-    <label>課程名稱或活動名稱<span class="req">*</span><input name="title" required placeholder="例：2026/12/20 鯽魚潭庄頭走學"></label>
+    <label id="titleL">課程名稱或活動名稱<span class="req">*</span><input name="title" required placeholder="例：2026/12/20 鯽魚潭庄頭走學"></label>
     <div class="row">
       <label>堂數<input name="sessions" id="sessions" type="number" min="1" max="30" inputmode="numeric" value="1"></label>
       <label>是否為系列課程<small>各堂內容前後連貫，需全部參加</small>
@@ -165,14 +166,24 @@
     document.getElementById('newUnitL').hidden = !isNew;
     if (isNew) setTimeout(() => document.getElementById('newUnit').focus(), 0);
     const list = roster.filter(r => r.unit === unitSel.value && r.course);
-    plannedSel.innerHTML = '<option value="">請選擇</option>' + list.map(() => '<option></option>').join('') + '<option value="__new">清單沒有我的課程（自行填寫）</option>';
+    plannedSel.innerHTML = '<option value="">請選擇</option>' + list.map(() => '<option></option>').join('') + '<option value="__new">其他課程（自行填寫）</option>';
     list.forEach((r, i) => { const o = plannedSel.options[i + 1]; o.value = r.course; o.textContent = r.course; });
     document.getElementById('plannedL').hidden = !list.length;
+    titleVis();
   }
   unitSel.addEventListener('change', onUnit);
+  // 選了清單裡的課 → 課程名稱自動帶入並收起；選「其他課程」或單位沒有清單 → 顯示課程名稱欄
+  function titleVis(){
+    const hasList = !document.getElementById('plannedL').hidden;
+    const v = plannedSel.value;
+    document.getElementById('titleL').hidden = hasList && v !== '__new';
+  }
   plannedSel.addEventListener('change', () => {
     const v = plannedSel.value;
-    if (v && v !== '__new' && !f.elements.title.value.trim()) f.elements.title.value = v;
+    if (v && v !== '__new') f.elements.title.value = v;
+    else if (v === '__new' && roster.some(r => r.course === f.elements.title.value)) f.elements.title.value = '';
+    titleVis();
+    if (v === '__new') f.elements.title.focus();
   });
   fillUnits();
   const rosterReady = (async () => {
@@ -292,6 +303,8 @@
       for (const [k, v] of Object.entries(out.data)) { if (f.elements[k] && f.elements[k].tagName) f.elements[k].value = v; }
       renderSessions(); fillSessions(out.data.sessionJson);
       await rosterReady; setUnit(out.data.unit || ''); plannedSel.value = out.data.planned || '';
+      if (!plannedSel.value && out.data.title && !document.getElementById('plannedL').hidden) plannedSel.value = '__new';
+      titleVis();
       pics = String(out.data.imageUrl || '').split(/\s+/).filter(Boolean).map(url => ({ url })); renderPics();
       document.getElementById('sub').textContent = '修改課程資料（目前第 ' + out.data.version + ' 版，舊版本會保留）';
       btn.textContent = '送出修改';
@@ -305,8 +318,9 @@
 
   f.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const missing = [...f.querySelectorAll('[required]')].filter(el => !el.value.trim());
+    const missing = [...f.querySelectorAll('[required]')].filter(el => !el.closest('[hidden]') && !el.value.trim());
     if (unitSel.value === '__new' && !document.getElementById('newUnit').value.trim()) missing.unshift(document.getElementById('newUnit'));
+    if (!document.getElementById('plannedL').hidden && !plannedSel.value) { plannedSel.focus(); plannedSel.scrollIntoView({ block:'center' }); show('請選擇這次要開哪一門課。', 'err'); return; }
     if (missing.length) { missing[0].focus(); missing[0].scrollIntoView({ block:'center' }); show('請選擇（或填寫）單位簡稱，並填寫課程名稱。', 'err'); return; }
     if (ENDPOINT.startsWith('PASTE')) { show('表單尚未設定接收網址，請聯絡管理者。', 'err'); return; }
     const data = Object.fromEntries(new FormData(f).entries());
