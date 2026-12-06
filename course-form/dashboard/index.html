@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>在陳德聚堂學工藝｜預計開課清單</title>
+<style>
+/* VOICE: 安靜、透明的公告欄
+   IDEA: 祠堂前的公告板，一張張課程卡依日期排好
+   PICTURE: 大日期牌 + 課程卡清單本身
+   COLOUR: 朱紅主色、米白底、深墨字
+   TYPE/LAYOUT: Noto Sans TC；單欄卡片，手機優先 */
+:root{color-scheme:light dark;
+  --bg:light-dark(#faf6ef,#1b1714);--card:light-dark(#fff,#26201c);--ink:light-dark(#2b2420,#f1e9df);
+  --muted:light-dark(#7a6e64,#b3a698);--line:light-dark(#e3d8c8,#3d342d);--accent:light-dark(#9c3b2c,#e0806c);
+  --accent-ink:#fff;--soft:light-dark(#f3e9d8,#33291f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+header{background:#9c3b2c;color:#fff;padding:28px max(5vw,16px) 22px}
+header .in{max-width:880px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between}
+h1{margin:0;font-size:clamp(24px,5vw,34px);line-height:1.15;text-wrap:balance}
+header p{margin:4px 0 0;opacity:.9;font-size:15px}
+.cta{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:#fff;color:#9c3b2c;font-weight:700;text-decoration:none;white-space:nowrap}
+main{max-width:880px;margin:0 auto;padding:18px 12px 60px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 16px}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat b{display:block;font-size:clamp(24px,6vw,32px);line-height:1.1;color:var(--accent)}
+.stat span{font-size:13px;color:var(--muted)}
+.months{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 16px}
+.months h2,.list-h{font-size:16px;margin:0 0 8px}
+.mrow{display:grid;grid-template-columns:4.5em minmax(0,1fr) 2.5em;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.mbar{height:12px;border-radius:6px;background:var(--soft);overflow:hidden}
+.mbar i{display:block;height:100%;background:var(--accent);border-radius:6px}
+.mrow .n{text-align:right;font-variant-numeric:tabular-nums}
+.todo{background:var(--card);border:1px solid var(--line);border-left:4px solid #d08a2a;border-radius:12px;padding:12px 14px;margin:0 0 16px}
+.todo h2{font-size:16px;margin:0 0 2px}.todo-sub{font-size:13px;color:var(--muted);margin:0 0 8px}
+.trow{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:4px 12px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.trow:first-child{border-top:0}.trow b{display:block}.trow small{color:var(--muted)}
+.trow .miss{color:light-dark(#8a5a12,#e6b66a)}
+@media(max-width:600px){.trow{grid-template-columns:minmax(0,1fr)}}
+.tag.warn{background:light-dark(#fdf3df,#3a2d18);color:light-dark(#8a5a12,#e6b66a)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.tools input{flex:1 1 220px;min-height:44px;padding:10px 12px;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.seg button{min-height:44px;padding:0 14px;font:inherit;font-size:15px;border:0;background:none;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);font-weight:700}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #e0b9a0;outline-offset:2px}
+.note{font-size:13px;color:var(--muted);margin:0 0 12px}
+.card{display:grid;grid-template-columns:72px minmax(0,1fr) 96px;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px}
+@media(max-width:600px){.card{grid-template-columns:60px minmax(0,1fr)}.card .pic{grid-column:1/-1;width:100%;height:160px;order:-1}}
+.dt{text-align:center;border-radius:10px;background:var(--soft);padding:8px 4px;align-self:start}
+.dt .m{font-size:13px;color:var(--accent);font-weight:700}
+.dt .d{font-size:28px;line-height:1.05;font-weight:700}
+.dt .w{font-size:13px;color:var(--muted)}
+.card h3{margin:0 0 2px;font-size:18px;line-height:1.35}
+.who{color:var(--muted);font-size:15px;margin:0 0 6px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin:0 0 6px}
+.meta span{white-space:nowrap}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--soft);color:var(--accent);font-weight:700;margin-left:6px;vertical-align:2px}
+.pic{width:96px;height:96px;border-radius:10px;object-fit:cover;background:var(--soft)}
+details{font-size:15px}
+summary{cursor:pointer;color:var(--accent);min-height:32px;display:flex;align-items:center}
+details p{margin:6px 0;white-space:pre-line}
+details h4{margin:10px 0 2px;font-size:14px;color:var(--muted)}
+.upd{font-size:12px;color:var(--muted);margin-top:6px}
+.past{opacity:.6}
+.empty{text-align:center;color:var(--muted);padding:40px 10px}
+footer{text-align:center;font-size:13px;color:var(--muted);padding:0 16px 30px}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <div><h1>預計開課清單</h1><p>在陳德聚堂學工藝｜講師／進駐藝術家課程一覽</p></div>
+  <a class="cta" href="../">＋ 我要填報課程</a>
+</div></header>
+<main>
+  <div class="stats" id="stats"></div>
+  <section class="todo" id="todo" hidden>
+    <h2>資料待補 <span id="todoN"></span></h2>
+    <p class="todo-sub">以下課程還有欄位沒填，講師／藝術家可隨時用自己的修改連結回來補。</p>
+    <div id="todoList"></div>
+  </section>
+  <section class="months" id="months" hidden><h2>各月份場次</h2><div id="mrows"></div></section>
+  <div class="tools">
+    <input id="q" type="search" placeholder="搜尋課程、講師、地點" aria-label="搜尋">
+    <div class="seg" role="group" aria-label="篩選">
+      <button type="button" data-v="up" aria-pressed="true">即將開課</button>
+      <button type="button" data-v="past" aria-pressed="false">已結束</button>
+      <button type="button" data-v="all" aria-pressed="false">全部</button>
+    </div>
+  </div>
+  <p class="note" id="note">載入中…</p>
+  <div id="list"></div>
+</main>
+<footer>資料由講師／進駐藝術家填報，票價與名額最終由陳德聚堂統籌決定。</footer>
+<script>
+{
+  // ▼ 與填報表相同的 Apps Script 網址
+  const ENDPOINT = 'PASTE_APPS_SCRIPT_URL_HERE';
+
+  const SAMPLE = [
+    { id:'S1', version:'1', timestamp:'2026-12-01 10:00', teacher:'李志祥', title:'鯽魚潭庄頭走學', date:'2026-12-20', sessions:'1', series:'否', startTime:'09:00', endTime:'12:00', sessionText:'', location:'陳德聚堂', audience:'國小以上、親子', intro:'走讀鯽魚潭周邊庄頭，認識地方信仰與聚落變遷。', teacherBio:'長期投入台南地方文史調查。', capacity:'25', imageUrl:'', missing:'活動流程、費用包含、宣傳圖片' },
+    { id:'S3', version:'1', timestamp:'2026-12-06 09:30', teacher:'示範講師', title:'剪黏小品', date:'2027-02-13', sessions:'1', series:'否', startTime:'', endTime:'', sessionText:'', location:'', audience:'', intro:'', teacherBio:'', capacity:'', imageUrl:'', missing:'開始時間、結束時間、地點、適合對象、課程簡介、講師介紹、活動流程、費用包含、建議票價、建議招收人數、宣傳圖片' },
+    { id:'S2', version:'2', timestamp:'2026-12-05 21:10', teacher:'示範藝術家', title:'竹編入門：小提籃', date:'2027-01-09', sessions:'3', series:'是', startTime:'14:00', endTime:'17:00', sessionText:'第1堂 2027-01-09 14:00–17:00 認識竹材\n第2堂 2027-01-16 14:00–17:00 編底\n第3堂 2027-01-23 14:00–17:00 收邊與提把', location:'陳德聚堂', audience:'成人', intro:'三堂連貫課程，完成一只日常可用的小提籃。', teacherBio:'', capacity:'12', imageUrl:'', missing:'講師介紹、建議票價、宣傳圖片' },
+  ];
+
+  const $ = s => document.querySelector(s);
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const WEEK = ['日','一','二','三','四','五','六'];
+  const today = (() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); })();
+  const parseDate = s => { const m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(s || ''); return m ? new Date(+m[1], m[2]-1, +m[3]) : null; };
+  // 多堂課以最後一堂的日期判斷是否已結束
+  const lastDate = c => {
+    const ds = [...String(c.sessionText || '').matchAll(/(\d{4}-\d{2}-\d{2})/g)].map(m => parseDate(m[1])).filter(Boolean);
+    const d = parseDate(c.date); if (d) ds.push(d);
+    return ds.length ? new Date(Math.max(...ds)) : null;
+  };
+  const driveId = u => { const m = String(u).match(/\/d\/([\w-]+)/) || String(u).match(/id=([\w-]+)/); return m ? m[1] : ''; };
+
+  let courses = [], view = 'up';
+
+  function stats(list) {
+    const up = list.filter(c => { const d = lastDate(c); return !d || d >= today; });
+    const teachers = new Set(up.map(c => c.teacher).filter(Boolean)).size;
+    const sess = up.reduce((a, c) => a + (parseInt(c.sessions, 10) || 1), 0);
+    $('#stats').innerHTML = [
+      [up.length, '即將開課'], [teachers, '講師／藝術家'], [sess, '總堂數'], [list.filter(c => c.missing).length, '資料待補'],
+    ].map(([n, l]) => '<div class="stat"><b>' + esc(n) + '</b><span>' + esc(l) + '</span></div>').join('');
+    const byMonth = {};
+    up.forEach(c => { const d = parseDate(c.date); if (d) { const k = d.getFullYear() + '/' + String(d.getMonth()+1).padStart(2,'0'); byMonth[k] = (byMonth[k] || 0) + 1; } });
+    const keys = Object.keys(byMonth).sort();
+    $('#months').hidden = keys.length < 2;
+    const max = Math.max(1, ...Object.values(byMonth));
+    $('#mrows').innerHTML = keys.map(k => '<div class="mrow"><span>' + esc(k) + '</span><div class="mbar"><i style="width:' + (byMonth[k]/max*100) + '%"></i></div><span class="n">' + byMonth[k] + '</span></div>').join('');
+  }
+
+  function todo(list) {
+    const t = list.filter(c => c.missing).filter(c => { const d = lastDate(c); return !d || d >= today; })
+      .sort((a, b) => b.missing.split('、').length - a.missing.split('、').length);
+    $('#todo').hidden = !t.length;
+    $('#todoN').textContent = '（' + t.length + ' 門）';
+    $('#todoList').innerHTML = t.map(c => '<div class="trow"><div><b>' + esc(c.teacher) + '</b><small>' + esc(c.title) + '</small></div>' +
+      '<div class="miss">缺 ' + c.missing.split('、').length + ' 項：' + esc(c.missing) + '</div></div>').join('');
+  }
+
+  function card(c) {
+    const d = parseDate(c.date), ld = lastDate(c), past = ld && ld < today;
+    const dt = d ? '<div class="m">' + (d.getMonth()+1) + '月</div><div class="d">' + d.getDate() + '</div><div class="w">週' + WEEK[d.getDay()] + '</div>' : '<div class="d">?</div><div class="w">日期未定</div>';
+    const time = c.startTime ? esc(c.startTime) + (c.endTime ? '–' + esc(c.endTime) : '') : '';
+    const n = parseInt(c.sessions, 10) || 1;
+    const img = String(c.imageUrl || '').split(/\s+/).filter(Boolean)[0];
+    const pic = img ? '<img class="pic" loading="lazy" alt="" src="https://drive.google.com/thumbnail?id=' + esc(driveId(img)) + '&sz=w400">' : '';
+    const more = [
+      c.intro && '<h4>課程簡介</h4><p>' + esc(c.intro) + '</p>',
+      n > 1 && c.sessionText && '<h4>各堂日期</h4><p>' + esc(c.sessionText) + '</p>',
+      c.teacherBio && '<h4>講師介紹</h4><p>' + esc(c.teacherBio) + '</p>',
+    ].filter(Boolean).join('');
+    return '<article class="card' + (past ? ' past' : '') + '">' +
+      '<div class="dt">' + dt + '</div>' +
+      '<div><h3>' + esc(c.title) + (c.series === '是' ? '<span class="tag">系列課程</span>' : '') + (c.missing ? '<span class="tag warn">待補 ' + c.missing.split('、').length + ' 項</span>' : '') + '</h3>' +
+      '<p class="who">' + esc(c.teacher) + '</p>' +
+      '<div class="meta">' + (time ? '<span>🕘 ' + time + '</span>' : '') + '<span>共 ' + n + ' 堂</span>' +
+      (c.location ? '<span>📍 ' + esc(c.location) + '</span>' : '') +
+      (c.capacity ? '<span>招收 ' + esc(c.capacity) + ' 人</span>' : '') +
+      (c.audience ? '<span>適合：' + esc(c.audience) + '</span>' : '') + '</div>' +
+      (more ? '<details><summary>看詳細內容</summary>' + more + '</details>' : '') +
+      '<div class="upd">最後更新 ' + esc(c.timestamp) + (+c.version > 1 ? '（第 ' + esc(c.version) + ' 版）' : '') + '</div></div>' +
+      pic + '</article>';
+  }
+
+  function render() {
+    const q = $('#q').value.trim().toLowerCase();
+    let list = courses.filter(c => {
+      const ld = lastDate(c), past = ld && ld < today;
+      if (view === 'up' && past) return false;
+      if (view === 'past' && !past) return false;
+      if (!q) return true;
+      return [c.title, c.teacher, c.location, c.audience, c.intro].join(' ').toLowerCase().includes(q);
+    });
+    list.sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999'));
+    if (view === 'past') list.reverse();
+    $('#list').innerHTML = list.length ? list.map(card).join('') : '<div class="empty">' + (q ? '找不到符合的課程' : (view === 'past' ? '還沒有已結束的課程' : '目前還沒有預計開課的課程')) + '</div>';
+  }
+
+  document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+    view = b.dataset.v;
+    document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    render();
+  }));
+  $('#q').addEventListener('input', render);
+
+  async function load() {
+    if (ENDPOINT.startsWith('PASTE')) {
+      courses = SAMPLE; $('#note').textContent = '這是示範資料，接上 Google 試算表後會顯示實際填報的課程。';
+    } else {
+      try {
+        const res = await fetch(ENDPOINT + '?action=list');
+        const out = await res.json();
+        if (!out.ok) throw new Error(out.error || '讀取失敗');
+        courses = out.courses || [];
+        $('#note').textContent = '共 ' + courses.length + ' 門課程，資料即時讀取自填報表。';
+      } catch (e) {
+        $('#note').textContent = '暫時無法讀取課程資料（' + e.message + '），請稍後重新整理。';
+      }
+    }
+    stats(courses); todo(courses); render();
+  }
+  load();
+}
+</script>
+</body>
+</html>

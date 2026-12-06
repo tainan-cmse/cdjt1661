@@ -45,11 +45,21 @@ const FIELDS = [
   ['notes',       '備註'],
 ];
 const TAIL = [
+  ['missing',     '待補欄位'],
   ['sessionJson', '各堂資料（系統用）'],
   ['editUrl', '修改連結'],
   ['key',     '修改碼'],
 ];
 const COLS = META.concat(FIELDS, TAIL);
+
+// 檢查「資料是否完整」用的欄位（選填的注意事項、備註不算）
+const CHECK = ['date', 'startTime', 'endTime', 'location', 'audience', 'intro', 'teacherBio',
+  'schedule', 'includes', 'price', 'capacity', 'series', 'imageUrl'];
+const LABEL = Object.fromEntries(FIELDS);
+function missingOf_(rec) {
+  return CHECK.filter(k => !String(rec[k] == null ? '' : rec[k]).trim())
+    .map(k => LABEL[k].replace(/（.*?）/g, ''));
+}
 const IDX = Object.fromEntries(COLS.map(([k], i) => [k, i]));
 
 function getSheet_(name) {
@@ -113,8 +123,8 @@ function doPost(e) {
   try {
     const data = JSON.parse((e.postData && e.postData.contents) || '{}');
     if (data.website) return json_({ ok: true }); // 防機器人欄位
-    if (!data.teacher || !data.title || !data.date) {
-      return json_({ ok: false, error: '缺少必填欄位' });
+    if (!data.teacher || !data.title) {
+      return json_({ ok: false, error: '請至少填寫姓名與課程名稱' });
     }
     const all = getSheet_(SHEET_ALL);
     const latest = getSheet_(SHEET_LATEST);
@@ -148,13 +158,15 @@ function doPost(e) {
     const imageUrl = saveImages_(data, id);
     delete data.newImages; delete data.keepImages;
     const rec = Object.assign({}, data, { id, key, version, editUrl, sessionText, imageUrl, timestamp: new Date() });
+    const missingList = missingOf_(rec);
+    rec.missing = missingList.join('、');
     const row = COLS.map(([k]) => (k === 'timestamp' || k === 'version') ? rec[k] : clean_(rec[k]));
 
     all.appendRow(row);
     if (rowNo > 0) latest.getRange(rowNo, 1, 1, COLS.length).setValues([row]);
     else latest.appendRow(row);
 
-    return json_({ ok: true, id, key, version });
+    return json_({ ok: true, id, key, version, missing: missingList });
   } catch (err) {
     return json_({ ok: false, error: String(err) });
   } finally {
@@ -165,6 +177,7 @@ function doPost(e) {
 // 讀取某課程的最新內容（修改時用；需要正確的修改碼）
 function doGet(e) {
   const p = (e && e.parameter) || {};
+  if (p.action === 'list') return listPublic_();
   if (!p.id) return json_({ ok: true, message: '課程填報接收程式運作中' });
   const latest = getSheet_(SHEET_LATEST);
   const rowNo = findLatestRow_(latest, String(p.id));
@@ -183,6 +196,32 @@ function doGet(e) {
     if (raw[IDX[k]] instanceof Date) out[k] = Utilities.formatDate(raw[IDX[k]], 'Asia/Taipei', 'HH:mm');
   });
   return json_({ ok: true, data: out });
+}
+
+// 儀表板用：公開的開課清單（不需密碼）
+// 只回傳 PUBLIC_FIELDS 裡的欄位；修改連結、建議票價、備註等內部資料不會公開。
+const PUBLIC_FIELDS = ['id', 'version', 'timestamp', 'teacher', 'title', 'date', 'sessions', 'series',
+  'startTime', 'endTime', 'sessionText', 'location', 'audience', 'intro', 'teacherBio', 'capacity', 'imageUrl', 'missing'];
+
+function listPublic_() {
+  const latest = getSheet_(SHEET_LATEST);
+  const n = latest.getLastRow() - 1;
+  if (n < 1) return json_({ ok: true, courses: [] });
+  const range = latest.getRange(2, 1, n, COLS.length);
+  const rows = range.getDisplayValues(), raw = range.getValues();
+  const courses = rows.map((r, i) => {
+    const o = {};
+    PUBLIC_FIELDS.forEach(k => { o[k] = String(r[IDX[k]]).replace(/^'/, ''); });
+    const d = raw[i][IDX.date];
+    if (d instanceof Date) o.date = Utilities.formatDate(d, 'Asia/Taipei', 'yyyy-MM-dd');
+    const t = raw[i][IDX.timestamp];
+    if (t instanceof Date) o.timestamp = Utilities.formatDate(t, 'Asia/Taipei', 'yyyy-MM-dd HH:mm');
+    ['startTime', 'endTime'].forEach(k => {
+      if (raw[i][IDX[k]] instanceof Date) o[k] = Utilities.formatDate(raw[i][IDX[k]], 'Asia/Taipei', 'HH:mm');
+    });
+    return o;
+  });
+  return json_({ ok: true, courses });
 }
 
 function json_(obj) {

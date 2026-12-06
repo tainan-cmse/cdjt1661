@@ -20,8 +20,20 @@
    - 誰可以存取：**所有人**
    按「部署」，第一次會要求授權，照畫面允許（會要求雲端硬碟權限，用來存上傳的圖片）。
 4. **複製網址**：部署完成會出現「網頁應用程式網址」（`https://script.google.com/macros/s/…/exec`）。
-5. **貼進網頁**：打開 repo 裡的 `course-form/index.html`，把 `PASTE_APPS_SCRIPT_URL_HERE` 換成剛剛的網址，存檔（GitHub 網頁上按鉛筆圖示就能直接改）。
+5. **貼進網頁**：打開 repo 裡的 `course-form/index.html` 和 `course-form/dashboard/index.html`，把 `PASTE_APPS_SCRIPT_URL_HERE` 換成剛剛的網址，存檔（GitHub 網頁上按鉛筆圖示就能直接改）。
 6. 一兩分鐘後，表單網址 https://tainan-cmse.github.io/cdjt1661/course-form/ 就能用了。`Code.gs` 裡的 `FORM_URL` 已經填好這個網址。
+
+## 預計開課清單（儀表板）
+
+- 網址：https://tainan-cmse.github.io/cdjt1661/course-form/dashboard/
+- 公開顯示「最新版本」的課程：名稱、講師、日期與各堂時間、地點、適合對象、建議招收人數、簡介、講師介紹、第一張宣傳圖。
+- **不公開**：修改連結、建議票價、費用包含、注意事項、備註。
+- 上方「資料待補」列出還有欄位沒填的課程與缺哪些項目；試算表也有「待補欄位」欄。
+- 儀表板頁面 `dashboard/index.html` 裡的 `ENDPOINT` 也要貼上同一個 Apps Script 網址。
+
+## 沒填完可以先送出
+
+只有「姓名」和「課程名稱」是必填，其他可以之後用修改連結回來補。
 
 ## 圖片
 
