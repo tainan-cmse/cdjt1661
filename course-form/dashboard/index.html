@@ -125,7 +125,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 16px 30px}
 
   <section id="progress">
     <div class="hrow"><h2>各單位進度</h2><button type="button" class="ghost" id="editBtn">✎ 編輯預計課程</button></div>
-    <p class="sub">預計課程清單與填報狀況。未填、待補的課程，講師／藝術家可隨時回來填。</p>
+    <p class="sub">各單位的填報狀況。「原預計」只是參考，課程名稱以各單位填的為準。</p>
     <div class="box" id="progBox"></div>
     <div class="box editor" id="editor" hidden>
       <label class="pw">管理密碼<input id="pw" type="password" autocomplete="current-password"></label>
@@ -204,27 +204,26 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 16px 30px}
 
   let courses = [], roster = [], dview = 'up', cview = 'up';
 
-  // 預計課程 ↔ 已填報 對應
+  // 以「單位」對應：預計課程只是參考，各單位可自行改名或增減
   function matchRoster() {
-    const used = new Set();
-    const rows = roster.map(r => {
-      if (!r.course) return { r, c: null, empty: true };
-      const c = courses.find(c => !used.has(c) && c.planned === r.course && (c.unit === r.unit || !c.unit))
-        || courses.find(c => !used.has(c) && !c.planned && String(c.title).includes(r.course));
-      if (c) used.add(c);
-      return { r, c };
-    });
-    const extra = courses.filter(c => !used.has(c));
+    const units = [...new Set(roster.map(r => r.unit).filter(Boolean))];
+    const rows = units.map(u => ({
+      unit: u,
+      planned: roster.filter(r => r.unit === u && r.course),
+      done: courses.filter(c => c.unit === u),
+    }));
+    const extra = courses.filter(c => !units.includes(c.unit));
     return { rows, extra };
   }
 
   function renderStats(m) {
-    m = Object.assign({}, m, { rows: m.rows.filter(x => !x.empty) });
-    const done = m.rows.filter(x => x.c && !missN(x.c)).length;
-    const part = m.rows.filter(x => x.c && missN(x.c)).length;
-    const none = m.rows.filter(x => !x.c).length;
+    const filled = m.rows.filter(x => x.done.length).length;
+    const all = courses.length, part = courses.filter(c => missN(c)).length;
     $('#stats').innerHTML = [
-      [m.rows.length, '預計課程', ''], [done, '已完成', 'var(--ok)'], [part, '待補', 'var(--warn)'], [none, '未填', 'var(--no)'],
+      [m.rows.length + m.extra.map(c => c.unit).filter((u, i, a) => a.indexOf(u) === i).length, '單位', ''],
+      [m.rows.length - filled, '尚未填寫的單位', 'var(--no)'],
+      [all, '已填課程', 'var(--ok)'],
+      [part, '課程待補資料', 'var(--warn)'],
     ].map(([n, l, col]) => '<div class="stat"><b style="color:' + (col || 'var(--accent)') + '">' + n + '</b><span>' + l + '</span></div>').join('');
   }
 
@@ -254,24 +253,23 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 16px 30px}
     $('#dateBox').innerHTML = html || '<div class="empty">尚無講師／藝術家填寫日期</div>';
   }
 
+  function courseRow(c) {
+    const n = missN(c);
+    return '<div class="prow"><span class="c">' + esc(c.title) + '</span>' +
+      (n ? '<span class="pill p-warn">待補 ' + n + ' 項</span>' : '<span class="pill p-ok">完成</span>') +
+      '<span class="d' + (n ? ' miss' : '') + '">' + (n ? '缺：' + esc(c.missing) : (c.date ? esc(c.date) : '')) + '</span></div>';
+  }
   function renderProgress(m) {
-    const units = [...new Set(m.rows.map(x => x.r.unit))];
-    let html = units.map(u => '<div class="unit"><h3>' + esc(u) + '</h3>' + m.rows.filter(x => x.r.unit === u).map(({ r, c }) => {
-      if (!r.course) return '<div class="prow"><span class="c" style="color:var(--muted)">（尚未列出課程）</span></div>';
-      const n = c ? missN(c) : 0;
-      const pill = !c ? '<span class="pill p-no">未填</span>' : n ? '<span class="pill p-warn">待補 ' + n + ' 項</span>' : '<span class="pill p-ok">完成</span>';
-      const d = !c ? (r.note ? esc(r.note) : '') : n ? '<span class="d miss">缺：' + esc(c.missing) + '</span>' : (c.date ? esc(c.date) : '');
-      return '<div class="prow"><span class="c">' + esc(r.course) + (c && c.title !== r.course ? '<br><small>填報名稱：' + esc(c.title) + '</small>' : '') + '</span>' + pill +
-        (d ? (d.startsWith('<span') ? d : '<span class="d">' + d + (r.note && c ? '｜' + esc(r.note) : '') + '</span>') : '') + '</div>';
-    }).join('') + '</div>').join('');
-    if (m.extra.length) {
-      html += '<div class="unit"><h3>新單位／不在預計清單的課程</h3><p class="sub" style="margin:0 0 4px">可用「編輯預計課程」把它們加進清單。</p>' + m.extra.map(c => {
-        const n = missN(c);
-        return '<div class="prow"><span class="c">' + esc(c.title) + '</span>' + (n ? '<span class="pill p-warn">待補 ' + n + ' 項</span>' : '<span class="pill p-ok">完成</span>') +
-          '<span class="d">' + esc(c.unit || '') + (roster.some(r => r.unit === c.unit) ? '' : ' <span class="pill p-warn">新單位</span>') + '</span></div>';
-      }).join('') + '</div>';
-    }
-    $('#progBox').innerHTML = html || '<div class="empty">尚無預計課程</div>';
+    let html = m.rows.map(x => '<div class="unit"><div class="prow"><h3 style="margin:0">' + esc(x.unit) + '</h3>' +
+      (x.done.length ? '<span class="pill p-ok">已填 ' + x.done.length + ' 門</span>' : '<span class="pill p-no">未填</span>') + '</div>' +
+      x.done.map(courseRow).join('') +
+      (x.planned.length ? '<p class="d" style="font-size:13px;color:var(--muted);margin:4px 0 0">原預計（參考）：' + esc(x.planned.map(r => r.course + (r.note ? '（' + r.note + '）' : '')).join('、')) + '</p>' : '') +
+      '</div>').join('');
+    const newUnits = [...new Set(m.extra.map(c => c.unit))];
+    html += newUnits.map(u => '<div class="unit"><div class="prow"><h3 style="margin:0">' + esc(u || '（未填單位）') + '</h3><span class="pill p-warn">新單位</span></div>' +
+      m.extra.filter(c => c.unit === u).map(courseRow).join('') +
+      '<p style="font-size:13px;color:var(--muted);margin:4px 0 0">不在單位清單，可用「編輯預計課程」加入。</p></div>').join('');
+    $('#progBox').innerHTML = html || '<div class="empty">尚無單位</div>';
   }
 
   function card(c) {
