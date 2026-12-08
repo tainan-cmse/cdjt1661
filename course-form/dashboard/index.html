@@ -96,7 +96,14 @@ details{font-size:15px}
 summary{cursor:pointer;color:var(--accent);min-height:32px;display:flex;align-items:center}
 details p{margin:6px 0;white-space:pre-line}
 details h4{margin:10px 0 2px;font-size:14px;color:var(--muted)}
-.upd{font-size:12px;color:var(--muted);margin-top:6px}
+.upd{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:12px;color:var(--muted);margin-top:6px}
+.delc{min-height:32px;padding:0 10px;font:inherit;font-size:13px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--no);cursor:pointer}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:18px;width:min(420px,92vw)}
+dialog::backdrop{background:rgb(0 0 0/.45)}
+dialog h3{margin:0 0 6px;font-size:18px}
+dialog p{margin:0 0 10px;font-size:15px}
+dialog input{width:100%;min-height:44px;padding:8px 10px;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.danger{background:#b3261e}
 .past{opacity:.6}
 .empty{text-align:center;color:var(--muted);padding:28px 10px}
 .note{font-size:13px;color:var(--muted);margin:0 0 12px}
@@ -159,6 +166,19 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 16px 30px}
     <div id="list"></div>
   </section>
 </main>
+<dialog id="delDlg" aria-labelledby="delTitle">
+  <form method="dialog" id="delForm">
+    <h3 id="delTitle">確定要刪除這門課？</h3>
+    <p><b id="delName"></b><br><span style="color:var(--muted);font-size:14px" id="delMeta"></span></p>
+    <p style="font-size:14px;color:var(--muted)">會從試算表「最新版本」移除，儀表板和日期表就不再顯示。「所有版本」分頁仍保留歷史紀錄，刪錯可從那裡找回。</p>
+    <label class="pw">管理密碼<input id="delPw" type="password" autocomplete="current-password"></label>
+    <p class="emsg" id="delMsg" role="status"></p>
+    <div class="ebar"><span style="flex:1"></span>
+      <button type="button" class="ghost" id="delCancel">取消</button>
+      <button type="submit" class="primary danger" id="delOk">刪除</button>
+    </div>
+  </form>
+</dialog>
 <footer>資料由講師／進駐藝術家填報，票價與名額最終由陳德聚堂統籌決定。<br>form by ewen chen</footer>
 <script>
 {
@@ -293,7 +313,8 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 16px 30px}
       (c.capacity ? '<span>招收 ' + esc(c.capacity) + ' 人</span>' : '') +
       (c.audience ? '<span>適合：' + esc(c.audience) + '</span>' : '') + '</div>' +
       (more ? '<details><summary>看詳細內容</summary>' + more + '</details>' : '') +
-      '<div class="upd">最後更新 ' + esc(c.timestamp) + (+c.version > 1 ? '（第 ' + esc(c.version) + ' 版）' : '') + '</div></div>' +
+      '<div class="upd"><span>最後更新 ' + esc(c.timestamp) + (+c.version > 1 ? '（第 ' + esc(c.version) + ' 版）' : '') + '</span>' +
+      (c.id ? '<button type="button" class="delc" data-id="' + esc(c.id) + '">刪除</button>' : '') + '</div></div>' +
       pic + '</article>';
   }
 
@@ -366,6 +387,41 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 16px 30px}
       const m = matchRoster(); renderStats(m); renderProgress(m);
     } catch (e) { emsg.style.color = 'var(--no)'; emsg.textContent = e.message; }
     b.disabled = false; b.textContent = '儲存';
+  });
+
+  // ── 刪除課程（需管理密碼）──
+  const dlg = $('#delDlg'), delMsg = $('#delMsg');
+  let delId = '';
+  $('#list').addEventListener('click', e => {
+    const b = e.target.closest('.delc'); if (!b) return;
+    const c = courses.find(x => x.id === b.dataset.id); if (!c) return;
+    delId = c.id;
+    $('#delName').textContent = c.title || '（無課程名稱）';
+    $('#delMeta').textContent = [c.unit, c.date || '日期未定', '最後更新 ' + c.timestamp, '編號 ' + c.id].filter(Boolean).join(' · ');
+    try { $('#delPw').value = sessionStorage.getItem('cdjt-admin') || ''; } catch {}
+    delMsg.textContent = ''; $('#delOk').disabled = false; $('#delOk').textContent = '刪除';
+    dlg.showModal(); $('#delPw').focus();
+  });
+  $('#delCancel').addEventListener('click', () => dlg.close());
+  $('#delForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const admin = $('#delPw').value;
+    if (ENDPOINT.startsWith('PASTE')) { delMsg.style.color = 'var(--no)'; delMsg.textContent = '尚未連上試算表。'; return; }
+    if (!admin) { delMsg.style.color = 'var(--no)'; delMsg.textContent = '請輸入管理密碼。'; $('#delPw').focus(); return; }
+    const b = $('#delOk'); b.disabled = true; b.textContent = '刪除中…';
+    try {
+      const out = await (await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'deleteCourse', admin, id: delId }) })).json();
+      if (!out.ok) throw new Error(out.error || '刪除失敗');
+      try { sessionStorage.setItem('cdjt-admin', admin); } catch {}
+      courses = courses.filter(c => c.id !== delId); dlg.close();
+      const m = matchRoster(); renderStats(m); renderDates(); renderProgress(m); renderCards();
+      $('#note').textContent = '已刪除 1 門課程。';
+    } catch (err) {
+      delMsg.style.color = 'var(--no)';
+      delMsg.textContent = /請選擇單位/.test(err.message) ? '刪除失敗：Apps Script 可能還沒更新成新版本，請看說明重新部署。' : err.message;
+      b.disabled = false; b.textContent = '刪除';
+    }
   });
 
   async function load() {

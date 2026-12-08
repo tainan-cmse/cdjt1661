@@ -55,6 +55,20 @@ function saveRoster_(data) {
   return json_({ ok: true, roster: getRoster_() });
 }
 
+// 儀表板「刪除課程」：需要管理密碼。
+// 只刪「最新版本」那一列；「所有版本」的歷史紀錄保留，萬一刪錯還找得回來。
+function deleteCourse_(data) {
+  const err = checkAdmin_(data.admin);
+  if (err) return json_({ ok: false, error: err });
+  const id = String(data.id || '');
+  if (!id) return json_({ ok: false, error: '缺少課程編號' });
+  const latest = getSheet_(SHEET_LATEST);
+  const rowNo = findLatestRow_(latest, id);
+  if (rowNo < 0) return json_({ ok: false, error: '找不到這筆課程（可能已經刪除）' });
+  latest.deleteRow(rowNo);
+  return json_({ ok: true, id });
+}
+
 function getRosterSheet_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let sh = ss.getSheetByName(SHEET_ROSTER);
@@ -193,6 +207,7 @@ function doPost(e) {
   try {
     const data = JSON.parse((e.postData && e.postData.contents) || '{}');
     if (data.action === 'saveRoster') return saveRoster_(data);
+    if (data.action === 'deleteCourse') return deleteCourse_(data);
     if (data.website) return json_({ ok: true }); // 防機器人欄位
     if (!data.unit || !data.title) {
       return json_({ ok: false, error: '請選擇單位並填寫課程名稱' });
