@@ -57,3 +57,11 @@ Apps Script 左側「⚙ 專案設定」→ 最下面「指令碼屬性」→「
 - 試算表不會公開，只有你的帳號能看。網頁只能新增資料，或憑修改碼讀取「自己那一筆」。
 - 修改連結等於鑰匙，請填寫者不要轉傳。
 - 表單有簡單的防機器人欄位；若之後收到垃圾資料，可再加驗證碼。
+
+## 中日文對照版
+
+- 中文：https://tainan-cmse.github.io/cdjt1661/course-form/zh-ja/
+- 日本語：https://tainan-cmse.github.io/cdjt1661/course-form/zh-ja/ja.html
+- 右上角按鈕可以中／日切換（修改連結也會跟著保留）。資料一樣寫進同一份試算表。
+- 原本的中文版 `course-form/` 不受影響。
+- 這兩頁是從 `course-form/index.html` 產生的；中文版表單改了之後，中日對照版要另外同步。
