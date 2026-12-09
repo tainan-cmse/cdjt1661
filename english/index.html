@@ -176,6 +176,38 @@ body{margin:0;background:var(--bg);overflow-x:clip}
 
 [hidden]{display:none!important}
 </style>
+<script>
+(()=>{
+const ua=navigator.userAgent||"";
+if(/\bLine\//i.test(ua)&&location.protocol==="https:"&&!/openExternalBrowser=1/.test(location.search)&&!/claude\.ai|claudeusercontent/.test(location.host)){location.replace(location.pathname+"?openExternalBrowser=1"+location.hash);return}
+const css=document.createElement("style");css.textContent=".saynote{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:50;max-width:min(92vw,520px);background:#22190f;color:#fff6ea;border-radius:12px;padding:12px 40px 12px 14px;font:15px/1.5 'Noto Sans TC',sans-serif;box-shadow:0 6px 24px #0005}.saynote button{position:absolute;right:6px;top:6px;border:0;background:none;color:#fff6ea;font-size:18px;width:32px;height:32px;cursor:pointer;min-height:0;padding:0}";
+document.head.appendChild(css);
+let box=null,tmr=null;
+const NOTE=window.SAYNOTE=(msg,ms)=>{if(!box){box=document.createElement("div");box.className="saynote";box.setAttribute("role","status");document.body.appendChild(box)}
+  box.innerHTML="";const p=document.createElement("div");p.textContent=msg;const x=document.createElement("button");x.textContent="×";x.setAttribute("aria-label","關閉");x.onclick=()=>{box.hidden=true};box.append(p,x);box.hidden=false;clearTimeout(tmr);tmr=setTimeout(()=>{box.hidden=true},ms||9000)};
+const inApp=/FBAN|FBAV|Instagram|\bLine\/|MicroMessenger/i.test(ua);
+const iOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+let voice=null;
+const pick=()=>{const ss=window.speechSynthesis;if(!ss)return;const vs=ss.getVoices();voice=vs.find(v=>/^en[-_]US/i.test(v.lang)&&/Samantha|Google US|Aria|Jenny|Ava|Allison/i.test(v.name))||vs.find(v=>/^en[-_]US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null};
+if(window.speechSynthesis){pick();try{speechSynthesis.addEventListener("voiceschanged",pick)}catch(e){speechSynthesis.onvoiceschanged=pick}}
+let hinted=false;
+window.SAY=(text,rate)=>{
+  const ss=window.speechSynthesis;
+  if(!ss||!window.SpeechSynthesisUtterance){NOTE(inApp?"這個 App 內建的瀏覽器不能朗讀。請點右上角「⋯」選「用瀏覽器開啟」（Safari 或 Chrome）。":"這個瀏覽器不支援朗讀，請改用 Safari 或 Chrome 開啟。");return}
+  try{
+    if(ss.speaking||ss.pending)ss.cancel();
+    if(ss.paused)ss.resume();
+    if(!voice)pick();
+    const parts=String(text).replace(/\b(Mr|Mrs|Dr)\. /g,"$1 ").match(/[^.!?]+[.!?]*["')]*\s*/g)||[String(text)];
+    let started=false;
+    parts.forEach(t=>{t=t.trim();if(!t)return;const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=rate||.95;if(voice)u.voice=voice;u.onstart=()=>{started=true};u.onerror=e=>{if(e.error==="not-allowed")NOTE("瀏覽器擋下了朗讀，請再按一次播放鍵。")};ss.speak(u)});
+    if(iOS&&!hinted){hinted=true;NOTE("聽不到聲音嗎？iPhone 請關掉側邊的靜音開關、調高音量。",7000)}
+    setTimeout(()=>{if(!started&&!ss.speaking)NOTE(voice?"沒有播出聲音，請再按一次；若一直不行，請確認手機音量和靜音開關。":"這台裝置找不到英文語音。請在手機設定裡下載英文（美國）語音，或改用 Chrome／Safari。")},2000);
+  }catch(e){NOTE("朗讀失敗，請改用 Safari 或 Chrome 再試。")}
+};
+if(inApp)addEventListener("load",()=>NOTE("建議用 Safari 或 Chrome 開啟這頁，朗讀和語音輸入比較穩定。",8000));
+})();
+</script>
 </head>
 <body>
 <div class="appbar"><h1>陳德聚堂英文導覽學習本</h1><nav role="tablist" aria-label="分頁"><button role="tab" data-app="course" aria-selected="false">30 天課程</button><button role="tab" data-app="vocab" aria-selected="false">背單字本</button></nav><a href="chapters.html">21 章練習 →</a></div>
@@ -364,7 +396,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){} if(d
 function words(s){return s.toLowerCase().replace(/[^a-z0-9' ]+/g," ").split(/\s+/).filter(Boolean)}
 function match(target,said){const a=words(target),b=words(said);if(!a.length)return 0;const m=Array(b.length+1).fill(0);for(let i=1;i<=a.length;i++){let prev=0;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=a[i-1]===b[j-1]?prev+1:Math.max(m[j],m[j-1]);prev=t}}return Math.round(100*m[b.length]/a.length)}
 function speak(text){const r=+$("rate").value;if(tts){tts.speak(text,{rate:r,language:"en"}).catch(()=>{});return}
-  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=r*0.95;speechSynthesis.speak(u)}catch(e){}}
+  window.SAY(text,r*0.95)}
 function title(d){const p=D[d-1];if(p.n!=null)return "新的一站："+S[p.n].t;if(p.h&&p.h.length===10)return "完整導覽演練";if(p.h)return "分段演練："+p.h.map(i=>S[i].t).join("、");if(p.r&&!p.q)return "總複習";return "遊客問答"+(p.r?"與複習":"")}
 function renderCard(){const now=curDay();let h="";for(let w=0;w<4;w++){const a=w*7+1,b=w<3?a+6:30;h+=`<div class="wk"><span>第 ${w+1} 週</span>`;for(let d=a;d<=b;d++)h+=`<button class="seal${st.done[d]?" done":""}${d===now?" today":""}${d===sel?" sel":""}" data-d="${d}" aria-label="第 ${d} 天${st.done[d]?"，已完成":""}">${st.done[d]?"聚":d}</button>`;h+="</div>"}
   $("weeks").innerHTML=h;const n=Object.keys(st.done).length;$("doneLbl").textContent=`已完成 ${n} / 30`;$("startLbl").textContent=`今天是第 ${now} 天`}
@@ -468,7 +500,7 @@ function setManual(w,l){if(l===0)delete S.srs[w.en];else if(l===1)S.srs[w.en]={b
 let tts=null,dic=null,smp=null;
 function speak(t){
   if(tts){tts.speak(t,{language:"en"}).catch(()=>{});return}
-  if("speechSynthesis" in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.9;speechSynthesis.speak(u)}
+  window.SAY(t,.9)
 }
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
