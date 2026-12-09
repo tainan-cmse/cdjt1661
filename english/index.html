@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>陳德聚堂英文導覽學習本</title>
+<meta name="claude:search" content="An interactive English study book for a heritage-site tour guide, with two tabs: a 30-day guided-tour course (listen, shadow, recall from Chinese cues, visitor Q&A, a stamp card per day) and a vocabulary notebook of over 200 words sorted by 21 tour chapters with spaced-repetition daily review, flashcards, quizzes, spelling, dictation, speaking and sentence-making. Like a language-learning app or tour-guide training workbook in temple red and gold.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: patient study companion for a heritage tour guide
+   IDEA: a red-bound guide's study book with two sections: the 30-day stamp-card course and the pocket word notebook
+   PICTURE: each section's own working tool (stamp card; live review card) under a slim ink app bar
+   COLOUR and TYPE: temple red and gold on white, lacquer black at night; Noto Serif TC titles, Noto Sans TC / Source Sans 3 body
+   LAYOUT: sticky app bar with two section tabs, each section full width below */
+:root{color-scheme:light dark;--bg:light-dark(#fffdfa,#16110f);--ink:light-dark(#22190f,#f3ece4);--mute:light-dark(#6f6156,#b5a89c);--red:light-dark(#9b1c14,#e46a5c);--cover:light-dark(#9b1c14,#5e1610);--gold:light-dark(#a87b12,#e2b84a);--line:light-dark(#eadfd3,#3a2e28);--card:light-dark(#ffffff,#201814);--soft:light-dark(#fbf1e8,#2a1f1a);--ok:light-dark(#2f6b3a,#7cc98a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+#vocab{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+#vocab h1,#vocab h2,#vocab h3{font-family:"Noto Serif TC",serif;line-height:1.15;text-wrap:balance;margin:0}
+#vocab header{background:var(--cover);color:#fff6ea;padding:22px max(5vw,16px) 20px}
+#vocab header h1{font-size:clamp(26px,4.5vw,40px)}
+#vocab header p{margin:6px 0 14px;opacity:.9}
+#vocab .meter{display:flex;height:12px;border-radius:99px;overflow:hidden;background:#ffffff26;max-width:640px}
+#vocab .meter i{display:block;height:100%}
+#vocab .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin-top:8px}
+#vocab .legend b{font-variant-numeric:tabular-nums}
+#vocab .sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+#vocab .wrap{max-width:960px;margin:0 auto;padding:16px max(4vw,14px) 60px}
+#vocab .filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#vocab select,#vocab input[type=search],#vocab input[type=text]{font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:9px 12px;min-height:44px;background:var(--card);color:var(--ink)}
+#vocab input[type=search]{flex:1 1 180px}
+#vocab .seg{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+#vocab .seg button,#vocab .btn{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 15px;min-height:44px;cursor:pointer}
+#vocab .seg button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+#vocab .tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:2px solid var(--line);margin:8px 0 18px}
+#vocab .tabs button{font:inherit;font-size:16px;border:0;background:none;color:var(--mute);padding:10px 14px;min-height:44px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
+#vocab .tabs button[aria-selected=true]{color:var(--red);border-color:var(--red);font-weight:700}
+#vocab .btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+#vocab .btn.okb{background:var(--ok);border-color:var(--ok);color:#fff}
+#vocab button:focus-visible,#vocab input:focus-visible,#vocab select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#vocab .count{color:var(--mute);font-size:14px}
+#vocab .chap{margin:22px 0 6px;font-size:18px;color:var(--red)}
+#vocab .list{list-style:none;margin:0;padding:0}
+#vocab .list li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line)}
+#vocab .list .en{font-weight:700;font-size:17px}
+#vocab .list .tag{font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:0 5px;margin-left:6px;font-weight:400;white-space:nowrap}
+#vocab .list .ex{grid-column:1/3;font-size:14px;color:var(--mute)}
+#vocab .list .act{display:flex;gap:2px;grid-row:1/3;grid-column:3}
+#vocab .ico{border:0;background:transparent;color:var(--red);font-size:18px;min-width:40px;height:40px;border-radius:50%;cursor:pointer}
+#vocab .ico:hover{background:var(--line)}
+#vocab .lv{font-size:12px;border-radius:99px;padding:3px 9px;border:1px solid var(--line);background:var(--card);color:var(--mute);cursor:pointer;min-height:32px;font-family:inherit;white-space:nowrap}
+#vocab .lv.l1{border-color:var(--gold);color:var(--gold)}
+#vocab .lv.l2{background:var(--ok);border-color:var(--ok);color:#fff}
+#vocab .star.on{color:var(--gold)}
+#vocab .fc{max-width:560px;margin:0 auto;text-align:center}
+#vocab .face{border:1px solid var(--line);border-radius:20px;background:var(--card);min-height:260px;padding:28px 22px;display:grid;place-items:center;cursor:pointer;width:100%;font:inherit;color:inherit;box-shadow:0 10px 0 -4px var(--soft),0 10px 0 -3px var(--line)}
+#vocab .face .big{font-size:clamp(24px,5vw,34px);font-weight:700;font-family:"Noto Serif TC",serif}
+#vocab .face .zh{font-size:20px;color:var(--red);margin-top:10px}
+#vocab .face .ex{color:var(--mute);margin-top:10px}
+#vocab .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;margin:16px 0}
+#vocab .prog{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+#vocab .qq{font-size:clamp(20px,4vw,26px);font-weight:700;text-align:center;margin:10px 0 4px}
+#vocab .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px;max-width:640px;margin:16px auto}
+#vocab .opts button{font:inherit;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 14px;min-height:48px;cursor:pointer}
+#vocab .opts .right{border-color:var(--ok);color:var(--ok);font-weight:700;box-shadow:0 0 0 2px var(--ok) inset}
+#vocab .opts .wrong{border-color:var(--red);color:var(--red);text-decoration:line-through}
+#vocab .typebox{display:flex;gap:8px;max-width:560px;margin:14px auto}
+#vocab .typebox input{flex:1}
+#vocab .res{max-width:560px;margin:8px auto;text-align:center;min-height:1.6em}
+#vocab .res.ok{color:var(--ok);font-weight:700}
+#vocab .res.no{color:var(--red)}
+#vocab .empty{text-align:center;color:var(--mute);padding:40px 10px}
+#vocab .done{text-align:center;padding:24px}
+#vocab .done .big{font-size:40px;font-family:"Noto Serif TC",serif;color:var(--red)}
+#vocab footer{margin-top:28px;font-size:13px;color:var(--mute)}
+#vocab footer a{color:var(--red)}
+#vocab [hidden]{display:none!important}
+@media(max-width:600px){#vocab .list li{grid-template-columns:minmax(0,1fr) auto}
+#vocab .list .zh{grid-column:1}
+#vocab .list .ex{grid-column:1}
+#vocab .list .act{grid-row:1/4;grid-column:2;flex-direction:column}}
+#vocab .today{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px;font-size:15px}
+#vocab .today .pill{background:#ffffff1f;border-radius:999px;padding:5px 12px}
+#vocab .today select{min-height:34px;padding:3px 8px;font-size:14px;background:#ffffff1f;color:#fff6ea;border-color:#ffffff40}
+#vocab .today select option{color:#22190f}
+#vocab textarea{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card);color:var(--ink);min-height:96px;resize:vertical}
+#vocab .memo{font-size:14px;background:var(--soft);border-left:3px solid var(--gold);border-radius:6px;padding:6px 10px;margin-top:8px;text-align:left;white-space:pre-wrap}
+#vocab .list .memo{grid-column:1/3;margin-top:2px}
+#vocab .ned{grid-column:1/-1;display:grid;gap:8px;padding:8px 0}
+#vocab .fb{white-space:pre-wrap;background:var(--soft);border-left:4px solid var(--gold);border-radius:8px;padding:12px 14px;margin:12px auto;max-width:640px;text-align:left}
+#vocab .intro{border:2px dashed var(--gold)}
+#vocab .tips{margin-top:26px;border-top:1px solid var(--line);padding-top:10px}
+#vocab .tips summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
+#vocab .tips li{margin-bottom:6px}
+#vocab .mic.on{background:var(--red);color:#fff;border-color:var(--red)}
+:root{--c-red:#a3201c;--c-red2:light-dark(#7d1512,#5c0f0c);--c-gold:#d9a62e;--c-panel:light-dark(#faf5ef,#1f1917);--c-line:light-dark(#e6dcd2,#3a2f2b);--c-ok:light-dark(#1f7a4a,#6fd39d);--c-ink:light-dark(#1d1916,#f3ece4);--c-mute:light-dark(#6b605a,#b3a79f);--c-bg:light-dark(#ffffff,#141010)}
+#course{color:var(--c-ink);font:17px/1.6 "Source Sans 3","Noto Sans TC",system-ui,sans-serif}
+#course .band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+#course .top{background:var(--c-red);color:#fff8ef;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,56px);align-items:center}
+#course .h1{font:900 clamp(32px,4.6vw,50px)/1.08 "Noto Serif TC",serif;margin:0 0 12px;letter-spacing:-.01em;text-wrap:balance}
+#course .top p{margin:0 0 14px;max-width:34em;color:#ffe9d6}
+#course .meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#course .pill{border:1px solid #ffffff55;border-radius:999px;padding:4px 12px;font-size:14px;color:#fff}
+#course .card{background:var(--c-red2);border-radius:14px;padding:16px;box-shadow:inset 0 0 0 2px #d9a62e66}
+#course .weeks{display:grid;gap:10px}
+#course .wk{display:grid;grid-template-columns:4.2em repeat(9,minmax(0,1fr));gap:6px;align-items:center}
+#course .wk span{font-size:13px;color:#ffd9a8}
+#course .seal{aspect-ratio:1;border-radius:50%;border:2px dashed #ffffff55;background:transparent;color:#ffe9d6;font:600 14px "Source Sans 3",sans-serif;cursor:pointer;display:grid;place-items:center;padding:0;min-height:30px}
+#course .seal.done{background:#fff2e2;border:2px solid #fff2e2;color:var(--c-red);font-family:"Noto Serif TC",serif;font-weight:900;transform:rotate(-8deg)}
+#course .seal.today{box-shadow:0 0 0 3px var(--c-gold)}
+#course .seal.sel{outline:3px solid #fff;outline-offset:2px}
+#course .seal:focus-visible{outline:3px solid var(--c-gold);outline-offset:2px}
+#course .legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:#ffd9a8}
+#course main{max-width:1100px;margin:0 auto}
+#course .dayhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:end;border-bottom:2px solid var(--c-ink);padding-bottom:14px;margin-bottom:8px}
+#course h2{font:900 clamp(26px,3.4vw,36px)/1.1 "Noto Serif TC",serif;margin:0}
+#course h3{font:700 20px/1.3 "Noto Sans TC",sans-serif;margin:0 0 4px}
+#course .sub{color:var(--c-mute);margin:4px 0 0}
+#course .step{display:grid;grid-template-columns:3em minmax(0,1fr);gap:14px;padding:24px 0;border-bottom:1px solid var(--c-line)}
+#course .num{width:2.4em;height:2.4em;border-radius:50%;background:var(--c-red);color:#fff;display:grid;place-items:center;font:900 18px "Noto Serif TC",serif}
+#course .why{color:var(--c-mute);margin:0 0 12px;font-size:15px}
+#course .sent{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;padding:12px 0;border-top:1px dashed var(--c-line)}
+#course .en{font-size:19px;line-height:1.45}
+#course .zh{color:var(--c-mute);font-size:15px}
+#course.hidezh .zh{display:none}
+#course button{font:600 15px "Source Sans 3","Noto Sans TC",sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--c-ink);background:transparent;color:var(--c-ink);cursor:pointer}
+#course button.pri{background:var(--c-red);border-color:var(--c-red);color:#fff}
+#course button.gold{background:var(--c-gold);border-color:var(--c-gold);color:#1d1916}
+#course button.ico{min-width:44px;padding:0;border-radius:50%;border-color:var(--c-line)}
+#course button:hover{filter:brightness(1.08)}
+#course button:focus-visible{outline:3px solid var(--c-gold);outline-offset:2px}
+#course button[disabled]{opacity:.45;cursor:default}
+#course .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#course textarea{width:100%;font:16px/1.5 "Source Sans 3",sans-serif;padding:10px 12px;border-radius:10px;border:1.5px solid var(--c-line);background:var(--c-bg);color:var(--c-ink);min-height:84px;resize:vertical}
+#course textarea:focus{outline:3px solid var(--c-gold);border-color:var(--c-ink)}
+#course select{font:inherit;font-size:15px;min-height:44px;padding:0 10px;border-radius:10px;border:1.5px solid var(--c-ink);background:transparent;color:var(--c-ink)}
+#course .drill{background:var(--c-panel);border-radius:12px;padding:16px;margin:10px 0}
+#course .cue{font:500 17px "Noto Sans TC",sans-serif}
+#course .score{font-weight:700}
+#course .fb{white-space:pre-wrap;background:var(--c-bg);border-left:4px solid var(--c-gold);padding:10px 12px;margin-top:10px;font-size:15px}
+#course .ans{color:var(--c-ok);margin-top:8px}
+#course .vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(11em,1fr));gap:10px}
+#course .vc{border:1.5px solid var(--c-line);border-radius:12px;padding:12px;text-align:left;background:var(--c-panel);min-height:84px;display:flex;flex-direction:column;gap:4px;font-weight:400}
+#course .vc b{font-size:18px}
+#course .vc i{font-style:normal;color:var(--c-mute);font-size:15px}
+#course .vc.hide i{visibility:hidden}
+#course .phr{columns:2 16em;gap:24px;margin:0;padding-left:1.1em}
+#course .phr li{margin-bottom:6px;break-inside:avoid}
+#course .timer{font:900 32px "Source Sans 3",sans-serif;font-variant-numeric:tabular-nums}
+#course .finish{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:28px 0}
+#course details{border-top:2px solid var(--c-ink);padding:16px 0}
+#course summary{font:700 18px "Noto Sans TC",sans-serif;cursor:pointer;min-height:44px;display:flex;align-items:center}
+#course .st{margin:18px 0}
+#course .note{font-size:13px;color:var(--c-mute)}
+#course .hidden{display:none!important}
+#course .rec{border-color:var(--c-red);color:var(--c-red)}
+#course .rec.on{background:var(--c-red);color:#fff}
+@media(max-width:820px){#course .top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){#course .wk{grid-template-columns:repeat(7,minmax(0,1fr))}
+#course .wk span{grid-column:1/-1}
+#course .step{grid-template-columns:minmax(0,1fr)}
+#course .en{font-size:17px}}
+@media(prefers-reduced-motion:reduce){#course .seal.done{transform:none}}
+
+body{margin:0;background:var(--bg);overflow-x:clip}
+.appbar{position:sticky;top:0;z-index:5;background:light-dark(#22190f,#0d0a09);color:#fff6ea;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:8px max(4vw,14px)}
+.appbar h1{font:700 18px/1.2 "Noto Serif TC",serif;margin:0;flex:1 1 auto}
+.appbar nav{display:flex;gap:6px;flex-wrap:wrap}
+.appbar nav button{font:500 15px "Noto Sans TC",sans-serif;border:1px solid #ffffff40;background:transparent;color:#fff6ea;border-radius:999px;padding:7px 16px;min-height:40px;cursor:pointer}
+.appbar nav button[aria-selected=true]{background:#e2b84a;border-color:#e2b84a;color:#22190f;font-weight:700}
+.appbar a{color:#ffd9a8;font-size:14px}
+.appbar button:focus-visible{outline:3px solid #e2b84a;outline-offset:2px}
+#vocab .nbt{font-size:clamp(26px,4.5vw,40px)}
+
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="appbar"><h1>陳德聚堂英文導覽學習本</h1><nav role="tablist" aria-label="分頁"><button role="tab" data-app="course" aria-selected="false">30 天課程</button><button role="tab" data-app="vocab" aria-selected="false">背單字本</button></nav><a href="chapters.html">21 章練習 →</a></div>
+<div id="course" hidden>
+<header class="band top">
+  <div>
+    <h2 class="h1">英文導覽 30 天</h2>
+    <p>每天約 20 分鐘：先聽、再跟讀、再看中文說出英文，最後回答遊客問題。完成一天就蓋一個章，30 天後能用英文完整帶一趟導覽。</p>
+    <div class="meta"><span class="pill" id="startLbl">第 1 天</span><span class="pill" id="doneLbl">已完成 0 / 30</span><span class="pill" id="saveLbl">進度存在這台裝置</span></div>
+  </div>
+  <div class="card" aria-label="30 天集章卡"><div class="weeks" id="weeks"></div>
+    <div class="legend"><span>金框：今天</span><span>紅章：已完成</span><span>點任一格可練那一天</span></div></div>
+</header>
+<main class="band">
+  <div class="dayhead"><div><h2 id="dTitle">第 1 天</h2><p class="sub" id="dSub"></p></div>
+    <div class="row"><label class="row note"><input type="checkbox" id="zhT" checked> 顯示中文</label>
+      <label class="note" for="rate">語速</label><select id="rate"><option value="0.8">慢</option><option value="1" selected>正常</option></select></div></div>
+  <div id="steps"></div>
+  <div class="finish"><button class="gold" id="doneBtn">完成今天，蓋章</button><button id="toVocab">到背單字本複習今天的字 →</button><span class="note" id="doneNote"></span></div>
+  <details><summary>完整英文導覽稿（10 站）</summary><div id="full"></div></details>
+  <details><summary>導覽常用句</summary><ul class="phr" id="phr"></ul></details>
+  <details><summary>使用說明與重設</summary>
+    <p>語音朗讀、語音輸入、Claude 回饋需要在 Claude 裡開啟這個頁面；不能用時，仍可用打字練習，朗讀改用瀏覽器內建語音。分數是和範例句的字詞比對，只是參考，意思對、說得自然最重要。</p>
+    <p>講稿依 21 支百棟爺爺導覽影片整理，改寫成導覽員可以直接講的版本。</p>
+    <button id="reset">清除進度，從第 1 天重新開始</button></details>
+</main>
+
+</div>
+<div id="vocab" hidden>
+<header>
+  <h2 class="nbt">背單字本</h2>
+  <p id="sum">依導覽 21 章整理的單字、專有名詞和導覽常用句。</p>
+  <div class="meter" id="meter" aria-hidden="true"></div>
+  <div class="legend" id="legend"></div>
+  <div class="today" id="today"></div>
+</header>
+<div class="wrap">
+  <div class="filters">
+    <select id="fch" aria-label="章節"></select>
+    <input type="search" id="fq" placeholder="搜尋英文或中文" aria-label="搜尋">
+  </div>
+  <div class="seg" id="ftype" role="group" aria-label="類型">
+    <button data-ty="all" aria-pressed="true">全部</button><button data-ty="w" aria-pressed="false">單字</button><button data-ty="p" aria-pressed="false">專有名詞</button><button data-ty="s" aria-pressed="false">導覽句</button>
+    <button data-ty="weak" aria-pressed="false">只看還不熟</button><button data-ty="star" aria-pressed="false">★ 收藏</button>
+  </div>
+  <div class="tabs" role="tablist" id="tabs">
+    <button role="tab" data-m="today" aria-selected="true">今日複習</button><button role="tab" data-m="list" aria-selected="false">單字表</button><button role="tab" data-m="card" aria-selected="false">翻卡</button><button role="tab" data-m="quiz" aria-selected="false">選擇題</button><button role="tab" data-m="spell" aria-selected="false">拼字</button><button role="tab" data-m="dict" aria-selected="false">聽寫</button><button role="tab" data-m="say" aria-selected="false">開口說</button><button role="tab" data-m="make" aria-selected="false">造句</button>
+  </div>
+  <section id="main" aria-live="polite"></section>
+  <details class="tips"><summary>這本單字本用了哪些學習方法？</summary><ul>
+    <li><b>間隔複習</b>：答對的字會隔越來越久才再出現（1、3、7、14、30、60 天），答錯就回到明天。每天只要清掉「今日複習」裡到期的字，用最少時間記最久。</li>
+    <li><b>主動回想</b>：先自己想出答案再看，比反覆看單字表記得牢。翻卡、拼字、聽寫都是這個原理。</li>
+    <li><b>由易到難、混合題型</b>：新字先看介紹、再選擇題；熟一點改拼字；再熟就聽寫、開口說、造句。題型交錯，大腦才不會只記住「題目長相」。</li>
+    <li><b>每日小目標＋連續天數</b>：每天新學 5～20 個字就好，少量天天做，比週末一次猛背有效。</li>
+    <li><b>放進情境</b>：每個字都附導覽時真的會說的例句，造句時也請寫你帶團會講的句子。</li>
+    <li><b>記憶小撇步</b>：在單字表按 ✎ 寫下自己的聯想（諧音、畫面、在陳德聚堂的哪個位置），也可以請 Claude 幫你想一個。</li>
+    <li><b>開口說出來</b>：導覽要用說的，按 🎤 唸單字或例句，練發音也加深記憶。</li>
+  </ul></details>
+  <footer>紀錄只存在這台裝置的瀏覽器。單字表裡的「新／學習中／已熟」可以手動點選切換。搭配練習：<a href="chapters.html">英文導覽練習（21 章）</a>、<a href="index.html#course">英文導覽 30 天</a>。</footer>
+</div>
+
+</div>
+<script id="data" type="application/json">{"titles":["導覽常用句","歡迎與開場","名字與建築之路","北上台北","百棟建築與都市更新","2015 回到台南","社會企業與返鄉","台南第一個建案","西拉雅與鄭成功東征","熱蘭遮城、普羅民遮城與台江內海","陳澤從鹿耳門進軍","四草大眾廟與洲仔尾登陸","拿下普羅民遮城","鄭經繼位與三藩之亂","陳永華與家廟的變遷","轟炸、捐獻與修復","成美認養與對外開放","神主牌位與陳澤將軍","〈奔陳改姓〉匾額","陳玉峰的壁畫","龐德公「遺之以安」","平安傳家與捐出的門神"],"W":[[0,"s","Please come this way.","請往這邊走。","Please come this way, the tablets are inside."],[0,"s","Watch your step.","小心腳步。","Watch your step, the threshold is high."],[0,"s","Feel free to take photos.","歡迎拍照。","Feel free to take photos, but no flash, please."],[0,"s","Does anyone have any questions?","大家有沒有問題？","Before we move on, does anyone have any questions?"],[0,"s","Let's move on to the next room.","我們往下一個空間走。","Now let's move on to the next room."],[0,"s","Please don't touch the murals.","請不要觸摸壁畫。","Please don't touch the murals; the paint is fragile."],[0,"s","If you look up, you'll see...","抬頭看，可以看到……","If you look up, you'll see the roof beams."],[0,"s","That's a great question.","這是個好問題。","That's a great question. Let me explain."],[0,"s","We'll stay here for about ten minutes.","這裡停留大約十分鐘。","We'll stay here for about ten minutes."],[0,"s","The restroom is over there.","洗手間在那邊。","The restroom is over there, on the right."],[0,"s","Thank you for coming today.","謝謝大家今天來。","Thank you for coming today. Enjoy Tainan!"],[1,"w","municipal historic site","市定古蹟","Chen De Ju Tang is a municipal historic site."],[1,"w","ancestral hall","宗祠、家廟","This ancestral hall is about 360 years old."],[1,"w","face west","坐東朝西","Many temples in Tainan face west."],[1,"w","electric fan","電風扇","We only have electric fans here."],[1,"w","ventilation","通風","The ventilation isn't great in summer."],[1,"p","Chen De Ju Tang","陳德聚堂","Welcome to Chen De Ju Tang."],[1,"w","air conditioning","冷氣","There's no air conditioning in the hall."],[1,"w","custom","習俗、慣例","The building follows old custom."],[1,"p","Taijiang Inner Sea","台江內海","The hall once faced the Taijiang Inner Sea."],[2,"w","descendant","後代、子孫","He is an 18th-generation descendant."],[2,"w","generation","代、世代","He is the 12th generation in Taiwan."],[2,"w","strict","嚴格的","His father was very strict."],[2,"w","mentor","恩師","His teacher became an important mentor."],[2,"w","eraser","橡皮擦","He had a childhood without an eraser."],[2,"w","civil servant","公務員","His father was a civil servant."],[2,"w","junior college","專科學校","He studied at a five-year junior college."],[2,"w","make a mistake","犯錯","He couldn't make a single mistake."],[2,"w","multiplication table","九九乘法表","He had to know the multiplication table perfectly."],[2,"p","Cheng Mei Real Estate","成美建設","He runs Cheng Mei Real Estate."],[3,"w","move north","北上","At 21 he moved north to Taipei."],[3,"w","construction company","建設公司","He joined a new construction company."],[3,"w","salary","薪水","His salary was 4,800 NT dollars a month."],[3,"w","hands-on","實作的、務實的","Junior college graduates were very hands-on."],[3,"w","headhunt","挖角","A few years later he was headhunted."],[3,"w","employee","員工","He was one of the first employees."],[3,"w","funeral procession","送葬隊伍","Crowds lined the road for the funeral procession."],[3,"w","energy crisis","能源危機","He lived through the energy crisis."],[3,"w","construction drawings","施工圖","He could draw construction drawings."],[3,"w","regulations","法規","He spent four years learning building regulations."],[4,"w","joint development","合建","His first project was a joint development."],[4,"w","landowner","地主","The landowner provided the land."],[4,"w","seven-story building","七層樓建築","He built a seven-story building."],[4,"w","urban renewal","都市更新","Urban renewal projects take a long time."],[4,"w","prime location","精華地段","He only chose prime locations."],[4,"w","investor","投資人","Nobody wanted to invest, so he had no investors."],[4,"w","setback","挫折","He had a lot of setbacks."],[4,"w","lane","巷子","Most of his buildings are in quiet lanes."],[4,"w","reconstruction","重建","The buildings are old enough for reconstruction."],[4,"w","risky","有風險的","Big projects are risky."],[4,"w","dispute","糾紛","Urban renewal often involves disputes."],[5,"w","ancestral home","祖厝","This hall was the family's ancestral home."],[5,"w","collapse","倒塌","The roofs had collapsed."],[5,"w","height limit","限高","There's a height limit near Chihkan Tower."],[5,"w","live alone","獨居","His mother lives alone."],[5,"w","neighbor","鄰居","The neighbors asked him to fix the houses."],[5,"w","great-grandfather","曾祖父","His great-grandfather was born here."],[5,"w","side wing","護龍、廂房","The family lived in the side wings."],[5,"w","residence","宅邸、住所","It was both a home and an official residence."],[5,"w","roof","屋頂","The roofs had collapsed."],[5,"w","eldest son","長子","He is the eldest son."],[6,"w","social enterprise","社會企業","Cheng Mei Social Enterprise was founded in 2015."],[6,"w","public benefit","公益","Part of the profit goes to public benefit."],[6,"w","vacant","閒置的","They bought vacant old houses."],[6,"w","entrepreneur","創業者","They work with young entrepreneurs."],[6,"w","Indigenous","原住民的","They support Indigenous artists."],[6,"w","shareholder","股東","Part of the profit goes to shareholders."],[6,"w","profit","利潤","If it makes a profit, part goes to public benefit."],[6,"w","curate","策展","His wife curates exhibitions."],[6,"w","remote area","偏鄉","Some social enterprises help people in remote areas."],[7,"w","childhood friend","兒時玩伴","He met a childhood friend on the train."],[7,"w","developer","建商、開發商","To a Taipei developer, the land looked cheap."],[7,"w","high-rise","高樓","They built to high-rise standards."],[7,"w","pandemic","疫情","Then the pandemic hit."],[7,"w","secondary market","次級市場","Indigenous art has almost no secondary market."],[7,"w","board meeting","董事會","He went to Tainan for board meetings."],[7,"w","ping","坪（約 3.3 平方公尺）","The land was over 900 ping."],[7,"w","collector","收藏家","Collectors find it hard to resell the works."],[7,"w","exhibition","展覽","Nobody came to exhibitions."],[7,"w","competition","競爭","Taipei has too much competition."],[8,"w","plains Indigenous people","平埔族","The Siraya are a plains Indigenous people."],[8,"w","assimilate","同化","They were assimilated by the Han Chinese."],[8,"w","expedition","遠征","Koxinga's expedition began in 1661."],[8,"w","drive out","驅逐","He wanted to drive the Dutch out."],[8,"w","troops","部隊","He led about 25,000 troops."],[8,"p","Koxinga (Zheng Chenggong)","鄭成功","Koxinga came to Taiwan in 1661."],[8,"p","Siraya","西拉雅族","The Siraya are the Indigenous people of Tainan."],[8,"p","Zhangzhou / Quanzhou","漳州／泉州","He raised troops in Zhangzhou and Quanzhou."],[8,"w","ancestry","血統","Many Taiwanese have mixed ancestry."],[8,"w","diverse","多元的","Taiwan is very diverse."],[8,"w","ceremony","祭典","The Siraya still hold a night ceremony."],[9,"w","fortress","堡壘","Fort Zeelandia was a strong fortress."],[9,"w","cannon","大砲","It had long-range cannons."],[9,"w","administrative center","行政中心","Fort Provintia was an administrative center."],[9,"w","lagoon","潟湖","The Taijiang Inner Sea was a lagoon."],[9,"w","silt up","淤積","The inner sea slowly silted up."],[9,"p","Fort Zeelandia","熱蘭遮城（安平古堡）","Fort Zeelandia is today's Anping Old Fort."],[9,"p","Fort Provintia","普羅民遮城（赤崁樓）","Fort Provintia is today's Chihkan Tower."],[9,"w","long-range","長程的","It had long-range cannons."],[9,"w","governor","長官、總督","The Dutch governor lived in Fort Zeelandia."],[9,"w","shore","岸邊","This spot was once close to the shore."],[9,"w","unload","卸貨","Boats unloaded rice on Rice Street."],[10,"w","vanguard","先鋒部隊","He led the vanguard."],[10,"w","marines","海軍陸戰隊","It was a bit like today's marines."],[10,"w","channel","水道","They sailed through a narrow channel."],[10,"w","avoid","避開","They wanted to avoid the cannons."],[10,"w","outnumber","人數勝過","The Dutch were outnumbered."],[10,"p","Lu'ermen","鹿耳門","They sailed through Lu'ermen."],[10,"w","battle","戰役","The battle lasted only a few hours."],[10,"w","front line","前線","The vanguard fights on the front line."],[10,"w","title","頭銜、封號","Xuanyi Qianzhen was his title."],[10,"w","ruins","遺址","There are still ruins there."],[11,"w","remains","遺骸","Their remains were gathered and buried."],[11,"w","tomb","墳墓","You can still see the Dutch Tomb."],[11,"w","cone-shaped","圓錐形的","It's a cone-shaped tomb."],[11,"w","land","登陸","They landed at Zhouziwei."],[11,"w","archaeologist","考古學家","An archaeologist estimated the landing site."],[11,"p","Sicao Dazhong Temple","四草大眾廟","The Dutch soldiers were buried at Sicao Dazhong Temple."],[11,"p","Zhouziwei","洲仔尾","They landed at Zhouziwei."],[11,"w","deity","神明","The temple has many deities."],[11,"w","donation","捐款、香油錢","We get few donations."],[11,"w","worship","祭拜","Locals came to worship here."],[11,"w","bury","埋葬","The soldiers were buried behind the temple."],[12,"w","farming garrison","屯田、屯墾","They set up farming garrisons."],[12,"w","surrender","投降","Fort Provintia surrendered quickly."],[12,"w","prisoner","俘虜","The Dutch officials were taken prisoner."],[12,"w","reinforcements","援軍","The Dutch asked Batavia for reinforcements."],[12,"w","siege","圍城","The siege of Fort Zeelandia took months."],[12,"p","Southern Taiwan Science Park","南部科學園區","They farmed in today's Science Park area."],[12,"w","defense","防禦","Fort Provintia had few defenses."],[12,"w","attack","攻擊","Chen Ze led the attack."],[12,"p","Batavia","巴達維亞（今雅加達）","The Dutch asked Batavia for help."],[12,"w","command","俯瞰、控制","From the fort you could command the coast."],[13,"w","successor","繼承人","Zheng Jing was Koxinga's successor."],[13,"w","take over","接手、繼位","His son took over."],[13,"w","kingdom","王國","He named the kingdom Dongning."],[13,"w","revolt","叛亂","The Revolt of the Three Feudatories began."],[13,"w","feudatory","藩王","Wu Sangui was one of the three feudatories."],[13,"p","Zheng Jing","鄭經","Zheng Jing was Koxinga's son."],[13,"p","Dongning","東寧","He named the kingdom Dongning."],[13,"p","Revolt of the Three Feudatories","三藩之亂","Chen Ze went back during the Revolt of the Three Feudatories."],[13,"w","wet nurse","奶媽","The story involves a wet nurse."],[13,"w","inherit","繼承","He inherited the title Prince of Yanping."],[13,"p","Grand Matsu Temple","大天后宮","The Grand Matsu Temple is just down the road."],[14,"w","martial arts novel","武俠小說","Wei Xiaobao is from a martial arts novel."],[14,"w","civil official","文官","Chen Yonghua was a civil official."],[14,"w","general","將軍、武將","Chen Ze was a military general."],[14,"w","cinema","電影院","The hall was once a cinema."],[14,"w","cram school","補習班","Later it became a cram school."],[14,"p","Chen Yonghua","陳永華","Chen Yonghua was a civil official."],[14,"w","adviser","謀士、顧問","He was an adviser to Zheng Jing."],[14,"w","genealogy","族譜","The name appears in the family genealogy."],[14,"w","silent film","默片","The cinema showed silent films."],[14,"w","narrator","旁白、辯士","A narrator told the story beside the screen."],[14,"w","rites","儀式","You must perform rites before moving the tablets."],[15,"w","courtyard","前埕、庭院","The front courtyard was huge."],[15,"w","dormitory","宿舍","It became a military police dormitory."],[15,"w","bomb","轟炸","It was bombed in World War II."],[15,"w","restoration","修復","The first restoration was after the war."],[15,"w","termite","白蟻","Now there are termites again."],[15,"w","clan","宗親、宗族","Chen clan members donated money."],[15,"w","requisition","徵用","The hall was requisitioned in the Japanese era."],[15,"w","drill","操練","500 soldiers could drill in the courtyard."],[15,"w","management committee","管理委員會","The management committee runs the hall."],[15,"w","feudal","封建的","The membership rules are very feudal."],[15,"w","earthquake","地震","Every earthquake makes us nervous."],[15,"w","structure","結構","There are problems with the structure."],[16,"w","adopt","認養","Cheng Mei adopted the hall."],[16,"w","open to the public","對外開放","Now it's open to the public."],[16,"w","venue","場地","It's a venue for the Tainan Arts Festival."],[16,"w","glove puppetry","布袋戲","Glove puppetry suits this place well."],[16,"w","artist in residence","駐村藝術家","There are artists in residence here."],[16,"w","tucked away","隱身、藏在","The hall is tucked away in a lane."],[16,"p","Tainan Arts Festival","台南藝術節","It's a venue for the Tainan Arts Festival."],[16,"w","Taiwanese opera","歌仔戲","Taiwanese opera suits this place."],[16,"w","props","道具","The TV crew kept their props here."],[16,"w","roots","根、根源","This place is your roots."],[17,"w","ancestral tablet","神主牌位","These are the ancestral tablets."],[17,"w","founding ancestor","始祖","The founding ancestor is in the middle."],[17,"w","branch","支派","They belong to the Yingchuan branch."],[17,"w","rank","品級、官階","His rank was like a three-star general."],[17,"w","commander","統領、指揮官","He died as a commander."],[17,"p","Duke Hu of Chen","陳胡公","Duke Hu of Chen is the founding ancestor."],[17,"p","Chen Yuanguang","陳元光（開漳聖王）","Chen Yuanguang opened up Zhangzhou."],[17,"w","tombstone","墓碑","'Yingchuan' is carved on the tombstones."],[17,"w","settle","定居","The family settled in Xialiao Village."],[17,"w","lineage","世系、血脈","This is a very old lineage."],[18,"w","plaque","匾額","This plaque is beautifully written."],[18,"w","flee","逃亡","The ancestors had to flee."],[18,"w","surname","姓氏","They changed their surname."],[18,"w","classical Chinese","文言文","It's written in classical Chinese."],[18,"w","share an ancestor","同一個祖先","These surnames share an ancestor."],[18,"p","Emperor Shun","舜帝","The ancestors go back to Emperor Shun."],[18,"w","fief","封地","The State of Chen was a fief."],[18,"w","rare","罕見的","These surnames are quite rare."],[18,"w","preface","序文","It's called a preface."],[18,"w","kinship","宗親關係","You should claim kinship!"],[19,"w","mural","壁畫","These four murals are very special."],[19,"w","national treasure","國寶","He was a national treasure."],[19,"w","allusion","典故","Each painting is full of allusions."],[19,"w","flake off","剝落","The paint has flaked off."],[19,"w","disciple","徒弟","Pan Yue-xiong was his disciple."],[19,"p","Chen Yu-feng","陳玉峰","Chen Yu-feng painted these murals."],[19,"w","seep","滲入","Water has seeped into the bricks."],[19,"w","temple painting","廟宇彩繪","He was a master of temple painting."],[19,"w","pay respects","請安、致敬","The grandchildren came to pay their respects."],[19,"p","Guo Ziyi","郭子儀","Guo Ziyi had many grandchildren."],[20,"w","sage","賢人","Pang Degong was a great sage."],[20,"w","strategist","謀士","Liu Biao wanted him as a strategist."],[20,"w","refuse","拒絕","He refused to take office."],[20,"w","take office","出仕、做官","He would not take office."],[20,"w","legacy","留給後人的東西","His legacy was safety."],[20,"p","Pang Degong","龐德公","This mural shows Pang Degong."],[20,"p","Liu Biao","劉表","Liu Biao visited him three times."],[20,"p","Eastern Han","東漢","He lived in the late Eastern Han."],[20,"w","chancellor","宰相","If I win, you'll be chancellor."],[20,"s","Others leave their descendants danger; I leave mine safety.","人皆遺之以危，今獨遺之以安。","This is Pang Degong's famous answer."],[21,"w","crack","龜裂","The wood is cracked."],[21,"w","paint over","覆蓋上漆","Someone painted over them."],[21,"w","donate","捐贈","They donated the door gods to the city."],[21,"w","crowdfunding","群眾募資","They thought about crowdfunding."],[21,"w","commendation","表揚","The city gave them a commendation."],[21,"w","peace","平安","The family leaves peace to its descendants."],[21,"w","labor-intensive","費工的","Restoration is very labor-intensive."],[21,"p","Cultural Affairs Bureau","文化局","The Cultural Affairs Bureau gave an award."],[21,"w","conservative","保守的","The committee is rather conservative."],[21,"w","storeroom","倉庫","The door gods are kept in the storeroom."]]}</script>
+<script>
+if(!window.claude&&(window.SpeechRecognition||window.webkitSpeechRecognition)){
+  const R=window.SpeechRecognition||window.webkitSpeechRecognition;let r=null;const h={p:[],f:[],s:[]};
+  const emit=(k,v)=>h[k].forEach(f=>{try{f(v)}catch(e){}});
+  const sh={
+    start(){return new Promise((res,rej)=>{try{
+      r=new R();r.lang="en-US";r.interimResults=true;r.continuous=true;
+      r.onresult=e=>{let interim="";for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)emit("f",{text:t.trim()});else interim+=t}if(interim)emit("p",{text:interim.trim()})};
+      r.onstart=()=>{emit("s",{state:"listening"});res()};
+      r.onend=()=>{emit("s",{state:"idle",reason:"stopped"});r=null};
+      r.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed")rej({code:"not_granted"})};
+      r.start()}catch(e){rej(e)}})},
+    stop(){return new Promise(res=>{if(!r)return res();const x=r;x.addEventListener("end",()=>res());x.stop()})},
+    onPartial(f){h.p.push(f)},onFinal(f){h.f.push(f)},onState(f){h.s.push(f)}};
+  window.claude={use:n=>Promise.resolve(n==="dictation"?sh:null)};
+}
+
+window.HUB={p:{},f:{},s:{}};
+window.APP="course";
+window.APPGO=(a,noHash)=>{window.APP=a;for(const id of ["course","vocab"])document.getElementById(id).hidden=id!==a;
+  document.querySelectorAll("[data-app]").forEach(b=>b.setAttribute("aria-selected",b.dataset.app===a));
+  if(!noHash&&location.hash!=="#"+a)history.replaceState(null,"","#"+a);
+  try{localStorage.setItem("cdjt-app",a)}catch(e){}
+  if(a==="vocab"&&window.VOCAB_REFRESH)window.VOCAB_REFRESH();scrollTo(0,0)};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-app]");if(b)APPGO(b.dataset.app)});
+</script>
+<script>
+{
+const S=[
+{t:"歡迎與建築",en:"Welcome",s:[
+["Welcome to Chen De Ju Tang, one of the oldest family halls in Tainan.","歡迎來到陳德聚堂，臺南最古老的家廟之一。"],
+["It was the home of General Chen Ze, who came to Taiwan with Koxinga in 1661.","這裡是陳澤將軍的宅邸，他在 1661 年隨鄭成功來臺。"],
+["Like many old buildings in Tainan, it faces west, toward where the sea used to be.","和臺南許多老建築一樣，它坐東朝西，面向從前的海。"],
+["It's a historic site, so there's no air conditioning. Autumn and winter are the best seasons to visit.","這裡是古蹟，沒有空調，秋冬是最適合來訪的季節。"],
+["Today the hall is cared for by the general's descendants and run by a local social enterprise.","今天這裡由將軍的後代照顧，並由在地社會企業經營。"]],
+v:[["family hall","家廟"],["historic site","古蹟"],["descendant","後代"],["general","將軍"],["face west","朝西"],["social enterprise","社會企業"]]},
+{t:"台江內海",en:"The Inner Sea",s:[
+["Four hundred years ago, this spot was close to the shore.","四百年前，這裡靠近海邊。"],
+["Between here and Anping lay a large lagoon called the Taijiang Inner Sea.","這裡和安平之間是一片大潟湖，叫台江內海。"],
+["Over two hundred years, sand from the rivers and the sea filled it in, and it became land.","兩百多年間，河沙和海沙把它填滿，變成陸地。"],
+["Ximen Road, just a few blocks away, was a beach back then.","幾條街外的西門路，當時是海灘。"],
+["Xinmei Street outside was once called Rice Street, because small boats unloaded rice here.","外面的新美街以前叫米街，因為小船在這裡卸米。"]],
+v:[["shore","海岸"],["lagoon","潟湖"],["fill in","填滿、淤積"],["become land","陸化"],["unload","卸貨"],["block","街區"]]},
+{t:"荷蘭兩座城",en:"The Dutch forts",s:[
+["In the 1600s, the Dutch built two forts in Tainan.","1600 年代，荷蘭人在臺南蓋了兩座城。"],
+["Fort Zeelandia, today's Anping Old Fort, was a strong fortress with long-range cannons.","熱蘭遮城，就是今天的安平古堡，是有長程大砲的堅固要塞。"],
+["Fort Provintia, today's Chihkan Tower, was mainly an administrative center.","普羅民遮城，就是今天的赤崁樓，主要是行政中心。"],
+["That difference shaped how Koxinga planned his attack.","這個差別影響了鄭成功的進攻計畫。"]],
+v:[["fort","城堡"],["fortress","要塞"],["cannon","大砲"],["long-range","長程的"],["administrative center","行政中心"],["attack","進攻"]]},
+{t:"鹿耳門登陸",en:"Landing at Lu'ermen",s:[
+["In 1661, Koxinga sailed from Fujian with about twenty-five thousand soldiers, by way of Penghu.","1661 年，鄭成功帶著約兩萬五千名士兵從福建出發，經過澎湖。"],
+["General Chen Ze led the vanguard, a bit like the marines of his day.","陳澤將軍率領先鋒部隊，有點像當時的陸戰隊。"],
+["To avoid the guns of Fort Zeelandia, his ships slipped through a narrow channel at Lu'ermen.","為了避開熱蘭遮城的砲火，他的船從鹿耳門的狹窄水道進入。"],
+["There they met about two hundred Dutch soldiers and defeated them within a few hours.","他們在那裡遇上約兩百名荷蘭士兵，幾個小時內就擊敗對方。"],
+["Those soldiers are buried in the Dutch Tomb behind Sicao Dazhong Temple.","這些士兵葬在四草大眾廟後方的荷蘭塚。"]],
+v:[["vanguard","先鋒"],["marines","陸戰隊"],["channel","水道"],["defeat","擊敗"],["tomb","墳墓、塚"],["by way of","經由"]]},
+{t:"攻下赤崁",en:"Taking the forts",s:[
+["The army landed at Zhouziwei, in today's Yongkang.","部隊在洲仔尾登陸，就是今天的永康。"],
+["Two-thirds of the troops went north to farm, because twenty-five thousand people needed food.","三分之二的部隊往北屯墾，因為兩萬五千人需要糧食。"],
+["General Chen led the rest to Fort Provintia, which surrendered very quickly.","陳將軍帶著其餘部隊攻向普羅民遮城，很快就投降了。"],
+["Fort Zeelandia held out for nine months, and the Dutch finally surrendered and left Taiwan in 1662.","熱蘭遮城撐了九個月，荷蘭人終於在 1662 年投降並離開臺灣。"]],
+v:[["land","登陸"],["troops","部隊"],["farm","屯墾、耕作"],["surrender","投降"],["hold out","堅守"],["siege","圍城"]]},
+{t:"鄭經與陳永華",en:"Zheng Jing and Chen Yonghua",s:[
+["Koxinga died a year later, at thirty-nine, and his son Zheng Jing founded the Kingdom of Dongning.","鄭成功一年後過世，年僅 39 歲，兒子鄭經建立東寧。"],
+["In 1674, Zheng Jing joined the Revolt of the Three Feudatories against the Qing.","1674 年，鄭經參與三藩之亂，對抗清朝。"],
+["General Chen went with him, but he fell ill and died in Xiamen at fifty-seven.","陳將軍隨行，但在廈門病逝，享年 57 歲。"],
+["With the general gone, the official Chen Yonghua may have used this house as his office.","將軍過世後，官員陳永華可能借這裡辦公。"],
+["Fans of martial arts novels know him as Chen Jinnan, the master of Wei Xiaobao. But he was not our general.","武俠小說迷知道他就是韋小寶的師父陳近南，但他不是陳澤將軍。"]],
+v:[["found","建立"],["kingdom","王國"],["revolt","叛亂"],["fall ill","生病"],["official","官員"],["martial arts novel","武俠小說"]]},
+{t:"家廟的變遷",en:"Many lives",s:[
+["This hall has had many lives.","這座家廟經歷過許多樣貌。"],
+["Under Japanese rule, it was taken over as a dormitory for the military police.","日治時期，它被徵收為憲兵隊宿舍。"],
+["During World War Two, American planes bombed the front part of the compound.","二戰時，美軍飛機轟炸了建築群的前半部。"],
+["At different times it was also the Old Capital Cinema, showing silent films with a live narrator, and a cram school.","不同時期它也當過古都電影院，放映有辯士講解的默片，還當過補習班。"],
+["Through it all, the ancestral tablets in the back were never moved.","這一切變遷中，後方的祖先牌位從未移動。"]],
+v:[["Japanese rule","日治時期"],["take over","接管、徵收"],["military police","憲兵"],["bomb","轟炸"],["silent film","默片"],["cram school","補習班"]]},
+{t:"修復與今天",en:"Restoration",s:[
+["The site once covered about four thousand square meters, with a front courtyard reaching Yongfu Road.","這裡曾經約有 1200 坪，前埕一直延伸到永福路。"],
+["After the war, Chen clan members across Tainan donated money to repair it.","戰後，臺南各地的陳姓宗親捐款修復。"],
+["In the early 1980s, the provincial government paid for a full restoration.","1980 年代初，省政府出資全面整修。"],
+["Today, Cheng Mei Social Enterprise has adopted the hall and opened it to the public.","今天，成美社會企業認養了這座家廟，並對外開放。"],
+["It now hosts concerts, theater, puppet shows and artists in residence.","現在這裡有音樂會、戲劇、布袋戲和駐村藝術家。"]],
+v:[["courtyard","庭院、埕"],["clan","宗族"],["donate","捐款"],["restoration","修復"],["adopt","認養"],["artist in residence","駐村藝術家"]]},
+{t:"牌位與匾額",en:"Tablets and plaque",s:[
+["The tablet in the middle honors the founding ancestor of the Chen surname, Duke Hu of Chen.","中間的牌位供奉陳姓得姓始祖陳胡公。"],
+["On the right is the ancestor of the Yingchuan branch, and on the left, the ancestor who opened Zhangzhou.","右邊是潁川始祖，左邊是開漳始祖。"],
+["General Chen Ze's own tablet gives his title: Commander of Dongning, an official of the first rank.","陳澤將軍的牌位寫著他的官銜：東寧統領，一品官。"],
+["This plaque tells how the family once fled the State of Chen and changed their surname.","這塊匾額講述家族當年逃離陳國、改姓的故事。"],
+["So the Chens share ancestors with families named Hu, Yao, Yuan, Tian, Sun and Lu.","所以陳姓和胡、姚、袁、田、孫、陸等姓同源。"]],
+v:[["ancestral tablet","祖先牌位"],["honor","供奉、紀念"],["surname","姓氏"],["branch","支派"],["plaque","匾額"],["flee","逃離"]]},
+{t:"陳玉峰壁畫",en:"The murals",s:[
+["These four murals were painted by Chen Yu-feng, a master of Taiwanese temple painting.","這四幅壁畫出自臺灣廟宇彩繪大師陳玉峰之手。"],
+["They were among the very last works he made.","這是他最後的作品之一。"],
+["One shows Guo Ziyi, a symbol of a large and happy family.","其中一幅畫郭子儀，象徵多子多孫。"],
+["The last one shows Pang Degong, a wise man who refused to serve a warlord.","最後一幅畫龐德公，一位拒絕為諸侯效力的智者。"],
+["He said: other men leave their children danger; I leave mine peace.","他說：世人都留給子孫危險，我只留給子孫平安。"],
+["That is the spirit of this family: not fame or fortune, but peace.","這就是這個家族的精神：不求名利，只求平安。"]],
+v:[["mural","壁畫"],["master","大師"],["symbol","象徵"],["warlord","軍閥、諸侯"],["refuse","拒絕"],["fame and fortune","名利"]]}];
+const Q=[
+["How old is this building?","這棟建築多老了？","It dates back to the 1660s, about three hundred and sixty years ago, though it has been restored several times."],
+["Does the family still look after it?","家族還在照顧這裡嗎？","Yes. The general's descendants still care for the hall. One of them is the eighteenth generation."],
+["Who was Koxinga?","鄭成功是誰？","He was a Ming loyalist general who drove the Dutch out of Taiwan in 1662. Many people in Taiwan see him as a hero."],
+["Is this a temple?","這是廟嗎？","Not exactly. It's a family ancestral hall, where the Chen family honors its ancestors."],
+["Why does the building face west?","為什麼建築朝西？","By tradition it faces the water. In the past, that was the Taijiang Inner Sea."],
+["Can I take photos?","可以拍照嗎？","Of course. Please just be respectful near the ancestral tablets."],
+["What happens here today?","現在這裡有什麼活動？","Concerts, theater, puppet shows, festival events and artist residencies."],
+["What else should I see nearby?","附近還有什麼值得看？","Chihkan Tower is a few minutes' walk away, and the Grand Matsu Temple is close by too."]];
+const P=[["Please follow me this way.","請跟我往這邊走。"],["Watch your step, please.","請小心腳步。"],["If you look up, you'll see the roof beams.","抬頭看，可以看到屋樑。"],["Let me tell you a story.","讓我說個故事。"],["We'll spend about ten minutes here.","我們在這裡停留大約十分鐘。"],["Feel free to take photos.","可以自由拍照。"],["Does anyone have any questions?","有人有問題嗎？"],["That's a great question.","這是個好問題。"],["I'm not sure, but I'll find out for you.","我不確定，我查一下再告訴你。"],["Thank you for visiting Chen De Ju Tang.","謝謝大家來到陳德聚堂。"]];
+const D=[{n:0},{n:1,r:[0]},{n:2,r:[1]},{n:3,r:[2]},{n:4,r:[3]},{r:[0,1,2,3,4],q:[0,1]},{h:[0,1,2,3,4]},
+{n:5,r:[4]},{n:6,r:[5]},{n:7,r:[6]},{r:[5,6,7],q:[2,3]},{n:8,r:[7]},{n:9,r:[8]},{h:[5,6,7,8,9]},
+{r:[0,1,2,3,4,5,6,7,8,9]},{q:[4,5,6,7]},{h:[0,1,2]},{h:[3,4,5]},{h:[6,7,8,9]},{q:[0,1,2,3,4,5,6,7]},{h:[0,1,2,3,4,5,6,7,8,9]},
+{h:[0,1,2,3,4],q:[0,2,4]},{h:[5,6,7,8,9],q:[1,3,5]},{r:[0,1,2,3,4,5,6,7,8,9]},{h:[0,1,2,3,4,5,6,7,8,9]},{q:[0,1,2,3,4,5,6,7]},{h:[0,1,2,3,4,5,6,7,8,9]},{r:[0,1,2,3,4,5,6,7,8,9],q:[6,7]},{h:[0,1,2,3,4,5,6,7,8,9]},{h:[0,1,2,3,4,5,6,7,8,9],q:[0,1,2,3,4,5,6,7]}];
+const $=id=>document.getElementById(id);
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const KEY="cdjt-en-tour-v1";
+let st={start:today(),done:{}};
+try{const x=JSON.parse(localStorage.getItem(KEY)||"null");if(x&&x.start)st=x}catch(e){}
+let sel=curDay();
+let tts=null,dic=null,smp=null,db=null,docRef=null;
+function curDay(){const [y,m,d]=st.start.split("-").map(Number);const a=new Date(y,m-1,d),b=new Date();b.setHours(0,0,0,0);return Math.min(30,Math.max(1,Math.round((b-a)/864e5)+1))}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){} if(docRef)docRef.set(JSON.parse(JSON.stringify(st))).catch(()=>{})}
+function words(s){return s.toLowerCase().replace(/[^a-z0-9' ]+/g," ").split(/\s+/).filter(Boolean)}
+function match(target,said){const a=words(target),b=words(said);if(!a.length)return 0;const m=Array(b.length+1).fill(0);for(let i=1;i<=a.length;i++){let prev=0;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=a[i-1]===b[j-1]?prev+1:Math.max(m[j],m[j-1]);prev=t}}return Math.round(100*m[b.length]/a.length)}
+function speak(text){const r=+$("rate").value;if(tts){tts.speak(text,{rate:r,language:"en"}).catch(()=>{});return}
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=r*0.95;speechSynthesis.speak(u)}catch(e){}}
+function title(d){const p=D[d-1];if(p.n!=null)return "新的一站："+S[p.n].t;if(p.h&&p.h.length===10)return "完整導覽演練";if(p.h)return "分段演練："+p.h.map(i=>S[i].t).join("、");if(p.r&&!p.q)return "總複習";return "遊客問答"+(p.r?"與複習":"")}
+function renderCard(){const now=curDay();let h="";for(let w=0;w<4;w++){const a=w*7+1,b=w<3?a+6:30;h+=`<div class="wk"><span>第 ${w+1} 週</span>`;for(let d=a;d<=b;d++)h+=`<button class="seal${st.done[d]?" done":""}${d===now?" today":""}${d===sel?" sel":""}" data-d="${d}" aria-label="第 ${d} 天${st.done[d]?"，已完成":""}">${st.done[d]?"聚":d}</button>`;h+="</div>"}
+  $("weeks").innerHTML=h;const n=Object.keys(st.done).length;$("doneLbl").textContent=`已完成 ${n} / 30`;$("startLbl").textContent=`今天是第 ${now} 天`}
+function sentRow(s,i){return `<div class="sent"><button class="ico" data-say="${esc(s[0])}" aria-label="播放">▶</button><div><div class="en">${esc(s[0])}</div><div class="zh">${esc(s[1])}</div></div></div>`}
+function drill(id,cue,target,kind){return `<div class="drill" data-id="${id}" data-t="${esc(target)}" data-k="${kind}"><div class="cue">${cue}</div>
+  <textarea id="in-${id}" placeholder="用說的（按麥克風）或直接打英文"></textarea>
+  <div class="row"><button class="rec${dic?"":" hidden"} micb" data-for="in-${id}">麥克風</button><button class="pri chk">檢查</button><button class="ask${smp?"":" hidden"}">請 Claude 給建議</button><button class="show">看範例</button></div>
+  <div class="out"></div></div>`}
+let stepN=0;
+function step(t,why,body){stepN++;return `<section class="step"><div class="num">${stepN}</div><div><h3>${t}</h3><p class="why">${why}</p>${body}</div></section>`}
+function renderDay(){stepN=0;const p=D[sel-1];$("dTitle").textContent=`第 ${sel} 天：${title(sel)}`;
+  const parts=[];if(p.n!=null)parts.push("新學第 "+(p.n+1)+" 站");if(p.r)parts.push("複習 "+p.r.length+" 站");if(p.h)parts.push("演練 "+p.h.length+" 站");if(p.q)parts.push("問答 "+p.q.length+" 題");
+  $("dSub").textContent=parts.join(" · ")+"　約 15 到 25 分鐘";let h="";
+  if(p.n!=null){const x=S[p.n];
+    h+=step("聽：第 "+(p.n+1)+" 站「"+x.t+"」","先按「整段播放」聽兩遍，再一句一句聽，對照中文確認意思。",`<div class="row"><button class="pri" data-say="${esc(x.s.map(s=>s[0]).join(" "))}">整段播放</button></div>`+x.s.map(sentRow).join(""));
+    h+=step("跟讀","每句先聽，再對著麥克風照念。分數看有沒有念出每個字，70 分以上就很好。",x.s.map((s,i)=>drill(`sh${i}`,`<button class="ico" data-say="${esc(s[0])}" aria-label="播放">▶</button> ${esc(s[0])}`,s[0],"shadow")).join(""));
+    h+=step("單字卡","先看英文自己說出中文，點卡片翻面確認。之後到「背單字本」的今日複習，會用間隔複習幫你記牢。",`<div class="vocab">${x.v.map(v=>`<button class="vc hide" data-say="${esc(v[0])}"><b>${esc(v[0])}</b><i>${esc(v[1])}</i></button>`).join("")}</div>`)}
+  if(p.r){const pool=[];p.r.forEach(i=>S[i].s.forEach(s=>pool.push([i,s])));const pick=p.r.length>3?Array.from({length:8},(_,k)=>pool[(Math.floor(k*pool.length/8)+sel)%pool.length]):pool;
+    h+=step("回想：看中文說英文","不要先看答案。說完按「檢查」，意思對就算過，不必和範例一字不差。",pick.map(([i,s],k)=>drill(`rc${k}`,`第 ${i+1} 站｜${esc(s[1])}`,s[0],"recall")).join(""))}
+  if(p.h){const tgt=p.h.map(i=>S[i].s.map(s=>s[0]).join(" ")).join("\n");
+    h+=step("演練：只看提示，連續講完","按下計時，看著每站的單字提示，像真的在帶團一樣講。講完用麥克風或打字記下來，請 Claude 給整體建議。",
+    `<div class="drill">${p.h.map(i=>`<p><b>第 ${i+1} 站 ${esc(S[i].en)}</b>：${S[i].v.map(v=>esc(v[0])).join(" · ")}</p>`).join("")}
+    <div class="row"><span class="timer" id="tm">0:00</span><button class="pri" id="tmb">開始計時</button><span class="note">參考：每站約 1 分鐘</span></div></div>`+drill("rh",`把剛剛講的內容記在這裡`,tgt,"rehearse"))}
+  if(p.q){h+=step("遊客問答","先聽問題，自己回答，再看範例回答。",p.q.map(k=>drill(`qa${k}`,`<button class="ico" data-say="${esc(Q[k][0])}" aria-label="播放">▶</button> ${esc(Q[k][0])} <span class="note">${esc(Q[k][1])}</span>`,Q[k][2],"qa")).join(""))}
+  if(sel===1)h+=step("導覽常用句","今天先熟悉帶團時會一直用到的句子，頁面最下方隨時可以再看。",`<ul class="phr">${P.map(x=>`<li><button class="ico" data-say="${esc(x[0])}" aria-label="播放">▶</button> ${esc(x[0])} <span class="note">${esc(x[1])}</span></li>`).join("")}</ul>`);
+  $("steps").innerHTML=h;$("doneBtn").textContent=st.done[sel]?"已完成，取消這一天的章":"完成今天，蓋章";$("doneNote").textContent=st.done[sel]?"這一天已蓋章。":"";renderCard()}
+function renderRef(){$("full").innerHTML=S.map((x,i)=>`<div class="st"><h3>第 ${i+1} 站 ${esc(x.t)}・${esc(x.en)}</h3>${x.s.map(sentRow).join("")}</div>`).join("");
+  $("phr").innerHTML=P.map(x=>`<li>${esc(x[0])} <span class="note">${esc(x[1])}</span></li>`).join("")}
+let tmI=null,tmS=0;
+document.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b||!b.closest("#course"))return;
+  if(b.id==="toVocab"){window.APPGO("vocab");return}
+  if(b.dataset.d){sel=+b.dataset.d;renderDay();$("dTitle").scrollIntoView({behavior:"smooth"});return}
+  if(b.classList.contains("vc")){b.classList.toggle("hide");speak(b.dataset.say);return}
+  if(b.dataset.say){speak(b.dataset.say);return}
+  if(b.id==="tmb"){if(tmI){clearInterval(tmI);tmI=null;b.textContent="開始計時"}else{tmS=0;tmI=setInterval(()=>{tmS++;const t=$("tm");if(t)t.textContent=Math.floor(tmS/60)+":"+String(tmS%60).padStart(2,"0")},1000);b.textContent="停止"}return}
+  if(b.id==="doneBtn"){if(st.done[sel])delete st.done[sel];else st.done[sel]=today();save();renderDay();return}
+  if(b.id==="reset"){if(b.dataset.c){st={start:today(),done:{}};save();sel=1;renderDay();b.textContent="清除進度，從第 1 天重新開始";delete b.dataset.c}else{b.dataset.c=1;b.textContent="再按一次確認清除"}return}
+  const box=b.closest(".drill");if(!box)return;const out=box.querySelector(".out"),ta=box.querySelector("textarea"),tgt=box.dataset.t,k=box.dataset.k;
+  if(b.classList.contains("micb")){if(!dic)return;if(b.classList.contains("on")){dic.stop().catch(()=>{});return}
+    document.querySelectorAll(".micb.on").forEach(x=>x.classList.remove("on"));
+    dic.start().catch(()=>{b.classList.add("hidden")});b.classList.add("on");b.textContent="聽寫中，再按停止";window._ta=ta;window._mb=b;window._base=ta.value?ta.value+" ":"";return}
+  if(b.classList.contains("chk")){if(!ta.value.trim()){out.innerHTML=`<p class="note">先說或打一句再檢查。</p>`;return}
+    if(k==="rehearse"){out.innerHTML=`<p class="note">演練請按「請 Claude 給建議」取得整體回饋。</p>`;return}
+    const sc=match(tgt,ta.value);out.innerHTML=`<p><span class="score">${sc} 分</span>　${sc>=80?"很好！":sc>=60?"不錯，再對照範例補上漏掉的字。":"再聽一次範例，先跟讀再試。"}</p>`;if(sc<80)out.innerHTML+=`<p class="ans">${esc(tgt)}</p>`;return}
+  if(b.classList.contains("show")){out.innerHTML=`<p class="ans">${esc(tgt).replace(/\n/g,"<br>")}</p>`;return}
+  if(b.classList.contains("ask")&&smp){if(!ta.value.trim()){out.innerHTML=`<p class="note">先說或打出你的英文。</p>`;return}
+    const fb=document.createElement("div");fb.className="fb";fb.textContent="Claude 正在看你的英文⋯";out.innerHTML="";out.appendChild(fb);b.disabled=true;
+    const role=k==="qa"?"a visitor question was answered by the guide. Model answer":k==="rehearse"?"the guide rehearsed tour stations from memory. Reference script":"the guide tried to say this tour sentence. Target sentence";
+    const prompt=`You are a friendly English speaking coach for a Taiwanese tour guide who is learning to give an English tour of Chen De Ju Tang, a 17th-century family ancestral hall in Tainan, Taiwan. In this exercise ${role}:\n"""${tgt}"""\nThe guide's attempt (may come from speech-to-text, so ignore punctuation, capitals and obvious transcription slips):\n"""${ta.value}"""\nReply in Traditional Chinese (Taiwan), under ${k==="rehearse"?160:90} words, plain text, no markdown. Give: 1) 分數（1 到 5）2) 做得好的地方 3) 漏掉或不正確的重點 4) 一句更自然的英文說法（英文）。Accept answers that keep the meaning even if worded differently.`;
+    try{const r=await smp(prompt,{modelTier:"quick",onText:({text})=>{fb.textContent=text}});fb.textContent=r.text}catch(er){fb.textContent=er&&er.code==="rate_limited"?"太多次了，稍等一下再試。":"現在無法取得 Claude 的建議，可以先按「看範例」對照。";if(er&&er.code==="not_granted")document.querySelectorAll(".ask").forEach(x=>x.classList.add("hidden"))}
+    b.disabled=false}
+});
+$("zhT").addEventListener("change",e=>$("course").classList.toggle("hidezh",!e.target.checked));
+renderRef();renderDay();
+(async()=>{if(!window.claude||!window.claude.use)return;
+  claude.use("tts").then(t=>{tts=t}).catch(()=>{});
+  claude.use("dictation").then(d=>{if(!d)return;dic=d;
+    HUB.p.course=({text})=>{if(window._ta)window._ta.value=window._base+text};
+    HUB.f.course=({text})=>{if(window._ta){window._base=window._base+text+" ";window._ta.value=window._base}};
+    HUB.s.course=({state})=>{if(state!=="listening"&&window._mb){window._mb.classList.remove("on");window._mb.textContent="麥克風"}};
+    document.querySelectorAll(".micb").forEach(x=>x.classList.remove("hidden"))}).catch(()=>{});
+  claude.use("sample").then(s=>{if(!s)return;smp=s;document.querySelectorAll(".ask").forEach(x=>x.classList.remove("hidden"))}).catch(()=>{});
+  try{const [d,u]=await Promise.all([claude.use("db"),claude.use("user")]);if(!d||!u)return;const id=await u.id();if(!id)return;
+    db=d;docRef=d.collection("data/users/"+id).doc("progress");
+    docRef.onSnapshot(snap=>{if(snap.exists){const v=snap.data();if(v&&v.start){const local=st;st={start:v.start<local.start?v.start:local.start,done:Object.assign({},local.done,v.done||{})};try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}renderDay()}}else if(!snap.metadata||!snap.metadata.fromCache){save()}
+      $("saveLbl").textContent="進度已同步到你的帳號"},()=>{})}catch(e){}
+})();
+}
+
+</script>
+<script>
+{
+const D=JSON.parse(document.getElementById("data").textContent);
+const W=D.W.map(([ch,ty,en,zh,ex])=>({ch,ty,en,zh,ex}));
+const TY={w:"單字",p:"專有名詞",s:"導覽句"};
+const LV=["新","學習中","已熟"];
+const INT=[0,1,3,7,14,30,60];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[m]);
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today=()=>ymd(new Date());
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return ymd(d)};
+let S={lv:{},srs:{},star:{},note:{},ch:"all",ty:"all",m:"today",dir:"en",goal:10,day:{d:"",nw:0,rv:0},streak:{last:"",n:0}};
+try{Object.assign(S,JSON.parse(localStorage.getItem("cdjt-vocab")||"{}"))}catch(e){}
+for(const k in S.lv){if(!S.srs[k]){if(S.lv[k]===1)S.srs[k]={b:1,due:today()};if(S.lv[k]===2)S.srs[k]={b:4,due:addDays(7)}}}S.lv={};
+if(S.day.d!==today())S.day={d:today(),nw:0,rv:0};
+window.VOCAB_REFRESH=()=>{if(S.day.d!==today())S.day={d:today(),nw:0,rv:0};meter();render()};
+const save=()=>{try{localStorage.setItem("cdjt-vocab",JSON.stringify(S))}catch(e){}};
+const box=w=>S.srs[w.en]?.b||0;
+const lv=w=>{const b=box(w);return b===0?0:b<=3?1:2};
+const due=w=>S.srs[w.en]&&S.srs[w.en].due<=today();
+function grade(w,ok){
+  const isNew=!S.srs[w.en];
+  const b=ok?Math.min(box(w)+1,6):1;
+  S.srs[w.en]={b,due:addDays(ok?INT[b]:1)};
+  if(isNew)S.day.nw++;else S.day.rv++;
+  if(S.streak.last!==today()){S.streak.n=S.streak.last===addDays(-1)?S.streak.n+1:1;S.streak.last=today()}
+  save();meter()
+}
+function setManual(w,l){if(l===0)delete S.srs[w.en];else if(l===1)S.srs[w.en]={b:1,due:today()};else S.srs[w.en]={b:4,due:addDays(14)};save();meter()}
+let tts=null,dic=null,smp=null;
+function speak(t){
+  if(tts){tts.speak(t,{language:"en"}).catch(()=>{});return}
+  if("speechSynthesis" in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.9;speechSynthesis.speak(u)}
+}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+function pool(){
+  const q=$("#fq").value.trim().toLowerCase();
+  return W.filter(w=>{
+    if(S.ch!=="all"){if(S.ch.startsWith("p")){const[a,b]=S.ch.slice(1).split("-").map(Number);if(w.ch<a||w.ch>b)return false}else if(w.ch!==+S.ch)return false}
+    if(S.ty==="weak"&&lv(w)===2)return false;
+    if(S.ty==="star"&&!S.star[w.en])return false;
+    if(TY[S.ty]&&w.ty!==S.ty)return false;
+    if(q&&!(w.en.toLowerCase().includes(q)||w.zh.includes(q)||w.ex.toLowerCase().includes(q)))return false;
+    return true})
+}
+function meter(){
+  const n=[0,0,0];W.forEach(w=>n[lv(w)]++);
+  const col=["#ffffff40","#e2b84a","#7cc98a"];
+  $("#meter").innerHTML=n.map((x,i)=>`<i style="width:${x/W.length*100}%;background:${col[i]}"></i>`).join("");
+  $("#legend").innerHTML=n.map((x,i)=>`<span><span class="sw" style="background:${col[i]}"></span>${LV[i]} <b>${x}</b></span>`).join("")+`<span>共 <b>${W.length}</b> 個</span>`;
+  const dueN=W.filter(due).length,left=Math.max(0,S.goal-S.day.nw);
+  const st=S.streak.last===today()||S.streak.last===addDays(-1)?S.streak.n:0;
+  $("#today").innerHTML=`<span class="pill">到期複習 <b>${dueN}</b></span><span class="pill">今日新字 <b>${S.day.nw}</b> / ${S.goal}${left===0?" ✓":""}</span><span class="pill">今天練了 <b>${S.day.rv+S.day.nw}</b> 次</span><span class="pill">連續 <b>${st}</b> 天${S.streak.last===today()?" 🔥":""}</span><label>每日新字 <select id="goal">${[5,10,15,20].map(g=>`<option ${g===S.goal?"selected":""}>${g}</option>`).join("")}</select></label>`;
+}
+function chOpts(){
+  const parts=[["p1-7","百棟爺爺的故事（1–7 章）"],["p8-13","1661 登陸台灣（8–13 章）"],["p14-21","走進陳德聚堂（14–21 章）"]];
+  $("#fch").innerHTML=`<option value="all">全部章節</option><optgroup label="篇">${parts.map(p=>`<option value="${p[0]}">${p[1]}</option>`).join("")}</optgroup><optgroup label="章">${D.titles.map((t,i)=>`<option value="${i}">${i?`第 ${i} 章 `:""}${esc(t)}</option>`).join("")}</optgroup>`;
+  $("#fch").value=S.ch
+}
+const memo=w=>S.note[w.en]?`<div class="memo">💡 ${esc(S.note[w.en])}</div>`:"";
+const find=en=>W.find(w=>w.en===en);
+let deck=[],di=0,flip=false,qs=null,openNote=null;
+function render(){
+  document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.m===S.m));
+  document.querySelectorAll("#ftype button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.ty===S.ty));
+  stopMic();
+  const P=pool();
+  if(!P.length){$("#main").innerHTML=`<p class="empty">這個篩選條件下沒有單字，換個章節或類型試試。</p>`;return}
+  if(S.m==="list")return list(P);
+  if(S.m==="card"){deck=shuffle(P).sort((a,b)=>box(a)-box(b));di=0;flip=false;return card()}
+  if(S.m==="today")return startToday(P);
+  if(S.m==="make")return make(P);
+  if(S.m==="say"&&!dic){$("#main").innerHTML=`<p class="empty">開口說需要語音輸入。請用 Chrome 或 Claude App 打開這頁，並允許麥克風。</p>`;return}
+  const order=shuffle(P).sort((a,b)=>(due(b)-due(a))||(box(a)-box(b)));
+  qs={list:order.slice(0,10).map(w=>({w,t:S.m})),i:0,ok:0,today:false};ask()
+}
+function list(P){
+  let h=`<p class="count">${P.length} 個項目 · 🔊 聽發音 · ★ 收藏 · ✎ 寫記憶小撇步</p>`,last=null;
+  P.forEach(w=>{
+    if(w.ch!==last){if(last!==null)h+="</ul>";h+=`<h3 class="chap">${w.ch?`第 ${w.ch} 章 `:""}${esc(D.titles[w.ch])}</h3><ul class="list">`;last=w.ch}
+    const k=esc(w.en);
+    h+=`<li><span class="en">${k}<span class="tag">${TY[w.ty]}</span></span><span class="zh">${esc(w.zh)}</span><span class="ex">${esc(w.ex)}</span>${memo(w)}<span class="act"><button class="ico" data-say="${k}" aria-label="發音">🔊</button><button class="ico star ${S.star[w.en]?"on":""}" data-star="${k}" aria-label="收藏">${S.star[w.en]?"★":"☆"}</button><button class="ico" data-note="${k}" aria-label="記憶小撇步">✎</button><button class="lv l${lv(w)}" data-lv="${k}">${LV[lv(w)]}</button></span>${openNote===w.en?noteEd(w):""}</li>`});
+  $("#main").innerHTML=h+"</ul>"
+}
+const noteEd=w=>`<div class="ned"><textarea id="nt" placeholder="例如：諧音、畫面聯想、在陳德聚堂的哪個位置會用到">${esc(S.note[w.en]||"")}</textarea><div class="row" style="justify-content:flex-start;margin:0"><button class="btn pri" id="nsave">儲存</button>${smp?`<button class="btn" id="nai">請 Claude 想一個</button>`:""}<button class="btn" id="ncancel">取消</button></div></div>`;
+function card(){
+  if(di>=deck.length){$("#main").innerHTML=`<div class="done"><div class="big">這一疊翻完了</div><p>${deck.length} 張卡。</p><button class="btn pri" id="again">再洗一次牌</button></div>`;return}
+  const w=deck[di],en=S.dir==="en";
+  $("#main").innerHTML=`<div class="fc"><div class="row"><span class="prog">${di+1} / ${deck.length} · ${TY[w.ty]} · 第 ${w.ch} 章</span><button class="btn" id="dir">${en?"英 → 中":"中 → 英"}</button></div>
+  <button class="face" id="face"><div><div class="big">${esc(en?w.en:w.zh)}</div>${flip?`<div class="zh">${esc(en?w.zh:w.en)}</div><div class="ex">${esc(w.ex)}</div>${memo(w)}`:`<div class="ex">先在心裡想答案，再點卡片翻面</div>`}</div></button>
+  <div class="row"><button class="btn" data-say="${esc(w.en)}">🔊 發音</button>${flip?`<button class="btn" id="no">還不熟</button><button class="btn okb" id="yes">記住了</button>`:`<button class="btn pri" id="fl">翻面</button>`}</div></div>`;
+}
+function qtype(w){const b=box(w);if(b===0)return "intro";if(b===1)return "quiz";if(b===2)return "spell";const r=["dict","spell","quiz"];if(dic)r.push("say");return r[Math.floor(Math.random()*r.length)]}
+function startToday(P){
+  const dueL=shuffle(P.filter(due)).sort((a,b)=>box(a)-box(b));
+  const left=Math.max(0,S.goal-S.day.nw);
+  const newL=P.filter(w=>!S.srs[w.en]).slice(0,left);
+  if(!dueL.length&&!newL.length){$("#main").innerHTML=`<div class="done"><div class="big">今天的份做完了 🎉</div><p>到期的字都複習過，今日新字也達標。想多練可以到「翻卡」或調高每日新字。下一批到期：${nextDue()}。</p></div>`;return}
+  const q=[];let a=0,b=0;
+  while(a<dueL.length||b<newL.length){if(b<newL.length){q.push({w:newL[b++],t:"intro"})}for(let k=0;k<2&&a<dueL.length;k++){const w=dueL[a++];q.push({w,t:qtype(w)})}}
+  qs={list:q,i:0,ok:0,today:true,total:q.length};
+  $("#main").innerHTML=`<div class="done"><div class="big">今日複習</div><p>到期複習 ${dueL.length} 個，新字 ${newL.length} 個。新字先看介紹再考，題型會依熟練度從選擇題、拼字，換到聽寫${dic?"、開口說":""}。</p><button class="btn pri" id="go">開始</button></div>`;
+}
+function nextDue(){const d=Object.values(S.srs).map(x=>x.due).filter(x=>x>today()).sort()[0];return d?d.slice(5).replace("-","/"):"還沒有"}
+function ask(){
+  const {list,i}=qs;
+  if(i>=list.length){
+    $("#main").innerHTML=`<div class="done"><div class="big">${qs.ok} / ${list.filter(x=>x.t!=="intro").length}</div><p>${qs.today?"這一輪完成！答錯的字明天會再出現。":"答錯的字已排到明天複習。"}</p><button class="btn pri" id="again">${qs.today?"看看還有沒有":"再來一回"}</button></div>`;return}
+  const {w,t}=list[i];qs.done=false;
+  const head=`<p class="prog" style="text-align:center">${i+1} / ${list.length}${qs.today?" · 今日複習":""} · 答對 ${qs.ok}</p>`;
+  if(t==="intro"){
+    $("#main").innerHTML=head+`<div class="fc"><div class="face intro" style="cursor:default"><div><p class="prog">新字 · 第 ${w.ch} 章 ${esc(D.titles[w.ch])}</p><div class="big">${esc(w.en)}</div><div class="zh">${esc(w.zh)}</div><div class="ex">${esc(w.ex)}</div>${memo(w)}</div></div><div class="row"><button class="btn" data-say="${esc(w.en)}">🔊 發音</button><button class="btn" data-say="${esc(w.ex)}">🔊 例句</button><button class="btn pri" id="gotit">記下了，等一下考我</button></div></div>`;
+    speak(w.en);return}
+  if(t==="quiz"){
+    const en2zh=Math.random()<.5;
+    const same=W.filter(x=>x.ty===w.ty&&x.en!==w.en);
+    const opts=shuffle([w,...shuffle(same).slice(0,3)]);
+    $("#main").innerHTML=head+`<div class="qq">${esc(en2zh?w.en:w.zh)}</div><p class="prog" style="text-align:center">${en2zh?"選出中文意思":"選出英文"}</p><div class="opts">${opts.map(o=>`<button data-pick="${esc(o.en)}">${esc(en2zh?o.zh:o.en)}</button>`).join("")}</div><div class="res" id="res"></div>`;
+    if(en2zh)speak(w.en);return}
+  if(t==="say"){
+    $("#main").innerHTML=head+`<div class="qq">${esc(w.zh)}</div><p class="prog" style="text-align:center">按 🎤，用英文說出來（說單字或整句例句都可以）</p><div class="row"><button class="btn mic" id="mic">🎤 開始說</button><button class="btn" id="skip">看答案</button></div><div class="res" id="heard"></div><div class="res" id="res"></div>`;return}
+  const isD=t==="dict";
+  const hint=w.ex.replace(new RegExp(reEsc(w.en),"i"),"_____");
+  $("#main").innerHTML=head+(isD?`<div class="qq">聽聽看，打出你聽到的英文</div><div class="row"><button class="btn pri" data-say="${esc(w.en)}">🔊 再聽一次</button></div>`:`<div class="qq">${esc(w.zh)}</div><p class="prog" style="text-align:center">${esc(hint)} · 開頭字母：${esc(w.en[0])}</p>`)+
+  `<form class="typebox" id="tf"><input type="text" id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="答案"><button class="btn pri">確認</button></form><div class="res" id="res"></div><div class="row"><button class="btn" id="skip">看答案</button></div>`;
+  if(isD)speak(w.en);
+  setTimeout(()=>$("#ti")?.focus(),50);
+}
+const norm=s=>s.toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' ]/g," ").replace(/\s+/g," ").trim();
+function answer(ok,w){
+  if(qs.done)return;qs.done=true;stopMic();
+  if(ok)qs.ok++;grade(w,ok);
+  if(!ok&&qs.today)qs.list.splice(Math.min(qs.i+4,qs.list.length),0,{w,t:"quiz"});
+  const r=$("#res");r.className="res "+(ok?"ok":"no");
+  r.textContent=ok?`答對！${w.en} ＝ ${w.zh}`:`正確答案：${w.en} ＝ ${w.zh}`;
+  if(!ok&&S.note[w.en]){const m=document.createElement("div");m.className="memo";m.textContent="💡 "+S.note[w.en];r.append(m)}
+  if(qs.list[qs.i].t!=="quiz")speak(w.en);
+  const nb=document.createElement("button");nb.className="btn pri";nb.id="next";nb.textContent="下一題 →";nb.style.marginTop="10px";
+  r.append(document.createElement("br"),nb);nb.focus();
+}
+let mk=null;
+function make(P){
+  const pick=shuffle(P).sort((a,b)=>(lv(a)===1?0:1)-(lv(b)===1?0:1))[0];mk=pick;
+  $("#main").innerHTML=`<div class="fc"><p class="prog">造句：把字放進你帶團時真的會說的話</p><div class="qq">${esc(pick.en)}</div><p style="text-align:center">${esc(pick.zh)}</p>
+  <textarea id="mt" placeholder="例如：${esc(pick.ex)}"></textarea>
+  <div class="row">${dic?`<button class="btn mic" id="mic">🎤 用說的</button>`:""}${smp?`<button class="btn pri" id="mcheck">請 Claude 批改</button>`:""}<button class="btn" id="mex">看例句</button><button class="btn" id="mnext">換一個字</button></div><div id="mres"></div></div>`;
+}
+async function ai(prompt,out,done){
+  out.textContent="Claude 思考中…";
+  try{const r=await smp(prompt,{modelTier:"quick",cache:false,onText:({text})=>{out.textContent=text}});done&&done(r.text)}
+  catch(e){out.textContent=e?.code==="not_granted"?"沒有開啟 Claude 功能的權限。":"暫時無法取得回應，請稍後再試。";if(e?.code==="not_granted")smp=null}
+}
+let listening=false,micTarget=null,base="";
+function stopMic(){if(listening&&dic)dic.stop().catch(()=>{})}
+function startMic(target){micTarget=target;base=target==="mt"&&$("#mt").value?$("#mt").value.trimEnd()+" ":"";dic.start().catch(e=>{if(e?.code==="not_granted"){dic=null;document.querySelectorAll(".mic").forEach(b=>b.hidden=true)}})}
+function onHeard(text,final){
+  if(micTarget==="mt"){const t=$("#mt");if(!t)return;t.value=base+text;if(final)base=t.value+" ";return}
+  const h=$("#heard");if(!h||!qs||qs.done)return;h.textContent="聽到：「"+text+"」";
+  if(final){const w=qs.list[qs.i].w;const ok=norm(text).includes(norm(w.en));if(ok)answer(true,w);else h.textContent+="　不太對，再說一次或按「看答案」"}
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b||!b.closest("#vocab"))return;
+  if(b.dataset.m){S.m=b.dataset.m;save();render();return}
+  if(b.dataset.ty){S.ty=b.dataset.ty;save();render();return}
+  if(b.dataset.say!=null){speak(b.dataset.say);return}
+  if(b.dataset.star!=null){const k=b.dataset.star;S.star[k]=!S.star[k];if(!S.star[k])delete S.star[k];save();b.classList.toggle("on",!!S.star[k]);b.textContent=S.star[k]?"★":"☆";return}
+  if(b.dataset.lv!=null){const w=find(b.dataset.lv);setManual(w,(lv(w)+1)%3);b.className="lv l"+lv(w);b.textContent=LV[lv(w)];return}
+  if(b.dataset.note!=null){openNote=openNote===b.dataset.note?null:b.dataset.note;const y=scrollY;list(pool());scrollTo(0,y);setTimeout(()=>$("#nt")?.focus(),30);return}
+  if(b.dataset.pick!=null){const w=qs.list[qs.i].w;if(qs.done)return;const ok=b.dataset.pick===w.en;
+    document.querySelectorAll("[data-pick]").forEach(x=>{if(x.dataset.pick===w.en)x.classList.add("right")});if(!ok)b.classList.add("wrong");answer(ok,w);return}
+  switch(b.id){
+    case "face":case "fl":flip=!flip;card();if(flip&&S.dir==="zh")speak(deck[di].en);break;
+    case "dir":S.dir=S.dir==="en"?"zh":"en";save();flip=false;card();break;
+    case "yes":grade(deck[di],true);di++;flip=false;card();break;
+    case "no":grade(deck[di],false);deck.push(deck[di]);di++;flip=false;card();break;
+    case "again":render();break;
+    case "go":ask();break;
+    case "gotit":{const w=qs.list[qs.i].w;qs.list.splice(Math.min(qs.i+3,qs.list.length),0,{w,t:"quiz"});qs.i++;ask();break}
+    case "next":qs.i++;ask();break;
+    case "skip":answer(false,qs.list[qs.i].w);break;
+    case "mic":if(listening){stopMic()}else startMic(S.m==="make"?"mt":"say");break;
+    case "nsave":{const v=$("#nt").value.trim();if(v)S.note[openNote]=v;else delete S.note[openNote];save();openNote=null;list(pool());break}
+    case "ncancel":openNote=null;list(pool());break;
+    case "nai":{const w=find(openNote);const t=$("#nt");const tmp=document.createElement("div");tmp.className="memo";t.after(tmp);
+      ai(`幫台灣的導覽員記英文單字「${w.en}」（${w.zh}）。給一個 40 字以內、繁體中文的記憶小撇步：可以用諧音、拆字根、畫面聯想，最好連結到台南陳德聚堂導覽情境。只回撇步本身，不要前言。`,tmp,txt=>{t.value=txt.trim();tmp.remove()});break}
+    case "mex":{const d=document.createElement("div");d.className="fb";d.textContent="例句："+mk.ex;$("#mres").replaceChildren(d);speak(mk.ex);break}
+    case "mnext":make(pool());break;
+    case "mcheck":{const a=$("#mt").value.trim();const out=document.createElement("div");out.className="fb";$("#mres").replaceChildren(out);
+      if(!a){out.textContent="先寫或說一句英文喔。";break}
+      ai(`你是英文導覽教練。學員是台南陳德聚堂的導覽員，正在用單字「${mk.en}」（${mk.zh}）造句，參考例句：${mk.ex}
+學員的句子："""${a}"""
+請用繁體中文（台灣用語，不要簡體字）回覆，100 字內：
+1. 單字用得對不對（意思、搭配詞）
+2. 文法修正，寫成「原句 → 修正」；沒錯就說沒錯
+3. 一句更自然、導覽時好說的版本（英文）
+最後給一句鼓勵。`,out,()=>{grade(mk,true)});break}
+  }
+});
+document.addEventListener("submit",e=>{if(!e.target.closest("#vocab"))return;e.preventDefault();if(!qs||qs.done)return;const w=qs.list[qs.i].w;answer(norm($("#ti").value)===norm(w.en),w)});
+document.addEventListener("change",e=>{if(e.target.id==="goal"){S.goal=+e.target.value;save();meter();if(S.m==="today")render()}});
+document.addEventListener("keydown",e=>{if(APP==="vocab"&&S.m==="card"&&e.target.tagName!=="INPUT"&&e.target.tagName!=="TEXTAREA"&&e.key===" "&&$("#face")){e.preventDefault();$("#face").click()}});
+$("#fch").addEventListener("change",e=>{S.ch=e.target.value;save();render()});
+$("#fq").addEventListener("input",()=>{if(S.m==="list")render()});
+$("#fq").addEventListener("change",()=>{if(S.m!=="list")render()});
+chOpts();meter();render();save();
+if(window.claude?.use){
+  claude.use("tts").then(t=>{tts=t}).catch(()=>{});
+  claude.use("sample").then(s=>{if(!s)return;smp=s;if(S.m==="make")render()}).catch(()=>{});
+  claude.use("dictation").then(d=>{if(!d)return;dic=d;
+    HUB.p.vocab=({text})=>onHeard(text,false);HUB.f.vocab=({text})=>onHeard(text,true);
+    HUB.s.vocab=(({state})=>{listening=state==="listening";document.querySelectorAll(".mic").forEach(b=>{b.classList.toggle("on",listening);b.textContent=listening?"■ 停止":(S.m==="make"?"🎤 用說的":"🎤 開始說")})});
+    if(S.m==="make"||S.m==="say")render()}).catch(()=>{});
+}
+}
+</script>
+<script>
+{
+let a=(location.hash||"").slice(1);
+if(a!=="course"&&a!=="vocab"){try{a=localStorage.getItem("cdjt-app")}catch(e){}}
+APPGO(a==="vocab"?"vocab":"course",true);
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h==="course"||h==="vocab")APPGO(h,true)});
+if(window.claude&&claude.use)claude.use("dictation").then(d=>{if(!d)return;
+  d.onPartial(x=>HUB.p[APP]&&HUB.p[APP](x));d.onFinal(x=>HUB.f[APP]&&HUB.f[APP](x));d.onState(x=>{for(const k in HUB.s)HUB.s[k](x)})}).catch(()=>{});
+}
+</script>
+</body>
+</html>
