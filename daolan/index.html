@@ -32,6 +32,7 @@ main{max-width:1400px;margin:auto;padding:0 max(4vw,16px) 32px}
 .bar button:focus-visible,.tabs a:focus-visible{outline:3px solid var(--seal);outline-offset:2px}
 .count{font-weight:800;letter-spacing:.1em;min-width:5em;text-align:center}
 .note{text-align:center;font-size:13px;opacity:.75;margin-top:14px}
+footer.by{text-align:center;font-size:13px;opacity:.7;padding:18px 0 24px;letter-spacing:.08em}
 @media(prefers-reduced-motion:no-preference){.strip{scroll-behavior:smooth}}
 </style>
 </head>
@@ -45,6 +46,7 @@ main{max-width:1400px;margin:auto;padding:0 max(4vw,16px) 32px}
   <div class="bar"><button id="prev" aria-label="上一張">‹</button><span class="count" id="count"></span><button id="next" aria-label="下一張">›</button></div>
   <p class="note" id="note"></p>
 </main>
+<footer class="by">by ewen chen</footer>
 <script>
 {
 const sets={
