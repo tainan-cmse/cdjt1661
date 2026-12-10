@@ -259,6 +259,14 @@ body.gated .gate{display:grid}body.gated>header,body.gated>main,body.gated>secti
 .gate .err{min-height:1.4em;color:#ffd24a}
 </style>
 <div class="gate" id="gate"><form id="gatef"><h1>陳德聚堂工作台</h1><p>請輸入進入密碼</p><input type="password" id="gatepw" autocomplete="current-password" aria-label="進入密碼"><button type="submit">進入</button><span class="err" id="gate-msg"></span></form></div>
+<style>
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#1d1512;color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;max-width:min(92vw,460px);z-index:30;transition:opacity .2s,transform .2s}
+.toast.on{opacity:1;transform:translate(-50%,0)}.toast.bad{background:#a8231b}
+.card{-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none}
+.card:active{transform:scale(.985)}
+</style>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="lock" id="nm"><form id="nm-f"><h3>請先填你的名字</h3><p style="margin:0;color:var(--mut);font-size:14px">打勾時會記下是誰做的，這台裝置之後會記住。</p><input id="nm-in" autocomplete="name" aria-label="填寫人" placeholder="你的名字"><div class="row"><button type="button" class="ghost" id="nm-x">取消</button><button class="btn" type="submit">確定並打勾</button></div></form></div>
 <div class="lock" id="lock"><form id="lockf"><h3>請輸入權限密碼</h3><p style="margin:0;color:var(--mut);font-size:14px" id="lock-why">後台與管理項目需要密碼。</p><input type="password" id="lockpw" autocomplete="current-password" aria-label="密碼"><span class="sfmsg" id="lock-msg"></span><div class="row"><button type="button" class="ghost" id="lock-x">取消</button><button class="btn" type="submit">解鎖</button></div></form></div>
 
 <script>
@@ -331,7 +339,7 @@ const B={
 const API="https://script.google.com/macros/s/AKfycbyJBW-efMRadsJvaA9nYtu3qqMAifQ_auquHtXqO6u3siiIdRINTm4BmQgzFs-0-IE/exec";
 function setMode(ok){if(!API)return;$("mode").textContent=ok?"已連線到 Google 試算表後台：大家填的資料都會同步（約 20 秒更新一次）。":"暫時連不上後台，請檢查網路；剛剛填的內容可能沒有存到。"}
 if(API){
-  const cache={},watch=[];let inflight=null,again=false,pt=null;
+  const cache={},watch=[],recent=new Map();let inflight=null,again=false,pt=null;
   const call=async body=>{let key="";try{key=localStorage.getItem("cdj-key")||""}catch(e){}
     const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...body,key})});const j=await r.json();
     if(j.error==="NEED_KEY"){try{localStorage.removeItem("cdj-key")}catch(e){}document.body.classList.add("gated");throw new Error("需要進入密碼")}
@@ -343,18 +351,23 @@ if(API){
     if(inflight){again=true;return inflight}
     const ws=[...new Map(watch.map(w=>[key(w),w])).values()];if(!ws.length)return Promise.resolve();
     inflight=(async()=>{try{
+      const t0=Date.now();
       const j=await call({a:"batch",ops:ws.map(w=>w.t==="c"?{a:"list",col:w.p}:{a:"get",path:w.p})});
       j.results.forEach((r,i)=>{const w=ws[i];if(!r||r.error)return;cache[key(w)]=w.t==="c"?Object.fromEntries(r.items.map(x=>[x.id,x.data])):r.data});
+      for(const [path,e] of recent){if(e.done&&e.done<t0)recent.delete(path);else apply(path,e.v)}
       watch.forEach(emit);setMode(true)}catch(e){setMode(false)}
       finally{inflight=null;if(again){again=false;poll()}}})();
     return inflight};
   const soon=()=>{clearTimeout(pt);pt=setTimeout(poll,80)};
   setInterval(()=>{if(!document.hidden)poll()},20000);
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)poll()});
-  const local=(path,v)=>{const i=path.lastIndexOf("/"),col=path.slice(0,i),id=path.slice(i+1),kc="c:"+col,kd="d:"+path;
-    if(cache[kc]){cache[kc]={...cache[kc]};if(v)cache[kc][id]=v;else delete cache[kc][id]}
-    if(kd in cache)cache[kd]=v||null;
-    watch.filter(w=>key(w)===kc||key(w)===kd).forEach(emit)};
+  const apply=(path,v)=>{const i=path.lastIndexOf("/"),col=path.slice(0,i),id=path.slice(i+1),kc="c:"+col,kd="d:"+path;
+    if(watch.some(w=>key(w)===kc)){cache[kc]={...(cache[kc]||{})};if(v)cache[kc][id]=v;else delete cache[kc][id]}
+    if(watch.some(w=>key(w)===kd))cache[kd]=v||null;
+    return [kc,kd]};
+  const local=(path,v)=>{const [kc,kd]=apply(path,v);watch.filter(w=>key(w)===kc||key(w)===kd).forEach(emit)};
+  const write=async(path,v,body)=>{const e={v,done:0};recent.set(path,e);local(path,v);
+    try{await call(body);e.done=Date.now()}catch(err){recent.delete(path);soon();throw err}};
   const sub=(t,p,cb)=>{const w={t,p,cb};watch.push(w);emit(w);soon();return()=>{const i=watch.indexOf(w);if(i>=0)watch.splice(i,1)}};
   Object.assign(B,{
     watchCol:(p,cb)=>sub("c",p,cb),
@@ -362,8 +375,8 @@ if(API){
     async getCol(p){return (await call({a:"list",col:p})).items.map(x=>x.data)},
     async query(c,f,a,b){return (await call({a:"query",col:c,field:f,from:a,to:b})).items},
     async getDoc(p){return (await call({a:"get",path:p})).data},
-    async set(p,v,o){local(p,v);try{await call({a:"set",path:p,data:v,auth:(o&&o.auth)||""})}catch(e){soon();throw e}},
-    async del(p,o){local(p,null);try{await call({a:"del",path:p,auth:(o&&o.auth)||""})}catch(e){soon();throw e}}
+    set:(p,v,o)=>write(p,v,{a:"set",path:p,data:v,auth:(o&&o.auth)||""}),
+    del:(p,o)=>write(p,null,{a:"del",path:p,auth:(o&&o.auth)||""})
   });
 }
 async function saveFile(fn,csv,msgEl){
@@ -396,7 +409,7 @@ function card(t){
 function group(loc,f,title,sub){
   const items=tasks().filter(t=>t.loc===loc&&t.f===f);if(!items.length)return"";
   const cs=items.map(card);const n=cs.filter(c=>c.done).length;
-  const sorted=[...cs.filter(c=>!c.done),...cs.filter(c=>c.done)];
+  const sorted=cs;
   if(manage)return `<div class="grp"><h3>${title}</h3>${cs.map(c=>c.html).join("")}</div>`;
   return `<div class="grp"><h3>${title}<small>${sub||""}${f!=="i"?` ${n} / ${items.length}`:""}</small></h3>${sorted.map(c=>c.html).join("")}</div>`;
 }
@@ -434,27 +447,35 @@ function load(){
 }
 function go(s){date=s;load();renderHandover()}
 
-let busy=false;
+const pending=new Set();
+function toast(msg,bad){const t=$("toast");t.textContent=msg;t.className="toast on"+(bad?" bad":"");clearTimeout(toast.h);toast.h=setTimeout(()=>t.className="toast",bad?4000:1600)}
+let nameThen=null;
+function askName(then){nameThen=then;$("nm-in").value="";$("nm").classList.add("on");setTimeout(()=>$("nm-in").focus(),50)}
 async function toggle(id){
-  if(busy)return;busy=true;
-  const t=tasks().find(x=>x.id===id),now=Date.now(),name=$("name").value.trim();
-  const undo=(t.f==="w"?wk:day)[id];
-  if(!undo&&!name){$("name").classList.add("need");$("name").focus();$("mode").textContent="請先填寫「填寫人」再打勾。";busy=false;return}
+  if(pending.has(id))return;
+  const t=tasks().find(x=>x.id===id);if(!t)return;
+  const name=$("name").value.trim(),undo=(t.f==="w"?wk:day)[id];
+  if(!undo&&!name){askName(()=>toggle(id));return}
   if(name)rememberName(name);
+  pending.add(id);const now=Date.now();
   try{
     if(t.f==="w"){const p=`weeks/${monday(date)}/checks/${id}`;
-      if(wk[id]){await B.del(p);await B.del(`checklog/${wk[id].date||date}_${id}`)}
-      else{await B.set(p,{id,by:me,name,at:now,date});await B.set(`checklog/${date}_${id}`,{id,date,f:t.f,loc:t.loc,text:t.text,name,at:now})}}
-    else{const p=`days/${date}/checks/${id}`;
-      if(day[id]){await B.del(p);await B.del(`checklog/${date}_${id}`);
+      if(wk[id]){const d0=wk[id].date||date;await Promise.all([B.del(p),B.del(`checklog/${d0}_${id}`)])}
+      else await Promise.all([B.set(p,{id,by:me,name,at:now,date}),B.set(`checklog/${date}_${id}`,{id,date,f:t.f,loc:t.loc,text:t.text,name,at:now})])}
+    else{const p=`days/${date}/checks/${id}`,ops=[];
+      if(day[id]){ops.push(B.del(p),B.del(`checklog/${date}_${id}`));
         if(t.f==="i"&&irr[id]?.last===date){const r=irr[id];
-          if(r.prev)await B.set(`irregular/${id}`,{id,last:r.prev,name:r.prevName||"",at:now});else await B.del(`irregular/${id}`)}}
-      else{await B.set(p,{id,by:me,name,at:now});await B.set(`checklog/${date}_${id}`,{id,date,f:t.f,loc:t.loc,text:t.text,name,at:now});
+          ops.push(r.prev?B.set(`irregular/${id}`,{id,last:r.prev,name:r.prevName||"",at:now}):B.del(`irregular/${id}`))}}
+      else{ops.push(B.set(p,{id,by:me,name,at:now}),B.set(`checklog/${date}_${id}`,{id,date,f:t.f,loc:t.loc,text:t.text,name,at:now}));
         if(t.f==="i"&&(!irr[id]||irr[id].last<=date)){const r=irr[id];
-          await B.set(`irregular/${id}`,{id,last:date,by:me,name,at:now,prev:r&&r.last!==date?r.last:(r?.prev||""),prevName:r&&r.last!==date?(r.name||""):(r?.prevName||"")})}}}
-  }catch(e){$("mode").textContent="這一下沒有存到，可能沒有編輯權限，請再試一次或請管理者開權限。"}
-  busy=false;
+          ops.push(B.set(`irregular/${id}`,{id,last:date,by:me,name,at:now,prev:r&&r.last!==date?r.last:(r?.prev||""),prevName:r&&r.last!==date?(r.name||""):(r?.prevName||"")}))}}
+      await Promise.all(ops)}
+  }catch(e){toast("「"+t.text+"」沒有存到，請檢查網路後再按一次。",true)}
+  pending.delete(id);
 }
+$("nm-f").addEventListener("submit",e=>{e.preventDefault();const n=$("nm-in").value.trim();if(!n)return;
+  $("name").value=n;$("name").classList.remove("need");rememberName(n);$("nm").classList.remove("on");const f=nameThen;nameThen=null;f&&f()});
+$("nm-x").onclick=()=>{$("nm").classList.remove("on");nameThen=null};
 
 function hiddenBase(loc){return BASE.filter(t=>t.loc===loc&&cfg[t.id]&&cfg[t.id].hidden)}
 $("lists").addEventListener("click",async e=>{
