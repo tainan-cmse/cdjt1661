@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>陳德聚堂值班工作台</title>
+<meta name="claude:search" content="每日例行工作確認表，分柑仔店與陳德聚堂兩區。選日期後逐項打勾，每日、每週結束與不定期工作分開列出，勾選時記下填寫人與時間，可自行新增或移除工作項目，並可留下當日回報。另有代班人員記錄分頁，登記代班日期、時段、代班與原值班人員，並由代班人員寫工作日誌與特別事項交接；到訪人數分頁，散客按鍵計數、團體登記並看月統計；以及後台分頁，彙整所有紀錄、年度統計、匯出 CSV，並以權限密碼保護。像值班巡檢表或開店檢查清單。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 值班人員手上的巡檢表，清楚、安靜、可信
+   IDEA: 廟埕公告欄上的值日牌
+   PICTURE: 清單本身就是主角，頂部是日期與完成度
+   COLOUR/TYPE: 白底、綠、交趾青綠；Noto Serif TC 標題、Noto Sans TC 內文
+   LAYOUT: 日期列 → 兩區清單並排（窄螢幕上下堆疊） */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16110f);--ink:light-dark(#1d1512,#f3ece6);--mut:light-dark(#6f625b,#b3a69e);--red:light-dark(#22603a,#6cc48a);--redbg:light-dark(#22603a,#123a22);--jade:light-dark(#1d6b62,#5cc2b2);--line:light-dark(#eadfd8,#332924);--card:light-dark(#fff,#1f1815);--soft:light-dark(#f2f8f3,#141c16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Noto Serif TC",serif;line-height:1.1;margin:0;text-wrap:balance}
+button,input,textarea{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--jade);outline-offset:2px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<style>
+.top{background:var(--redbg);color:#fff;padding:clamp(20px,3vw,36px) max(5vw,16px) 22px}
+.top .in{max-width:1240px;margin:auto;display:grid;gap:16px}
+.top h1{font-size:clamp(28px,4vw,42px)}
+.top p{margin:4px 0 0;opacity:.85;font-size:15px}
+.dbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.dbar button,.dbar input{min-height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff;padding:0 14px;cursor:pointer;font-size:16px}
+.dbar input{color-scheme:dark}
+.dbar .big{font-family:"Noto Serif TC",serif;font-size:clamp(22px,3vw,28px);font-weight:900;margin-inline-end:auto;white-space:nowrap}
+.prog{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.bar{flex:1 1 220px;height:12px;border-radius:6px;background:rgba(255,255,255,.2);overflow:hidden}
+.bar i{display:block;height:100%;background:#fff;width:0;transition:width .4s}
+.prog b{font-size:18px;white-space:nowrap}
+.week{display:flex;gap:6px;flex-wrap:wrap}
+.week button{min-height:44px;min-width:52px;border:0;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;padding:4px 8px;font-size:13px;line-height:1.2}
+.week button[aria-current=true]{background:#fff;color:var(--red);font-weight:700}
+.week small{display:block;font-size:13px;opacity:.85}
+.mode{font-size:13px;opacity:.85}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:10px;color:#fff;text-decoration:none;background:rgba(255,255,255,.12);font-weight:700}.tabs a[aria-current=page]{background:#fff;color:var(--red)}
+body.v-shift{--redbg:light-dark(#1d5a7a,#123a50);--red:light-dark(#1d5a7a,#6fb6dc);--soft:light-dark(#f1f7fb,#141c21);--line:light-dark(#d9e6ee,#26343d)}
+.tabs a#tab-check{box-shadow:inset 0 -4px 0 #6cc48a}.tabs a#tab-shift{box-shadow:inset 0 -4px 0 #6fb6dc}.tabs a#tab-visit{box-shadow:inset 0 -4px 0 #c79be0}.tabs a#tab-admin{box-shadow:inset 0 -4px 0 #b9b2ad}
+body.v-admin{--redbg:light-dark(#2c2724,#0c0a09);--red:light-dark(#2c2724,#e6ded8);--soft:light-dark(#f5f3f1,#1c1816)}
+body.v-admin .ck{display:none}body:not(.v-admin) #admin{display:none}
+body.v-visit{--redbg:light-dark(#5b2f78,#3a1d4f);--red:light-dark(#5b2f78,#c79be0);--soft:light-dark(#f7f2fa,#1b1520);--line:light-dark(#e6dbee,#33283b)}
+body.v-visit .ck{display:none}body:not(.v-visit) #visit{display:none}
+.top{transition:background .3s}
+body.v-shift .ck{display:none}body:not(.v-shift) #shift{display:none}
+.who{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.who label{font-weight:700}
+.who input{min-height:44px;border-radius:10px;border:2px solid #fff;background:#fff;color:#1d1512;padding:0 14px;font-size:16px;width:min(100%,260px)}
+.who input.need{outline:4px solid #ffd24a}
+</style>
+<header class="top"><div class="in">
+  <div><h1>陳德聚堂・柑仔店 值班工作台</h1><p id="sub">選一個工作日，做完一項勾一項。勾選時會記下填寫人與時間。</p></div>
+  <nav class="tabs"><a href="#check" id="tab-check">例行工作確認</a><a href="#shift" id="tab-shift">代班人員記錄</a><a href="#visit" id="tab-visit">到訪人數</a><a href="#admin" id="tab-admin">後台</a></nav>
+  <div class="dbar ck">
+    <span class="big" id="dlabel"></span>
+    <button id="prev" aria-label="前一天">‹ 前一天</button>
+    <button id="today">今天</button>
+    <button id="next" aria-label="後一天">後一天 ›</button>
+    <input type="date" id="pick" aria-label="選擇日期">
+    <button id="mg" aria-pressed="false">管理項目</button>
+  </div>
+  <div class="prog ck"><div class="bar"><i id="pbar"></i></div><b id="ptxt">每日工作 0 / 0</b></div>
+  <div class="week ck" id="week" aria-label="近七日每日工作完成度"></div>
+  <div class="who"><label for="name">填寫人</label><input id="name" list="names" placeholder="請先填名字再打勾" autocomplete="off"><datalist id="names"></datalist></div>
+  <div class="mode" id="mode">連線中…</div>
+</div></header>
+
+<style>
+.wrap{max-width:1240px;margin:auto;padding:clamp(20px,3vw,40px) max(5vw,16px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:clamp(20px,3vw,40px);align-items:start}
+.loc[data-c=k]{--red:light-dark(#b8640f,#f0a24a)}
+.loc h2{font-size:28px;display:flex;align-items:baseline;gap:12px;padding-bottom:10px;border-bottom:3px solid var(--red)}
+.loc h2 span{font:500 15px "Noto Sans TC",sans-serif;color:var(--mut)}
+.grp{margin-top:22px}
+.grp h3{font-size:16px;margin:0 0 10px;display:flex;justify-content:space-between;gap:8px;color:var(--red)}
+.grp h3 small{color:var(--mut);font-weight:400;font-size:13px}
+.card{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;cursor:pointer;transition:opacity .2s,background .2s}
+.card:hover{background:var(--soft)}
+.box{flex:none;width:26px;height:26px;border-radius:7px;border:2px solid var(--red);display:grid;place-items:center;margin-top:1px}
+.card.done{opacity:.62}.card.done .box{background:var(--jade);border-color:var(--jade)}
+.card.done .box::after{content:"";width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:translate(0,-1px) rotate(45deg)}
+.card.done .t{text-decoration:line-through;text-decoration-color:var(--mut)}
+.t{display:block}
+.meta{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.card.done .meta{color:var(--jade)}
+.card[disabled]{cursor:not-allowed}
+.irr .box{border-style:dashed}
+.card.mg{cursor:default;align-items:center;justify-content:space-between}.card.mg:hover{background:var(--card)}.card.off{opacity:.6}
+.rm{flex:none;min-height:40px;border:1px solid var(--line);background:transparent;border-radius:8px;padding:0 12px;cursor:pointer;color:var(--red);font-size:15px}
+.tag{font-size:12px;color:#fff;background:var(--jade);border-radius:4px;padding:1px 6px;vertical-align:2px}
+.add{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;padding:12px;border:2px dashed var(--red);border-radius:12px}
+.add input{flex:1 1 200px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card);font-size:16px}
+.add select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--card);font-size:16px}
+.add .btn{background:var(--red)}
+.note{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 48px}
+.note label{font-family:"Noto Serif TC",serif;font-weight:700;font-size:22px;display:block;margin-bottom:8px}
+.note textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card);font-size:16px;resize:vertical}
+.note small{color:var(--mut);font-size:13px}
+</style>
+<style>
+.hos{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,32px) max(5vw,16px) 0}
+.hos>div{border:2px solid #d9822b;background:light-dark(#fdf3e7,#2a1e12);border-radius:14px;padding:14px 18px}
+.hos h2{font-size:20px;margin-bottom:8px}
+.hos ul{margin:0;padding-left:1.2em}.hos li{margin:4px 0}.hos small{color:var(--mut);font-size:13px}
+</style>
+<section class="hos ck" id="hos" hidden><div><h2>特別事項交接</h2><ul id="hos-list"></ul></div></section>
+<main class="wrap ck" id="lists"></main>
+<section class="note ck">
+  <label for="note">當日回報・受損與異常</label>
+  <textarea id="note" placeholder="例如：拜殿東側屋簷掉瓦一片、冰箱溫度偏高…"></textarea>
+  <small id="nmeta">離開輸入框後自動儲存。</small>
+</section>
+
+<style>
+#shift,#visit,#admin{max-width:1240px;margin:auto;padding:clamp(20px,3vw,40px) max(5vw,16px) 48px}
+#shift h2,#visit h2,#admin h2{font-size:28px;padding-bottom:10px;border-bottom:3px solid var(--red);margin-bottom:18px}
+.sf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;align-items:end;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px}
+.sf label{display:grid;gap:4px;font-size:14px;font-weight:700}
+.sf input,.sf select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card);font-size:16px}
+.sf .wide{grid-column:1/-1}
+.sf textarea,.logbox textarea{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);font-size:16px;width:100%;resize:vertical}
+.log{white-space:pre-wrap;font-size:14px}.log small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
+.logbtn{min-height:40px;border:0;border-radius:8px;padding:0 12px;cursor:pointer;background:var(--red);color:#fff;font-weight:700}
+.ho{margin-top:6px;padding:6px 8px;border-left:4px solid #d9822b;background:light-dark(#fdf3e7,#2a1e12);border-radius:4px}
+.logbox{display:grid;gap:6px;min-width:220px}.logbox div{display:flex;gap:6px}
+.btn{min-height:44px;border:0;border-radius:10px;background:var(--red);color:#fff;font-weight:700;padding:0 20px;cursor:pointer;font-size:16px}
+.sfmsg{font-size:14px;color:var(--red);align-self:center}
+.flt{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:22px 0 10px}
+.flt input{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card);font-size:16px}
+.flt span{color:var(--mut);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:500}
+td.n{white-space:nowrap}
+.del{min-height:36px;border:1px solid var(--line);background:transparent;border-radius:8px;padding:0 10px;cursor:pointer;color:var(--mut)}
+.empty{color:var(--mut);padding:24px 0}
+</style>
+<section id="shift">
+  <h2>代班人員記錄</h2>
+  <form class="sf" id="sf">
+    <label>代班日期<input type="date" id="s-date" required></label>
+    <label>時段<select id="s-slot"><option>全天</option><option>上午</option><option>下午</option><option>晚上</option><option>自訂時間</option></select></label>
+    <label>開始<input type="time" id="s-from"></label>
+    <label>結束<input type="time" id="s-to"></label>
+    <label>代班人員<input id="s-sub" list="names" required placeholder="誰來代班"></label>
+    <label>原值班人員<input id="s-orig" list="names" placeholder="原本排班的人"></label>
+    <label>地點<select id="s-loc"><option>陳德聚堂＋柑仔店</option><option>陳德聚堂</option><option>柑仔店</option></select></label>
+    <label class="wide">代班事由<input id="s-why" placeholder="例如：請假、支援活動"></label>
+    <label class="wide">工作日誌（代班人員填寫，也可以代班後再補）<textarea id="s-log" rows="3" placeholder="今天做了哪些事、遇到什麼狀況"></textarea></label>
+    <label class="wide">特別事項交接（下一班一定要知道的事）<textarea id="s-ho" rows="2" placeholder="例如：冰箱溫度偏高已通報、週六有團體導覽、郵件已收放櫃檯"></textarea></label>
+    <button class="btn" type="submit">新增代班記錄</button><span class="sfmsg" id="s-msg"></span>
+  </form>
+  <div class="flt"><label for="s-month">月份</label><input type="month" id="s-month"><span id="s-count"></span></div>
+  <table class="stack"><thead><tr><th>日期</th><th>時段</th><th>代班人員</th><th>原值班</th><th>地點</th><th>代班事由</th><th>工作日誌・特別交接</th><th>登記</th><th></th></tr></thead><tbody id="s-body"></tbody></table>
+</section>
+
+<style>
+.vtop{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;align-items:start}
+.tally{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:14px}
+.tally .dt{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tally .num{font:900 clamp(56px,9vw,88px)/1 "Noto Serif TC",serif;color:var(--red)}
+.tally .lbl{color:var(--mut);font-size:15px}
+.pm{display:flex;gap:8px;flex-wrap:wrap}
+.pm button{min-height:52px;min-width:64px;font-size:20px;font-weight:700;border-radius:12px;border:0;background:var(--red);color:#fff;cursor:pointer}
+.pm button.minus{background:transparent;color:var(--red);border:2px solid var(--red)}
+.vf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;align-items:end}
+.vf label{display:grid;gap:4px;font-size:14px;font-weight:700}
+.vf input,.tally input,.vf select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card);font-size:16px}
+.vf .wide{grid-column:1/-1}
+.mbar{display:flex;width:160px;max-width:100%;align-items:center;gap:8px;font-size:14px}.mbar i{display:block;height:14px;background:var(--red);border-radius:4px;min-width:2px}
+</style>
+<section id="visit">
+  <h2>到訪人數</h2>
+  <div class="vtop">
+    <div class="tally">
+      <div class="dt"><label for="v-date"><b>日期</b></label><input type="date" id="v-date"><select id="v-loc" aria-label="地點" style="min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card);font-size:16px"><option>陳德聚堂</option><option>柑仔店</option></select></div>
+      <div><div class="num" id="v-num">0</div><div class="lbl" id="v-lbl">當日散客（按一下記一位）</div></div>
+      <div class="pm"><button data-n="1">＋1</button><button data-n="2">＋2</button><button data-n="5">＋5</button><button data-n="-1" class="minus">−1</button></div>
+      <div class="lbl" id="v-day"></div>
+    </div>
+    <form class="tally vf" id="vf">
+      <b class="wide">團體・導覽登記</b>
+      <label class="wide">團體名稱<input id="g-name" placeholder="例如：○○國小校外教學"></label>
+      <label>人數<input type="number" id="g-n" min="1" inputmode="numeric" required></label>
+      <label>到訪時間<input type="time" id="g-time"></label>
+      <label class="wide">備註<input id="g-note" placeholder="導覽人員、聯絡人等"></label>
+      <button class="btn" type="submit">登記團體</button><span class="sfmsg" id="g-msg"></span>
+    </form>
+  </div>
+  <div class="flt"><label for="v-month">月份統計</label><input type="month" id="v-month"><span id="v-sum"></span></div>
+  <table class="stack"><thead><tr><th>日期</th><th>陳德聚堂</th><th>柑仔店</th><th>合計</th><th>團體明細</th><th></th></tr></thead><tbody id="v-body"></tbody></table>
+</section>
+
+<style>
+.af{display:flex;gap:10px;flex-wrap:wrap;align-items:end;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px}
+.af label{display:grid;gap:4px;font-size:14px;font-weight:700}
+.af input,.af select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card);font-size:16px}
+.af .btn{background:var(--red);color:var(--bg)}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin:18px 0}
+.kpi div{border-top:3px solid var(--red);padding-top:8px}
+.kpi b{display:block;font:900 clamp(30px,4vw,40px)/1.1 "Noto Serif TC",serif}
+.kpi span{color:var(--mut);font-size:14px}
+#a-body td{font-size:14px}
+.pill{display:inline-block;font-size:12px;border-radius:4px;padding:1px 6px;color:#fff;white-space:nowrap}
+</style>
+<section id="admin">
+  <h2>後台・全部紀錄</h2>
+  <div class="af">
+    <label>開始日期<input type="date" id="a-from"></label>
+    <label>結束日期<input type="date" id="a-to"></label>
+    <label>類別<select id="a-kind"><option value="">全部</option><option>例行工作</option><option>當日回報</option><option>代班</option><option>到訪</option></select></label>
+    <label>填寫人<input id="a-who" list="names" placeholder="全部"></label>
+    <button class="btn" id="a-load" type="button">重新整理</button>
+    <button class="btn" id="a-csv" type="button">匯出 CSV（Excel 可開）</button>
+    <span class="sfmsg" id="a-msg"></span>
+  </div>
+  <div class="kpi" id="a-kpi"></div>
+  <table class="stack"><thead><tr><th>日期</th><th>類別</th><th>地點</th><th>內容</th><th>數量</th><th>填寫人</th><th>登記時間</th></tr></thead><tbody id="a-body"></tbody></table>
+
+  <h2 style="margin-top:48px">年度統計</h2>
+  <div class="af"><label>年份<select id="y-year"></select></label><button class="btn" id="y-load" type="button">統計</button><button class="btn" id="y-csv" type="button">匯出年度報表 CSV</button><span class="sfmsg" id="y-msg"></span></div>
+  <div class="kpi" id="y-kpi"></div>
+  <table class="stack"><thead><tr><th>月份</th><th>每日工作完成率</th><th>例行勾選</th><th>代班</th><th>到訪・陳德聚堂</th><th>到訪・柑仔店</th><th>到訪合計</th><th>團體</th><th>當日回報</th></tr></thead><tbody id="y-body"></tbody></table>
+
+  <h2 style="margin-top:48px">權限密碼</h2>
+  <form class="af" id="pw-set"><label id="pw0w" hidden>目前密碼<input type="password" id="pw0" autocomplete="current-password"></label><label>新密碼<input type="password" id="pw1" autocomplete="new-password" required></label><label>再輸入一次<input type="password" id="pw2" autocomplete="new-password" required></label><button class="btn" type="submit">設定／修改密碼</button><span class="sfmsg" id="pw-msg"></span></form>
+  <p class="lbl" style="color:var(--mut);font-size:14px">後台與「管理項目」需要這組密碼。只有網頁擁有者（網站版：知道目前密碼的人）可以設定或修改。這是簡單的鎖，真正控制誰能看，請用網頁的分享設定。</p>
+</section>
+
+<style>
+#admin.veil>*:not(h2:first-child){visibility:hidden}
+.lock{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;place-items:center;padding:16px;z-index:9}
+.lock.on{display:grid}
+.lock form{background:var(--bg);color:var(--ink);border-radius:16px;padding:24px;width:min(100%,380px);display:grid;gap:12px}
+.lock h3{font:700 22px "Noto Serif TC",serif;margin:0}
+.lock input{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font-size:16px;background:var(--card)}
+.lock .row{display:flex;gap:8px;justify-content:flex-end}
+.lock .ghost{min-height:44px;border:1px solid var(--line);background:transparent;border-radius:10px;padding:0 16px;cursor:pointer}
+.lock .btn{background:#2c2724;color:#fff}
+</style>
+<div class="lock" id="lock"><form id="lockf"><h3>請輸入權限密碼</h3><p style="margin:0;color:var(--mut);font-size:14px" id="lock-why">後台與管理項目需要密碼。</p><input type="password" id="lockpw" autocomplete="current-password" aria-label="密碼"><span class="sfmsg" id="lock-msg"></span><div class="row"><button type="button" class="ghost" id="lock-x">取消</button><button class="btn" type="submit">解鎖</button></div></form></div>
+
+<script>
+{
+const BASE=[
+["k1","柑仔店","d","打掃柑仔店地板"],["k2","柑仔店","d","澆花"],["k3","柑仔店","d","招牌拿至門口"],
+["k4","柑仔店","d","柑仔店物品是否髒污，髒污需清潔"],["k5","柑仔店","d","外側迴廊打掃落葉與碎石"],
+["k6","柑仔店","d","確認 POS 機收銀日期是否正確，不正確先日結後再收銀"],["k7","柑仔店","d","窗台、櫃臺、桌面積灰清潔"],
+["k8","柑仔店","d","冰箱電源運作正常確認"],
+["k9","柑仔店","w","外面餅乾收進柑仔店"],["k10","柑仔店","w","收銀機金額計算"],["k11","柑仔店","w","日結單據確認"],
+["t1","陳德聚堂","d","供新茶、上香（一爐一支）"],["t2","陳德聚堂","d","全院澆花"],["t3","陳德聚堂","d","拜殿地面鳥屎打掃清潔"],
+["t4","陳德聚堂","d","擦拭神桌"],["t5","陳德聚堂","d","注意邊角是否有小植物生長，務必拔除"],
+["t6","陳德聚堂","d","廁所確認：衛生紙、垃圾袋、積水、髒污"],
+["t10","陳德聚堂","w","與打掃先生溝通打掃位置"],
+["t7","陳德聚堂","i","飲水機：換水、擦拭清潔"],["t8","陳德聚堂","i","鳥屍掩埋"],["t9","陳德聚堂","i","發文公告事宜"],
+["t11","陳德聚堂","i","門口郵件收取，並通知進駐收件人"],["t12","陳德聚堂","i","若有鮮花，凋謝第一時間清除"],["t13","陳德聚堂","i","受損回報（請寫在下方回報欄）"]
+].map(([id,loc,f,text])=>({id,loc,f,text}));
+const LOCS=["柑仔店","陳德聚堂"];
+const FREQ={d:"每日",w:"每週結束",i:"不定期"};
+let cfg={},manage=false;
+function tasks(){const base=BASE.filter(t=>!(cfg[t.id]&&cfg[t.id].hidden));
+  const add=Object.values(cfg).filter(c=>c.custom&&c.text&&LOCS.includes(c.loc)&&FREQ[c.f]).sort((a,b)=>(a.at||0)-(b.at||0)).map(c=>({id:c.id,loc:c.loc,f:c.f,text:c.text,custom:true}));
+  return [...base,...add]}
+const WD="日一二三四五六";
+const $=s=>document.getElementById(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return ymd(d)};
+const monday=s=>{const d=parse(s);const k=(d.getDay()+6)%7;d.setDate(d.getDate()-k);return ymd(d)};
+const hm=t=>{const d=new Date(t);return `${pad(d.getHours())}:${pad(d.getMinutes())}`};
+const md=s=>{const d=parse(s);return `${d.getMonth()+1}/${d.getDate()}`};
+
+let date=ymd(new Date()),started=false;
+let day={},wk={},irr={},noteDoc=null,hist={};
+let me="local",names={},db=null,user=null,unsubs=[];
+
+/* ---- storage: shared db, or this device only ---- */
+const L={
+  key:"cdj-checklist-v1",
+  all(){try{return JSON.parse(localStorage.getItem(this.key)||"{}")}catch(e){return{}}},
+  save(o){try{localStorage.setItem(this.key,JSON.stringify(o))}catch(e){}},
+  subs:[]
+};
+const B={
+  watchCol(path,cb){
+    if(db){return db.collection(path).onSnapshot(s=>{const o={};s.docs.forEach(d=>{const v=d.data();o[v.id||d.id]=v});cb(o)},e=>console.warn(e))}
+    const f=()=>{const a=L.all(),o={};for(const k in a)if(k.startsWith(path+"/")&&!k.slice(path.length+1).includes("/"))o[k.slice(path.length+1)]=a[k];cb(o)};
+    L.subs.push(f);f();return()=>{L.subs=L.subs.filter(x=>x!==f)}
+  },
+  watchDoc(path,cb){
+    if(db){return db.doc(path).onSnapshot(s=>cb(s.exists?s.data():null),e=>console.warn(e))}
+    const f=()=>cb(L.all()[path]||null);L.subs.push(f);f();return()=>{L.subs=L.subs.filter(x=>x!==f)}
+  },
+  async getCol(path){
+    if(db){const s=await db.collection(path).get();return s.docs.map(d=>d.data())}
+    const a=L.all();return Object.keys(a).filter(k=>k.startsWith(path+"/")).map(k=>a[k])
+  },
+  async query(col,field,a,b){
+    if(db){try{const s=await db.collection(col).where(field,">=",a).where(field,"<=",b).get();return s.docs.map(d=>d.data())}
+      catch(e){const s=await db.collection(col).get();return s.docs.map(d=>d.data()).filter(v=>v[field]>=a&&v[field]<=b)}}
+    const all=L.all();return Object.keys(all).filter(k=>k.startsWith(col+"/")&&!k.slice(col.length+1).includes("/")).map(k=>all[k]).filter(v=>v[field]>=a&&v[field]<=b)},
+  async getDoc(path){if(db){const s=await db.doc(path).get();return s.exists?s.data():null}return L.all()[path]||null},
+  async set(path,v){if(db)return db.doc(path).set(v);const a=L.all();a[path]=v;L.save(a);L.subs.forEach(f=>f())},
+  async del(path){if(db)return db.doc(path).delete();const a=L.all();delete a[path];L.save(a);L.subs.forEach(f=>f())}
+};
+
+/* ---- 網站版：Google 試算表後台 ---- */
+const API="https://script.google.com/macros/s/AKfycby2ykACVwr3sS3ZRQbkj9EAxpBjIrVV6qd8A-x8g7gKfLKqCv9VUm74Yykxn6KjaI8/exec";
+function setMode(ok){if(!API)return;$("mode").textContent=ok?"已連線到 Google 試算表後台：大家填的資料都會同步（約 20 秒更新一次）。":"暫時連不上後台，請檢查網路；剛剛填的內容可能沒有存到。"}
+if(API){
+  const cache={},watch=[];let inflight=null,again=false,pt=null;
+  const call=async body=>{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)});const j=await r.json();if(j.error)throw new Error(j.error);return j};
+  const key=w=>w.t+":"+w.p;
+  const emit=w=>{const v=cache[key(w)];if(v!==undefined)w.cb(w.t==="c"?{...v}:v)};
+  const poll=()=>{
+    if(inflight){again=true;return inflight}
+    const ws=[...new Map(watch.map(w=>[key(w),w])).values()];if(!ws.length)return Promise.resolve();
+    inflight=(async()=>{try{
+      const j=await call({a:"batch",ops:ws.map(w=>w.t==="c"?{a:"list",col:w.p}:{a:"get",path:w.p})});
+      j.results.forEach((r,i)=>{const w=ws[i];if(!r||r.error)return;cache[key(w)]=w.t==="c"?Object.fromEntries(r.items.map(x=>[x.id,x.data])):r.data});
+      watch.forEach(emit);setMode(true)}catch(e){setMode(false)}
+      finally{inflight=null;if(again){again=false;poll()}}})();
+    return inflight};
+  const soon=()=>{clearTimeout(pt);pt=setTimeout(poll,80)};
+  setInterval(()=>{if(!document.hidden)poll()},20000);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)poll()});
+  const local=(path,v)=>{const i=path.lastIndexOf("/"),col=path.slice(0,i),id=path.slice(i+1),kc="c:"+col,kd="d:"+path;
+    if(cache[kc]){cache[kc]={...cache[kc]};if(v)cache[kc][id]=v;else delete cache[kc][id]}
+    if(kd in cache)cache[kd]=v||null;
+    watch.filter(w=>key(w)===kc||key(w)===kd).forEach(emit)};
+  const sub=(t,p,cb)=>{const w={t,p,cb};watch.push(w);emit(w);soon();return()=>{const i=watch.indexOf(w);if(i>=0)watch.splice(i,1)}};
+  Object.assign(B,{
+    watchCol:(p,cb)=>sub("c",p,cb),
+    watchDoc:(p,cb)=>sub("d",p,cb),
+    async getCol(p){return (await call({a:"list",col:p})).items.map(x=>x.data)},
+    async query(c,f,a,b){return (await call({a:"query",col:c,field:f,from:a,to:b})).items},
+    async getDoc(p){return (await call({a:"get",path:p})).data},
+    async set(p,v,o){local(p,v);try{await call({a:"set",path:p,data:v,auth:(o&&o.auth)||""})}catch(e){soon();throw e}},
+    async del(p,o){local(p,null);try{await call({a:"del",path:p,auth:(o&&o.auth)||""})}catch(e){soon();throw e}}
+  });
+}
+async function saveFile(fn,csv,msgEl){
+  try{const c=window.claude;const dl=c&&c.use?await c.use("downloads"):null;
+    if(dl){await dl.save({filename:fn,data:csv});$(msgEl).textContent="已匯出。";return}
+    const u=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);$(msgEl).textContent="已匯出。"}
+  catch(e){try{await navigator.clipboard.writeText(csv.slice(1));$(msgEl).textContent="無法直接下載，已複製到剪貼簿，可貼到 Excel。"}catch(e2){$(msgEl).textContent="匯出被取消。"}}
+}
+
+function who(id,nm){if(nm)return nm;if(!id||id==="local"||id==="anon")return"";return names[id]||"同事"}
+async function resolveNames(){
+  if(!user)return;
+  const ids=new Set();[day,wk,irr].forEach(o=>Object.values(o).forEach(v=>v.by&&ids.add(v.by)));if(noteDoc?.by)ids.add(noteDoc.by);
+  const need=[...ids].filter(i=>!(i in names));if(!need.length)return;
+  try{const ps=await user.profiles(need);need.forEach(i=>names[i]=(ps[i]&&ps[i].name)||"同事");render()}catch(e){}
+}
+
+/* ---- render ---- */
+function card(t){
+  if(manage)return {done:false,html:`<div class="card mg"><span class="t">${esc(t.text)}${t.custom?' <span class="tag">新增</span>':""}</span><button class="rm" data-rm="${t.id}">移除</button></div>`};
+  const isFuture=date>ymd(new Date());
+  let done=false,meta="";
+  if(t.f==="d"){const c=day[t.id];if(c){done=true;meta=`✓ ${hm(c.at)} ${who(c.by,c.name)}`}}
+  else if(t.f==="w"){const c=wk[t.id];if(c){done=true;meta=`✓ ${md(c.date)}（週${WD[parse(c.date).getDay()]}）${hm(c.at)} ${who(c.by,c.name)}`}}
+  else{const c=day[t.id],r=irr[t.id];
+    if(c){done=true;meta=`✓ 今天 ${hm(c.at)} ${who(c.by,c.name)}`}
+    else meta=r&&r.last?`上次：${md(r.last)} ${r.name||""}（${Math.round((parse(date)-parse(r.last))/864e5)} 天前）`:"尚無紀錄"}
+  return {done,html:`<button class="card ${done?"done":""} ${t.f==="i"?"irr":""}" data-id="${t.id}" ${isFuture?"disabled":""} aria-pressed="${done}"><span class="box"></span><span><span class="t">${esc(t.text)}</span><span class="meta">${esc(meta)}</span></span></button>`};
+}
+function group(loc,f,title,sub){
+  const items=tasks().filter(t=>t.loc===loc&&t.f===f);if(!items.length)return"";
+  const cs=items.map(card);const n=cs.filter(c=>c.done).length;
+  const sorted=[...cs.filter(c=>!c.done),...cs.filter(c=>c.done)];
+  if(manage)return `<div class="grp"><h3>${title}</h3>${cs.map(c=>c.html).join("")}</div>`;
+  return `<div class="grp"><h3>${title}<small>${sub||""}${f!=="i"?` ${n} / ${items.length}`:""}</small></h3>${sorted.map(c=>c.html).join("")}</div>`;
+}
+function render(){
+  const d=parse(date),mon=monday(date),sun=addDays(mon,6);
+  $("dlabel").textContent=`${d.getMonth()+1} 月 ${d.getDate()} 日（${WD[d.getDay()]}）${date===ymd(new Date())?"・今天":""}`;
+  $("pick").value=date;
+  $("lists").innerHTML=LOCS.map(loc=>`<section class="loc" data-c="${loc==="柑仔店"?"k":"t"}"><h2>${loc}<span>${tasks().filter(t=>t.loc===loc).length} 項</span></h2>
+    ${group(loc,"d","每日","")}
+    ${group(loc,"w","每週結束前",`${md(mon)}–${md(sun)}`)}
+    ${group(loc,"i","不定期（有做就勾）","")}
+    ${manage?`<form class="add" data-loc="${loc}"><input name="text" placeholder="新增${loc}的工作項目" required aria-label="工作內容"><select name="f" aria-label="頻率"><option value="d">每日</option><option value="w">每週結束</option><option value="i">不定期</option></select><button class="btn" type="submit">新增</button></form>`:""}
+    ${manage&&hiddenBase(loc).length?`<div class="grp"><h3>已移除的原有項目</h3>${hiddenBase(loc).map(t=>`<div class="card mg off"><span class="t">${esc(t.text)}（${FREQ[t.f]}）</span><button class="rm" data-back="${t.id}">加回來</button></div>`).join("")}</div>`:""}</section>`).join("");
+  $("mg").textContent=manage?"完成管理":"管理項目";$("mg").setAttribute("aria-pressed",manage);
+  const daily=tasks().filter(t=>t.f==="d"),n=daily.filter(t=>day[t.id]).length;
+  $("pbar").style.width=`${n/daily.length*100}%`;
+  $("ptxt").textContent=`每日工作 ${n} / ${daily.length}${n===daily.length?"・全部完成":""}`;
+  hist[date]=n;
+  $("week").innerHTML=Array.from({length:7},(_,i)=>addDays(date,i-6)).map(s=>{
+    const v=hist[s],p=v==null?"…":Math.round(v/daily.length*100)+"%";
+    return `<button data-d="${s}" aria-current="${s===date}">${md(s)}<small>${p}</small></button>`}).join("");
+  const ta=$("note");if(document.activeElement!==ta)ta.value=noteDoc?.text||"";
+  $("nmeta").textContent=noteDoc?.at?`最後更新 ${hm(noteDoc.at)} ${who(noteDoc.by,noteDoc.name)}`:"離開輸入框後自動儲存。";
+}
+
+/* ---- data per date ---- */
+function load(){
+  unsubs.forEach(u=>{try{u()}catch(e){}});unsubs=[];day={};wk={};noteDoc=null;render();
+  unsubs.push(B.watchCol(`days/${date}/checks`,o=>{day=o;render();resolveNames()}));
+  unsubs.push(B.watchCol(`weeks/${monday(date)}/checks`,o=>{wk=o;render();resolveNames()}));
+  unsubs.push(B.watchDoc(`notes/${date}`,o=>{noteDoc=o;render();resolveNames()}));
+  const daily=new Set(tasks().filter(t=>t.f==="d").map(t=>t.id));
+  for(let i=1;i<7;i++){const s=addDays(date,-i);if(s in hist)continue;
+    B.getCol(`days/${s}/checks`).then(a=>{hist[s]=a.filter(v=>daily.has(v.id)).length;render()}).catch(()=>{})}
+}
+function go(s){date=s;load();renderHandover()}
+
+let busy=false;
+async function toggle(id){
+  if(busy)return;busy=true;
+  const t=tasks().find(x=>x.id===id),now=Date.now(),name=$("name").value.trim();
+  const undo=(t.f==="w"?wk:day)[id];
+  if(!undo&&!name){$("name").classList.add("need");$("name").focus();$("mode").textContent="請先填寫「填寫人」再打勾。";busy=false;return}
+  if(name)rememberName(name);
+  try{
+    if(t.f==="w"){const p=`weeks/${monday(date)}/checks/${id}`;
+      if(wk[id]){await B.del(p);await B.del(`checklog/${wk[id].date||date}_${id}`)}
+      else{await B.set(p,{id,by:me,name,at:now,date});await B.set(`checklog/${date}_${id}`,{id,date,f:t.f,loc:t.loc,text:t.text,name,at:now})}}
+    else{const p=`days/${date}/checks/${id}`;
+      if(day[id]){await B.del(p);await B.del(`checklog/${date}_${id}`);
+        if(t.f==="i"&&irr[id]?.last===date){const r=irr[id];
+          if(r.prev)await B.set(`irregular/${id}`,{id,last:r.prev,name:r.prevName||"",at:now});else await B.del(`irregular/${id}`)}}
+      else{await B.set(p,{id,by:me,name,at:now});await B.set(`checklog/${date}_${id}`,{id,date,f:t.f,loc:t.loc,text:t.text,name,at:now});
+        if(t.f==="i"&&(!irr[id]||irr[id].last<=date)){const r=irr[id];
+          await B.set(`irregular/${id}`,{id,last:date,by:me,name,at:now,prev:r&&r.last!==date?r.last:(r?.prev||""),prevName:r&&r.last!==date?(r.name||""):(r?.prevName||"")})}}}
+  }catch(e){$("mode").textContent="這一下沒有存到，可能沒有編輯權限，請再試一次或請管理者開權限。"}
+  busy=false;
+}
+
+function hiddenBase(loc){return BASE.filter(t=>t.loc===loc&&cfg[t.id]&&cfg[t.id].hidden)}
+$("lists").addEventListener("click",async e=>{
+  const rm=e.target.closest("[data-rm]"),bk=e.target.closest("[data-back]");
+  if(rm){const id=rm.dataset.rm;if(rm.textContent!=="確定移除？"){rm.textContent="確定移除？";return}
+    try{if(BASE.some(t=>t.id===id))await B.set(`taskcfg/${id}`,{id,hidden:true,by:$("name").value.trim(),at:Date.now()});else await B.del(`taskcfg/${id}`)}catch(err){rm.textContent="沒有權限"}return}
+  if(bk){try{await B.del(`taskcfg/${bk.dataset.back}`)}catch(err){}return}
+  if(manage)return;
+  const b=e.target.closest(".card");if(b&&!b.disabled)toggle(b.dataset.id)});
+$("lists").addEventListener("submit",async e=>{e.preventDefault();const f=e.target.closest(".add");if(!f)return;
+  const text=f.text.value.trim();if(!text)return;
+  const id="c"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+  try{await B.set(`taskcfg/${id}`,{id,custom:true,loc:f.dataset.loc,f:f.f.value,text,by:$("name").value.trim(),at:Date.now()})}catch(err){f.text.value="";f.text.placeholder="沒有存到，請再試一次"}});
+$("mg").onclick=()=>{if(manage){manage=false;render();return}guard(()=>{manage=true;render()},"管理項目需要權限密碼。")};
+$("week").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(b.dataset.d)});
+$("prev").onclick=()=>go(addDays(date,-1));
+$("next").onclick=()=>go(addDays(date,1));
+$("today").onclick=()=>go(ymd(new Date()));
+$("pick").onchange=e=>{if(e.target.value)go(e.target.value)};
+$("note").addEventListener("blur",async e=>{const v=e.target.value.trim();if(v===(noteDoc?.text||""))return;
+  try{await B.set(`notes/${date}`,{text:v,date,by:me,name:$("name").value.trim(),at:Date.now()})}catch(err){$("nmeta").textContent="沒有存到，請再試一次。"}});
+
+/* ---- 到訪人數 ---- */
+let visits={};
+function vsum(list){return list.reduce((a,r)=>a+(Number(r.n)||0),0)}
+function renderVisits(){
+  const d=$("v-date").value,loc=$("v-loc").value,all=Object.values(visits);
+  const today=all.filter(r=>r.date===d);
+  $("v-num").textContent=Math.max(0,vsum(today.filter(r=>r.kind==="散客"&&r.loc===loc)));
+  $("v-lbl").textContent=`${loc}・${d?md(d):""} 散客（按一下記一位）`;
+  const g=today.filter(r=>r.kind==="團體");
+  $("v-day").textContent=`這天合計：陳德聚堂 ${Math.max(0,vsum(today.filter(r=>r.loc==="陳德聚堂")))} 人・柑仔店 ${Math.max(0,vsum(today.filter(r=>r.loc==="柑仔店")))} 人${g.length?`（含團體 ${g.length} 團）`:""}`;
+  const m=$("v-month").value,by={};
+  all.filter(r=>String(r.date||"").startsWith(m)).forEach(r=>{(by[r.date]??=[]).push(r)});
+  const days=Object.keys(by).sort().reverse();
+  const tot=d2=>Math.max(0,vsum(by[d2]));const mx=Math.max(1,...days.map(tot));
+  const mt=days.reduce((a,x)=>a+tot(x),0);
+  $("v-sum").textContent=days.length?`本月 ${mt} 人・${days.length} 天有紀錄・平均每天 ${Math.round(mt/days.length)} 人`:"";
+  $("v-body").innerHTML=days.length?days.map(x=>{const L=by[x];const a=Math.max(0,vsum(L.filter(r=>r.loc==="陳德聚堂"))),b=Math.max(0,vsum(L.filter(r=>r.loc==="柑仔店")));
+    const gs=L.filter(r=>r.kind==="團體");
+    return `<tr><td class="n">${esc(md(x))}（${WD[parse(x).getDay()]}）</td><td class="n">${a}</td><td class="n">${b}</td><td><div class="mbar"><i style="width:${Math.round(tot(x)/mx*100)}%;max-width:120px"></i><b>${tot(x)}</b></div></td><td>${gs.map(r=>`${esc(r.time||"")} ${esc(r.name||"團體")} ${esc(r.n)} 人${r.note?"・"+esc(r.note):""}（${esc(r.by||"")}）`).join("<br>")}</td><td>${gs.map(r=>`<button class="del" data-vid="${esc(r.id)}">刪除</button>`).join(" ")}</td></tr>`}).join(""):`<tr><td colspan="6" class="empty">這個月還沒有到訪紀錄。</td></tr>`;
+}
+function needName(msgEl){if($("name").value.trim())return false;$(msgEl).textContent="請先在上方填「填寫人」。";$("name").classList.add("need");$("name").focus();return true}
+const vid=()=>"v"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+document.querySelector("#visit .pm").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
+  if(needName("v-day"))return;
+  const n=Number(b.dataset.n),d=$("v-date").value,loc=$("v-loc").value;
+  if(n<0&&Number($("v-num").textContent)<=0)return;
+  const r={id:vid(),date:d,loc,kind:"散客",n,by:$("name").value.trim(),at:Date.now()};
+  visits[r.id]=r;renderVisits();
+  try{await B.set(`visitlog/${r.id}`,r)}catch(err){delete visits[r.id];renderVisits();$("v-day").textContent="沒有存到，請再按一次。"}});
+$("vf").addEventListener("submit",async e=>{e.preventDefault();if(needName("g-msg"))return;
+  const n=Number($("g-n").value);if(!(n>0)){$("g-msg").textContent="請填人數。";return}
+  const r={id:vid(),date:$("v-date").value,loc:$("v-loc").value,kind:"團體",n,name:$("g-name").value.trim(),time:$("g-time").value,note:$("g-note").value.trim(),by:$("name").value.trim(),at:Date.now()};
+  try{await B.set(`visitlog/${r.id}`,r);$("g-msg").textContent="已登記。";["g-name","g-n","g-time","g-note"].forEach(i=>$(i).value="")}catch(err){$("g-msg").textContent="沒有存到，請再試一次。"}});
+let pendV=null;
+$("v-body").addEventListener("click",async e=>{const b=e.target.closest(".del");if(!b)return;
+  if(pendV!==b.dataset.vid){pendV=b.dataset.vid;b.textContent="再按一次確認";return}
+  pendV=null;try{await B.del(`visitlog/${b.dataset.vid}`)}catch(err){b.textContent="刪不掉"}});
+["v-date","v-loc","v-month"].forEach(i=>$(i).addEventListener("change",renderVisits));
+$("v-date").value=ymd(new Date());$("v-month").value=ymd(new Date()).slice(0,7);
+
+/* ---- 後台 ---- */
+let arows=[];
+const KC={"例行工作":"#22603a","當日回報":"#b8640f","代班":"#1d5a7a","到訪":"#5b2f78"};
+const stamp=t=>{if(!t)return"";const d=new Date(t);return `${ymd(d)} ${hm(t)}`};
+async function loadAdmin(){
+  let f=$("a-from").value,t=$("a-to").value;if(!f||!t)return;if(f>t)[f,t]=[t,f];
+  const ds=[];for(let d=f;d<=t;d=addDays(d,1))ds.push(d);
+  $("a-msg").textContent="讀取中…";
+  const tk={};tasks().forEach(x=>tk[x.id]=x);
+  const rows=[];let dailyDone=0;
+  try{
+    const [cl,ns]=await Promise.all([B.query("checklog","date",f,t),B.query("notes","date",f,t)]);
+    cl.forEach(c=>{const fq=c.f||tk[c.id]?.f;if(fq==="d")dailyDone++;
+      rows.push({date:c.date,kind:"例行工作",loc:c.loc||tk[c.id]?.loc||"",text:(c.text||tk[c.id]?.text||"（已移除的項目）")+(fq?`（${FREQ[fq]}）`:""),n:"",by:c.name||"",at:c.at})});
+    ns.forEach(nt=>{if(nt.text)rows.push({date:nt.date,kind:"當日回報",loc:"",text:nt.text,n:"",by:nt.name||"",at:nt.at})});
+  }catch(e){$("a-msg").textContent="讀取失敗，請再按一次重新整理。";return}
+  Object.values(shifts).filter(r=>r.date>=f&&r.date<=t).forEach(r=>rows.push({date:r.date,kind:"代班",loc:r.loc,text:`${r.sub} 代 ${r.orig||"—"}・${r.slot}${r.from||r.to?" "+(r.from||"")+"–"+(r.to||""):""}${r.why?"・"+r.why:""}${r.log?"｜工作日誌："+r.log:"｜（尚未寫工作日誌）"}${r.handover?"｜特別交接："+r.handover:""}`,n:"",by:r.by||"",at:r.at}));
+  Object.values(visits).filter(r=>r.date>=f&&r.date<=t).forEach(r=>rows.push({date:r.date,kind:"到訪",loc:r.loc,text:r.kind==="團體"?`團體：${r.name||""}${r.note?"・"+r.note:""}`:"散客",n:Number(r.n)||0,by:r.by||"",at:r.at}));
+  rows.sort((a,b)=>b.date.localeCompare(a.date)||(b.at||0)-(a.at||0));
+  arows=rows;
+  const today=ymd(new Date()),past=ds.filter(d=>d<=today).length,dn=tasks().filter(x=>x.f==="d").length;
+  const vis=rows.filter(r=>r.kind==="到訪").reduce((a,r)=>a+r.n,0);
+  $("a-kpi").innerHTML=[[past&&dn?Math.round(dailyDone/(past*dn)*100)+"%":"—","每日工作完成率（"+past+" 天）"],[rows.filter(r=>r.kind==="例行工作").length,"例行工作勾選筆數"],[rows.filter(r=>r.kind==="代班").length,"代班筆數"],[Math.max(0,vis),"到訪人數"],[rows.filter(r=>r.kind==="當日回報").length,"當日回報"]].map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("");
+  $("a-msg").textContent="";
+  renderAdmin();
+}
+function filtered(){const k=$("a-kind").value,w=$("a-who").value.trim();return arows.filter(r=>(!k||r.kind===k)&&(!w||r.by===w))}
+function renderAdmin(){const rs=filtered();
+  $("a-body").innerHTML=rs.length?rs.slice(0,600).map(r=>`<tr><td class="n">${esc(md(r.date))}（${WD[parse(r.date).getDay()]}）</td><td><span class="pill" style="background:${KC[r.kind]}">${esc(r.kind)}</span></td><td>${esc(r.loc)}</td><td>${esc(r.text)}</td><td class="n">${esc(r.n)}</td><td>${esc(r.by)}</td><td class="n">${esc(stamp(r.at))}</td></tr>`).join("")+(rs.length>600?`<tr><td colspan="7" class="empty">只顯示前 600 筆，完整資料請匯出。</td></tr>`:""):`<tr><td colspan="7" class="empty">這段期間沒有紀錄。</td></tr>`}
+$("a-load").onclick=loadAdmin;
+["a-from","a-to"].forEach(i=>$(i).addEventListener("change",loadAdmin));
+["a-kind","a-who"].forEach(i=>$(i).addEventListener("input",renderAdmin));
+$("a-csv").onclick=async()=>{const rs=filtered();if(!rs.length){$("a-msg").textContent="沒有資料可匯出。";return}
+  const q=v=>{v=String(v??"");if(/^[=+\-@]/.test(v))v="'"+v;return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  const csv="\ufeff"+[["日期","類別","地點","內容","數量","填寫人","登記時間"],...rs.map(r=>[r.date,r.kind,r.loc,r.text,r.n,r.by,stamp(r.at)])].map(r=>r.map(q).join(",")).join("\r\n");
+  const fn=`陳德聚堂值班紀錄_${$("a-from").value}_${$("a-to").value}.csv`;
+  await saveFile(fn,csv,"a-msg")};
+{const n=new Date();$("a-to").value=ymd(n);$("a-from").value=ymd(new Date(n.getFullYear(),n.getMonth(),1))}
+
+/* ---- 年度統計 ---- */
+let ystat=[];
+async function loadYear(){
+  const y=$("y-year").value,f=y+"-01-01",t=y+"-12-31";$("y-msg").textContent="統計中…";
+  let cl=[],ns=[];try{[cl,ns]=await Promise.all([B.query("checklog","date",f,t),B.query("notes","date",f,t)])}catch(e){$("y-msg").textContent="讀取失敗，請再試一次。";return}
+  const dn=tasks().filter(x=>x.f==="d").length,today=ymd(new Date());
+  ystat=Array.from({length:12},(_,i)=>{const m=`${y}-${pad(i+1)}`;
+    const last=new Date(Number(y),i+1,0).getDate();let days=0;for(let d=1;d<=last;d++)if(`${m}-${pad(d)}`<=today)days++;
+    const c=cl.filter(r=>r.date.startsWith(m)),v=Object.values(visits).filter(r=>String(r.date).startsWith(m));
+    const va=Math.max(0,vsum(v.filter(r=>r.loc==="陳德聚堂"))),vb=Math.max(0,vsum(v.filter(r=>r.loc==="柑仔店")));
+    const dd=c.filter(r=>(r.f||"")==="d").length;
+    return {m:`${i+1} 月`,rate:days&&dn&&c.length?Math.round(dd/(days*dn)*100):null,checks:c.length,shift:Object.values(shifts).filter(r=>String(r.date).startsWith(m)).length,va,vb,vt:va+vb,groups:v.filter(r=>r.kind==="團體").length,notes:ns.filter(r=>r.date.startsWith(m)&&r.text).length}});
+  const sum=k=>ystat.reduce((a,r)=>a+(r[k]||0),0),rated=ystat.filter(r=>r.rate!=null);
+  $("y-kpi").innerHTML=[[rated.length?Math.round(rated.reduce((a,r)=>a+r.rate,0)/rated.length)+"%":"—",`${y} 年平均完成率`],[sum("vt"),"全年到訪人數"],[sum("groups"),"團體場次"],[sum("shift"),"代班次數"],[sum("notes"),"當日回報"]].map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("");
+  const mx=Math.max(1,...ystat.map(r=>r.vt));
+  $("y-body").innerHTML=ystat.map(r=>`<tr><td class="n"><b>${r.m}</b></td><td class="n">${r.rate==null?"—":r.rate+"%"}</td><td class="n">${r.checks}</td><td class="n">${r.shift}</td><td class="n">${r.va}</td><td class="n">${r.vb}</td><td><div class="mbar"><i style="width:${Math.round(r.vt/mx*100)}%;max-width:120px;background:var(--red)"></i><b>${r.vt}</b></div></td><td class="n">${r.groups}</td><td class="n">${r.notes}</td></tr>`).join("");
+  $("y-msg").textContent="";
+}
+{const yr=new Date().getFullYear();$("y-year").innerHTML=[yr-2,yr-1,yr,yr+1].map(v=>`<option ${v===yr?"selected":""}>${v}</option>`).join("")}
+$("y-load").onclick=loadYear;$("y-year").addEventListener("change",loadYear);
+$("y-csv").onclick=async()=>{if(!ystat.length)await loadYear();
+  const csv="\ufeff"+[["月份","每日工作完成率","例行勾選","代班","到訪・陳德聚堂","到訪・柑仔店","到訪合計","團體","當日回報"],...ystat.map(r=>[r.m,r.rate==null?"":r.rate+"%",r.checks,r.shift,r.va,r.vb,r.vt,r.groups,r.notes])].map(r=>r.join(",")).join("\r\n");
+  await saveFile(`陳德聚堂年度統計_${$("y-year").value}.csv`,csv,"y-msg")};
+
+/* ---- 權限密碼 ---- */
+let lockDoc=null,isOwner=false,afterUnlock=null,lockLoaded=false;
+const unlocked=()=>{try{return sessionStorage.getItem("cdj-unlock")===(lockDoc&&lockDoc.hash)}catch(e){return false}};
+async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function guard(fn,why){if(!lockDoc||unlocked())return fn();afterUnlock=fn;$("lock-why").textContent=why;$("lock-msg").textContent="";$("lockpw").value="";$("lock").classList.add("on");setTimeout(()=>$("lockpw").focus(),50)}
+$("lockf").addEventListener("submit",async e=>{e.preventDefault();
+  const h=await sha(lockDoc.salt+$("lockpw").value);
+  if(h!==lockDoc.hash){$("lock-msg").textContent="密碼不對，請再試一次。";return}
+  try{sessionStorage.setItem("cdj-unlock",h)}catch(err){}
+  $("lock").classList.remove("on");const f=afterUnlock;afterUnlock=null;f&&f()});
+$("lock-x").onclick=()=>{$("lock").classList.remove("on");afterUnlock=null;if(location.hash==="#admin")location.hash="check"};
+$("pw-set").addEventListener("submit",async e=>{e.preventDefault();
+  const a=$("pw1").value,b=$("pw2").value;
+  if(!isOwner&&db){$("pw-msg").textContent="只有網頁擁有者可以設定密碼。";return}
+  let auth="";if(API&&lockDoc){auth=await sha(lockDoc.salt+$("pw0").value);if(auth!==lockDoc.hash){$("pw-msg").textContent="目前密碼不對。";return}}
+  if(a.length<4){$("pw-msg").textContent="密碼至少 4 個字。";return}
+  if(a!==b){$("pw-msg").textContent="兩次輸入不一樣。";return}
+  const salt=Math.random().toString(36).slice(2,10),hash=await sha(salt+a);
+  try{await B.set("config/lock",{salt,hash,at:Date.now()},{auth});$("pw0").value="";try{sessionStorage.setItem("cdj-unlock",hash)}catch(err){}
+    $("pw1").value="";$("pw2").value="";$("pw-msg").textContent="密碼已更新，其他人下次要用新密碼。"}
+  catch(err){$("pw-msg").textContent="沒有權限修改密碼。"}});
+
+/* ---- 代班記錄 ---- */
+let shifts={};
+function renderHandover(){
+  const lo=addDays(date,-6),list=Object.values(shifts).filter(r=>r.handover&&r.date>=lo&&r.date<=date).sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(b.logAt||0)-(a.logAt||0));
+  $("hos").hidden=!list.length;
+  $("hos-list").innerHTML=list.map(r=>`<li>${esc(r.handover)} <small>— ${esc(md(r.date))} ${esc(r.sub||"")} 代班交接</small></li>`).join("");
+}
+function renderShifts(){renderHandover();
+  const m=$("s-month").value;
+  const rows=Object.values(shifts).filter(r=>!m||String(r.date||"").startsWith(m)).sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(b.at||0)-(a.at||0));
+  $("s-count").textContent=`共 ${rows.length} 筆`;
+  $("s-body").innerHTML=rows.length?rows.map(r=>`<tr><td class="n">${esc(r.date?md(r.date)+"（"+WD[parse(r.date).getDay()]+"）":"")}</td><td class="n">${esc(r.slot)}${r.from||r.to?" "+esc(r.from||"")+"–"+esc(r.to||""):""}</td><td><b>${esc(r.sub)}</b></td><td>${esc(r.orig)}</td><td>${esc(r.loc)}</td><td>${esc(r.why)}</td><td data-logcell="${esc(r.id)}">${r.log||r.handover?`<div class="log">${esc(r.log||"")}${r.handover?`<div class="ho">交接：${esc(r.handover)}</div>`:""}<small>${esc(r.logBy||"")} ${esc(r.logAt?stamp(r.logAt):"")}</small></div><button class="del" data-log="${esc(r.id)}">修改日誌</button>`:`<button class="logbtn" data-log="${esc(r.id)}">寫工作日誌</button>`}</td><td class="n">${esc(r.by||"")}</td><td><button class="del" data-sid="${esc(r.id)}">刪除</button></td></tr>`).join(""):`<tr><td colspan="9" class="empty">這個月還沒有代班記錄。</td></tr>`;
+}
+$("sf").addEventListener("submit",async e=>{e.preventDefault();
+  const r={id:"s"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:$("s-date").value,slot:$("s-slot").value,from:$("s-from").value,to:$("s-to").value,sub:$("s-sub").value.trim(),orig:$("s-orig").value.trim(),loc:$("s-loc").value,why:$("s-why").value.trim(),by:$("name").value.trim(),at:Date.now()};
+  const lg=$("s-log").value.trim(),ho=$("s-ho").value.trim();if(lg||ho){r.log=lg;r.handover=ho;r.logBy=r.by;r.logAt=r.at}
+  if(!r.date||!r.sub){$("s-msg").textContent="請填代班日期與代班人員。";return}
+  if(!r.by){$("s-msg").textContent="請先在上方填「填寫人」。";$("name").classList.add("need");$("name").focus();return}
+  try{await B.set(`shifts/${r.id}`,r);rememberName(r.sub);rememberName(r.by);$("s-msg").textContent="已新增。";$("s-sub").value="";$("s-orig").value="";$("s-why").value="";$("s-log").value="";$("s-ho").value="";$("s-month").value=r.date.slice(0,7);renderShifts()}
+  catch(err){$("s-msg").textContent="沒有存到，請再試一次。"}});
+let pendingDel=null;
+$("s-body").addEventListener("click",async e=>{
+  const lb=e.target.closest("[data-log]");
+  if(lb){const r=shifts[lb.dataset.log];if(!r)return;const cell=lb.closest("td");
+    cell.innerHTML=`<div class="logbox"><textarea rows="4" class="lg" placeholder="工作日誌：今天做了哪些事、遇到什麼狀況"></textarea><textarea rows="2" class="hoi" placeholder="特別事項交接：下一班一定要知道的事"></textarea><div><button class="logbtn" data-save="${esc(r.id)}">儲存日誌</button><button class="del" data-cancel="1">取消</button></div></div>`;
+    const ta=cell.querySelector(".lg");ta.value=r.log||"";cell.querySelector(".hoi").value=r.handover||"";ta.focus();return}
+  const sv=e.target.closest("[data-save]");
+  if(sv){const r=shifts[sv.dataset.save];if(!r)return;const name=$("name").value.trim();
+    if(!name){$("name").classList.add("need");$("name").focus();$("s-msg").textContent="請先在上方填「填寫人」。";return}
+    const bx=sv.closest(".logbox"),log=bx.querySelector(".lg").value.trim(),handover=bx.querySelector(".hoi").value.trim();
+    try{await B.set(`shifts/${r.id}`,{...r,log,handover,logBy:name,logAt:Date.now()});$("s-msg").textContent="日誌已儲存。"}catch(err){$("s-msg").textContent="沒有存到，請再試一次。"}return}
+  if(e.target.closest("[data-cancel]")){renderShifts();return}
+  const b=e.target.closest(".del");if(!b||!b.dataset.sid)return;
+  if(pendingDel!==b.dataset.sid){pendingDel=b.dataset.sid;b.textContent="再按一次確認";return}
+  pendingDel=null;try{await B.del(`shifts/${b.dataset.sid}`)}catch(err){b.textContent="刪不掉"}});
+$("s-month").addEventListener("change",renderShifts);
+$("s-date").value=ymd(new Date());$("s-month").value=ymd(new Date()).slice(0,7);
+const SUB={admin:"所有分頁填的資料都在這裡：依日期、類別、填寫人篩選，並可匯出 CSV。",check:"選一個工作日，做完一項勾一項。按「管理項目」可新增或移除工作項目。",shift:"有人代班時登記一筆：日期、時段、誰代誰。代班人員請寫工作日誌，下一班要知道的事寫在特別事項交接。",visit:"散客按＋1 計數，團體或導覽另外登記；下方看整月統計。"};
+function route(){const h=location.hash.slice(1),v=SUB[h]?h:"check";
+  ["shift","visit","admin"].forEach(k=>document.body.classList.toggle("v-"+k,v===k));
+  if(v==="admin"){$("admin").classList.add("veil");if(started&&lockLoaded)guard(()=>{$("admin").classList.remove("veil");loadAdmin();loadYear()},"後台需要權限密碼。")}
+  ["check","shift","visit","admin"].forEach(k=>$("tab-"+k).setAttribute("aria-current",v===k?"page":"false"));$("sub").textContent=SUB[v]}
+addEventListener("hashchange",route);route();
+
+/* ---- start: render now, light up shared mode when ready ---- */
+function start(shared){
+  if(started)return;started=true;
+  if(!API)$("mode").textContent=shared?"多人共用：大家勾的都會即時同步。":"目前只存在這台裝置的瀏覽器裡（未連上共用資料）。";
+  B.watchCol("irregular",o=>{irr=o;render();resolveNames()});
+  B.watchCol("taskcfg",o=>{cfg=o;render()});
+  B.watchCol("shifts",o=>{shifts=o;renderShifts()});
+  B.watchCol("visitlog",o=>{visits=o;renderVisits()});
+  load();
+  B.watchDoc("config/lock",o=>{const first=!lockLoaded;lockDoc=o&&o.hash?o:null;lockLoaded=true;
+    if(first&&location.hash==="#admin")route()});
+}
+function rememberName(n){try{const a=JSON.parse(localStorage.getItem("cdj-names")||"[]").filter(x=>x!==n);a.unshift(n);localStorage.setItem("cdj-names",JSON.stringify(a.slice(0,8)));localStorage.setItem("cdj-me",n)}catch(e){}fillNames()}
+function fillNames(){try{$("names").innerHTML=JSON.parse(localStorage.getItem("cdj-names")||"[]").map(n=>`<option value="${esc(n)}">`).join("")}catch(e){}}
+try{$("name").value=localStorage.getItem("cdj-me")||""}catch(e){}
+fillNames();
+$("name").addEventListener("input",e=>{e.target.classList.remove("need")});
+$("name").addEventListener("change",e=>{const n=e.target.value.trim();if(n)rememberName(n)});
+render();
+if(API){$("pw0w").hidden=false;$("mode").textContent="連線到後台中…";start(true)}
+else{
+const timer=setTimeout(()=>start(false),10000);
+(async()=>{
+  try{
+    const c=window.claude;if(!c||!c.use){clearTimeout(timer);start(false);return}
+    const [d,u]=await Promise.all([c.use("db"),c.use("user")]);
+    if(started)return;clearTimeout(timer);
+    if(d){db=d;user=u;try{me=(u&&await u.id())||"anon"}catch(e){me="anon"}try{isOwner=!!(u&&await u.isOwner())}catch(e){}}
+    start(!!d);
+  }catch(e){clearTimeout(timer);start(false)}
+})();
+}
+}
+</script>
+</body>
+</html>
