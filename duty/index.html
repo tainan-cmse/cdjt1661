@@ -260,11 +260,25 @@ body.gated .gate{display:grid}body.gated>header,body.gated>main,body.gated>secti
 </style>
 <div class="gate" id="gate"><form id="gatef"><h1>陳德聚堂工作台</h1><p>請輸入進入密碼</p><input type="password" id="gatepw" autocomplete="current-password" aria-label="進入密碼"><button type="submit">進入</button><span class="err" id="gate-msg"></span></form></div>
 <style>
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#1d1512;color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;max-width:min(92vw,460px);z-index:30;transition:opacity .2s,transform .2s}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#1d1512;color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;max-width:min(92vw,460px);z-index:30;transition:opacity .2s,transform .2s}
 .toast.on{opacity:1;transform:translate(-50%,0)}.toast.bad{background:#a8231b}
 .card{-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none}
 .card:active{transform:scale(.985)}
 </style>
+<style>
+.card.draft{outline:3px dashed #d9822b;outline-offset:-3px;opacity:1}
+.card.draft .meta{color:#b8640f;font-weight:700}
+.card.draft.done .box{background:#d9822b;border-color:#d9822b}
+.savebar{position:fixed;left:0;right:0;bottom:0;z-index:25;background:#1d1512;color:#fff;padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom));display:none;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 -6px 20px rgba(0,0,0,.25)}
+.savebar.on{display:flex}
+.savebar span{flex:1 1 220px;font-size:15px}
+.savebar button{min-height:48px;border-radius:12px;font-size:17px;font-weight:700;padding:0 20px;cursor:pointer}
+#sb-save{background:#d9822b;color:#fff;border:0}#sb-cancel{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5)}
+body:has(.savebar.on){padding-bottom:84px}
+@media(max-width:600px){.savebar span{flex:1 1 100%}.savebar button{flex:1}#sb-save{flex:2}body:has(.savebar.on){padding-bottom:130px}.toast{bottom:140px}}
+body.v-shift .savebar,body.v-visit .savebar,body.v-admin .savebar{display:none}
+</style>
+<div class="savebar" id="savebar"><span id="sb-txt"></span><button id="sb-cancel" type="button">取消</button><button id="sb-save" type="button">確認儲存</button></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="lock" id="nm"><form id="nm-f"><h3>請先填你的名字</h3><p style="margin:0;color:var(--mut);font-size:14px">打勾時會記下是誰做的，這台裝置之後會記住。</p><input id="nm-in" autocomplete="name" aria-label="填寫人" placeholder="你的名字"><div class="row"><button type="button" class="ghost" id="nm-x">取消</button><button class="btn" type="submit">確定並打勾</button></div></form></div>
 <div class="lock" id="lock"><form id="lockf"><h3>請輸入權限密碼</h3><p style="margin:0;color:var(--mut);font-size:14px" id="lock-why">後台與管理項目需要密碼。</p><input type="password" id="lockpw" autocomplete="current-password" aria-label="密碼"><span class="sfmsg" id="lock-msg"></span><div class="row"><button type="button" class="ghost" id="lock-x">取消</button><button class="btn" type="submit">解鎖</button></div></form></div>
@@ -395,6 +409,20 @@ async function resolveNames(){
 }
 
 /* ---- render ---- */
+const draft=new Map();
+const isDone=id=>{const t=tasks().find(x=>x.id===id);return !!(t&&(t.f==="w"?wk[id]:day[id]))};
+function mark(id){if(draft.has(id))draft.delete(id);else draft.set(id,isDone(id)?"off":"on");render()}
+function updateBar(){const n=draft.size;$("savebar").classList.toggle("on",n>0);
+  if(n){const on=[...draft.values()].filter(v=>v==="on").length,off=n-on;
+    $("sb-txt").textContent=`待儲存 ${n} 項`+(on&&off?`（勾選 ${on}、取消 ${off}）`:off?"（取消勾選）":"")+"，確認沒按錯再儲存"}}
+async function saveDrafts(){
+  if(!draft.size)return;
+  if(!$("name").value.trim()){askName(saveDrafts);return}
+  const items=[...draft.entries()].filter(([id,v])=>(v==="on")!==isDone(id));
+  draft.clear();render();
+  await Promise.all(items.map(([id])=>toggle(id)));
+  toast(`已儲存 ${items.length} 項`);
+}
 function card(t){
   if(manage)return {done:false,html:`<div class="card mg"><span class="t">${esc(t.text)}${t.custom?' <span class="tag">新增</span>':""}</span><button class="rm" data-rm="${t.id}">移除</button></div>`};
   const isFuture=date>ymd(new Date());
@@ -404,7 +432,9 @@ function card(t){
   else{const c=day[t.id],r=irr[t.id];
     if(c){done=true;meta=`✓ 今天 ${hm(c.at)} ${who(c.by,c.name)}`}
     else meta=r&&r.last?`上次：${md(r.last)} ${r.name||""}（${Math.round((parse(date)-parse(r.last))/864e5)} 天前）`:"尚無紀錄"}
-  return {done,html:`<button class="card ${done?"done":""} ${t.f==="i"?"irr":""}" data-id="${t.id}" ${isFuture?"disabled":""} aria-pressed="${done}"><span class="box"></span><span><span class="t">${esc(t.text)}</span><span class="meta">${esc(meta)}</span></span></button>`};
+  const dv=draft.get(t.id),shown=dv?dv==="on":done;
+  if(dv)meta=dv==="on"?"待儲存：勾選":"待儲存：取消勾選";
+  return {done,html:`<button class="card ${shown?"done":""} ${dv?"draft":""} ${t.f==="i"?"irr":""}" data-id="${t.id}" ${isFuture?"disabled":""} aria-pressed="${shown}"><span class="box"></span><span><span class="t">${esc(t.text)}</span><span class="meta">${esc(meta)}</span></span></button>`};
 }
 function group(loc,f,title,sub){
   const items=tasks().filter(t=>t.loc===loc&&t.f===f);if(!items.length)return"";
@@ -414,6 +444,7 @@ function group(loc,f,title,sub){
   return `<div class="grp"><h3>${title}<small>${sub||""}${f!=="i"?` ${n} / ${items.length}`:""}</small></h3>${sorted.map(c=>c.html).join("")}</div>`;
 }
 function render(){
+  updateBar();
   const d=parse(date),mon=monday(date),sun=addDays(mon,6);
   $("dlabel").textContent=`${d.getMonth()+1} 月 ${d.getDate()} 日（${WD[d.getDay()]}）${date===ymd(new Date())?"・今天":""}`;
   $("pick").value=date;
@@ -445,7 +476,7 @@ function load(){
   for(let i=1;i<7;i++){const s=addDays(date,-i);if(s in hist)continue;
     B.getCol(`days/${s}/checks`).then(a=>{hist[s]=a.filter(v=>daily.has(v.id)).length;render()}).catch(()=>{})}
 }
-function go(s){date=s;load();renderHandover()}
+function go(s){if(draft.size){toast("這天還有勾選沒儲存，請先按「確認儲存」或「取消」。",true);$("pick").value=date;return}date=s;load();renderHandover()}
 
 const pending=new Set();
 function toast(msg,bad){const t=$("toast");t.textContent=msg;t.className="toast on"+(bad?" bad":"");clearTimeout(toast.h);toast.h=setTimeout(()=>t.className="toast",bad?4000:1600)}
@@ -484,7 +515,10 @@ $("lists").addEventListener("click",async e=>{
     try{if(BASE.some(t=>t.id===id))await B.set(`taskcfg/${id}`,{id,hidden:true,by:$("name").value.trim(),at:Date.now()});else await B.del(`taskcfg/${id}`)}catch(err){rm.textContent="沒有權限"}return}
   if(bk){try{await B.del(`taskcfg/${bk.dataset.back}`)}catch(err){}return}
   if(manage)return;
-  const b=e.target.closest(".card");if(b&&!b.disabled)toggle(b.dataset.id)});
+  const b=e.target.closest(".card");if(b&&!b.disabled)mark(b.dataset.id)});
+$("sb-save").onclick=saveDrafts;
+$("sb-cancel").onclick=()=>{draft.clear();render()};
+addEventListener("beforeunload",e=>{if(draft.size){e.preventDefault();e.returnValue=""}});
 $("lists").addEventListener("submit",async e=>{e.preventDefault();const f=e.target.closest(".add");if(!f)return;
   const text=f.text.value.trim();if(!text)return;
   const id="c"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
@@ -660,7 +694,7 @@ $("s-body").addEventListener("click",async e=>{
   pendingDel=null;try{await B.del(`shifts/${b.dataset.sid}`)}catch(err){b.textContent="刪不掉"}});
 $("s-month").addEventListener("change",renderShifts);
 $("s-date").value=ymd(new Date());$("s-month").value=ymd(new Date()).slice(0,7);
-const SUB={admin:"所有分頁填的資料都在這裡：依日期、類別、填寫人篩選，並可匯出 CSV。",check:"選一個工作日，做完一項勾一項。按「管理項目」可新增或移除工作項目。",shift:"有人代班時登記一筆：日期、時段、誰代誰。代班人員請寫工作日誌，下一班要知道的事寫在特別事項交接。",visit:"散客按＋1 計數，團體或導覽另外登記；下方看整月統計。"};
+const SUB={admin:"所有分頁填的資料都在這裡：依日期、類別、填寫人篩選，並可匯出 CSV。",check:"選一個工作日，做完一項勾一項，檢查沒按錯再按「確認儲存」。按「管理項目」可新增或移除工作項目。",shift:"有人代班時登記一筆：日期、時段、誰代誰。代班人員請寫工作日誌，下一班要知道的事寫在特別事項交接。",visit:"散客按＋1 計數，團體或導覽另外登記；下方看整月統計。"};
 function route(){const h=location.hash.slice(1),v=SUB[h]?h:"check";
   ["shift","visit","admin"].forEach(k=>document.body.classList.toggle("v-"+k,v===k));
   if(v==="admin"){$("admin").classList.add("veil");if(started&&lockLoaded)guard(()=>{$("admin").classList.remove("veil");loadAdmin();loadYear()},"後台需要權限密碼。")}
