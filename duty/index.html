@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>陳德聚堂值班工作台</title>
-<meta name="claude:search" content="每日例行工作確認表，分柑仔店與陳德聚堂兩區。選日期後逐項打勾，每日、每週結束與不定期工作分開列出，勾選時記下填寫人與時間，可自行新增或移除工作項目，並可留下當日回報。另有代班人員記錄分頁，登記代班日期、時段、代班與原值班人員，並由代班人員寫工作日誌與特別事項交接；到訪人數分頁，散客按鍵計數、團體登記並看月統計；以及後台分頁，彙整所有紀錄、年度統計、匯出 CSV，並以權限密碼保護。像值班巡檢表或開店檢查清單。">
+<meta name="claude:search" content="每日例行工作確認表，分柑仔店與陳德聚堂兩區。選日期後逐項打勾，每日、每週結束與不定期工作分開列出，勾選時記下填寫人與時間，可自行新增或移除工作項目，並可留下當日回報。另有代班人員記錄分頁，登記代班日期、時段、代班與原值班人員，並由代班人員寫工作日誌與特別事項交接；每日到訪人數分頁，散客按鍵計數、團體登記並看月統計；以及後台分頁，彙整所有紀錄、年度統計、匯出 CSV，並以權限密碼保護。像值班巡檢表或開店檢查清單。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -60,7 +60,7 @@ body.v-shift .ck{display:none}body:not(.v-shift) #shift{display:none}
 </style>
 <header class="top"><div class="in">
   <div><h1>陳德聚堂・柑仔店 值班工作台</h1><p id="sub">選一個工作日，做完一項勾一項。勾選時會記下填寫人與時間。</p></div>
-  <nav class="tabs"><a href="#check" id="tab-check">例行工作確認</a><a href="#shift" id="tab-shift">代班人員記錄</a><a href="#visit" id="tab-visit">到訪人數</a><a href="#admin" id="tab-admin">後台</a></nav>
+  <nav class="tabs"><a href="#check" id="tab-check">例行工作確認</a><a href="#shift" id="tab-shift">代班人員記錄</a><a href="#visit" id="tab-visit">每日到訪人數</a><a href="#admin" id="tab-admin">後台</a></nav>
   <div class="dbar ck">
     <span class="big" id="dlabel"></span>
     <button id="prev" aria-label="前一天">‹ 前一天</button>
@@ -179,7 +179,7 @@ td.n{white-space:nowrap}
 .mbar{display:flex;width:160px;max-width:100%;align-items:center;gap:8px;font-size:14px}.mbar i{display:block;height:14px;background:var(--red);border-radius:4px;min-width:2px}
 </style>
 <section id="visit">
-  <h2>到訪人數</h2>
+  <h2>每日到訪人數</h2>
   <div class="vtop">
     <div class="tally">
       <div class="dt"><label for="v-date"><b>日期</b></label><input type="date" id="v-date"><select id="v-loc" aria-label="地點" style="min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card);font-size:16px"><option>陳德聚堂</option><option>柑仔店</option></select></div>
@@ -233,6 +233,7 @@ td.n{white-space:nowrap}
 
   <h2 style="margin-top:48px">權限密碼</h2>
   <form class="af" id="pw-set"><label id="pw0w" hidden>目前密碼<input type="password" id="pw0" autocomplete="current-password"></label><label>新密碼<input type="password" id="pw1" autocomplete="new-password" required></label><label>再輸入一次<input type="password" id="pw2" autocomplete="new-password" required></label><button class="btn" type="submit">設定／修改密碼</button><span class="sfmsg" id="pw-msg"></span></form>
+  <form class="af" id="ent-set" hidden style="margin-top:14px"><b style="align-self:center">進入密碼（給同事打開網頁用）</b><label>新的進入密碼<input type="password" id="ent1" autocomplete="new-password" required></label><label>再輸入一次<input type="password" id="ent2" autocomplete="new-password" required></label><button class="btn" type="submit">修改進入密碼</button><span class="sfmsg" id="ent-msg"></span></form>
   <p class="lbl" style="color:var(--mut);font-size:14px">後台與「管理項目」需要這組密碼。只有網頁擁有者（網站版：知道目前密碼的人）可以設定或修改。這是簡單的鎖，真正控制誰能看，請用網頁的分享設定。</p>
 </section>
 
@@ -247,6 +248,17 @@ td.n{white-space:nowrap}
 .lock .ghost{min-height:44px;border:1px solid var(--line);background:transparent;border-radius:10px;padding:0 16px;cursor:pointer}
 .lock .btn{background:#2c2724;color:#fff}
 </style>
+<style>
+.gate{position:fixed;inset:0;z-index:20;background:#22603a;display:none;place-items:center;padding:16px;color:#fff}
+body.gated .gate{display:grid}body.gated>header,body.gated>main,body.gated>section{display:none!important}
+.gate form{width:min(100%,380px);display:grid;gap:14px;text-align:center}
+.gate h1{font-size:clamp(26px,6vw,34px)}
+.gate p{margin:0;opacity:.85}
+.gate input{min-height:52px;border-radius:12px;border:0;padding:0 16px;font-size:20px;text-align:center;color:#1d1512;background:#fff}
+.gate button{min-height:52px;border-radius:12px;border:2px solid #fff;background:transparent;color:#fff;font-size:18px;font-weight:700;cursor:pointer}
+.gate .err{min-height:1.4em;color:#ffd24a}
+</style>
+<div class="gate" id="gate"><form id="gatef"><h1>陳德聚堂・柑仔店<br>值班工作台</h1><p>請輸入進入密碼</p><input type="password" id="gatepw" autocomplete="current-password" aria-label="進入密碼"><button type="submit">進入</button><span class="err" id="gate-msg"></span></form></div>
 <div class="lock" id="lock"><form id="lockf"><h3>請輸入權限密碼</h3><p style="margin:0;color:var(--mut);font-size:14px" id="lock-why">後台與管理項目需要密碼。</p><input type="password" id="lockpw" autocomplete="current-password" aria-label="密碼"><span class="sfmsg" id="lock-msg"></span><div class="row"><button type="button" class="ghost" id="lock-x">取消</button><button class="btn" type="submit">解鎖</button></div></form></div>
 
 <script>
@@ -316,11 +328,15 @@ const B={
 };
 
 /* ---- 網站版：Google 試算表後台 ---- */
-const API="https://script.google.com/macros/s/AKfycby2ykACVwr3sS3ZRQbkj9EAxpBjIrVV6qd8A-x8g7gKfLKqCv9VUm74Yykxn6KjaI8/exec";
+const API="https://script.google.com/macros/s/AKfycbyJBW-efMRadsJvaA9nYtu3qqMAifQ_auquHtXqO6u3siiIdRINTm4BmQgzFs-0-IE/exec";
 function setMode(ok){if(!API)return;$("mode").textContent=ok?"已連線到 Google 試算表後台：大家填的資料都會同步（約 20 秒更新一次）。":"暫時連不上後台，請檢查網路；剛剛填的內容可能沒有存到。"}
 if(API){
   const cache={},watch=[];let inflight=null,again=false,pt=null;
-  const call=async body=>{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)});const j=await r.json();if(j.error)throw new Error(j.error);return j};
+  const call=async body=>{let key="";try{key=localStorage.getItem("cdj-key")||""}catch(e){}
+    const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...body,key})});const j=await r.json();
+    if(j.error==="NEED_KEY"){try{localStorage.removeItem("cdj-key")}catch(e){}document.body.classList.add("gated");throw new Error("需要進入密碼")}
+    if(j.error)throw new Error(j.error);return j};
+  window.cdjCall=call;
   const key=w=>w.t+":"+w.p;
   const emit=w=>{const v=cache[key(w)];if(v!==undefined)w.cb(w.t==="c"?{...v}:v)};
   const poll=()=>{
@@ -649,7 +665,26 @@ fillNames();
 $("name").addEventListener("input",e=>{e.target.classList.remove("need")});
 $("name").addEventListener("change",e=>{const n=e.target.value.trim();if(n)rememberName(n)});
 render();
-if(API){$("pw0w").hidden=false;$("mode").textContent="連線到後台中…";start(true)}
+if(API){$("pw0w").hidden=false;$("ent-set").hidden=false;$("mode").textContent="連線到後台中…";
+  const enter=()=>{document.body.classList.remove("gated");start(true)};
+  let hasKey=false;try{hasKey=!!localStorage.getItem("cdj-key")}catch(e){}
+  if(hasKey){window.cdjCall({a:"login"}).then(enter).catch(()=>{document.body.classList.add("gated");$("gatepw").focus()})}
+  else{document.body.classList.add("gated");setTimeout(()=>$("gatepw").focus(),50)}
+  $("gatef").addEventListener("submit",async e=>{e.preventDefault();$("gate-msg").textContent="確認中…";
+    try{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({a:"salt"})});const {salt}=await r.json();
+      const key=await sha(salt+$("gatepw").value);try{localStorage.setItem("cdj-key",key)}catch(err){}
+      await window.cdjCall({a:"login"});$("gate-msg").textContent="";$("gatepw").value="";if(started)document.body.classList.remove("gated");else enter()}
+    catch(err){$("gate-msg").textContent=/進入密碼/.test(err.message)?"密碼不對，請再試一次。":"連不上，請檢查網路後再試。";document.body.classList.add("gated")}});
+  $("ent-set").addEventListener("submit",async e=>{e.preventDefault();
+    const a=$("ent1").value,b=$("ent2").value;
+    if(a.length<4){$("ent-msg").textContent="密碼至少 4 個字。";return}
+    if(a!==b){$("ent-msg").textContent="兩次輸入不一樣。";return}
+    if(!lockDoc||!unlocked()){$("ent-msg").textContent="請先用權限密碼解鎖後台。";return}
+    const salt=Math.random().toString(36).slice(2,10),hash=await sha(salt+a);
+    try{await window.cdjCall({a:"setEntry",auth:lockDoc.hash,salt,hash});try{localStorage.setItem("cdj-key",hash)}catch(err){}
+      $("ent1").value="";$("ent2").value="";$("ent-msg").textContent="進入密碼已更新，同事下次打開要輸入新密碼。"}
+    catch(err){$("ent-msg").textContent=err.message||"沒有改成功。"}});
+}
 else{
 const timer=setTimeout(()=>start(false),10000);
 (async()=>{
