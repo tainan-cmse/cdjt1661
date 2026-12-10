@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>陳德聚堂值班工作台</title>
+<title>陳德聚堂工作台</title>
 <meta name="claude:search" content="每日例行工作確認表，分柑仔店與陳德聚堂兩區。選日期後逐項打勾，每日、每週結束與不定期工作分開列出，勾選時記下填寫人與時間，可自行新增或移除工作項目，並可留下當日回報。另有代班人員記錄分頁，登記代班日期、時段、代班與原值班人員，並由代班人員寫工作日誌與特別事項交接；每日到訪人數分頁，散客按鍵計數、團體登記並看月統計；以及後台分頁，彙整所有紀錄、年度統計、匯出 CSV，並以權限密碼保護。像值班巡檢表或開店檢查清單。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -59,7 +59,7 @@ body.v-shift .ck{display:none}body:not(.v-shift) #shift{display:none}
 .who input.need{outline:4px solid #ffd24a}
 </style>
 <header class="top"><div class="in">
-  <div><h1>陳德聚堂・柑仔店 值班工作台</h1><p id="sub">選一個工作日，做完一項勾一項。勾選時會記下填寫人與時間。</p></div>
+  <div><h1>陳德聚堂工作台</h1><p id="sub">選一個工作日，做完一項勾一項。勾選時會記下填寫人與時間。</p></div>
   <nav class="tabs"><a href="#check" id="tab-check">例行工作確認</a><a href="#shift" id="tab-shift">代班人員記錄</a><a href="#visit" id="tab-visit">每日到訪人數</a><a href="#admin" id="tab-admin">後台</a></nav>
   <div class="dbar ck">
     <span class="big" id="dlabel"></span>
@@ -258,7 +258,7 @@ body.gated .gate{display:grid}body.gated>header,body.gated>main,body.gated>secti
 .gate button{min-height:52px;border-radius:12px;border:2px solid #fff;background:transparent;color:#fff;font-size:18px;font-weight:700;cursor:pointer}
 .gate .err{min-height:1.4em;color:#ffd24a}
 </style>
-<div class="gate" id="gate"><form id="gatef"><h1>陳德聚堂・柑仔店<br>值班工作台</h1><p>請輸入進入密碼</p><input type="password" id="gatepw" autocomplete="current-password" aria-label="進入密碼"><button type="submit">進入</button><span class="err" id="gate-msg"></span></form></div>
+<div class="gate" id="gate"><form id="gatef"><h1>陳德聚堂工作台</h1><p>請輸入進入密碼</p><input type="password" id="gatepw" autocomplete="current-password" aria-label="進入密碼"><button type="submit">進入</button><span class="err" id="gate-msg"></span></form></div>
 <div class="lock" id="lock"><form id="lockf"><h3>請輸入權限密碼</h3><p style="margin:0;color:var(--mut);font-size:14px" id="lock-why">後台與管理項目需要密碼。</p><input type="password" id="lockpw" autocomplete="current-password" aria-label="密碼"><span class="sfmsg" id="lock-msg"></span><div class="row"><button type="button" class="ghost" id="lock-x">取消</button><button class="btn" type="submit">解鎖</button></div></form></div>
 
 <script>
@@ -552,7 +552,7 @@ $("a-load").onclick=loadAdmin;
 $("a-csv").onclick=async()=>{const rs=filtered();if(!rs.length){$("a-msg").textContent="沒有資料可匯出。";return}
   const q=v=>{v=String(v??"");if(/^[=+\-@]/.test(v))v="'"+v;return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
   const csv="\ufeff"+[["日期","類別","地點","內容","數量","填寫人","登記時間"],...rs.map(r=>[r.date,r.kind,r.loc,r.text,r.n,r.by,stamp(r.at)])].map(r=>r.map(q).join(",")).join("\r\n");
-  const fn=`陳德聚堂值班紀錄_${$("a-from").value}_${$("a-to").value}.csv`;
+  const fn=`陳德聚堂工作台紀錄_${$("a-from").value}_${$("a-to").value}.csv`;
   await saveFile(fn,csv,"a-msg")};
 {const n=new Date();$("a-to").value=ymd(n);$("a-from").value=ymd(new Date(n.getFullYear(),n.getMonth(),1))}
 
