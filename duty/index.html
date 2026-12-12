@@ -210,6 +210,9 @@ td.n{white-space:nowrap}
 .kpi b{display:block;font:900 clamp(30px,4vw,40px)/1.1 "Noto Serif TC",serif}
 .kpi span{color:var(--mut);font-size:14px}
 #a-body td{font-size:14px}
+#a-body td.txt{width:100%;min-width:12em}
+#a-body td.n,#a-tbl th{white-space:nowrap}
+@media(max-width:600px){#a-body td.n{white-space:normal}#a-body td.txt{width:auto;min-width:0}}
 .pill{display:inline-block;font-size:12px;border-radius:4px;padding:1px 6px;color:#fff;white-space:nowrap}
 </style>
 <section id="admin">
@@ -224,7 +227,7 @@ td.n{white-space:nowrap}
     <span class="sfmsg" id="a-msg"></span>
   </div>
   <div class="kpi" id="a-kpi"></div>
-  <table class="stack"><thead><tr><th>日期</th><th>類別</th><th>地點</th><th>內容</th><th>數量</th><th>填寫人</th><th>登記時間</th></tr></thead><tbody id="a-body"></tbody></table>
+  <table class="stack" id="a-tbl"><thead><tr><th>日期</th><th>類別</th><th>地點</th><th>內容</th><th>數量</th><th>填寫人</th><th>登記時間</th></tr></thead><tbody id="a-body"></tbody></table>
 
   <h2 style="margin-top:48px">年度統計</h2>
   <div class="af"><label>年份<select id="y-year"></select></label><button class="btn" id="y-load" type="button">統計</button><button class="btn" id="y-csv" type="button">匯出年度報表 CSV</button><span class="sfmsg" id="y-msg"></span></div>
@@ -600,7 +603,7 @@ async function loadAdmin(){
 }
 function filtered(){const k=$("a-kind").value,w=$("a-who").value.trim();return arows.filter(r=>(!k||r.kind===k)&&(!w||r.by===w))}
 function renderAdmin(){const rs=filtered();
-  $("a-body").innerHTML=rs.length?rs.slice(0,600).map(r=>`<tr><td class="n">${esc(md(r.date))}（${WD[parse(r.date).getDay()]}）</td><td><span class="pill" style="background:${KC[r.kind]}">${esc(r.kind)}</span></td><td>${esc(r.loc)}</td><td>${esc(r.text)}</td><td class="n">${esc(r.n)}</td><td>${esc(r.by)}</td><td class="n">${esc(stamp(r.at))}</td></tr>`).join("")+(rs.length>600?`<tr><td colspan="7" class="empty">只顯示前 600 筆，完整資料請匯出。</td></tr>`:""):`<tr><td colspan="7" class="empty">這段期間沒有紀錄。</td></tr>`}
+  $("a-body").innerHTML=rs.length?rs.slice(0,600).map(r=>`<tr><td class="n">${esc(md(r.date))}（${WD[parse(r.date).getDay()]}）</td><td class="n"><span class="pill" style="background:${KC[r.kind]}">${esc(r.kind)}</span></td><td class="n">${esc(r.loc)}</td><td class="txt">${esc(r.text)}</td><td class="n">${esc(r.n)}</td><td class="n">${esc(r.by)}</td><td class="n">${esc(stamp(r.at))}</td></tr>`).join("")+(rs.length>600?`<tr><td colspan="7" class="empty">只顯示前 600 筆，完整資料請匯出。</td></tr>`:""):`<tr><td colspan="7" class="empty">這段期間沒有紀錄。</td></tr>`}
 $("a-load").onclick=loadAdmin;
 ["a-from","a-to"].forEach(i=>$(i).addEventListener("change",loadAdmin));
 ["a-kind","a-who"].forEach(i=>$(i).addEventListener("input",renderAdmin));
