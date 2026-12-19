@@ -8,7 +8,9 @@
  * 4. 「部署 → 新增部署作業 → 網頁應用程式」，執行身分：我；誰可以存取：所有人。把網址交給新版網頁。
  *
  * 安全的做法：
- * - 每個人的密碼只在自己的瀏覽器裡先做 PBKDF2 雜湊，這裡再加鹽雜湊後存在「指令碼屬性」，網頁讀不到。
+ * - 大部分同事用一組「共用密碼」登入，自己填名字；特定的人（例如管理者）用個人帳號登入。
+ * - 共用密碼由管理者在網頁後台設定。所有密碼只在自己的瀏覽器裡先做 PBKDF2 雜湊，這裡再加鹽雜湊後存在「指令碼屬性」，網頁讀不到。
+ * - 試算表網址第一次設定後會記在指令碼屬性，之後更新程式碼時，SHEET_URL 留著預設的字也可以。
  * - 登入後拿到一張 14 天有效的登入憑證，之後每次讀寫都要帶著它。
  * - 同一個名字連續打錯 5 次，暫停 15 分鐘。
  * - 填寫人一律由這裡依登入的人寫入，網頁改不了。
@@ -35,10 +37,14 @@ function doPost(e) {
     if (b.a === 'ping') return out_({ ok: true, app: 'cdj-duty-v2' });
     if (b.a === 'login') return out_(locked_(() => login_(b)));
     if (b.a === 'activate') return out_(locked_(() => activate_(b)));
+    if (b.a === 'loginShared') return out_(locked_(() => loginShared_(b)));
     const me = session_(b.token);
     if (!me) return out_({ error: 'NEED_LOGIN' });
+    if (me.shared) me.name = normName_(b.who);
     switch (b.a) {
-      case 'me': return out_({ name: me.name, role: me.role });
+      case 'me': return out_({ name: me.shared ? '' : me.name, role: me.role, shared: !!me.shared });
+      case 'sharedInfo': admin_(me); return out_(sharedInfo_());
+      case 'setShared': admin_(me); return out_(locked_(() => setShared_(me, b)));
       case 'logout': P_().deleteProperty(me.key); log_(me.name, '登出'); return out_({ ok: true });
       case 'changePw': return out_(locked_(() => changePw_(me, b)));
       case 'users': admin_(me); return out_({ users: listUsers_() });
@@ -61,9 +67,12 @@ function locked_(fn) {
 }
 function ss_() {
   if (!SS) {
-    const m = String(SHEET_URL).match(/[-\w]{25,}/);
-    if (!m) throw new Error('還沒設定試算表網址（SHEET_URL）');
-    SS = SpreadsheetApp.openById(m[0]);
+    const m = String(SHEET_URL).match(/[-\w]{25,}/), p = P_();
+    let id = m ? m[0] : '';
+    if (id) { if (p.getProperty('SHEET_ID') !== id) p.setProperty('SHEET_ID', id); }
+    else id = p.getProperty('SHEET_ID') || '';
+    if (!id) throw new Error('還沒設定試算表網址（SHEET_URL）');
+    SS = SpreadsheetApp.openById(id);
   }
   return SS;
 }
@@ -163,6 +172,7 @@ function activate_(b) {
 }
 
 function changePw_(me, b) {
+  if (me.shared) throw new Error('共用密碼請找管理者修改');
   const u = getUser_(me.name);
   if (u.lockUntil && u.lockUntil > Date.now()) throw new Error(lockMsg_(u));
   if (!validPw_(b.old) || !validPw_(b.pw)) throw new Error('密碼格式不對');
@@ -209,6 +219,36 @@ function listUsers_() {
   })).sort((a, b) => (a.role === b.role ? 0 : a.role === 'admin' ? -1 : 1) || a.name.localeCompare(b.name));
 }
 
+/* ---------- 同事共用密碼 ---------- */
+function shared_() { return JSON.parse(P_().getProperty('SHARED') || 'null'); }
+function sharedInfo_() { const sh = shared_(); return { set: !!sh, at: sh ? sh.at : 0 }; }
+function setShared_(me, b) {
+  if (!validPw_(b.pw)) throw new Error('密碼格式不對');
+  const old = shared_(), salt = rand_().slice(0, 16);
+  P_().setProperty('SHARED', JSON.stringify({ salt: salt, hash: sha_(salt + b.pw), ver: (old ? old.ver || 0 : 0) + 1, at: Date.now(), fails: 0, lockUntil: 0 }));
+  log_(me.name, old ? '修改同事共用密碼' : '設定同事共用密碼');
+  return { ok: true };
+}
+function loginShared_(b) {
+  const sh = shared_();
+  if (!sh) throw new Error('管理者還沒設定同事共用密碼。');
+  if (sh.lockUntil && sh.lockUntil > Date.now()) { log_('（共用密碼）', '登入失敗：暫停中'); throw new Error(lockMsg_(sh)); }
+  const who = normName_(b.who);
+  if (!validPw_(b.pw) || !eq_(sha_(sh.salt + b.pw), sh.hash)) {
+    sh.fails = (sh.fails || 0) + 1;
+    if (sh.fails >= 10) { sh.lockUntil = Date.now() + 5 * 6e4; sh.fails = 0; }
+    P_().setProperty('SHARED', JSON.stringify(sh));
+    log_('（共用密碼）' + (who ? who : ''), '登入失敗：密碼不對');
+    throw new Error(sh.lockUntil > Date.now() ? lockMsg_(sh) : '共用密碼不對，請再試一次。');
+  }
+  sh.fails = 0; sh.lockUntil = 0; P_().setProperty('SHARED', JSON.stringify(sh));
+  cleanSessions_();
+  log_((who || '（沒填名字）') + '（共用密碼）', '登入');
+  const t = rand_();
+  P_().setProperty('S:' + sha_(t), JSON.stringify({ shared: true, ver: sh.ver || 0, exp: Date.now() + SESSION_DAYS * 864e5 }));
+  return { token: t, name: '', role: 'staff', shared: true };
+}
+
 /* ---------- 登入憑證 ---------- */
 function newSession_(u) {
   const t = rand_();
@@ -221,6 +261,11 @@ function session_(t) {
   if (!v) return null;
   const s = JSON.parse(v);
   if (s.exp < Date.now()) { P_().deleteProperty(key); return null; }
+  if (s.shared) {
+    const sh = shared_();
+    if (!sh || (sh.ver || 0) !== s.ver) { P_().deleteProperty(key); return null; }
+    return { name: '', role: 'staff', shared: true, key: key };
+  }
   const u = getUser_(s.name);
   if (!u || u.disabled || (u.ver || 0) !== s.ver) { P_().deleteProperty(key); return null; }
   return { name: u.name, role: u.role, key: key };
@@ -256,7 +301,9 @@ function handle_(b, me) {
     case 'query':
       admin_(me); checkPath_(b.col); if (!canRead_(b.col, me)) throw new Error('沒有權限讀取');
       return { items: list_(b.col).map(x => x.data).filter(v => v && v[b.field] >= b.from && v[b.field] <= b.to) };
-    case 'set': return set_(b.path, b.data, me);
+    case 'set':
+      if (me.shared && !me.name) throw new Error('請先在上方填「填寫人」');
+      return set_(b.path, b.data, me);
     case 'del': return del_(b.path, me);
   }
   throw new Error('不明的動作');
@@ -348,6 +395,7 @@ function set_(path, data, me) {
   try {
     ALL = null;
     data = prep_(path, data, me);
+    if (me.shared) data.via = '共用密碼';
     const json = JSON.stringify(data);
     if (json.length > 40000) throw new Error('資料太長');
     const s = dataSheet_(), row = findRow_(s, 1, path), now = new Date();

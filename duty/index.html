@@ -60,21 +60,29 @@ body.v-shift .ck{display:none}body:not(.v-shift) #shift{display:none}
 .who{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.who label{font-weight:700}
 .who input{min-height:44px;border-radius:10px;border:2px solid #fff;background:#fff;color:#1d1512;padding:0 14px;font-size:16px;width:min(100%,260px)}
 .who input.need{outline:4px solid #ffd24a}
+.dojobs{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.dojobs span{font-size:14px;opacity:.85}
+.dj{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 14px;border-radius:10px;background:#ffd24a;color:#1d1512;font-weight:700;text-decoration:none;font-size:15px}
+.dj.ok{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.5)}
+.who input[readonly]{background:rgba(255,255,255,.9);font-weight:700;cursor:default}
+.who .role{font-size:14px;opacity:.85}
+.who .wbtn{min-height:40px;border-radius:10px;border:2px solid rgba(255,255,255,.6);background:transparent;color:#fff;padding:0 12px;font-size:15px;cursor:pointer}
+body:not(.is-admin) .admin-only{display:none!important}
 </style>
 <header class="top"><div class="in">
   <div><h1>陳德聚堂工作台</h1><p id="sub">選一個工作日，做完一項勾一項。勾選時會記下填寫人與時間。</p></div>
-  <nav class="tabs"><a href="#check" id="tab-check">例行工作確認</a><a href="#shift" id="tab-shift">代班人員記錄</a><a href="#visit" id="tab-visit">每日到訪人數</a><a href="#todo" id="tab-todo">交辦事務<span class="tc" id="todo-count" hidden></span></a><a href="#admin" id="tab-admin">後台</a></nav>
+  <nav class="tabs"><a href="#check" id="tab-check">例行工作確認</a><a href="#shift" id="tab-shift">代班人員記錄</a><a href="#visit" id="tab-visit">每日到訪人數</a><a href="#todo" id="tab-todo">交辦事務<span class="tc" id="todo-count" hidden></span></a><a href="#admin" id="tab-admin" class="admin-only">後台</a></nav>
   <div class="dbar ck">
     <span class="big" id="dlabel"></span>
     <button id="prev" aria-label="前一天">‹ 前一天</button>
     <button id="today">今天</button>
     <button id="next" aria-label="後一天">後一天 ›</button>
     <input type="date" id="pick" aria-label="選擇日期">
-    <button id="mg" aria-pressed="false">管理項目</button>
+    <button id="mg" class="admin-only" aria-pressed="false">管理項目</button>
   </div>
   <div class="prog ck"><div class="bar"><i id="pbar"></i></div><b id="ptxt">每日工作 0 / 0</b></div>
   <div class="week ck" id="week" aria-label="近七日每日工作完成度"></div>
-  <div class="who"><label for="name">填寫人</label><input id="name" list="names" placeholder="請先填名字再打勾" autocomplete="off"><datalist id="names"></datalist></div>
+  <div class="dojobs ck" aria-label="每天還要做的事"><span>每天也要做：</span><a href="#dl-box" id="go-log" class="dj">寫工作日誌</a><a href="#visit" id="go-visit" class="dj">記到訪人數</a><a href="#todo" id="go-todo" class="dj">看待辦事項</a></div>
+  <div class="who"><label for="name">填寫人</label><input id="name" readonly tabindex="-1" aria-readonly="true" title="依登入的帳號自動帶入"><span id="whoami" class="role"></span><button type="button" class="wbtn" id="pwbtn">改密碼</button><button type="button" class="wbtn" id="logout">登出</button><datalist id="names"></datalist></div>
   <div class="mode" id="mode">連線中…</div>
 </div></header>
 
@@ -117,6 +125,51 @@ body.v-shift .ck{display:none}body:not(.v-shift) #shift{display:none}
 </style>
 <section class="hos ck" id="hos" hidden><div><h2>特別事項交接</h2><ul id="hos-list"></ul></div></section>
 <main class="wrap ck" id="lists"></main>
+<style>
+.today{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 28px}
+.tdy{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;align-items:start}
+.tbox{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--red);border-radius:14px;padding:16px 18px;display:grid;gap:10px}
+.tbox h2{font-size:22px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.tbox .flag{font:700 14px "Noto Sans TC",sans-serif;border-radius:6px;padding:2px 8px;background:#c0392b;color:#fff}
+.tbox .flag.ok{background:var(--jade)}.tbox .flag:empty{display:none}
+.tbox textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);font-size:16px;resize:vertical}
+.tbox .sm{font-size:14px;color:var(--mut);margin:0}
+.tbox .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tbox .btn{background:var(--red);color:#fff}
+.dlo{border-top:1px dashed var(--line);padding-top:8px;font-size:15px;white-space:pre-wrap}.dlo small{color:var(--mut)}.dlo .ho{color:#b8640f}
+.tvrow{display:flex;align-items:center;gap:10px}.tvrow b{flex:1;font-size:17px}
+.tvn{font:900 34px/1 "Noto Serif TC",serif;color:var(--red);min-width:2.2ch;text-align:end}
+.tvrow button{min-height:46px;min-width:56px;font-size:18px;font-weight:700;border-radius:10px;border:0;background:var(--red);color:#fff;cursor:pointer}
+.tvrow button.minus{background:transparent;color:var(--red);border:2px solid var(--red)}
+.linkbtn{border:0;background:none;color:var(--red);text-decoration:underline;font-size:14px;cursor:pointer;padding:0}
+.tti{border-inline-start:5px solid var(--red);background:var(--soft);border-radius:8px;padding:8px 10px;display:grid;gap:4px}
+.tti.late{border-inline-start-color:#c0392b}.tti .mt{font-size:13px;color:var(--mut)}.tti .late{color:#c0392b;font-weight:700}
+.tti button{justify-self:start;min-height:36px;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:0 10px;cursor:pointer}
+</style>
+<section class="today ck">
+  <div class="tdy">
+    <div class="tbox" id="dl-box">
+      <h2>今日工作日誌<span class="flag" id="dl-flag"></span></h2>
+      <textarea id="dl-log" rows="4" placeholder="今天做了哪些事、遇到什麼狀況"></textarea>
+      <p class="sm">特別事項交接（下一班一定要知道的事）</p>
+      <textarea id="dl-ho" rows="2" placeholder="例如：冰箱溫度偏高已通報、週六有團體導覽"></textarea>
+      <div class="row"><button class="btn" id="dl-save" type="button">儲存工作日誌</button><span class="sfmsg" id="dl-msg"></span></div>
+      <div id="dl-others"></div>
+    </div>
+    <div class="tbox">
+      <h2>今日到訪人數<span class="flag" id="tv-flag"></span></h2>
+      <div class="tvrow" data-loc="陳德聚堂"><b>陳德聚堂</b><span class="tvn" id="tv-a">0</span><button type="button" data-n="1">＋1</button><button type="button" data-n="-1" class="minus">−1</button></div>
+      <div class="tvrow" data-loc="柑仔店"><b>柑仔店</b><span class="tvn" id="tv-b">0</span><button type="button" data-n="1">＋1</button><button type="button" data-n="-1" class="minus">−1</button></div>
+      <p class="sm" id="tv-g"></p>
+      <p class="sm">散客按＋1 記一位。團體或導覽請到 <a href="#visit">每日到訪人數</a> 登記。整天都沒有訪客，請按 <button class="linkbtn" id="tv-zero" type="button">今天沒有訪客</button>。</p>
+    </div>
+    <div class="tbox">
+      <h2>待辦事項<span class="flag" id="tt-flag"></span></h2>
+      <div id="tt-list" style="display:grid;gap:8px"></div>
+      <a href="#todo" class="sm">看全部交辦事務 →</a>
+    </div>
+  </div>
+</section>
 <section class="note ck">
   <label for="note">當日回報・受損與異常</label>
   <textarea id="note" placeholder="例如：拜殿東側屋簷掉瓦一片、冰箱溫度偏高…"></textarea>
@@ -246,6 +299,9 @@ td.n{white-space:nowrap}
 #a-body td.txt{width:100%;min-width:12em}
 #a-body td.n,#a-tbl th{white-space:nowrap}
 @media(max-width:600px){#a-body td.n{white-space:normal}#a-body td.txt{width:auto;min-width:0}}
+.ucode{margin:14px 0;padding:16px 18px;border:2px dashed var(--red);border-radius:12px;background:var(--card);font-size:16px;line-height:1.7}
+.ucode b{font:900 30px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.12em}
+#u-body button{margin:2px 4px 2px 0}
 .pill{display:inline-block;font-size:12px;border-radius:4px;padding:1px 6px;color:#fff;white-space:nowrap}
 </style>
 <section id="admin">
@@ -253,7 +309,7 @@ td.n{white-space:nowrap}
   <div class="af">
     <label>開始日期<input type="date" id="a-from"></label>
     <label>結束日期<input type="date" id="a-to"></label>
-    <label>類別<select id="a-kind"><option value="">全部</option><option>例行工作</option><option>當日回報</option><option>代班</option><option>到訪</option><option>交辦</option></select></label>
+    <label>類別<select id="a-kind"><option value="">全部</option><option>例行工作</option><option>工作日誌</option><option>當日回報</option><option>代班</option><option>到訪</option><option>交辦</option></select></label>
     <label>填寫人<input id="a-who" list="names" placeholder="全部"></label>
     <button class="btn" id="a-load" type="button">重新整理</button>
     <button class="btn" id="a-csv" type="button">匯出 CSV（Excel 可開）</button>
@@ -267,11 +323,19 @@ td.n{white-space:nowrap}
   <div class="kpi" id="y-kpi"></div>
   <table class="stack"><thead><tr><th>月份</th><th>每日工作完成率</th><th>例行勾選</th><th>代班</th><th>到訪・陳德聚堂</th><th>到訪・柑仔店</th><th>到訪合計</th><th>團體</th><th>當日回報</th></tr></thead><tbody id="y-body"></tbody></table>
 
-  <h2 style="margin-top:48px">權限密碼</h2>
-  <form class="af" id="pw-set"><label id="pw0w" hidden>目前密碼<input type="password" id="pw0" autocomplete="current-password"></label><label>新密碼<input type="password" id="pw1" autocomplete="new-password" required></label><label>再輸入一次<input type="password" id="pw2" autocomplete="new-password" required></label><button class="btn" type="submit">設定／修改密碼</button><span class="sfmsg" id="pw-msg"></span></form>
-  <form class="af" id="ent-set" hidden style="margin-top:14px"><b style="align-self:center">進入密碼（給同事打開網頁用）</b><label>新的進入密碼<input type="password" id="ent1" autocomplete="new-password" required></label><label>再輸入一次<input type="password" id="ent2" autocomplete="new-password" required></label><button class="btn" type="submit">修改進入密碼</button><span class="sfmsg" id="ent-msg"></span></form>
-  <p class="lbl" style="color:var(--mut);font-size:14px">後台與「管理項目」需要這組密碼。只有網頁擁有者（網站版：知道目前密碼的人）可以設定或修改。這是簡單的鎖，真正控制誰能看，請用網頁的分享設定。</p>
+  <h2 style="margin-top:48px">帳號管理</h2>
+  <h3 style="margin:18px 0 6px">同事共用密碼</h3>
+  <p class="lbl" style="color:var(--mut);font-size:14px">大部分同事用這組共用密碼登入，自己填名字。密碼由試算表那端檢查，網頁讀不到。修改後，用舊密碼登入的裝置都要重新登入。<span id="shs-state"></span></p>
+  <form class="af" id="sh-set"><label>新的共用密碼<input type="password" id="shs-1" autocomplete="new-password" required></label><label>再輸入一次<input type="password" id="shs-2" autocomplete="new-password" required></label><button class="btn" type="submit">設定共用密碼</button><span class="sfmsg" id="shs-msg"></span></form>
+  <h3 style="margin:28px 0 6px">個人帳號</h3>
+  <p class="lbl" style="color:var(--mut);font-size:14px">需要個人帳號的人（例如另一位管理者）再新增。新增後會出現一組 8 位數開通碼，請當面告訴對方，48 小時內有效。對方在登入頁按「用個人帳號登入 → 第一次使用」，輸入名字和開通碼，再自己設定密碼。</p>
+  <form class="af" id="u-add"><label>名字<input id="u-name" maxlength="20" required autocomplete="off"></label><label>身分<select id="u-role"><option value="staff">同事</option><option value="admin">管理者</option></select></label><button class="btn" type="submit">新增並產生開通碼</button><span class="sfmsg" id="u-msg"></span></form>
+  <div class="ucode" id="u-code" hidden></div>
+  <table class="stack"><thead><tr><th>名字</th><th>身分</th><th>狀態</th><th>最後登入</th><th>操作</th></tr></thead><tbody id="u-body"></tbody></table>
+  <p class="lbl" style="color:var(--mut);font-size:14px">登入、開通、改密碼和帳號變更，都記在試算表的「登入紀錄」工作表。</p>
 </section>
+<style>.site-foot{text-align:center;color:var(--mut);font-size:14px;letter-spacing:.04em;padding:28px 16px calc(28px + env(safe-area-inset-bottom))}</style>
+<footer class="site-foot">cmse.tainan</footer>
 
 <style>
 #admin.veil>*:not(h2:first-child){visibility:hidden}
@@ -293,8 +357,13 @@ body.gated .gate{display:grid}body.gated>header,body.gated>main,body.gated>secti
 .gate input{min-height:52px;border-radius:12px;border:0;padding:0 16px;font-size:20px;text-align:center;color:#1d1512;background:#fff}
 .gate button{min-height:52px;border-radius:12px;border:2px solid #fff;background:transparent;color:#fff;font-size:18px;font-weight:700;cursor:pointer}
 .gate .err{min-height:1.4em;color:#ffd24a}
+.gate form[hidden]{display:none}
+.gate input::placeholder{color:#8b7f78}
+.gate .glink{color:#fff;opacity:.9;font-size:16px}
 </style>
-<div class="gate" id="gate"><form id="gatef"><h1>陳德聚堂工作台</h1><p>請輸入進入密碼</p><input type="password" id="gatepw" autocomplete="current-password" aria-label="進入密碼"><button type="submit">進入</button><span class="err" id="gate-msg"></span></form></div>
+<div class="gate" id="gate"><form id="shf"><h1>陳德聚堂工作台</h1><p>同事請填自己的名字，再輸入共用密碼</p><input id="sh-name" autocomplete="name" placeholder="你的名字（填寫人）" aria-label="你的名字" maxlength="20"><input type="password" id="sh-pw" autocomplete="current-password" placeholder="共用密碼" aria-label="共用密碼"><button type="submit">進入</button><span class="err" id="sh-msg"></span><a href="#" class="glink" id="to-personal">用個人帳號登入</a></form>
+<form id="gatef" hidden><h1>個人帳號登入</h1><p>請用自己的名字和個人密碼登入</p><input id="g-name" autocomplete="username" placeholder="你的名字" aria-label="名字" maxlength="20"><input type="password" id="gatepw" autocomplete="current-password" placeholder="密碼" aria-label="密碼"><button type="submit">登入</button><span class="err" id="gate-msg"></span><a href="#" class="glink" id="to-act">第一次使用（有開通碼）</a><a href="#" class="glink" id="to-shared">同事共用密碼登入</a></form>
+<form id="actf" hidden><h1>開通帳號</h1><p>輸入管理者給你的 8 位數開通碼，再設定自己的密碼。</p><input id="ac-name" autocomplete="username" placeholder="你的名字" aria-label="名字" maxlength="20"><input id="ac-code" inputmode="numeric" maxlength="8" autocomplete="one-time-code" placeholder="8 位數開通碼" aria-label="開通碼"><input type="password" id="ac-pw1" autocomplete="new-password" placeholder="設定密碼（至少 6 個字）" aria-label="新密碼"><input type="password" id="ac-pw2" autocomplete="new-password" placeholder="密碼再輸入一次" aria-label="密碼再輸入一次"><button type="submit">開通並登入</button><span class="err" id="ac-msg"></span><a href="#" class="glink" id="to-login">返回登入</a></form></div>
 <style>
 .toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#1d1512;color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;max-width:min(92vw,460px);z-index:30;transition:opacity .2s,transform .2s}
 .toast.on{opacity:1;transform:translate(-50%,0)}.toast.bad{background:#a8231b}
@@ -317,6 +386,7 @@ body.v-shift .savebar,body.v-visit .savebar,body.v-admin .savebar,body.v-todo .s
 <div class="savebar" id="savebar"><span id="sb-txt"></span><button id="sb-cancel" type="button">取消</button><button id="sb-save" type="button">確認儲存</button></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="lock" id="nm"><form id="nm-f"><h3>請先填你的名字</h3><p style="margin:0;color:var(--mut);font-size:14px">打勾時會記下是誰做的，這台裝置之後會記住。</p><input id="nm-in" autocomplete="name" aria-label="填寫人" placeholder="你的名字"><div class="row"><button type="button" class="ghost" id="nm-x">取消</button><button class="btn" type="submit">確定並打勾</button></div></form></div>
+<div class="lock" id="pwm"><form id="pwm-f"><h3>修改我的密碼</h3><input type="password" id="pwm-0" autocomplete="current-password" placeholder="目前密碼" aria-label="目前密碼"><input type="password" id="pwm-1" autocomplete="new-password" placeholder="新密碼（至少 6 個字）" aria-label="新密碼"><input type="password" id="pwm-2" autocomplete="new-password" placeholder="新密碼再輸入一次" aria-label="新密碼再輸入一次"><span class="sfmsg" id="pwm-msg"></span><div class="row"><button type="button" class="ghost" id="pwm-x">取消</button><button class="btn" type="submit">確定修改</button></div></form></div>
 <div class="lock" id="lock"><form id="lockf"><h3>請輸入權限密碼</h3><p style="margin:0;color:var(--mut);font-size:14px" id="lock-why">後台與管理項目需要密碼。</p><input type="password" id="lockpw" autocomplete="current-password" aria-label="密碼"><span class="sfmsg" id="lock-msg"></span><div class="row"><button type="button" class="ghost" id="lock-x">取消</button><button class="btn" type="submit">解鎖</button></div></form></div>
 
 <script>
@@ -385,14 +455,29 @@ const B={
   async del(path){if(db)return db.doc(path).delete();const a=L.all();delete a[path];L.save(a);L.subs.forEach(f=>f())}
 };
 
+/* ---- 登入憑證與密碼雜湊（密碼不會原文送出） ---- */
+const getTok=()=>{try{return localStorage.getItem("cdj2-token")||""}catch(e){return""}};
+const setTok=t=>{try{t?localStorage.setItem("cdj2-token",t):localStorage.removeItem("cdj2-token")}catch(e){}};
+const normName=n=>String(n||"").normalize("NFC").trim().replace(/\s+/g," ");
+async function pwKey(name,pw){
+  const enc=new TextEncoder(),k=await crypto.subtle.importKey("raw",enc.encode(pw),"PBKDF2",false,["deriveBits"]);
+  const b=await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:enc.encode("cdjt1661-duty-v2|"+normName(name)),iterations:150000},k,256);
+  return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+async function rawCall(body){let r;
+  try{r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)})}catch(e){const x=new Error("連不上，請檢查網路後再試。");x.net=true;throw x}
+  const j=await r.json();if(j.error)throw new Error(j.error);return j}
+const isAdmin=()=>!!(window.cdjMe&&window.cdjMe.role==="admin");
+
 /* ---- 網站版：Google 試算表後台 ---- */
-const API="https://script.google.com/macros/s/AKfycbyJBW-efMRadsJvaA9nYtu3qqMAifQ_auquHtXqO6u3siiIdRINTm4BmQgzFs-0-IE/exec";
+/* 第二版：每人一組帳號。把新部署的 Apps Script 網址貼在下面引號裡 */
+const API="https://script.google.com/macros/s/AKfycbwvN-m2zdMNB_oWeP1SzQSIFljhBdhCX7Y78p-JlnnOAu7wr4nEZbwaB4oHmPlKjyY/exec";
+const API_OK=/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(API);
 function setMode(ok){if(!API)return;$("mode").textContent=ok?"已連線到 Google 試算表後台：大家填的資料都會同步（約 20 秒更新一次）。":"暫時連不上後台，請檢查網路；剛剛填的內容可能沒有存到。"}
 if(API){
   const cache={},watch=[],recent=new Map();let inflight=null,again=false,pt=null;
-  const call=async body=>{let key="";try{key=localStorage.getItem("cdj-key")||""}catch(e){}
-    const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...body,key})});const j=await r.json();
-    if(j.error==="NEED_KEY"){try{localStorage.removeItem("cdj-key")}catch(e){}document.body.classList.add("gated");throw new Error("需要進入密碼")}
+  const call=async body=>{
+    const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...body,token:getTok(),who:(window.cdjMe&&window.cdjMe.shared)?$("name").value.trim():undefined})});const j=await r.json();
+    if(j.error==="NEED_LOGIN"){setTok("");document.body.classList.add("gated");throw new Error("需要登入")}
     if(j.error)throw new Error(j.error);return j};
   window.cdjCall=call;
   const key=w=>w.t+":"+w.p;
@@ -457,7 +542,9 @@ async function saveDrafts(){
   const items=[...draft.entries()].filter(([id,v])=>(v==="on")!==isDone(id));
   draft.clear();render();
   await Promise.all(items.map(([id])=>toggle(id)));
-  toast(`已儲存 ${items.length} 項`);
+  const mine=Object.values(daylogs).find(r=>r.date===date&&r.name===myName()),vsd=Object.values(visits).some(r=>r.date===date);
+  const left=[!(mine&&(mine.log||mine.handover))&&"工作日誌",!vsd&&"到訪人數"].filter(Boolean);
+  toast(`已儲存 ${items.length} 項`+(left.length&&date<=ymd(new Date())?`。別忘了：${left.join("、")}`:""));
 }
 function card(t){
   if(manage)return {done:false,html:`<div class="card mg"><span class="t">${esc(t.text)}${t.custom?' <span class="tag">新增</span>':""}</span><button class="rm" data-rm="${t.id}">移除</button></div>`};
@@ -480,7 +567,7 @@ function group(loc,f,title,sub){
   return `<div class="grp"><h3>${title}<small>${sub||""}${f!=="i"?` ${n} / ${items.length}`:""}</small></h3>${sorted.map(c=>c.html).join("")}</div>`;
 }
 function render(){
-  updateBar();
+  updateBar();try{renderToday()}catch(e){}
   const d=parse(date),mon=monday(date),sun=addDays(mon,6);
   $("dlabel").textContent=`${d.getMonth()+1} 月 ${d.getDate()} 日（${WD[d.getDay()]}）${date===ymd(new Date())?"・今天":""}`;
   $("pick").value=date;
@@ -610,7 +697,7 @@ $("v-date").value=ymd(new Date());$("v-month").value=ymd(new Date()).slice(0,7);
 
 /* ---- 後台 ---- */
 let arows=[];
-const KC={"例行工作":"#22603a","當日回報":"#b8640f","代班":"#1d5a7a","到訪":"#5b2f78","交辦":"#8a4b12"};
+const KC={"工作日誌":"#2f6f62","例行工作":"#22603a","當日回報":"#b8640f","代班":"#1d5a7a","到訪":"#5b2f78","交辦":"#8a4b12"};
 const stamp=t=>{if(!t)return"";const d=new Date(t);return `${ymd(d)} ${hm(t)}`};
 async function loadAdmin(){
   let f=$("a-from").value,t=$("a-to").value;if(!f||!t)return;if(f>t)[f,t]=[t,f];
@@ -624,6 +711,7 @@ async function loadAdmin(){
       rows.push({date:c.date,kind:"例行工作",loc:c.loc||tk[c.id]?.loc||"",text:(c.text||tk[c.id]?.text||"（已移除的項目）")+(fq?`（${FREQ[fq]}）`:""),n:"",by:c.name||"",at:c.at})});
     ns.forEach(nt=>{if(nt.text)rows.push({date:nt.date,kind:"當日回報",loc:"",text:nt.text,n:"",by:nt.name||"",at:nt.at})});
   }catch(e){$("a-msg").textContent="讀取失敗，請再按一次重新整理。";return}
+  Object.values(daylogs).filter(r=>r.date>=f&&r.date<=t&&(r.log||r.handover)).forEach(r=>rows.push({date:r.date,kind:"工作日誌",loc:"",text:(r.log||"")+(r.handover?"｜特別交接："+r.handover:""),n:"",by:r.name||"",at:r.at}));
   Object.values(shifts).filter(r=>r.date>=f&&r.date<=t).forEach(r=>rows.push({date:r.date,kind:"代班",loc:r.loc,text:`${r.sub} 代 ${r.orig||"—"}・${r.slot}${r.from||r.to?" "+(r.from||"")+"–"+(r.to||""):""}${r.why?"・"+r.why:""}${r.log?"｜工作日誌："+r.log:"｜（尚未寫工作日誌）"}${r.handover?"｜特別交接："+r.handover:""}`,n:"",by:r.by||"",at:r.at}));
   Object.values(visits).filter(r=>r.date>=f&&r.date<=t).forEach(r=>rows.push({date:r.date,kind:"到訪",loc:r.loc,text:r.kind==="團體"?`團體：${r.name||""}${r.note?"・"+r.note:""}`:"散客",n:Number(r.n)||0,by:r.by||"",at:r.at}));
   Object.values(todos).filter(r=>r.date>=f&&r.date<=t).forEach(r=>rows.push({date:r.date,kind:"交辦",loc:r.loc||"",text:`${r.text}・負責：${r.to||"大家"}${r.due?"・期限 "+r.due:""}${r.status==="done"?`｜已完成（${r.doneBy||""} ${stamp(r.doneAt)}）${r.reply?"："+r.reply:""}`:"｜未完成"}`,n:"",by:r.by||"",at:r.at}));
@@ -673,33 +761,62 @@ $("y-csv").onclick=async()=>{if(!ystat.length)await loadYear();
   await saveFile(`陳德聚堂年度統計_${$("y-year").value}.csv`,csv,"y-msg")};
 
 /* ---- 權限密碼 ---- */
-let lockDoc=null,isOwner=false,afterUnlock=null,lockLoaded=false;
-const unlocked=()=>{try{return sessionStorage.getItem("cdj-unlock")===(lockDoc&&lockDoc.hash)}catch(e){return false}};
+let lockDoc=null,isOwner=false,afterUnlock=null,lockLoaded=true;
+const unlocked=()=>isAdmin();
 async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
-function guard(fn,why){if(!lockDoc||unlocked())return fn();afterUnlock=fn;$("lock-why").textContent=why;$("lock-msg").textContent="";$("lockpw").value="";$("lock").classList.add("on");setTimeout(()=>$("lockpw").focus(),50)}
-$("lockf").addEventListener("submit",async e=>{e.preventDefault();
-  const h=await sha(lockDoc.salt+$("lockpw").value);
-  if(h!==lockDoc.hash){$("lock-msg").textContent="密碼不對，請再試一次。";return}
-  try{sessionStorage.setItem("cdj-unlock",h)}catch(err){}
-  $("lock").classList.remove("on");const f=afterUnlock;afterUnlock=null;f&&f()});
-$("lock-x").onclick=()=>{$("lock").classList.remove("on");afterUnlock=null;if(location.hash==="#admin")location.hash="check"};
-$("pw-set").addEventListener("submit",async e=>{e.preventDefault();
-  const a=$("pw1").value,b=$("pw2").value;
-  if(!isOwner&&db){$("pw-msg").textContent="只有網頁擁有者可以設定密碼。";return}
-  let auth="";if(API&&lockDoc){auth=await sha(lockDoc.salt+$("pw0").value);if(auth!==lockDoc.hash){$("pw-msg").textContent="目前密碼不對。";return}}
-  if(a.length<4){$("pw-msg").textContent="密碼至少 4 個字。";return}
-  if(a!==b){$("pw-msg").textContent="兩次輸入不一樣。";return}
-  const salt=Math.random().toString(36).slice(2,10),hash=await sha(salt+a);
-  try{await B.set("config/lock",{salt,hash,at:Date.now()},{auth});$("pw0").value="";try{sessionStorage.setItem("cdj-unlock",hash)}catch(err){}
-    $("pw1").value="";$("pw2").value="";$("pw-msg").textContent="密碼已更新，其他人下次要用新密碼。"}
-  catch(err){$("pw-msg").textContent="沒有權限修改密碼。"}});
+function guard(fn,why){if(isAdmin())return fn();toast("這個功能只有管理者可以用。",true)}
+$("lock-x").onclick=()=>{$("lock").classList.remove("on")};
+
+/* ---- 改自己的密碼 ---- */
+$("pwbtn").onclick=()=>{["pwm-0","pwm-1","pwm-2"].forEach(i=>$(i).value="");$("pwm-msg").textContent="";$("pwm").classList.add("on");setTimeout(()=>$("pwm-0").focus(),50)};
+$("pwm-x").onclick=()=>$("pwm").classList.remove("on");
+$("pwm-f").addEventListener("submit",async e=>{e.preventDefault();
+  const o=$("pwm-0").value,a=$("pwm-1").value,b=$("pwm-2").value,me=window.cdjMe;if(!me)return;
+  if(a.length<6){$("pwm-msg").textContent="新密碼至少 6 個字。";return}
+  if(a!==b){$("pwm-msg").textContent="兩次輸入不一樣。";return}
+  $("pwm-msg").textContent="處理中…";
+  try{const j=await window.cdjCall({a:"changePw",old:await pwKey(me.name,o),pw:await pwKey(me.name,a)});setTok(j.token);
+    ["pwm-0","pwm-1","pwm-2"].forEach(i=>$(i).value="");$("pwm").classList.remove("on");toast("密碼已修改，其他裝置要用新密碼重新登入。")}
+  catch(err){$("pwm-msg").textContent=err.message||"沒有改成功，請再試一次。"}});
+$("logout").onclick=async()=>{try{await window.cdjCall({a:"logout"})}catch(e){}setTok("");location.hash="";location.reload()};
+
+/* ---- 帳號管理（管理者） ---- */
+async function loadShared(){if(!isAdmin())return;try{const j=await window.cdjCall({a:"sharedInfo"});$("shs-state").textContent=j.set?`目前已設定（${stamp(j.at)}）。`:"目前還沒設定，同事暫時無法登入。"}catch(e){}}
+$("sh-set").addEventListener("submit",async e=>{e.preventDefault();const a=$("shs-1").value,b=$("shs-2").value;
+  if(a.length<4){$("shs-msg").textContent="至少 4 個字。";return}
+  if(a!==b){$("shs-msg").textContent="兩次輸入不一樣。";return}
+  $("shs-msg").textContent="處理中…";
+  try{await window.cdjCall({a:"setShared",pw:await pwKey("__shared__",a)});$("shs-1").value="";$("shs-2").value="";$("shs-msg").textContent="共用密碼已設定，請當面告訴同事。";loadShared()}
+  catch(err){$("shs-msg").textContent=err.message||"沒有設定成功。"}});
+async function loadUsers(){if(!isAdmin())return;loadShared();
+  try{const {users}=await window.cdjCall({a:"users"});const me=window.cdjMe.name;
+    $("u-body").innerHTML=users.length?users.map(u=>{const st=u.disabled?"已停用":u.hasPw?"已開通":u.pending?"等待開通":"開通碼已過期";
+      const self=u.name===me;
+      return `<tr><td><b>${esc(u.name)}</b>${self?"（你）":""}</td><td class="n">${u.role==="admin"?"管理者":"同事"}</td><td class="n">${st}</td><td class="n">${u.lastLogin?esc(stamp(u.lastLogin)):"—"}</td><td>${self?"":`<button class="del" data-ureset="${esc(u.name)}">${u.hasPw?"重設密碼":"重新產生開通碼"}</button><button class="del" data-urole="${esc(u.name)}" data-to="${u.role==="admin"?"staff":"admin"}">${u.role==="admin"?"改成同事":"改成管理者"}</button><button class="del" data-uoff="${esc(u.name)}" data-to="${u.disabled?"on":"off"}">${u.disabled?"啟用":"停用"}</button>`}</td></tr>`}).join(""):`<tr><td colspan="5" class="empty">還沒有帳號。</td></tr>`}
+  catch(err){$("u-msg").textContent="帳號清單讀不到："+(err.message||"")}}
+function showCode(j){const c=$("u-code");c.hidden=false;
+  c.innerHTML=`<div>「${esc(j.name)}」的開通碼：</div><b>${esc(j.code)}</b><div>${esc(j.hours)} 小時內有效，只能用一次。請當面告訴對方，不要用訊息傳。這組數字離開這一頁就不會再顯示。</div>`}
+$("u-add").addEventListener("submit",async e=>{e.preventDefault();const name=normName($("u-name").value);if(!name)return;
+  $("u-msg").textContent="處理中…";
+  try{const j=await window.cdjCall({a:"addUser",name,role:$("u-role").value});$("u-name").value="";$("u-msg").textContent="";showCode(j);loadUsers()}
+  catch(err){$("u-msg").textContent=err.message||"沒有新增成功。"}});
+let uPend=null;
+$("u-body").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
+  const k=b.dataset.ureset?"r:"+b.dataset.ureset:b.dataset.urole?"o:"+b.dataset.urole:b.dataset.uoff?"d:"+b.dataset.uoff:"";if(!k)return;
+  if(uPend!==k){uPend=k;b.textContent="再按一次確認";return}uPend=null;
+  try{if(b.dataset.ureset){showCode(await window.cdjCall({a:"resetUser",name:b.dataset.ureset}))}
+    else if(b.dataset.urole){await window.cdjCall({a:"setUser",name:b.dataset.urole,role:b.dataset.to})}
+    else{await window.cdjCall({a:"setUser",name:b.dataset.uoff,disabled:b.dataset.to==="off"})}
+    loadUsers()}catch(err){toast(err.message||"沒有改成功。",true);loadUsers()}});
 
 /* ---- 代班記錄 ---- */
-let shifts={};
+let shifts={},daylogs={};
 function renderHandover(){
-  const lo=addDays(date,-6),list=Object.values(shifts).filter(r=>r.handover&&r.date>=lo&&r.date<=date).sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(b.logAt||0)-(a.logAt||0));
+  const lo=addDays(date,-6),list=Object.values(shifts).filter(r=>r.handover&&r.date>=lo&&r.date<=date).map(r=>({t:r.handover,d:r.date,at:r.logAt||r.at||0,w:`${r.sub||""} 代班交接`}))
+    .concat(Object.values(daylogs).filter(r=>r.handover&&r.date>=lo&&r.date<=date).map(r=>({t:r.handover,d:r.date,at:r.editAt||r.at||0,w:`${r.name||""} 工作日誌`})))
+    .sort((a,b)=>(b.d||"").localeCompare(a.d||"")||b.at-a.at);
   $("hos").hidden=!list.length;
-  $("hos-list").innerHTML=list.map(r=>`<li>${esc(r.handover)} <small>— ${esc(md(r.date))} ${esc(r.sub||"")} 代班交接</small></li>`).join("");
+  $("hos-list").innerHTML=list.map(r=>`<li>${esc(r.t)} <small>— ${esc(md(r.d))} ${esc(r.w)}</small></li>`).join("");
 }
 function renderShifts(){renderHandover();
   const m=$("s-month").value;
@@ -747,7 +864,7 @@ function renderTodos(){
       <div class="mt"><span>負責：<b>${esc(r.to||"大家")}</b></span>${r.due?`<span class="due${late?" late":""}">期限：${esc(md(r.due))}（${WD[parse(r.due).getDay()]}）${late?"・已過期":""}</span>`:""}${r.loc?`<span>${esc(r.loc)}</span>`:""}<span>${esc(r.by||"")} ${esc(stamp(r.at))} 交辦</span></div>
       ${r.note?`<div class="nt">${esc(r.note)}</div>`:""}
       ${done?`<div class="rp">✓ ${esc(r.doneBy||"")} ${esc(stamp(r.doneAt))} 完成${r.reply?"：\n"+esc(r.reply):""}</div>`:""}
-      <div class="ac">${done?`<button class="del" data-undo="1">改回未完成</button>`:`<button class="logbtn" data-fin="1">回報完成</button>`}<button class="del" data-edit="1">修改</button><button class="del" data-tdel="1">刪除</button></div>
+      <div class="ac">${done?`<button class="del admin-only" data-undo="1">改回未完成</button>`:`<button class="logbtn" data-fin="1">回報完成</button>`}<button class="del admin-only" data-edit="1">修改</button><button class="del admin-only" data-tdel="1">刪除</button></div>
     </div>`}).join(""):`<p class="empty">${show==="done"?"還沒有完成的交辦。":"目前沒有待辦的交辦事務。"}</p>`;
 }
 function tForm(r){tEdit=r?r.id:null;$("tf").hidden=false;$("t-msg").textContent="";
@@ -757,7 +874,7 @@ $("t-new").onclick=()=>guard(()=>tForm(null),"新增交辦需要權限密碼。"
 $("t-cancel").onclick=()=>{$("tf").hidden=true;tEdit=null};
 $("t-show").addEventListener("change",renderTodos);
 $("tf").addEventListener("submit",async e=>{e.preventDefault();
-  if(lockDoc&&!unlocked()){$("t-msg").textContent="需要權限密碼。";return}
+  if(!isAdmin()){$("t-msg").textContent="只有管理者可以新增或修改交辦。";return}
   const text=$("t-text").value.trim();if(!text){$("t-msg").textContent="請填交辦事項。";return}
   const name=$("name").value.trim();if(!name){$("t-msg").textContent="請先在上方填「填寫人」。";$("name").classList.add("need");$("name").focus();return}
   const old=tEdit&&todos[tEdit];
@@ -780,10 +897,67 @@ $("t-list").addEventListener("click",async e=>{
   if(d){guard(async()=>{if(tPendDel!==r.id){tPendDel=r.id;renderTodos();const b=$("t-list").querySelector(`[data-tid="${CSS.escape(r.id)}"] [data-tdel]`);if(b)b.textContent="再按一次確認刪除";return}
     tPendDel=null;try{await B.del(`assign/${r.id}`);toast("已刪除。")}catch(err){toast("刪不掉，請再試一次。",true)}},"刪除交辦需要權限密碼。")}
 });
-const SUB={todo:"主管交辦的事情列在這裡。做完請按「回報完成」，寫一下結果。新增、修改、刪除需要權限密碼。",admin:"所有分頁填的資料都在這裡：依日期、類別、填寫人篩選，並可匯出 CSV。",check:"選一個工作日，做完一項勾一項，檢查沒按錯再按「確認儲存」。按「管理項目」可新增或移除工作項目。",shift:"有人代班時登記一筆：日期、時段、誰代誰。代班人員請寫工作日誌，下一班要知道的事寫在特別事項交接。",visit:"散客按＋1 計數，團體或導覽另外登記；下方看整月統計。"};
+/* ---- 例行工作頁：今日工作日誌、到訪人數、待辦事項（每天都要做） ---- */
+let dlDirty=false,dlDate="";
+const myName=()=>(window.cdjMe&&window.cdjMe.name)||$("name").value.trim();
+const myLog=()=>Object.values(daylogs).find(r=>r.date===date&&r.name===myName());
+function renderToday(){
+  const today=ymd(new Date()),past=date<=today,mine=myLog();
+  if(dlDate!==date){dlDirty=false;dlDate=date}
+  const ae=document.activeElement;
+  if(!dlDirty&&ae!==$("dl-log")&&ae!==$("dl-ho")){$("dl-log").value=mine?.log||"";$("dl-ho").value=mine?.handover||""}
+  $("dl-flag").textContent=!past?"":mine&&(mine.log||mine.handover)?"✓ 已寫":"今天還沒寫";$("dl-flag").classList.toggle("ok",!!(mine&&(mine.log||mine.handover)));
+  if(!dlDirty)$("dl-msg").textContent=mine?`最後儲存 ${hm(mine.editAt||mine.at)}`:"";
+  const others=Object.values(daylogs).filter(r=>r.date===date&&r.name!==myName()&&(r.log||r.handover)).sort((a,b)=>(a.at||0)-(b.at||0));
+  $("dl-others").innerHTML=others.map(r=>`<div class="dlo"><b>${esc(r.name)}</b> <small>${esc(hm(r.editAt||r.at))}</small>\n${esc(r.log||"")}${r.handover?`\n<span class="ho">交接：${esc(r.handover)}</span>`:""}</div>`).join("");
+  const vs=Object.values(visits).filter(r=>r.date===date);
+  $("tv-a").textContent=Math.max(0,vsum(vs.filter(r=>r.loc==="陳德聚堂"&&r.kind==="散客")));
+  $("tv-b").textContent=Math.max(0,vsum(vs.filter(r=>r.loc==="柑仔店"&&r.kind==="散客")));
+  const gs=vs.filter(r=>r.kind==="團體");
+  $("tv-g").textContent=gs.length?`另有團體 ${gs.length} 團、${vsum(gs)} 人。`:"";
+  $("tv-flag").textContent=!past?"":vs.length?"✓ 已記錄":"還沒記錄";$("tv-flag").classList.toggle("ok",vs.length>0);
+  const open=Object.values(todos).filter(r=>r.status!=="done").sort((a,b)=>(a.due||"9999").localeCompare(b.due||"9999")||(b.at||0)-(a.at||0));
+  const late=open.filter(r=>r.due&&r.due<today).length;
+  $("tt-flag").textContent=open.length?`${open.length} 件未完成${late?`・${late} 件過期`:""}`:"✓ 沒有待辦";$("tt-flag").classList.toggle("ok",!open.length);
+  $("tt-list").innerHTML=open.slice(0,6).map(r=>{const lt=r.due&&r.due<today;
+    return `<div class="tti${lt?" late":""}"><div>${esc(r.text)}</div><div class="mt">負責：${esc(r.to||"大家")}${r.due?`・<span class="${lt?"late":""}">期限 ${esc(md(r.due))}${lt?"（已過期）":""}</span>`:""}</div><button type="button" data-go="${esc(r.id)}">回報完成</button></div>`}).join("")+(open.length>6?`<p class="sm">還有 ${open.length-6} 件，請看全部交辦事務。</p>`:"");
+  const wrote=!!(mine&&(mine.log||mine.handover)),counted=vs.length>0;
+  $("go-log").textContent=(past&&wrote?"✓ ":"")+"寫工作日誌";$("go-log").classList.toggle("ok",past&&wrote);
+  $("go-visit").textContent=(past&&counted?"✓ ":"")+"記到訪人數";$("go-visit").classList.toggle("ok",past&&counted);
+  $("go-todo").textContent=open.length?`看待辦事項（${open.length}）`:"✓ 沒有待辦";$("go-todo").classList.toggle("ok",!open.length);
+}
+$("go-log").onclick=e=>{e.preventDefault();$("dl-box").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>$("dl-log").focus({preventScroll:true}),400)};
+$("go-visit").onclick=e=>{e.preventDefault();$("v-date").value=date;$("v-month").value=date.slice(0,7);location.hash="visit";renderVisits();scrollTo({top:0,behavior:"smooth"})};
+$("go-todo").onclick=e=>{e.preventDefault();$("t-show").value="open";location.hash="todo";renderTodos();scrollTo({top:0,behavior:"smooth"})};
+["dl-log","dl-ho"].forEach(i=>$(i).addEventListener("input",()=>{dlDirty=true;$("dl-msg").textContent="還沒儲存"}));
+$("dl-save").onclick=async()=>{const log=$("dl-log").value.trim(),handover=$("dl-ho").value.trim();
+  if(!log&&!handover){$("dl-msg").textContent="請先寫一點今天的工作內容。";return}
+  if(date>ymd(new Date())){$("dl-msg").textContent="還沒到這一天，不能寫日誌。";return}
+  const old=myLog(),id=old?old.id:"l"+date.replace(/-/g,"")+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+  const r={...(old||{}),id,date,log,handover,name:myName(),at:old?old.at:Date.now(),editAt:old?Date.now():""};
+  $("dl-msg").textContent="儲存中…";
+  try{await B.set(`daylog/${id}`,r);daylogs[id]=r;dlDirty=false;renderToday();renderHandover();toast("工作日誌已儲存。")}
+  catch(err){$("dl-msg").textContent="沒有存到，請再試一次。"}};
+document.querySelectorAll(".tvrow").forEach(row=>row.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
+  if(date>ymd(new Date())){toast("還沒到這一天，不能記到訪人數。",true);return}
+  const n=Number(b.dataset.n),loc=row.dataset.loc,cur=Number(row.querySelector(".tvn").textContent)||0;
+  if(n<0&&cur<=0)return;
+  const r={id:vid(),date,loc,kind:"散客",n,by:myName(),at:Date.now()};
+  visits[r.id]=r;renderToday();renderVisits();
+  try{await B.set(`visitlog/${r.id}`,r)}catch(err){delete visits[r.id];renderToday();renderVisits();toast("沒有存到，請再按一次。",true)}}));
+$("tv-zero").onclick=async()=>{const vs=Object.values(visits).filter(r=>r.date===date);
+  if(vs.length){toast("這天已經有到訪紀錄了。");return}
+  if(date>ymd(new Date())){toast("還沒到這一天。",true);return}
+  const r={id:vid(),date,loc:"陳德聚堂",kind:"散客",n:0,note:"今天沒有訪客",by:myName(),at:Date.now()};
+  visits[r.id]=r;renderToday();
+  try{await B.set(`visitlog/${r.id}`,r);toast("已記錄：今天沒有訪客。")}catch(err){delete visits[r.id];renderToday();toast("沒有存到，請再試一次。",true)}};
+$("tt-list").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;const id=b.dataset.go;
+  $("t-show").value="open";location.hash="todo";
+  setTimeout(()=>{renderTodos();const c=document.querySelector(`#t-list [data-tid="${CSS.escape(id)}"]`);if(c){c.scrollIntoView({behavior:"smooth",block:"center"});const f=c.querySelector("[data-fin]");if(f)f.click()}},120)});
+const SUB={todo:"主管交辦的事情列在這裡。做完請按「回報完成」，寫一下結果。新增、修改、刪除由管理者處理。",admin:"所有分頁填的資料都在這裡：依日期、類別、填寫人篩選，並可匯出 CSV。",check:"選一個工作日，做完一項勾一項，檢查沒按錯再按「確認儲存」。下方每天都要寫工作日誌、記到訪人數、看待辦事項。管理者可按「管理項目」新增或移除工作項目。",shift:"有人代班時登記一筆：日期、時段、誰代誰。代班人員請寫工作日誌，下一班要知道的事寫在特別事項交接。",visit:"散客按＋1 計數，團體或導覽另外登記；下方看整月統計。"};
 function route(){const h=location.hash.slice(1),v=SUB[h]?h:"check";
   ["shift","visit","admin","todo"].forEach(k=>document.body.classList.toggle("v-"+k,v===k));
-  if(v==="admin"){$("admin").classList.add("veil");if(started&&lockLoaded)guard(()=>{$("admin").classList.remove("veil");loadAdmin();loadYear()},"後台需要權限密碼。")}
+  if(v==="admin"){$("admin").classList.add("veil");if(started&&window.cdjMe){if(isAdmin()){$("admin").classList.remove("veil");loadAdmin();loadYear();loadUsers()}else{location.hash="check";return}}}
   ["check","shift","visit","todo","admin"].forEach(k=>$("tab-"+k).setAttribute("aria-current",v===k?"page":"false"));$("sub").textContent=SUB[v]}
 addEventListener("hashchange",route);route();
 
@@ -794,38 +968,63 @@ function start(shared){
   B.watchCol("irregular",o=>{irr=o;render();resolveNames()});
   B.watchCol("taskcfg",o=>{cfg=o;render()});
   B.watchCol("shifts",o=>{shifts=o;renderShifts()});
-  B.watchCol("visitlog",o=>{visits=o;renderVisits()});
-  B.watchCol("assign",o=>{todos=o;renderTodos()});
+  B.watchCol("daylog",o=>{daylogs=o;renderToday();renderHandover()});
+  B.watchCol("visitlog",o=>{visits=o;renderVisits();renderToday()});
+  B.watchCol("assign",o=>{todos=o;renderTodos();renderToday()});
   load();
-  B.watchDoc("config/lock",o=>{const first=!lockLoaded;lockDoc=o&&o.hash?o:null;lockLoaded=true;
-    if(first&&location.hash==="#admin")route()});
 }
 function rememberName(n){try{const a=JSON.parse(localStorage.getItem("cdj-names")||"[]").filter(x=>x!==n);a.unshift(n);localStorage.setItem("cdj-names",JSON.stringify(a.slice(0,8)));localStorage.setItem("cdj-me",n)}catch(e){}fillNames()}
 function fillNames(){try{$("names").innerHTML=JSON.parse(localStorage.getItem("cdj-names")||"[]").map(n=>`<option value="${esc(n)}">`).join("")}catch(e){}}
-try{$("name").value=localStorage.getItem("cdj-me")||""}catch(e){}
 fillNames();
 $("name").addEventListener("input",e=>{e.target.classList.remove("need")});
 $("name").addEventListener("change",e=>{const n=e.target.value.trim();if(n)rememberName(n)});
 render();
-if(API){$("pw0w").hidden=false;$("ent-set").hidden=false;$("mode").textContent="連線到後台中…";
-  const enter=()=>{document.body.classList.remove("gated");start(true)};
-  let hasKey=false;try{hasKey=!!localStorage.getItem("cdj-key")}catch(e){}
-  if(hasKey){window.cdjCall({a:"login"}).then(enter).catch(()=>{document.body.classList.add("gated");$("gatepw").focus()})}
-  else{document.body.classList.add("gated");setTimeout(()=>$("gatepw").focus(),50)}
-  $("gatef").addEventListener("submit",async e=>{e.preventDefault();$("gate-msg").textContent="確認中…";
-    try{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({a:"salt"})});const {salt}=await r.json();
-      const key=await sha(salt+$("gatepw").value);try{localStorage.setItem("cdj-key",key)}catch(err){}
-      await window.cdjCall({a:"login"});$("gate-msg").textContent="";$("gatepw").value="";if(started)document.body.classList.remove("gated");else enter()}
-    catch(err){$("gate-msg").textContent=/進入密碼/.test(err.message)?"密碼不對，請再試一次。":"連不上，請檢查網路後再試。";document.body.classList.add("gated")}});
-  $("ent-set").addEventListener("submit",async e=>{e.preventDefault();
-    const a=$("ent1").value,b=$("ent2").value;
-    if(a.length<4){$("ent-msg").textContent="密碼至少 4 個字。";return}
-    if(a!==b){$("ent-msg").textContent="兩次輸入不一樣。";return}
-    if(!lockDoc||!unlocked()){$("ent-msg").textContent="請先用權限密碼解鎖後台。";return}
-    const salt=Math.random().toString(36).slice(2,10),hash=await sha(salt+a);
-    try{await window.cdjCall({a:"setEntry",auth:lockDoc.hash,salt,hash});try{localStorage.setItem("cdj-key",hash)}catch(err){}
-      $("ent1").value="";$("ent2").value="";$("ent-msg").textContent="進入密碼已更新，同事下次打開要輸入新密碼。"}
-    catch(err){$("ent-msg").textContent=err.message||"沒有改成功。"}});
+if(API){$("mode").textContent="連線到後台中…";
+  window.cdjMe=null;
+  const applyMe=me=>{
+    if(me.shared){window.cdjMe={name:"",role:"staff",shared:true};$("name").readOnly=false;$("name").removeAttribute("tabindex");$("name").placeholder="請先填名字再打勾";$("name").title="";
+      let n="";try{n=localStorage.getItem("cdj-me")||""}catch(e){}if(!$("name").value)$("name").value=n;
+      $("whoami").textContent="共用登入";$("pwbtn").hidden=true;document.body.classList.remove("is-admin");return}
+    window.cdjMe={name:me.name,role:me.role};$("name").readOnly=true;$("name").value=me.name;$("name").classList.remove("need");$("pwbtn").hidden=false;
+    document.body.classList.toggle("is-admin",me.role==="admin");$("whoami").textContent=me.role==="admin"?"管理者":"個人帳號";
+    try{localStorage.setItem("cdj2-name",me.name)}catch(e){}};
+  const enter=me=>{applyMe(me);document.body.classList.remove("gated");if(!started)start(true);route()};
+  let mode="shared";try{mode=localStorage.getItem("cdj2-mode")||"shared"}catch(e){}
+  const setMode=m=>{mode=m;try{localStorage.setItem("cdj2-mode",m)}catch(e){}$("shf").hidden=m!=="shared";$("gatef").hidden=m==="shared";$("actf").hidden=true;$("gate-msg").textContent="";$("sh-msg").textContent=""};
+  const showGate=msg=>{document.body.classList.add("gated");setMode(mode);if(msg){$("gate-msg").textContent=msg;$("sh-msg").textContent=msg}
+    setTimeout(()=>{if(mode==="shared")($("sh-name").value?$("sh-pw"):$("sh-name")).focus();else($("g-name").value?$("gatepw"):$("g-name")).focus()},50)};
+  try{$("g-name").value=localStorage.getItem("cdj2-name")||"";$("sh-name").value=localStorage.getItem("cdj-me")||""}catch(e){}
+  $("to-personal").onclick=e=>{e.preventDefault();setMode("personal");setTimeout(()=>$("g-name").focus(),50)};
+  $("to-shared").onclick=e=>{e.preventDefault();setMode("shared");setTimeout(()=>$("sh-name").focus(),50)};
+  $("shf").addEventListener("submit",async e=>{e.preventDefault();if(!API_OK)return;
+    const who=normName($("sh-name").value),pw=$("sh-pw").value;
+    if(!who){$("sh-msg").textContent="請填你的名字。";return}
+    if(!pw){$("sh-msg").textContent="請輸入共用密碼。";return}
+    $("sh-msg").textContent="確認中…";
+    try{const j=await rawCall({a:"loginShared",who,pw:await pwKey("__shared__",pw)});setTok(j.token);$("sh-pw").value="";$("sh-msg").textContent="";
+      $("name").value=who;rememberName(who);enter(j)}
+    catch(err){$("sh-msg").textContent=err.message||"沒有登入成功，請再試一次。"}});
+  if(!API_OK){showGate("新版後台還沒接上，請先用原本的工作台。");$("gatef").querySelector("button").disabled=true;$("shf").querySelector("button").disabled=true}
+  else if(getTok())window.cdjCall({a:"me"}).then(enter).catch(()=>showGate());
+  else showGate();
+  $("to-act").onclick=e=>{e.preventDefault();$("gatef").hidden=true;$("shf").hidden=true;$("actf").hidden=false;$("ac-name").value=$("g-name").value;$("ac-msg").textContent="";setTimeout(()=>$($("ac-name").value?"ac-code":"ac-name").focus(),50)};
+  $("to-login").onclick=e=>{e.preventDefault();$("actf").hidden=true;$("gatef").hidden=false;$("gate-msg").textContent=""};
+  $("gatef").addEventListener("submit",async e=>{e.preventDefault();if(!API_OK)return;
+    const name=normName($("g-name").value),pw=$("gatepw").value;
+    if(!name||!pw){$("gate-msg").textContent="請填名字和密碼。";return}
+    $("gate-msg").textContent="確認中…";
+    try{const j=await rawCall({a:"login",name,pw:await pwKey(name,pw)});setTok(j.token);$("gatepw").value="";$("gate-msg").textContent="";enter(j)}
+    catch(err){$("gate-msg").textContent=err.message||"沒有登入成功，請再試一次。"}});
+  $("actf").addEventListener("submit",async e=>{e.preventDefault();if(!API_OK)return;
+    const name=normName($("ac-name").value),code=$("ac-code").value.replace(/\D/g,""),a=$("ac-pw1").value,b=$("ac-pw2").value;
+    if(!name){$("ac-msg").textContent="請填名字。";return}
+    if(code.length!==8){$("ac-msg").textContent="開通碼是 8 位數字。";return}
+    if(a.length<6){$("ac-msg").textContent="密碼至少 6 個字。";return}
+    if(a!==b){$("ac-msg").textContent="兩次輸入不一樣。";return}
+    $("ac-msg").textContent="開通中…";
+    try{const j=await rawCall({a:"activate",name,code,pw:await pwKey(name,a)});setTok(j.token);
+      ["ac-code","ac-pw1","ac-pw2"].forEach(i=>$(i).value="");$("g-name").value=j.name;$("actf").hidden=true;$("gatef").hidden=false;$("ac-msg").textContent="";enter(j);toast("開通完成，歡迎使用。")}
+    catch(err){$("ac-msg").textContent=err.message||"沒有開通成功，請再試一次。"}});
 }
 else{
 const timer=setTimeout(()=>start(false),10000);
