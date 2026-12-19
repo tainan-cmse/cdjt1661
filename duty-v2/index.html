@@ -798,7 +798,7 @@ async function loadUsers(){if(!isAdmin())return;loadShared();
   try{const {users}=await window.cdjCall({a:"users"});const me=window.cdjMe.name;
     $("u-body").innerHTML=users.length?users.map(u=>{const st=u.disabled?"已停用":u.hasPw?"已開通":u.pending?"等待開通":"開通碼已過期";
       const self=u.name===me;
-      return `<tr><td><b>${esc(u.name)}</b>${self?"（你）":""}</td><td class="n">${({admin:"管理者",viewer:"檢視者"})[u.role]||"同事"}</td><td class="n">${st}</td><td class="n">${u.lastLogin?esc(stamp(u.lastLogin)):"—"}</td><td>${self?"":`<button class="del" data-ureset="${esc(u.name)}">${u.hasPw?"重設密碼":"重新產生開通碼"}</button><select class="del" data-urolesel="${esc(u.name)}" aria-label="身分">${[["staff","同事"],["viewer","檢視者"],["admin","管理者"]].map(([v,t])=>`<option value="${v}"${u.role===v?" selected":""}>改成${t}</option>`).join("")}</select><button class="del" data-uoff="${esc(u.name)}" data-to="${u.disabled?"on":"off"}">${u.disabled?"啟用":"停用"}</button>`}</td></tr>`}).join(""):`<tr><td colspan="5" class="empty">還沒有帳號。</td></tr>`}
+      return `<tr><td><b>${esc(u.name)}</b>${self?"（你）":""}</td><td class="n">${({admin:"管理者",viewer:"檢視者"})[u.role]||"同事"}</td><td class="n">${st}</td><td class="n">${u.lastLogin?esc(stamp(u.lastLogin)):"—"}</td><td>${self?"":`<button class="del" data-ureset="${esc(u.name)}">${u.hasPw?"重設密碼":"重新產生開通碼"}</button><select class="del" data-urolesel="${esc(u.name)}" aria-label="改身分"><option value="" selected>改身分…</option>${[["staff","同事"],["viewer","檢視者"],["admin","管理者"]].filter(([v])=>v!==u.role).map(([v,t])=>`<option value="${v}">改成${t}</option>`).join("")}</select><button class="del" data-uoff="${esc(u.name)}" data-to="${u.disabled?"on":"off"}">${u.disabled?"啟用":"停用"}</button>`}</td></tr>`}).join(""):`<tr><td colspan="5" class="empty">還沒有帳號。</td></tr>`}
   catch(err){$("u-msg").textContent="帳號清單讀不到："+(err.message||"")}}
 function showCode(j){const c=$("u-code");c.hidden=false;
   c.innerHTML=`<div>「${esc(j.name)}」的開通碼：</div><b>${esc(j.code)}</b><div>${esc(j.hours)} 小時內有效，只能用一次。請當面告訴對方，不要用訊息傳。這組數字離開這一頁就不會再顯示。</div>`}
@@ -808,7 +808,10 @@ $("u-add").addEventListener("submit",async e=>{e.preventDefault();const name=nor
   catch(err){$("u-msg").textContent=err.message||"沒有新增成功。"}});
 let uPend=null;
 $("u-body").addEventListener("change",async e=>{const sel=e.target.closest("[data-urolesel]");if(!sel)return;
-  try{await window.cdjCall({a:"setUser",name:sel.dataset.urolesel,role:sel.value});toast("身分已修改。")}catch(err){toast(err.message||"沒有改成功。",true)}loadUsers()});
+  if(!sel.value)return;
+  try{const j=await window.cdjCall({a:"setUser",name:sel.dataset.urolesel,role:sel.value});
+    if(j.role===sel.value)toast("身分已修改。");else toast("沒有改成功：請先更新 Apps Script 到最新版，再試一次。",true)}
+  catch(err){toast(err.message||"沒有改成功。",true)}loadUsers()});
 $("u-body").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
   const k=b.dataset.ureset?"r:"+b.dataset.ureset:b.dataset.urole?"o:"+b.dataset.urole:b.dataset.uoff?"d:"+b.dataset.uoff:"";if(!k)return;
   if(uPend!==k){uPend=k;b.textContent="再按一次確認";return}uPend=null;

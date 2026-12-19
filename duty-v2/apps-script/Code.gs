@@ -209,7 +209,7 @@ function setUser_(me, b) {
   if (b.disabled === false) delete u.disabled;
   putUser_(u);
   log_(me.name, '修改帳號：' + u.name + (u.disabled ? '（停用）' : '') + '・' + ROLES[u.role]);
-  return { ok: true };
+  return { ok: true, role: u.role, disabled: !!u.disabled };
 }
 function listUsers_() {
   const now = Date.now();
