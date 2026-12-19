@@ -22,11 +22,12 @@ h1 small{display:block;font-size:15px;font-weight:500;letter-spacing:.06em;opaci
 .tabs{display:flex;gap:8px}
 .tabs a{padding:10px 18px;min-height:44px;border:1px solid currentColor;color:var(--ink);text-decoration:none;border-radius:2px;font-weight:800}
 .tabs a[aria-current=true]{background:var(--seal);border-color:var(--seal);color:#f5e6c8}
-main{max-width:1400px;margin:auto;padding:0 max(4vw,16px) 32px}
-.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;scrollbar-width:none;padding:6px 0 14px}
+main{max-width:none;margin:0;padding:0 0 24px}
+.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;scrollbar-width:none;padding:0 0 14px}
 .strip::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;scroll-snap-align:center;display:flex;justify-content:center}
-.slide img{display:block;max-width:100%;max-height:78vh;object-fit:contain;box-shadow:0 18px 40px rgba(40,20,0,.35);border:6px solid light-dark(#f3e3c3,#3b2a18)}
+.slide img{display:block;width:100%;height:auto;max-height:calc(100svh - 150px);object-fit:contain;cursor:zoom-in}
+.strip:fullscreen{background:#000;padding:0}.strip:fullscreen .slide img{max-height:100vh;height:100vh;cursor:zoom-out}
 .bar{display:flex;align-items:center;justify-content:center;gap:18px}
 .bar button{width:48px;height:48px;border-radius:50%;border:1px solid var(--ink);background:transparent;color:var(--ink);font-size:22px;cursor:pointer}
 .bar button:focus-visible,.tabs a:focus-visible{outline:3px solid var(--seal);outline-offset:2px}
@@ -45,12 +46,13 @@ footer.by{text-align:center;font-size:13px;opacity:.7;padding:18px 0 24px;letter
   <div class="strip" id="strip"></div>
   <div class="bar"><button id="prev" aria-label="上一張">‹</button><span class="count" id="count"></span><button id="next" aria-label="下一張">›</button></div>
   <p class="note" id="note"></p>
+  <p class="note">點圖可全螢幕，再點一下或按 Esc 回來</p>
 </main>
 <footer class="by">cmse.tainan</footer>
 <script>
 {
 const sets={
-  tv:{n:7,dir:'tv',over:{5:'tv-2026/5.jpg',6:'tv-2026/6.jpg'},note:'電視播放版（金色）｜老照片年份待查，內容核對中'},
+  tv:{n:7,dir:'tv',over:{0:'tv-2026/0.jpg',5:'tv-2026/5.jpg',6:'tv-2026/6.jpg'},note:'電視播放版（金色）｜老照片年份待查，內容核對中'},
   book:{n:12,dir:'book',over:{9:'book-2026/9.jpg',10:'book-2026/10.jpg'},note:'兒童繪本《我今天去陳德聚堂玩》｜試作版'}
 };
 const strip=document.getElementById('strip'),count=document.getElementById('count'),note=document.getElementById('note');
@@ -70,6 +72,8 @@ document.getElementById('prev').addEventListener('click',()=>go(-1));
 document.getElementById('next').addEventListener('click',()=>go(1));
 document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
 strip.addEventListener('scroll',()=>requestAnimationFrame(upd));
+strip.addEventListener('click',e=>{if(e.target.tagName!=='IMG')return;const i=idx();if(document.fullscreenElement)document.exitFullscreen();else if(strip.requestFullscreen)strip.requestFullscreen().then(()=>strip.children[i].scrollIntoView({block:'nearest',inline:'center'})).catch(()=>{})});
+document.addEventListener('fullscreenchange',()=>{const i=idx();setTimeout(()=>strip.children[i]&&strip.children[i].scrollIntoView({block:'nearest',inline:'center'}),50)});
 window.addEventListener('hashchange',render);
 render();
 }
