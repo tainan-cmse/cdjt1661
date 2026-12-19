@@ -245,7 +245,7 @@ function log_(name, what) {
 
 /* ---------- 資料讀寫（權限由這裡決定） ---------- */
 const CHECKS = /^(days|weeks)\/\d{4}-\d{2}-\d{2}\/checks$/;
-const STAFF_READ = /^((days|weeks)\/\d{4}-\d{2}-\d{2}\/checks|notes|irregular|taskcfg|shifts|visitlog|assign)$/;
+const STAFF_READ = /^((days|weeks)\/\d{4}-\d{2}-\d{2}\/checks|notes|irregular|taskcfg|shifts|visitlog|assign|daylog)$/;
 function canRead_(col, me) { return STAFF_READ.test(col) || (me.role === 'admin' && col === 'checklog'); }
 
 function handle_(b, me) {
@@ -277,6 +277,10 @@ function prep_(path, data, me) {
     else { data.prev = data.prev || ''; data.prevName = ''; }
     return data;
   }
+  if (col === 'daylog') {
+    if (old && old.name !== me.name && !admin) throw new Error('只能修改自己的工作日誌');
+    return { id: String(data.id || ''), date: String(data.date || '').slice(0, 10), log: String(data.log || '').slice(0, 4000), handover: String(data.handover || '').slice(0, 2000), name: old ? old.name : me.name, at: old ? old.at : now, editAt: old ? now : '', editBy: old ? me.name : '' };
+  }
   if (col === 'taskcfg') { admin_(me); data.by = me.name; return data; }
   if (col === 'visitlog') { data.by = old ? old.by : me.name; return data; }
   if (col === 'shifts') {
@@ -300,7 +304,8 @@ function prep_(path, data, me) {
 function canDel_(path, me) {
   const col = colOf_(path);
   if (CHECKS.test(col) || col === 'checklog' || col === 'irregular' || col === 'visitlog' || col === 'shifts') return;
-  if ((col === 'taskcfg' || col === 'assign' || col === 'notes') && me.role === 'admin') return;
+  if ((col === 'taskcfg' || col === 'assign' || col === 'notes' || col === 'daylog') && me.role === 'admin') return;
+  if (col === 'daylog') { const old = get_(path); if (!old || old.name === me.name) return; }
   throw new Error('沒有權限刪除');
 }
 
@@ -376,6 +381,8 @@ const MIRRORS = {
     row: (id, v) => [id, v.date, v.slot, v.from, v.to, v.sub, v.orig, v.loc, v.why, v.log, v.handover, v.by, t_(v.at), v.logBy, t_(v.logAt)] },
   visitlog: { name: '到訪', head: ['編號', '日期', '地點', '類型', '人數', '團體名稱', '到訪時間', '備註', '填寫人', '登記時間'],
     row: (id, v) => [id, v.date, v.loc, v.kind, v.n, v.name, v.time, v.note, v.by, t_(v.at)] },
+  daylog: { name: '工作日誌', head: ['編號', '日期', '填寫人', '工作日誌', '特別事項交接', '填寫時間', '修改時間'],
+    row: (id, v) => [id, v.date, v.name, v.log, v.handover, t_(v.at), t_(v.editAt)] },
   notes: { name: '當日回報', head: ['編號', '日期', '內容', '填寫人', '時間'],
     row: (id, v) => [id, v.date || id, v.text, v.name, t_(v.at)] }
 };

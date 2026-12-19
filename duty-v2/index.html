@@ -60,6 +60,9 @@ body.v-shift .ck{display:none}body:not(.v-shift) #shift{display:none}
 .who{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.who label{font-weight:700}
 .who input{min-height:44px;border-radius:10px;border:2px solid #fff;background:#fff;color:#1d1512;padding:0 14px;font-size:16px;width:min(100%,260px)}
 .who input.need{outline:4px solid #ffd24a}
+.dojobs{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.dojobs span{font-size:14px;opacity:.85}
+.dj{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 14px;border-radius:10px;background:#ffd24a;color:#1d1512;font-weight:700;text-decoration:none;font-size:15px}
+.dj.ok{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.5)}
 .who input[readonly]{background:rgba(255,255,255,.9);font-weight:700;cursor:default}
 .who .role{font-size:14px;opacity:.85}
 .who .wbtn{min-height:40px;border-radius:10px;border:2px solid rgba(255,255,255,.6);background:transparent;color:#fff;padding:0 12px;font-size:15px;cursor:pointer}
@@ -78,6 +81,7 @@ body:not(.is-admin) .admin-only{display:none!important}
   </div>
   <div class="prog ck"><div class="bar"><i id="pbar"></i></div><b id="ptxt">每日工作 0 / 0</b></div>
   <div class="week ck" id="week" aria-label="近七日每日工作完成度"></div>
+  <div class="dojobs ck" aria-label="每天還要做的事"><span>每天也要做：</span><a href="#dl-box" id="go-log" class="dj">寫工作日誌</a><a href="#visit" id="go-visit" class="dj">記到訪人數</a><a href="#todo" id="go-todo" class="dj">看待辦事項</a></div>
   <div class="who"><label for="name">填寫人</label><input id="name" readonly tabindex="-1" aria-readonly="true" title="依登入的帳號自動帶入"><span id="whoami" class="role"></span><button type="button" class="wbtn" id="pwbtn">改密碼</button><button type="button" class="wbtn" id="logout">登出</button><datalist id="names"></datalist></div>
   <div class="mode" id="mode">連線中…</div>
 </div></header>
@@ -121,6 +125,51 @@ body:not(.is-admin) .admin-only{display:none!important}
 </style>
 <section class="hos ck" id="hos" hidden><div><h2>特別事項交接</h2><ul id="hos-list"></ul></div></section>
 <main class="wrap ck" id="lists"></main>
+<style>
+.today{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 28px}
+.tdy{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;align-items:start}
+.tbox{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--red);border-radius:14px;padding:16px 18px;display:grid;gap:10px}
+.tbox h2{font-size:22px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.tbox .flag{font:700 14px "Noto Sans TC",sans-serif;border-radius:6px;padding:2px 8px;background:#c0392b;color:#fff}
+.tbox .flag.ok{background:var(--jade)}.tbox .flag:empty{display:none}
+.tbox textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);font-size:16px;resize:vertical}
+.tbox .sm{font-size:14px;color:var(--mut);margin:0}
+.tbox .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tbox .btn{background:var(--red);color:#fff}
+.dlo{border-top:1px dashed var(--line);padding-top:8px;font-size:15px;white-space:pre-wrap}.dlo small{color:var(--mut)}.dlo .ho{color:#b8640f}
+.tvrow{display:flex;align-items:center;gap:10px}.tvrow b{flex:1;font-size:17px}
+.tvn{font:900 34px/1 "Noto Serif TC",serif;color:var(--red);min-width:2.2ch;text-align:end}
+.tvrow button{min-height:46px;min-width:56px;font-size:18px;font-weight:700;border-radius:10px;border:0;background:var(--red);color:#fff;cursor:pointer}
+.tvrow button.minus{background:transparent;color:var(--red);border:2px solid var(--red)}
+.linkbtn{border:0;background:none;color:var(--red);text-decoration:underline;font-size:14px;cursor:pointer;padding:0}
+.tti{border-inline-start:5px solid var(--red);background:var(--soft);border-radius:8px;padding:8px 10px;display:grid;gap:4px}
+.tti.late{border-inline-start-color:#c0392b}.tti .mt{font-size:13px;color:var(--mut)}.tti .late{color:#c0392b;font-weight:700}
+.tti button{justify-self:start;min-height:36px;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:0 10px;cursor:pointer}
+</style>
+<section class="today ck">
+  <div class="tdy">
+    <div class="tbox" id="dl-box">
+      <h2>今日工作日誌<span class="flag" id="dl-flag"></span></h2>
+      <textarea id="dl-log" rows="4" placeholder="今天做了哪些事、遇到什麼狀況"></textarea>
+      <p class="sm">特別事項交接（下一班一定要知道的事）</p>
+      <textarea id="dl-ho" rows="2" placeholder="例如：冰箱溫度偏高已通報、週六有團體導覽"></textarea>
+      <div class="row"><button class="btn" id="dl-save" type="button">儲存工作日誌</button><span class="sfmsg" id="dl-msg"></span></div>
+      <div id="dl-others"></div>
+    </div>
+    <div class="tbox">
+      <h2>今日到訪人數<span class="flag" id="tv-flag"></span></h2>
+      <div class="tvrow" data-loc="陳德聚堂"><b>陳德聚堂</b><span class="tvn" id="tv-a">0</span><button type="button" data-n="1">＋1</button><button type="button" data-n="-1" class="minus">−1</button></div>
+      <div class="tvrow" data-loc="柑仔店"><b>柑仔店</b><span class="tvn" id="tv-b">0</span><button type="button" data-n="1">＋1</button><button type="button" data-n="-1" class="minus">−1</button></div>
+      <p class="sm" id="tv-g"></p>
+      <p class="sm">散客按＋1 記一位。團體或導覽請到 <a href="#visit">每日到訪人數</a> 登記。整天都沒有訪客，請按 <button class="linkbtn" id="tv-zero" type="button">今天沒有訪客</button>。</p>
+    </div>
+    <div class="tbox">
+      <h2>待辦事項<span class="flag" id="tt-flag"></span></h2>
+      <div id="tt-list" style="display:grid;gap:8px"></div>
+      <a href="#todo" class="sm">看全部交辦事務 →</a>
+    </div>
+  </div>
+</section>
 <section class="note ck">
   <label for="note">當日回報・受損與異常</label>
   <textarea id="note" placeholder="例如：拜殿東側屋簷掉瓦一片、冰箱溫度偏高…"></textarea>
@@ -260,7 +309,7 @@ td.n{white-space:nowrap}
   <div class="af">
     <label>開始日期<input type="date" id="a-from"></label>
     <label>結束日期<input type="date" id="a-to"></label>
-    <label>類別<select id="a-kind"><option value="">全部</option><option>例行工作</option><option>當日回報</option><option>代班</option><option>到訪</option><option>交辦</option></select></label>
+    <label>類別<select id="a-kind"><option value="">全部</option><option>例行工作</option><option>工作日誌</option><option>當日回報</option><option>代班</option><option>到訪</option><option>交辦</option></select></label>
     <label>填寫人<input id="a-who" list="names" placeholder="全部"></label>
     <button class="btn" id="a-load" type="button">重新整理</button>
     <button class="btn" id="a-csv" type="button">匯出 CSV（Excel 可開）</button>
@@ -488,7 +537,9 @@ async function saveDrafts(){
   const items=[...draft.entries()].filter(([id,v])=>(v==="on")!==isDone(id));
   draft.clear();render();
   await Promise.all(items.map(([id])=>toggle(id)));
-  toast(`已儲存 ${items.length} 項`);
+  const mine=Object.values(daylogs).find(r=>r.date===date&&r.name===myName()),vsd=Object.values(visits).some(r=>r.date===date);
+  const left=[!(mine&&(mine.log||mine.handover))&&"工作日誌",!vsd&&"到訪人數"].filter(Boolean);
+  toast(`已儲存 ${items.length} 項`+(left.length&&date<=ymd(new Date())?`。別忘了：${left.join("、")}`:""));
 }
 function card(t){
   if(manage)return {done:false,html:`<div class="card mg"><span class="t">${esc(t.text)}${t.custom?' <span class="tag">新增</span>':""}</span><button class="rm" data-rm="${t.id}">移除</button></div>`};
@@ -511,7 +562,7 @@ function group(loc,f,title,sub){
   return `<div class="grp"><h3>${title}<small>${sub||""}${f!=="i"?` ${n} / ${items.length}`:""}</small></h3>${sorted.map(c=>c.html).join("")}</div>`;
 }
 function render(){
-  updateBar();
+  updateBar();try{renderToday()}catch(e){}
   const d=parse(date),mon=monday(date),sun=addDays(mon,6);
   $("dlabel").textContent=`${d.getMonth()+1} 月 ${d.getDate()} 日（${WD[d.getDay()]}）${date===ymd(new Date())?"・今天":""}`;
   $("pick").value=date;
@@ -641,7 +692,7 @@ $("v-date").value=ymd(new Date());$("v-month").value=ymd(new Date()).slice(0,7);
 
 /* ---- 後台 ---- */
 let arows=[];
-const KC={"例行工作":"#22603a","當日回報":"#b8640f","代班":"#1d5a7a","到訪":"#5b2f78","交辦":"#8a4b12"};
+const KC={"工作日誌":"#2f6f62","例行工作":"#22603a","當日回報":"#b8640f","代班":"#1d5a7a","到訪":"#5b2f78","交辦":"#8a4b12"};
 const stamp=t=>{if(!t)return"";const d=new Date(t);return `${ymd(d)} ${hm(t)}`};
 async function loadAdmin(){
   let f=$("a-from").value,t=$("a-to").value;if(!f||!t)return;if(f>t)[f,t]=[t,f];
@@ -655,6 +706,7 @@ async function loadAdmin(){
       rows.push({date:c.date,kind:"例行工作",loc:c.loc||tk[c.id]?.loc||"",text:(c.text||tk[c.id]?.text||"（已移除的項目）")+(fq?`（${FREQ[fq]}）`:""),n:"",by:c.name||"",at:c.at})});
     ns.forEach(nt=>{if(nt.text)rows.push({date:nt.date,kind:"當日回報",loc:"",text:nt.text,n:"",by:nt.name||"",at:nt.at})});
   }catch(e){$("a-msg").textContent="讀取失敗，請再按一次重新整理。";return}
+  Object.values(daylogs).filter(r=>r.date>=f&&r.date<=t&&(r.log||r.handover)).forEach(r=>rows.push({date:r.date,kind:"工作日誌",loc:"",text:(r.log||"")+(r.handover?"｜特別交接："+r.handover:""),n:"",by:r.name||"",at:r.at}));
   Object.values(shifts).filter(r=>r.date>=f&&r.date<=t).forEach(r=>rows.push({date:r.date,kind:"代班",loc:r.loc,text:`${r.sub} 代 ${r.orig||"—"}・${r.slot}${r.from||r.to?" "+(r.from||"")+"–"+(r.to||""):""}${r.why?"・"+r.why:""}${r.log?"｜工作日誌："+r.log:"｜（尚未寫工作日誌）"}${r.handover?"｜特別交接："+r.handover:""}`,n:"",by:r.by||"",at:r.at}));
   Object.values(visits).filter(r=>r.date>=f&&r.date<=t).forEach(r=>rows.push({date:r.date,kind:"到訪",loc:r.loc,text:r.kind==="團體"?`團體：${r.name||""}${r.note?"・"+r.note:""}`:"散客",n:Number(r.n)||0,by:r.by||"",at:r.at}));
   Object.values(todos).filter(r=>r.date>=f&&r.date<=t).forEach(r=>rows.push({date:r.date,kind:"交辦",loc:r.loc||"",text:`${r.text}・負責：${r.to||"大家"}${r.due?"・期限 "+r.due:""}${r.status==="done"?`｜已完成（${r.doneBy||""} ${stamp(r.doneAt)}）${r.reply?"："+r.reply:""}`:"｜未完成"}`,n:"",by:r.by||"",at:r.at}));
@@ -746,11 +798,13 @@ $("u-body").addEventListener("click",async e=>{const b=e.target.closest("button"
     loadUsers()}catch(err){toast(err.message||"沒有改成功。",true);loadUsers()}});
 
 /* ---- 代班記錄 ---- */
-let shifts={};
+let shifts={},daylogs={};
 function renderHandover(){
-  const lo=addDays(date,-6),list=Object.values(shifts).filter(r=>r.handover&&r.date>=lo&&r.date<=date).sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(b.logAt||0)-(a.logAt||0));
+  const lo=addDays(date,-6),list=Object.values(shifts).filter(r=>r.handover&&r.date>=lo&&r.date<=date).map(r=>({t:r.handover,d:r.date,at:r.logAt||r.at||0,w:`${r.sub||""} 代班交接`}))
+    .concat(Object.values(daylogs).filter(r=>r.handover&&r.date>=lo&&r.date<=date).map(r=>({t:r.handover,d:r.date,at:r.editAt||r.at||0,w:`${r.name||""} 工作日誌`})))
+    .sort((a,b)=>(b.d||"").localeCompare(a.d||"")||b.at-a.at);
   $("hos").hidden=!list.length;
-  $("hos-list").innerHTML=list.map(r=>`<li>${esc(r.handover)} <small>— ${esc(md(r.date))} ${esc(r.sub||"")} 代班交接</small></li>`).join("");
+  $("hos-list").innerHTML=list.map(r=>`<li>${esc(r.t)} <small>— ${esc(md(r.d))} ${esc(r.w)}</small></li>`).join("");
 }
 function renderShifts(){renderHandover();
   const m=$("s-month").value;
@@ -831,7 +885,64 @@ $("t-list").addEventListener("click",async e=>{
   if(d){guard(async()=>{if(tPendDel!==r.id){tPendDel=r.id;renderTodos();const b=$("t-list").querySelector(`[data-tid="${CSS.escape(r.id)}"] [data-tdel]`);if(b)b.textContent="再按一次確認刪除";return}
     tPendDel=null;try{await B.del(`assign/${r.id}`);toast("已刪除。")}catch(err){toast("刪不掉，請再試一次。",true)}},"刪除交辦需要權限密碼。")}
 });
-const SUB={todo:"主管交辦的事情列在這裡。做完請按「回報完成」，寫一下結果。新增、修改、刪除由管理者處理。",admin:"所有分頁填的資料都在這裡：依日期、類別、填寫人篩選，並可匯出 CSV。",check:"選一個工作日，做完一項勾一項，檢查沒按錯再按「確認儲存」。管理者可按「管理項目」新增或移除工作項目。",shift:"有人代班時登記一筆：日期、時段、誰代誰。代班人員請寫工作日誌，下一班要知道的事寫在特別事項交接。",visit:"散客按＋1 計數，團體或導覽另外登記；下方看整月統計。"};
+/* ---- 例行工作頁：今日工作日誌、到訪人數、待辦事項（每天都要做） ---- */
+let dlDirty=false,dlDate="";
+const myName=()=>(window.cdjMe&&window.cdjMe.name)||$("name").value.trim();
+const myLog=()=>Object.values(daylogs).find(r=>r.date===date&&r.name===myName());
+function renderToday(){
+  const today=ymd(new Date()),past=date<=today,mine=myLog();
+  if(dlDate!==date){dlDirty=false;dlDate=date}
+  const ae=document.activeElement;
+  if(!dlDirty&&ae!==$("dl-log")&&ae!==$("dl-ho")){$("dl-log").value=mine?.log||"";$("dl-ho").value=mine?.handover||""}
+  $("dl-flag").textContent=!past?"":mine&&(mine.log||mine.handover)?"✓ 已寫":"今天還沒寫";$("dl-flag").classList.toggle("ok",!!(mine&&(mine.log||mine.handover)));
+  if(!dlDirty)$("dl-msg").textContent=mine?`最後儲存 ${hm(mine.editAt||mine.at)}`:"";
+  const others=Object.values(daylogs).filter(r=>r.date===date&&r.name!==myName()&&(r.log||r.handover)).sort((a,b)=>(a.at||0)-(b.at||0));
+  $("dl-others").innerHTML=others.map(r=>`<div class="dlo"><b>${esc(r.name)}</b> <small>${esc(hm(r.editAt||r.at))}</small>\n${esc(r.log||"")}${r.handover?`\n<span class="ho">交接：${esc(r.handover)}</span>`:""}</div>`).join("");
+  const vs=Object.values(visits).filter(r=>r.date===date);
+  $("tv-a").textContent=Math.max(0,vsum(vs.filter(r=>r.loc==="陳德聚堂"&&r.kind==="散客")));
+  $("tv-b").textContent=Math.max(0,vsum(vs.filter(r=>r.loc==="柑仔店"&&r.kind==="散客")));
+  const gs=vs.filter(r=>r.kind==="團體");
+  $("tv-g").textContent=gs.length?`另有團體 ${gs.length} 團、${vsum(gs)} 人。`:"";
+  $("tv-flag").textContent=!past?"":vs.length?"✓ 已記錄":"還沒記錄";$("tv-flag").classList.toggle("ok",vs.length>0);
+  const open=Object.values(todos).filter(r=>r.status!=="done").sort((a,b)=>(a.due||"9999").localeCompare(b.due||"9999")||(b.at||0)-(a.at||0));
+  const late=open.filter(r=>r.due&&r.due<today).length;
+  $("tt-flag").textContent=open.length?`${open.length} 件未完成${late?`・${late} 件過期`:""}`:"✓ 沒有待辦";$("tt-flag").classList.toggle("ok",!open.length);
+  $("tt-list").innerHTML=open.slice(0,6).map(r=>{const lt=r.due&&r.due<today;
+    return `<div class="tti${lt?" late":""}"><div>${esc(r.text)}</div><div class="mt">負責：${esc(r.to||"大家")}${r.due?`・<span class="${lt?"late":""}">期限 ${esc(md(r.due))}${lt?"（已過期）":""}</span>`:""}</div><button type="button" data-go="${esc(r.id)}">回報完成</button></div>`}).join("")+(open.length>6?`<p class="sm">還有 ${open.length-6} 件，請看全部交辦事務。</p>`:"");
+  const wrote=!!(mine&&(mine.log||mine.handover)),counted=vs.length>0;
+  $("go-log").textContent=(past&&wrote?"✓ ":"")+"寫工作日誌";$("go-log").classList.toggle("ok",past&&wrote);
+  $("go-visit").textContent=(past&&counted?"✓ ":"")+"記到訪人數";$("go-visit").classList.toggle("ok",past&&counted);
+  $("go-todo").textContent=open.length?`看待辦事項（${open.length}）`:"✓ 沒有待辦";$("go-todo").classList.toggle("ok",!open.length);
+}
+$("go-log").onclick=e=>{e.preventDefault();$("dl-box").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>$("dl-log").focus({preventScroll:true}),400)};
+$("go-visit").onclick=e=>{e.preventDefault();$("v-date").value=date;$("v-month").value=date.slice(0,7);location.hash="visit";renderVisits();scrollTo({top:0,behavior:"smooth"})};
+$("go-todo").onclick=e=>{e.preventDefault();$("t-show").value="open";location.hash="todo";renderTodos();scrollTo({top:0,behavior:"smooth"})};
+["dl-log","dl-ho"].forEach(i=>$(i).addEventListener("input",()=>{dlDirty=true;$("dl-msg").textContent="還沒儲存"}));
+$("dl-save").onclick=async()=>{const log=$("dl-log").value.trim(),handover=$("dl-ho").value.trim();
+  if(!log&&!handover){$("dl-msg").textContent="請先寫一點今天的工作內容。";return}
+  if(date>ymd(new Date())){$("dl-msg").textContent="還沒到這一天，不能寫日誌。";return}
+  const old=myLog(),id=old?old.id:"l"+date.replace(/-/g,"")+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+  const r={...(old||{}),id,date,log,handover,name:myName(),at:old?old.at:Date.now(),editAt:old?Date.now():""};
+  $("dl-msg").textContent="儲存中…";
+  try{await B.set(`daylog/${id}`,r);daylogs[id]=r;dlDirty=false;renderToday();renderHandover();toast("工作日誌已儲存。")}
+  catch(err){$("dl-msg").textContent="沒有存到，請再試一次。"}};
+document.querySelectorAll(".tvrow").forEach(row=>row.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
+  if(date>ymd(new Date())){toast("還沒到這一天，不能記到訪人數。",true);return}
+  const n=Number(b.dataset.n),loc=row.dataset.loc,cur=Number(row.querySelector(".tvn").textContent)||0;
+  if(n<0&&cur<=0)return;
+  const r={id:vid(),date,loc,kind:"散客",n,by:myName(),at:Date.now()};
+  visits[r.id]=r;renderToday();renderVisits();
+  try{await B.set(`visitlog/${r.id}`,r)}catch(err){delete visits[r.id];renderToday();renderVisits();toast("沒有存到，請再按一次。",true)}}));
+$("tv-zero").onclick=async()=>{const vs=Object.values(visits).filter(r=>r.date===date);
+  if(vs.length){toast("這天已經有到訪紀錄了。");return}
+  if(date>ymd(new Date())){toast("還沒到這一天。",true);return}
+  const r={id:vid(),date,loc:"陳德聚堂",kind:"散客",n:0,note:"今天沒有訪客",by:myName(),at:Date.now()};
+  visits[r.id]=r;renderToday();
+  try{await B.set(`visitlog/${r.id}`,r);toast("已記錄：今天沒有訪客。")}catch(err){delete visits[r.id];renderToday();toast("沒有存到，請再試一次。",true)}};
+$("tt-list").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;const id=b.dataset.go;
+  $("t-show").value="open";location.hash="todo";
+  setTimeout(()=>{renderTodos();const c=document.querySelector(`#t-list [data-tid="${CSS.escape(id)}"]`);if(c){c.scrollIntoView({behavior:"smooth",block:"center"});const f=c.querySelector("[data-fin]");if(f)f.click()}},120)});
+const SUB={todo:"主管交辦的事情列在這裡。做完請按「回報完成」，寫一下結果。新增、修改、刪除由管理者處理。",admin:"所有分頁填的資料都在這裡：依日期、類別、填寫人篩選，並可匯出 CSV。",check:"選一個工作日，做完一項勾一項，檢查沒按錯再按「確認儲存」。下方每天都要寫工作日誌、記到訪人數、看待辦事項。管理者可按「管理項目」新增或移除工作項目。",shift:"有人代班時登記一筆：日期、時段、誰代誰。代班人員請寫工作日誌，下一班要知道的事寫在特別事項交接。",visit:"散客按＋1 計數，團體或導覽另外登記；下方看整月統計。"};
 function route(){const h=location.hash.slice(1),v=SUB[h]?h:"check";
   ["shift","visit","admin","todo"].forEach(k=>document.body.classList.toggle("v-"+k,v===k));
   if(v==="admin"){$("admin").classList.add("veil");if(started&&window.cdjMe){if(isAdmin()){$("admin").classList.remove("veil");loadAdmin();loadYear();loadUsers()}else{location.hash="check";return}}}
@@ -845,8 +956,9 @@ function start(shared){
   B.watchCol("irregular",o=>{irr=o;render();resolveNames()});
   B.watchCol("taskcfg",o=>{cfg=o;render()});
   B.watchCol("shifts",o=>{shifts=o;renderShifts()});
-  B.watchCol("visitlog",o=>{visits=o;renderVisits()});
-  B.watchCol("assign",o=>{todos=o;renderTodos()});
+  B.watchCol("daylog",o=>{daylogs=o;renderToday();renderHandover()});
+  B.watchCol("visitlog",o=>{visits=o;renderVisits();renderToday()});
+  B.watchCol("assign",o=>{todos=o;renderTodos();renderToday()});
   load();
 }
 function rememberName(n){try{const a=JSON.parse(localStorage.getItem("cdj-names")||"[]").filter(x=>x!==n);a.unshift(n);localStorage.setItem("cdj-names",JSON.stringify(a.slice(0,8)));localStorage.setItem("cdj-me",n)}catch(e){}fillNames()}
