@@ -112,14 +112,15 @@ function lockMsg_(u) {
   const m = Math.max(1, Math.ceil((u.lockUntil - Date.now()) / 6e4));
   return '打錯太多次，請 ' + m + ' 分鐘後再試。';
 }
-function failed_(u, what) {
+function fp_(pw) { return sha_('fp|' + String(pw || '')).slice(0, 3); }
+function failed_(u, what, extra) {
   u.fails = (u.fails || 0) + 1;
   if (u.fails >= MAX_FAILS) { u.lockUntil = Date.now() + LOCK_MIN * 6e4; u.fails = 0; }
-  putUser_(u); log_(u.name, what);
+  putUser_(u); log_(u.name, what + (extra || ''));
   return new Error(u.lockUntil > Date.now() ? lockMsg_(u) : what.replace(/^.*?：/, '') + '，請再試一次。');
 }
 function setPw_(u, pw) {
-  u.salt = rand_().slice(0, 16); u.hash = sha_(u.salt + pw);
+  u.salt = rand_().slice(0, 16); u.hash = sha_(u.salt + pw); u.fp = fp_(pw);
   delete u.setupSalt; delete u.setupHash; delete u.setupExp;
   u.fails = 0; u.lockUntil = 0; u.ver = (u.ver || 0) + 1;
 }
@@ -136,7 +137,7 @@ function login_(b) {
   if (u.disabled) { log_(u.name, '登入失敗：帳號已停用'); throw new Error('這個帳號已停用，請找管理者。'); }
   if (u.lockUntil && u.lockUntil > Date.now()) { log_(u.name, '登入失敗：暫停中'); throw new Error(lockMsg_(u)); }
   if (!u.hash) throw new Error('這個名字還沒設定密碼，請按「第一次使用」輸入開通碼。');
-  if (!validPw_(b.pw) || !eq_(sha_(u.salt + b.pw), u.hash)) throw failed_(u, '登入失敗：名字或密碼不對');
+  if (!validPw_(b.pw) || !eq_(sha_(u.salt + b.pw), u.hash)) throw failed_(u, '登入失敗：名字或密碼不對', '（核對 ' + fp_(b.pw) + '／存的 ' + (u.fp || '—') + '）');
   u.fails = 0; u.lockUntil = 0; u.lastLogin = Date.now(); putUser_(u);
   cleanSessions_();
   log_(u.name, '登入');
@@ -167,7 +168,9 @@ function activate_(b) {
     if (!eq_(sha_(u.setupSalt + code), u.setupHash)) throw failed_(u, '開通失敗：開通碼不對');
   }
   setPw_(u, b.pw); u.lastLogin = Date.now(); putUser_(u);
-  log_(u.name, u.role === 'admin' ? '開通（管理者）並設定密碼' : '開通並設定密碼');
+  log_(u.name, (u.role === 'admin' ? '開通（管理者）並設定密碼' : '開通並設定密碼') + '（核對 ' + u.fp + '）');
+  const chk = getUser_(u.name);
+  if (!chk || chk.hash !== u.hash) log_(u.name, '警告：剛存的密碼讀回來不一樣');
   return { token: newSession_(u), name: u.name, role: u.role };
 }
 
@@ -455,6 +458,11 @@ function mirror_(path, data) {
   const vals = [m.row(id, data).map(safe_)];
   if (row) s.getRange(row, 1, 1, vals[0].length).setValues(vals);
   else s.getRange(s.getLastRow() + 1, 1, 1, vals[0].length).setValues(vals);
+}
+
+/** 在編輯器執行 checkAccounts，可以在執行記錄看到每個帳號的狀態（不含密碼） */
+function checkAccounts() {
+  allUsers_().forEach(u => console.log([u.name, u.role, u.hash ? '有密碼' : '沒密碼', '核對 ' + (u.fp || '—'), '錯誤次數 ' + (u.fails || 0), u.lockUntil > Date.now() ? '暫停中' : '', u.disabled ? '停用' : '', '最後登入 ' + (u.lastLogin ? new Date(u.lastLogin).toLocaleString('zh-TW', { timeZone: TZ }) : '—')].join('｜')));
 }
 
 /**
