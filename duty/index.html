@@ -67,10 +67,13 @@ body.v-shift .ck{display:none}body:not(.v-shift) #shift{display:none}
 .who .role{font-size:14px;opacity:.85}
 .who .wbtn{min-height:40px;border-radius:10px;border:2px solid rgba(255,255,255,.6);background:transparent;color:#fff;padding:0 12px;font-size:15px;cursor:pointer}
 body:not(.is-admin) .admin-only{display:none!important}
+body:not(.is-admin):not(.is-viewer) .admin-view{display:none!important}
+body.is-viewer .viewer-hide{display:none!important}
+.vbanner{display:none;background:#ffd24a;color:#1d1512;border-radius:8px;padding:6px 12px;font-size:14px;font-weight:700}body.is-viewer .vbanner{display:inline-block}
 </style>
 <header class="top"><div class="in">
   <div><h1>陳德聚堂工作台</h1><p id="sub">選一個工作日，做完一項勾一項。勾選時會記下填寫人與時間。</p></div>
-  <nav class="tabs"><a href="#check" id="tab-check">例行工作確認</a><a href="#shift" id="tab-shift">代班人員記錄</a><a href="#visit" id="tab-visit">每日到訪人數</a><a href="#todo" id="tab-todo">交辦事務<span class="tc" id="todo-count" hidden></span></a><a href="#admin" id="tab-admin" class="admin-only">後台</a></nav>
+  <nav class="tabs"><a href="#check" id="tab-check">例行工作確認</a><a href="#shift" id="tab-shift">代班人員記錄</a><a href="#visit" id="tab-visit">每日到訪人數</a><a href="#todo" id="tab-todo">交辦事務<span class="tc" id="todo-count" hidden></span></a><a href="#admin" id="tab-admin" class="admin-view">後台</a></nav>
   <div class="dbar ck">
     <span class="big" id="dlabel"></span>
     <button id="prev" aria-label="前一天">‹ 前一天</button>
@@ -83,7 +86,7 @@ body:not(.is-admin) .admin-only{display:none!important}
   <div class="week ck" id="week" aria-label="近七日每日工作完成度"></div>
   <div class="dojobs ck" aria-label="每天還要做的事"><span>每天也要做：</span><a href="#dl-box" id="go-log" class="dj">寫工作日誌</a><a href="#visit" id="go-visit" class="dj">記到訪人數</a><a href="#todo" id="go-todo" class="dj">看待辦事項</a></div>
   <div class="who"><label for="name">填寫人</label><input id="name" readonly tabindex="-1" aria-readonly="true" title="依登入的帳號自動帶入"><span id="whoami" class="role"></span><button type="button" class="wbtn" id="pwbtn">改密碼</button><button type="button" class="wbtn" id="logout">登出</button><datalist id="names"></datalist></div>
-  <div class="mode" id="mode">連線中…</div>
+  <div class="mode" id="mode">連線中…</div><div class="vbanner">檢視帳號：只能查看，不能修改資料</div>
 </div></header>
 
 <style>
@@ -323,16 +326,18 @@ td.n{white-space:nowrap}
   <div class="kpi" id="y-kpi"></div>
   <table class="stack"><thead><tr><th>月份</th><th>每日工作完成率</th><th>例行勾選</th><th>代班</th><th>到訪・陳德聚堂</th><th>到訪・柑仔店</th><th>到訪合計</th><th>團體</th><th>當日回報</th></tr></thead><tbody id="y-body"></tbody></table>
 
+  <div class="admin-only">
   <h2 style="margin-top:48px">帳號管理</h2>
   <h3 style="margin:18px 0 6px">同事共用密碼</h3>
   <p class="lbl" style="color:var(--mut);font-size:14px">大部分同事用這組共用密碼登入，自己填名字。密碼由試算表那端檢查，網頁讀不到。修改後，用舊密碼登入的裝置都要重新登入。<span id="shs-state"></span></p>
   <form class="af" id="sh-set"><label>新的共用密碼<input type="password" id="shs-1" autocomplete="new-password" required></label><label>再輸入一次<input type="password" id="shs-2" autocomplete="new-password" required></label><button class="btn" type="submit">設定共用密碼</button><span class="sfmsg" id="shs-msg"></span></form>
   <h3 style="margin:28px 0 6px">個人帳號</h3>
   <p class="lbl" style="color:var(--mut);font-size:14px">需要個人帳號的人（例如另一位管理者）再新增。新增後會出現一組 8 位數開通碼，請當面告訴對方，48 小時內有效。對方在登入頁按「用個人帳號登入 → 第一次使用」，輸入名字和開通碼，再自己設定密碼。</p>
-  <form class="af" id="u-add"><label>名字<input id="u-name" maxlength="20" required autocomplete="off"></label><label>身分<select id="u-role"><option value="staff">同事</option><option value="admin">管理者</option></select></label><button class="btn" type="submit">新增並產生開通碼</button><span class="sfmsg" id="u-msg"></span></form>
+  <form class="af" id="u-add"><label>名字<input id="u-name" maxlength="20" required autocomplete="off"></label><label>身分<select id="u-role"><option value="staff">同事</option><option value="viewer">檢視者（只能看後台）</option><option value="admin">管理者</option></select></label><button class="btn" type="submit">新增並產生開通碼</button><span class="sfmsg" id="u-msg"></span></form>
   <div class="ucode" id="u-code" hidden></div>
   <table class="stack"><thead><tr><th>名字</th><th>身分</th><th>狀態</th><th>最後登入</th><th>操作</th></tr></thead><tbody id="u-body"></tbody></table>
   <p class="lbl" style="color:var(--mut);font-size:14px">登入、開通、改密碼和帳號變更，都記在試算表的「登入紀錄」工作表。</p>
+  </div>
 </section>
 <style>.site-foot{text-align:center;color:var(--mut);font-size:14px;letter-spacing:.04em;padding:28px 16px calc(28px + env(safe-area-inset-bottom))}</style>
 <footer class="site-foot">cmse.tainan</footer>
@@ -467,6 +472,7 @@ async function rawCall(body){let r;
   try{r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)})}catch(e){const x=new Error("連不上，請檢查網路後再試。");x.net=true;throw x}
   const j=await r.json();if(j.error)throw new Error(j.error);return j}
 const isAdmin=()=>!!(window.cdjMe&&window.cdjMe.role==="admin");
+const isViewer=()=>!!(window.cdjMe&&window.cdjMe.role==="viewer");
 
 /* ---- 網站版：Google 試算表後台 ---- */
 /* 第二版：每人一組帳號。把新部署的 Apps Script 網址貼在下面引號裡 */
@@ -792,7 +798,7 @@ async function loadUsers(){if(!isAdmin())return;loadShared();
   try{const {users}=await window.cdjCall({a:"users"});const me=window.cdjMe.name;
     $("u-body").innerHTML=users.length?users.map(u=>{const st=u.disabled?"已停用":u.hasPw?"已開通":u.pending?"等待開通":"開通碼已過期";
       const self=u.name===me;
-      return `<tr><td><b>${esc(u.name)}</b>${self?"（你）":""}</td><td class="n">${u.role==="admin"?"管理者":"同事"}</td><td class="n">${st}</td><td class="n">${u.lastLogin?esc(stamp(u.lastLogin)):"—"}</td><td>${self?"":`<button class="del" data-ureset="${esc(u.name)}">${u.hasPw?"重設密碼":"重新產生開通碼"}</button><button class="del" data-urole="${esc(u.name)}" data-to="${u.role==="admin"?"staff":"admin"}">${u.role==="admin"?"改成同事":"改成管理者"}</button><button class="del" data-uoff="${esc(u.name)}" data-to="${u.disabled?"on":"off"}">${u.disabled?"啟用":"停用"}</button>`}</td></tr>`}).join(""):`<tr><td colspan="5" class="empty">還沒有帳號。</td></tr>`}
+      return `<tr><td><b>${esc(u.name)}</b>${self?"（你）":""}</td><td class="n">${({admin:"管理者",viewer:"檢視者"})[u.role]||"同事"}</td><td class="n">${st}</td><td class="n">${u.lastLogin?esc(stamp(u.lastLogin)):"—"}</td><td>${self?"":`<button class="del" data-ureset="${esc(u.name)}">${u.hasPw?"重設密碼":"重新產生開通碼"}</button><select class="del" data-urolesel="${esc(u.name)}" aria-label="身分">${[["staff","同事"],["viewer","檢視者"],["admin","管理者"]].map(([v,t])=>`<option value="${v}"${u.role===v?" selected":""}>改成${t}</option>`).join("")}</select><button class="del" data-uoff="${esc(u.name)}" data-to="${u.disabled?"on":"off"}">${u.disabled?"啟用":"停用"}</button>`}</td></tr>`}).join(""):`<tr><td colspan="5" class="empty">還沒有帳號。</td></tr>`}
   catch(err){$("u-msg").textContent="帳號清單讀不到："+(err.message||"")}}
 function showCode(j){const c=$("u-code");c.hidden=false;
   c.innerHTML=`<div>「${esc(j.name)}」的開通碼：</div><b>${esc(j.code)}</b><div>${esc(j.hours)} 小時內有效，只能用一次。請當面告訴對方，不要用訊息傳。這組數字離開這一頁就不會再顯示。</div>`}
@@ -801,6 +807,8 @@ $("u-add").addEventListener("submit",async e=>{e.preventDefault();const name=nor
   try{const j=await window.cdjCall({a:"addUser",name,role:$("u-role").value});$("u-name").value="";$("u-msg").textContent="";showCode(j);loadUsers()}
   catch(err){$("u-msg").textContent=err.message||"沒有新增成功。"}});
 let uPend=null;
+$("u-body").addEventListener("change",async e=>{const sel=e.target.closest("[data-urolesel]");if(!sel)return;
+  try{await window.cdjCall({a:"setUser",name:sel.dataset.urolesel,role:sel.value});toast("身分已修改。")}catch(err){toast(err.message||"沒有改成功。",true)}loadUsers()});
 $("u-body").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
   const k=b.dataset.ureset?"r:"+b.dataset.ureset:b.dataset.urole?"o:"+b.dataset.urole:b.dataset.uoff?"d:"+b.dataset.uoff:"";if(!k)return;
   if(uPend!==k){uPend=k;b.textContent="再按一次確認";return}uPend=null;
@@ -957,7 +965,7 @@ $("tt-list").addEventListener("click",e=>{const b=e.target.closest("[data-go]");
 const SUB={todo:"主管交辦的事情列在這裡。做完請按「回報完成」，寫一下結果。新增、修改、刪除由管理者處理。",admin:"所有分頁填的資料都在這裡：依日期、類別、填寫人篩選，並可匯出 CSV。",check:"選一個工作日，做完一項勾一項，檢查沒按錯再按「確認儲存」。下方每天都要寫工作日誌、記到訪人數、看待辦事項。管理者可按「管理項目」新增或移除工作項目。",shift:"有人代班時登記一筆：日期、時段、誰代誰。代班人員請寫工作日誌，下一班要知道的事寫在特別事項交接。",visit:"散客按＋1 計數，團體或導覽另外登記；下方看整月統計。"};
 function route(){const h=location.hash.slice(1),v=SUB[h]?h:"check";
   ["shift","visit","admin","todo"].forEach(k=>document.body.classList.toggle("v-"+k,v===k));
-  if(v==="admin"){$("admin").classList.add("veil");if(started&&window.cdjMe){if(isAdmin()){$("admin").classList.remove("veil");loadAdmin();loadYear();loadUsers()}else{location.hash="check";return}}}
+  if(v==="admin"){$("admin").classList.add("veil");if(started&&window.cdjMe){if(isAdmin()||isViewer()){$("admin").classList.remove("veil");loadAdmin();loadYear();if(isAdmin())loadUsers()}else{location.hash="check";return}}}
   ["check","shift","visit","todo","admin"].forEach(k=>$("tab-"+k).setAttribute("aria-current",v===k?"page":"false"));$("sub").textContent=SUB[v]}
 addEventListener("hashchange",route);route();
 
@@ -984,11 +992,11 @@ if(API){$("mode").textContent="連線到後台中…";
   const applyMe=me=>{
     if(me.shared){window.cdjMe={name:"",role:"staff",shared:true};$("name").readOnly=false;$("name").removeAttribute("tabindex");$("name").placeholder="請先填名字再打勾";$("name").title="";
       let n="";try{n=localStorage.getItem("cdj-me")||""}catch(e){}if(!$("name").value)$("name").value=n;
-      $("whoami").textContent="共用登入";$("pwbtn").hidden=true;document.body.classList.remove("is-admin");return}
+      $("whoami").textContent="共用登入";$("pwbtn").hidden=true;document.body.classList.remove("is-admin","is-viewer");return}
     window.cdjMe={name:me.name,role:me.role};$("name").readOnly=true;$("name").value=me.name;$("name").classList.remove("need");$("pwbtn").hidden=false;
-    document.body.classList.toggle("is-admin",me.role==="admin");$("whoami").textContent=me.role==="admin"?"管理者":"個人帳號";
+    document.body.classList.toggle("is-admin",me.role==="admin");document.body.classList.toggle("is-viewer",me.role==="viewer");$("whoami").textContent={admin:"管理者",viewer:"檢視者"}[me.role]||"個人帳號";
     try{localStorage.setItem("cdj2-name",me.name)}catch(e){}};
-  const enter=me=>{applyMe(me);document.body.classList.remove("gated");if(!started)start(true);route()};
+  const enter=me=>{applyMe(me);document.body.classList.remove("gated");if(!started)start(true);if(me.role==="viewer"&&!location.hash)location.hash="admin";route()};
   let mode="shared";try{mode=localStorage.getItem("cdj2-mode")||"shared"}catch(e){}
   const setMode=m=>{mode=m;try{localStorage.setItem("cdj2-mode",m)}catch(e){}$("shf").hidden=m!=="shared";$("gatef").hidden=m==="shared";$("actf").hidden=true;$("gate-msg").textContent="";$("sh-msg").textContent=""};
   const showGate=msg=>{document.body.classList.add("gated");setMode(mode);if(msg){$("gate-msg").textContent=msg;$("sh-msg").textContent=msg}

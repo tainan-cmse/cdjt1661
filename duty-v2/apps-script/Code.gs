@@ -14,7 +14,7 @@
  * - 登入後拿到一張 14 天有效的登入憑證，之後每次讀寫都要帶著它。
  * - 同一個名字連續打錯 5 次，暫停 15 分鐘。
  * - 填寫人一律由這裡依登入的人寫入，網頁改不了。
- * - 後台資料、管理項目、交辦的新增修改刪除、帳號管理，只有管理者可以。
+ * - 後台資料、管理項目、交辦的新增修改刪除、帳號管理，只有管理者可以；「檢視者」只能看後台，不能修改任何資料。
  * - 登入、開通、改密碼都記在試算表的「登入紀錄」工作表。
  */
 
@@ -187,7 +187,7 @@ function addUser_(me, b) {
   const name = normName_(b.name);
   if (!name) throw new Error('請填名字（20 個字以內）。');
   if (getUser_(name)) throw new Error('已經有「' + name + '」這個名字了。要重新開通，請在下方按「重設密碼」。');
-  const u = { name: name, role: b.role === 'admin' ? 'admin' : 'staff', created: Date.now(), ver: 0 };
+  const u = { name: name, role: ROLES[b.role] ? b.role : 'staff', created: Date.now(), ver: 0 };
   const c = issueCode_(u); putUser_(u);
   log_(me.name, '新增帳號：' + name);
   return { name: name, code: c, hours: CODE_HOURS };
@@ -204,11 +204,11 @@ function setUser_(me, b) {
   const u = getUser_(normName_(b.name));
   if (!u) throw new Error('找不到這個名字');
   if (u.name === me.name) throw new Error('不能改自己的身分或停用自己');
-  if (b.role === 'admin' || b.role === 'staff') u.role = b.role;
+  if (ROLES[b.role]) u.role = b.role;
   if (b.disabled === true) { u.disabled = true; u.ver = (u.ver || 0) + 1; }
   if (b.disabled === false) delete u.disabled;
   putUser_(u);
-  log_(me.name, '修改帳號：' + u.name + (u.disabled ? '（停用）' : '') + '・' + (u.role === 'admin' ? '管理者' : '同事'));
+  log_(me.name, '修改帳號：' + u.name + (u.disabled ? '（停用）' : '') + '・' + ROLES[u.role]);
   return { ok: true };
 }
 function listUsers_() {
@@ -291,7 +291,9 @@ function log_(name, what) {
 /* ---------- 資料讀寫（權限由這裡決定） ---------- */
 const CHECKS = /^(days|weeks)\/\d{4}-\d{2}-\d{2}\/checks$/;
 const STAFF_READ = /^((days|weeks)\/\d{4}-\d{2}-\d{2}\/checks|notes|irregular|taskcfg|shifts|visitlog|assign|daylog)$/;
-function canRead_(col, me) { return STAFF_READ.test(col) || (me.role === 'admin' && col === 'checklog'); }
+const ROLES = { admin: '管理者', viewer: '檢視者', staff: '同事' };
+function canSeeAdmin_(me) { return me.role === 'admin' || me.role === 'viewer'; }
+function canRead_(col, me) { return STAFF_READ.test(col) || (canSeeAdmin_(me) && col === 'checklog'); }
 
 function handle_(b, me) {
   switch (b.a) {
@@ -299,12 +301,13 @@ function handle_(b, me) {
     case 'list': checkPath_(b.col); if (!canRead_(b.col, me)) throw new Error('沒有權限讀取'); return { items: list_(b.col) };
     case 'get': checkPath_(b.path); if (!canRead_(colOf_(b.path), me)) throw new Error('沒有權限讀取'); return { data: get_(b.path) };
     case 'query':
-      admin_(me); checkPath_(b.col); if (!canRead_(b.col, me)) throw new Error('沒有權限讀取');
+      if (!canSeeAdmin_(me)) throw new Error('這個功能只有管理者可以用'); checkPath_(b.col); if (!canRead_(b.col, me)) throw new Error('沒有權限讀取');
       return { items: list_(b.col).map(x => x.data).filter(v => v && v[b.field] >= b.from && v[b.field] <= b.to) };
     case 'set':
+      if (me.role === 'viewer') throw new Error('檢視帳號只能查看，不能修改資料');
       if (me.shared && !me.name) throw new Error('請先在上方填「填寫人」');
       return set_(b.path, b.data, me);
-    case 'del': return del_(b.path, me);
+    case 'del': if (me.role === 'viewer') throw new Error('檢視帳號只能查看，不能修改資料'); return del_(b.path, me);
   }
   throw new Error('不明的動作');
 }
