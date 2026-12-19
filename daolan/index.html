@@ -50,15 +50,15 @@ footer.by{text-align:center;font-size:13px;opacity:.7;padding:18px 0 24px;letter
 <script>
 {
 const sets={
-  tv:{n:7,dir:'tv',note:'電視播放版（金色）｜老照片年份待查，內容核對中'},
-  book:{n:12,dir:'book',note:'兒童繪本《我今天去陳德聚堂玩》｜試作版'}
+  tv:{n:7,dir:'tv',over:{6:'tv-2026/6.jpg'},note:'電視播放版（金色）｜老照片年份待查，內容核對中'},
+  book:{n:12,dir:'book',over:{10:'book-2026/10.jpg'},note:'兒童繪本《我今天去陳德聚堂玩》｜試作版'}
 };
 const strip=document.getElementById('strip'),count=document.getElementById('count'),note=document.getElementById('note');
 let cur='tv';
 function render(){
   cur=location.hash==='#book'?'book':'tv';
   const s=sets[cur];
-  strip.innerHTML=Array.from({length:s.n},(_,i)=>`<div class="slide"><img src="${s.dir}/${i}.jpg" alt="第 ${i+1} 張" loading="${i<2?'eager':'lazy'}"></div>`).join('');
+  strip.innerHTML=Array.from({length:s.n},(_,i)=>`<div class="slide"><img src="${(s.over&&s.over[i])||s.dir+'/'+i+'.jpg'}" alt="第 ${i+1} 張" loading="${i<2?'eager':'lazy'}"></div>`).join('');
   note.textContent=s.note;
   for(const k of ['tv','book'])document.getElementById('t-'+k).setAttribute('aria-current',k===cur);
   strip.scrollLeft=0;upd();
