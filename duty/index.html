@@ -47,7 +47,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .mode{font-size:13px;opacity:.85}
 .tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:10px;color:#fff;text-decoration:none;background:rgba(255,255,255,.12);font-weight:700}.tabs a[aria-current=page]{background:#fff;color:var(--red)}
 body.v-shift{--redbg:light-dark(#1d5a7a,#123a50);--red:light-dark(#1d5a7a,#6fb6dc);--soft:light-dark(#f1f7fb,#141c21);--line:light-dark(#d9e6ee,#26343d)}
-.tabs a#tab-check{box-shadow:inset 0 -4px 0 #6cc48a}.tabs a#tab-shift{box-shadow:inset 0 -4px 0 #6fb6dc}.tabs a#tab-visit{box-shadow:inset 0 -4px 0 #c79be0}.tabs a#tab-admin{box-shadow:inset 0 -4px 0 #b9b2ad}
+.tabs a#tab-check{box-shadow:inset 0 -4px 0 #6cc48a}.tabs a#tab-shift{box-shadow:inset 0 -4px 0 #6fb6dc}.tabs a#tab-visit{box-shadow:inset 0 -4px 0 #c79be0}.tabs a#tab-admin{box-shadow:inset 0 -4px 0 #b9b2ad}.tabs a#tab-todo{box-shadow:inset 0 -4px 0 #f0b45c}
+.tc{margin-inline-start:6px;background:#d9822b;color:#fff;border-radius:999px;font-size:12px;padding:0 7px;line-height:20px}
+body.v-todo{--redbg:light-dark(#8a4b12,#3d230b);--red:light-dark(#8a4b12,#f0b45c);--soft:light-dark(#fcf5ec,#1f1812);--line:light-dark(#efdfcb,#3a2c1f)}
+body.v-todo .ck{display:none}body:not(.v-todo) #todo{display:none}
 body.v-admin{--redbg:light-dark(#2c2724,#0c0a09);--red:light-dark(#2c2724,#e6ded8);--soft:light-dark(#f5f3f1,#1c1816)}
 body.v-admin .ck{display:none}body:not(.v-admin) #admin{display:none}
 body.v-visit{--redbg:light-dark(#5b2f78,#3a1d4f);--red:light-dark(#5b2f78,#c79be0);--soft:light-dark(#f7f2fa,#1b1520);--line:light-dark(#e6dbee,#33283b)}
@@ -60,7 +63,7 @@ body.v-shift .ck{display:none}body:not(.v-shift) #shift{display:none}
 </style>
 <header class="top"><div class="in">
   <div><h1>陳德聚堂工作台</h1><p id="sub">選一個工作日，做完一項勾一項。勾選時會記下填寫人與時間。</p></div>
-  <nav class="tabs"><a href="#check" id="tab-check">例行工作確認</a><a href="#shift" id="tab-shift">代班人員記錄</a><a href="#visit" id="tab-visit">每日到訪人數</a><a href="#admin" id="tab-admin">後台</a></nav>
+  <nav class="tabs"><a href="#check" id="tab-check">例行工作確認</a><a href="#shift" id="tab-shift">代班人員記錄</a><a href="#visit" id="tab-visit">每日到訪人數</a><a href="#todo" id="tab-todo">交辦事務<span class="tc" id="todo-count" hidden></span></a><a href="#admin" id="tab-admin">後台</a></nav>
   <div class="dbar ck">
     <span class="big" id="dlabel"></span>
     <button id="prev" aria-label="前一天">‹ 前一天</button>
@@ -201,6 +204,36 @@ td.n{white-space:nowrap}
 </section>
 
 <style>
+#todo{max-width:1240px;margin:auto;padding:clamp(20px,3vw,40px) max(5vw,16px) 48px}
+#todo h2{font-size:28px;padding-bottom:10px;border-bottom:3px solid var(--red);margin-bottom:18px;display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+#todo h2 .btn{font-size:16px}
+#tf[hidden]{display:none}
+.tdl{display:grid;gap:10px}
+.td{background:var(--card);border:1px solid var(--line);border-inline-start:6px solid var(--red);border-radius:12px;padding:14px 16px;display:grid;gap:6px}
+.td.late{border-inline-start-color:#c0392b}.td.done{opacity:.7;border-inline-start-color:var(--jade)}
+.td .tt{font-size:17px;font-weight:700;white-space:pre-wrap}.td.done .tt{text-decoration:line-through;text-decoration-color:var(--mut)}
+.td .mt{font-size:14px;color:var(--mut);display:flex;gap:6px 14px;flex-wrap:wrap}.td .mt b{color:var(--ink);font-weight:700}
+.td .due.late{color:#c0392b;font-weight:700}
+.td .nt{font-size:14px;white-space:pre-wrap}
+.td .rp{font-size:14px;padding:6px 8px;border-left:4px solid var(--jade);background:var(--soft);border-radius:4px;white-space:pre-wrap}
+.td .ac{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.td textarea{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card);font-size:16px;width:100%;resize:vertical}
+</style>
+<section id="todo">
+  <h2>交辦事務<button class="btn" id="t-new" type="button">＋ 新增交辦</button></h2>
+  <form class="sf" id="tf" hidden>
+    <label class="wide">交辦事項<textarea id="t-text" rows="2" required placeholder="要做什麼，越具體越好"></textarea></label>
+    <label>負責人<input id="t-to" list="names" placeholder="交給誰（可留空＝大家）"></label>
+    <label>期限<input type="date" id="t-due"></label>
+    <label>地點<select id="t-loc"><option value="">不限</option><option>陳德聚堂</option><option>柑仔店</option><option>陳德聚堂＋柑仔店</option></select></label>
+    <label class="wide">補充說明<input id="t-note" placeholder="聯絡人、物品位置、注意事項等"></label>
+    <button class="btn" type="submit" id="t-submit">新增交辦</button><button class="del" type="button" id="t-cancel">取消</button><span class="sfmsg" id="t-msg"></span>
+  </form>
+  <div class="flt"><label for="t-show">顯示</label><select id="t-show" style="min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card);font-size:16px"><option value="open">未完成</option><option value="done">已完成</option><option value="all">全部</option></select><span id="t-count"></span></div>
+  <div class="tdl" id="t-list"></div>
+</section>
+
+<style>
 .af{display:flex;gap:10px;flex-wrap:wrap;align-items:end;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px}
 .af label{display:grid;gap:4px;font-size:14px;font-weight:700}
 .af input,.af select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card);font-size:16px}
@@ -220,7 +253,7 @@ td.n{white-space:nowrap}
   <div class="af">
     <label>開始日期<input type="date" id="a-from"></label>
     <label>結束日期<input type="date" id="a-to"></label>
-    <label>類別<select id="a-kind"><option value="">全部</option><option>例行工作</option><option>當日回報</option><option>代班</option><option>到訪</option></select></label>
+    <label>類別<select id="a-kind"><option value="">全部</option><option>例行工作</option><option>當日回報</option><option>代班</option><option>到訪</option><option>交辦</option></select></label>
     <label>填寫人<input id="a-who" list="names" placeholder="全部"></label>
     <button class="btn" id="a-load" type="button">重新整理</button>
     <button class="btn" id="a-csv" type="button">匯出 CSV（Excel 可開）</button>
@@ -279,7 +312,7 @@ body.gated .gate{display:grid}body.gated>header,body.gated>main,body.gated>secti
 #sb-save{background:#d9822b;color:#fff;border:0}#sb-cancel{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5)}
 body:has(.savebar.on){padding-bottom:84px}
 @media(max-width:600px){.savebar span{flex:1 1 100%}.savebar button{flex:1}#sb-save{flex:2}body:has(.savebar.on){padding-bottom:130px}.toast{bottom:140px}}
-body.v-shift .savebar,body.v-visit .savebar,body.v-admin .savebar{display:none}
+body.v-shift .savebar,body.v-visit .savebar,body.v-admin .savebar,body.v-todo .savebar{display:none}
 </style>
 <div class="savebar" id="savebar"><span id="sb-txt"></span><button id="sb-cancel" type="button">取消</button><button id="sb-save" type="button">確認儲存</button></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -577,7 +610,7 @@ $("v-date").value=ymd(new Date());$("v-month").value=ymd(new Date()).slice(0,7);
 
 /* ---- 後台 ---- */
 let arows=[];
-const KC={"例行工作":"#22603a","當日回報":"#b8640f","代班":"#1d5a7a","到訪":"#5b2f78"};
+const KC={"例行工作":"#22603a","當日回報":"#b8640f","代班":"#1d5a7a","到訪":"#5b2f78","交辦":"#8a4b12"};
 const stamp=t=>{if(!t)return"";const d=new Date(t);return `${ymd(d)} ${hm(t)}`};
 async function loadAdmin(){
   let f=$("a-from").value,t=$("a-to").value;if(!f||!t)return;if(f>t)[f,t]=[t,f];
@@ -593,6 +626,7 @@ async function loadAdmin(){
   }catch(e){$("a-msg").textContent="讀取失敗，請再按一次重新整理。";return}
   Object.values(shifts).filter(r=>r.date>=f&&r.date<=t).forEach(r=>rows.push({date:r.date,kind:"代班",loc:r.loc,text:`${r.sub} 代 ${r.orig||"—"}・${r.slot}${r.from||r.to?" "+(r.from||"")+"–"+(r.to||""):""}${r.why?"・"+r.why:""}${r.log?"｜工作日誌："+r.log:"｜（尚未寫工作日誌）"}${r.handover?"｜特別交接："+r.handover:""}`,n:"",by:r.by||"",at:r.at}));
   Object.values(visits).filter(r=>r.date>=f&&r.date<=t).forEach(r=>rows.push({date:r.date,kind:"到訪",loc:r.loc,text:r.kind==="團體"?`團體：${r.name||""}${r.note?"・"+r.note:""}`:"散客",n:Number(r.n)||0,by:r.by||"",at:r.at}));
+  Object.values(todos).filter(r=>r.date>=f&&r.date<=t).forEach(r=>rows.push({date:r.date,kind:"交辦",loc:r.loc||"",text:`${r.text}・負責：${r.to||"大家"}${r.due?"・期限 "+r.due:""}${r.status==="done"?`｜已完成（${r.doneBy||""} ${stamp(r.doneAt)}）${r.reply?"："+r.reply:""}`:"｜未完成"}`,n:"",by:r.by||"",at:r.at}));
   rows.sort((a,b)=>b.date.localeCompare(a.date)||(b.at||0)-(a.at||0));
   arows=rows;
   const today=ymd(new Date()),past=ds.filter(d=>d<=today).length,dn=tasks().filter(x=>x.f==="d").length;
@@ -697,11 +731,60 @@ $("s-body").addEventListener("click",async e=>{
   pendingDel=null;try{await B.del(`shifts/${b.dataset.sid}`)}catch(err){b.textContent="刪不掉"}});
 $("s-month").addEventListener("change",renderShifts);
 $("s-date").value=ymd(new Date());$("s-month").value=ymd(new Date()).slice(0,7);
-const SUB={admin:"所有分頁填的資料都在這裡：依日期、類別、填寫人篩選，並可匯出 CSV。",check:"選一個工作日，做完一項勾一項，檢查沒按錯再按「確認儲存」。按「管理項目」可新增或移除工作項目。",shift:"有人代班時登記一筆：日期、時段、誰代誰。代班人員請寫工作日誌，下一班要知道的事寫在特別事項交接。",visit:"散客按＋1 計數，團體或導覽另外登記；下方看整月統計。"};
+
+/* ---- 交辦事務（只有知道權限密碼的人能新增、修改、刪除；大家都能回報完成） ---- */
+let todos={},tEdit=null,tPendDel=null;
+function renderTodos(){
+  const today=ymd(new Date()),show=$("t-show").value;
+  const all=Object.values(todos),open=all.filter(r=>r.status!=="done");
+  $("todo-count").hidden=!open.length;$("todo-count").textContent=open.length;
+  const rows=all.filter(r=>show==="all"||(show==="done"?r.status==="done":r.status!=="done"))
+    .sort((a,b)=>show==="done"?(b.doneAt||0)-(a.doneAt||0):((a.due||"9999").localeCompare(b.due||"9999")||(b.at||0)-(a.at||0)));
+  $("t-count").textContent=`共 ${rows.length} 筆`;
+  $("t-list").innerHTML=rows.length?rows.map(r=>{const done=r.status==="done",late=!done&&r.due&&r.due<today;
+    return `<div class="td${done?" done":late?" late":""}" data-tid="${esc(r.id)}">
+      <div class="tt">${esc(r.text)}</div>
+      <div class="mt"><span>負責：<b>${esc(r.to||"大家")}</b></span>${r.due?`<span class="due${late?" late":""}">期限：${esc(md(r.due))}（${WD[parse(r.due).getDay()]}）${late?"・已過期":""}</span>`:""}${r.loc?`<span>${esc(r.loc)}</span>`:""}<span>${esc(r.by||"")} ${esc(stamp(r.at))} 交辦</span></div>
+      ${r.note?`<div class="nt">${esc(r.note)}</div>`:""}
+      ${done?`<div class="rp">✓ ${esc(r.doneBy||"")} ${esc(stamp(r.doneAt))} 完成${r.reply?"：\n"+esc(r.reply):""}</div>`:""}
+      <div class="ac">${done?`<button class="del" data-undo="1">改回未完成</button>`:`<button class="logbtn" data-fin="1">回報完成</button>`}<button class="del" data-edit="1">修改</button><button class="del" data-tdel="1">刪除</button></div>
+    </div>`}).join(""):`<p class="empty">${show==="done"?"還沒有完成的交辦。":"目前沒有待辦的交辦事務。"}</p>`;
+}
+function tForm(r){tEdit=r?r.id:null;$("tf").hidden=false;$("t-msg").textContent="";
+  $("t-text").value=r?.text||"";$("t-to").value=r?.to||"";$("t-due").value=r?.due||"";$("t-loc").value=r?.loc||"";$("t-note").value=r?.note||"";
+  $("t-submit").textContent=r?"儲存修改":"新增交辦";$("t-text").focus()}
+$("t-new").onclick=()=>guard(()=>tForm(null),"新增交辦需要權限密碼。");
+$("t-cancel").onclick=()=>{$("tf").hidden=true;tEdit=null};
+$("t-show").addEventListener("change",renderTodos);
+$("tf").addEventListener("submit",async e=>{e.preventDefault();
+  if(lockDoc&&!unlocked()){$("t-msg").textContent="需要權限密碼。";return}
+  const text=$("t-text").value.trim();if(!text){$("t-msg").textContent="請填交辦事項。";return}
+  const name=$("name").value.trim();if(!name){$("t-msg").textContent="請先在上方填「填寫人」。";$("name").classList.add("need");$("name").focus();return}
+  const old=tEdit&&todos[tEdit];
+  const r=old?{...old,text,to:$("t-to").value.trim(),due:$("t-due").value,loc:$("t-loc").value,note:$("t-note").value.trim(),editBy:name,editAt:Date.now()}
+    :{id:"t"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),text,to:$("t-to").value.trim(),due:$("t-due").value,loc:$("t-loc").value,note:$("t-note").value.trim(),by:name,at:Date.now(),date:ymd(new Date()),status:"open"};
+  try{await B.set(`assign/${r.id}`,r);if(r.to)rememberName(r.to);$("tf").hidden=true;tEdit=null;$("t-show").value="open";renderTodos();toast(old?"已儲存修改。":"已新增交辦。")}
+  catch(err){$("t-msg").textContent="沒有存到，請再試一次。"}});
+$("t-list").addEventListener("click",async e=>{
+  const card=e.target.closest("[data-tid]");if(!card)return;const r=todos[card.dataset.tid];if(!r)return;
+  if(e.target.closest("[data-fin]")){const ac=e.target.closest(".ac");
+    ac.innerHTML=`<textarea rows="2" class="rpi" placeholder="回報（可留空）：做了什麼、結果如何"></textarea><button class="logbtn" data-ok="1">確認完成</button><button class="del" data-x="1">取消</button>`;ac.querySelector(".rpi").focus();return}
+  if(e.target.closest("[data-x]")){renderTodos();return}
+  if(e.target.closest("[data-ok]")){const name=$("name").value.trim();
+    if(!name){toast("請先在上方填「填寫人」。",true);$("name").classList.add("need");$("name").focus();return}
+    const reply=card.querySelector(".rpi").value.trim();
+    try{await B.set(`assign/${r.id}`,{...r,status:"done",doneBy:name,doneAt:Date.now(),doneDate:ymd(new Date()),reply});toast("已回報完成。")}catch(err){toast("沒有存到，請再試一次。",true)}return}
+  if(e.target.closest("[data-undo]")){guard(async()=>{const {doneBy,doneAt,doneDate,reply,...rest}=r;try{await B.set(`assign/${r.id}`,{...rest,status:"open"})}catch(err){toast("沒有存到，請再試一次。",true)}},"改回未完成需要權限密碼。");return}
+  if(e.target.closest("[data-edit]")){guard(()=>{tForm(r);scrollTo({top:$("todo").offsetTop,behavior:"smooth"})},"修改交辦需要權限密碼。");return}
+  const d=e.target.closest("[data-tdel]");
+  if(d){guard(async()=>{if(tPendDel!==r.id){tPendDel=r.id;renderTodos();const b=$("t-list").querySelector(`[data-tid="${CSS.escape(r.id)}"] [data-tdel]`);if(b)b.textContent="再按一次確認刪除";return}
+    tPendDel=null;try{await B.del(`assign/${r.id}`);toast("已刪除。")}catch(err){toast("刪不掉，請再試一次。",true)}},"刪除交辦需要權限密碼。")}
+});
+const SUB={todo:"主管交辦的事情列在這裡。做完請按「回報完成」，寫一下結果。新增、修改、刪除需要權限密碼。",admin:"所有分頁填的資料都在這裡：依日期、類別、填寫人篩選，並可匯出 CSV。",check:"選一個工作日，做完一項勾一項，檢查沒按錯再按「確認儲存」。按「管理項目」可新增或移除工作項目。",shift:"有人代班時登記一筆：日期、時段、誰代誰。代班人員請寫工作日誌，下一班要知道的事寫在特別事項交接。",visit:"散客按＋1 計數，團體或導覽另外登記；下方看整月統計。"};
 function route(){const h=location.hash.slice(1),v=SUB[h]?h:"check";
-  ["shift","visit","admin"].forEach(k=>document.body.classList.toggle("v-"+k,v===k));
+  ["shift","visit","admin","todo"].forEach(k=>document.body.classList.toggle("v-"+k,v===k));
   if(v==="admin"){$("admin").classList.add("veil");if(started&&lockLoaded)guard(()=>{$("admin").classList.remove("veil");loadAdmin();loadYear()},"後台需要權限密碼。")}
-  ["check","shift","visit","admin"].forEach(k=>$("tab-"+k).setAttribute("aria-current",v===k?"page":"false"));$("sub").textContent=SUB[v]}
+  ["check","shift","visit","todo","admin"].forEach(k=>$("tab-"+k).setAttribute("aria-current",v===k?"page":"false"));$("sub").textContent=SUB[v]}
 addEventListener("hashchange",route);route();
 
 /* ---- start: render now, light up shared mode when ready ---- */
@@ -712,6 +795,7 @@ function start(shared){
   B.watchCol("taskcfg",o=>{cfg=o;render()});
   B.watchCol("shifts",o=>{shifts=o;renderShifts()});
   B.watchCol("visitlog",o=>{visits=o;renderVisits()});
+  B.watchCol("assign",o=>{todos=o;renderTodos()});
   load();
   B.watchDoc("config/lock",o=>{const first=!lockLoaded;lockDoc=o&&o.hash?o:null;lockLoaded=true;
     if(first&&location.hash==="#admin")route()});
