@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>陳德聚堂導覽展</title>
-<meta name="claude:search" content="陳德聚堂主題導覽展的線上瀏覽頁。可以左右翻看 7 張電視播放版畫面，或切換看兒童繪本《我今天去陳德聚堂玩》12 頁。金色廟宇匾額風格，像一本可翻閱的展覽圖冊。">
+<meta name="claude:search" content="陳德聚堂主題導覽展的線上瀏覽頁。可以左右翻看 7 張電視播放版畫面，或切換看兒童繪本《我今天去陳德聚堂玩》12 頁，以及歷代世祖世系表（少典氏到渡臺始祖陳澤）。金色廟宇匾額風格，像一本可翻閱的展覽圖冊。">
 <style>
 /* VOICE: 安靜、典雅，像翻展覽圖冊
    IDEA: 廟裡的金箔匾額框住一張張畫面
@@ -19,7 +19,7 @@ body{margin:0;background:radial-gradient(ellipse at 70% 0%,light-dark(#e3c27a,#3
 header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;padding:24px max(4vw,16px) 12px;max-width:1400px;margin:auto}
 h1{margin:0;font-size:clamp(26px,4vw,40px);font-weight:800;letter-spacing:.12em;line-height:1.1}
 h1 small{display:block;font-size:15px;font-weight:500;letter-spacing:.06em;opacity:.8;margin-top:6px}
-.tabs{display:flex;gap:8px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
 .tabs a{padding:10px 18px;min-height:44px;border:1px solid currentColor;color:var(--ink);text-decoration:none;border-radius:2px;font-weight:800}
 .tabs a[aria-current=true]{background:var(--seal);border-color:var(--seal);color:#f5e6c8}
 main{max-width:none;margin:0;padding:0 0 24px}
@@ -34,20 +34,132 @@ main{max-width:none;margin:0;padding:0 0 24px}
 .count{font-weight:800;letter-spacing:.1em;min-width:5em;text-align:center}
 .note{text-align:center;font-size:13px;opacity:.75;margin-top:14px}
 footer.by{text-align:center;font-size:13px;opacity:.7;padding:18px 0 24px;letter-spacing:.08em}
+/* 世系表 */
+#sxv{max-width:1100px;margin:auto;padding:0 max(4vw,16px) 24px;--card:light-dark(#f6ead0,#1d150d);--line:light-dark(#a88246,#6b5232);--gold:light-dark(#8a6326,#c9a05a);--mute:light-dark(#5a4330,#cdb995);line-height:1.75}
+#sxv[hidden]{display:none}
+#sxv .lead{margin:4px 0 6px;color:var(--mute)}
+#sxv nav.toc{display:flex;flex-wrap:wrap;gap:6px 8px;font-size:14px;padding:8px 0 0}
+#sxv nav.toc a{text-decoration:none;border:1px solid var(--line);padding:4px 10px;color:var(--ink);background:var(--card)}
+#sxv nav.toc a:hover,#sxv nav.toc a:focus-visible{border-color:var(--seal);color:var(--seal)}
+#sxv section{padding:26px 0 6px;border-bottom:1px solid var(--line);scroll-margin-top:12px}
+#sxv h2{font-size:clamp(21px,3vw,26px);font-weight:800;letter-spacing:.12em;margin:0 0 2px;display:flex;align-items:center;gap:12px}
+#sxv h2::before{content:"";flex:0 0 10px;height:26px;background:var(--seal)}
+#sxv h2 .gen{font-size:14px;color:var(--gold);letter-spacing:.06em}
+#sxv .desc{margin:4px 0 14px;max-width:46em}
+#sxv .sm{margin:6px 0 0;font-size:14px}
+#sxv ol.chain{list-style:none;margin:0 0 12px;padding:14px 16px;background:var(--card);border:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 0;line-height:1.5}
+#sxv ol.chain li{white-space:nowrap}
+#sxv ol.chain li+li::before{content:"─";color:var(--gold);margin:0 3px}
+#sxv ol.chain li.go::before{content:"";margin:0}
+#sxv ol.chain li.go{color:var(--seal);font-weight:800;margin-left:6px}
+#sxv .treebox{background:var(--card);border:1px solid var(--line);padding:14px 16px 10px;margin:0 0 12px;overflow-x:auto}
+#sxv ul.tree,#sxv ul.tree ul{list-style:none;margin:0;padding:0}
+#sxv ul.tree ul{margin-left:14px;padding-left:16px;border-left:2px solid var(--line)}
+#sxv ul.tree li{position:relative;padding:3px 0}
+#sxv ul.tree ul>li::before{content:"";position:absolute;left:-16px;top:1em;width:12px;border-top:2px solid var(--line)}
+#sxv ul.tree ul>li:last-child::after{content:"";position:absolute;left:-18px;top:calc(1em + 2px);bottom:0;border-left:2px solid var(--card)}
+#sxv .n small{font-size:12px;color:var(--mute);margin-left:4px}
+#sxv .run i{font-style:normal;color:var(--gold);margin:0 2px}
+#sxv .tree>li>.n,#sxv .tree>li>.run>.n:first-child,#sxv .hl{font-weight:800;color:var(--seal)}
+#sxv .three{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+#sxv .three h3{margin:0 0 4px;font-size:17px;letter-spacing:.1em}
+#sxv .three .box{background:var(--card);border:1px solid var(--line);padding:12px 14px}
+#sxv .three ol.chain{padding:0;border:0;background:none;margin:0}
+#sxv .hall{background:var(--seal);color:#f4ecdf;padding:22px 24px;margin:28px 0 8px}
+#sxv .hall h2{color:#f4ecdf}#sxv .hall h2::before{background:#f4ecdf}
+#sxv .hall p{margin:8px 0 0}
+#sxv .note{text-align:left;opacity:1;margin-top:22px;font-size:14px;color:var(--mute)}
+#sxv .note p{margin:6px 0}
 @media(prefers-reduced-motion:no-preference){.strip{scroll-behavior:smooth}}
 </style>
 </head>
 <body>
 <header>
   <h1>陳德聚堂導覽展<small>線上瀏覽版</small></h1>
-  <nav class="tabs"><a href="#tv" id="t-tv">電視播放版</a><a href="#book" id="t-book">兒童繪本</a></nav>
+  <nav class="tabs"><a href="#tv" id="t-tv">電視播放版</a><a href="#book" id="t-book">兒童繪本</a><a href="#shixi" id="t-shixi">歷代世系表</a></nav>
 </header>
-<main>
+<main id="slides">
   <div class="strip" id="strip"></div>
   <div class="bar"><button id="prev" aria-label="上一張">‹</button><span class="count" id="count"></span><button id="next" aria-label="下一張">›</button></div>
   <p class="note" id="note"></p>
   <p class="note">點圖可全螢幕，再點一下或按 Esc 回來</p>
 </main>
+<section id="sxv" hidden aria-label="歷代世祖世系表">
+  <h2 style="font-size:clamp(24px,3.6vw,34px)">歷代世祖世系表</h2>
+  <p class="lead">從中華炎黃始祖少典氏，經虞舜、陳胡公、潁川陳寔、開漳聖王、北溪陳淳、俊美陳氏，一路接到霞寮陳氏與德聚堂渡臺始祖陳澤。</p>
+<nav class="toc" aria-label="段落">
+  <a href="#sx-yan">炎黃始祖</a><a href="#sx-yu">有虞衍派</a><a href="#sx-hu">陳胡公</a><a href="#sx-ying">潁川衍派</a><a href="#sx-san">三派入閩</a><a href="#sx-zhang">開漳聖王派</a><a href="#sx-bx">北溪派</a><a href="#sx-jm">俊美陳氏</a><a href="#sx-xl">霞寮陳氏</a><a href="#sx-djt">德聚堂</a>
+</nav>
+
+
+<section id="sx-yan">
+  <h2>中華炎黃始祖</h2>
+  <p class="desc">少典氏，「有熊」部落首領。</p>
+  <ol class="chain"><li class="hl">少典氏</li><li>勗其</li><li>巨駓</li><li>芒昧</li><li>夷栗</li><li>柏堅</li><li>諱節</li><li>赫胡</li><li>封胥</li><li>依盧</li><li>啟昆</li><li>黃帝</li><li>昌意</li><li>顓頊</li><li>窮蟬（虞幕）</li><li>敬康</li><li>句望</li><li>橋牛</li><li>瞽叟</li><li class="hl">虞舜</li><li class="go" aria-hidden="true">→</li></ol>
+</section>
+
+<section id="sx-yu">
+  <h2>有虞衍派 <span class="gen">虞舜 → 胡公滿</span></h2>
+  <p class="desc">陳姓上代始祖，出自（黃帝九世）孫虞舜之後，因號有虞，有「有虞衍派」之稱。</p>
+  <ol class="chain"><li class="hl">虞舜</li><li>商均</li><li>箕伯</li><li>強虞</li><li>虞頡</li><li>虞思</li><li>有龍</li><li>壽肸</li><li>叔儀</li><li>康仲</li><li>祖媯</li><li>發</li><li>媯方</li><li>振</li><li>維</li><li>壽固</li><li>敖</li><li>勝</li><li>元捷</li><li>偃</li><li>姑猛</li><li>公允</li><li>蘭</li><li>填叔</li><li>野</li><li>無斁</li><li>菑</li><li>叔正</li><li>獻子</li><li>亞壽</li><li>原壽</li><li>夢延</li><li>閼父</li><li class="hl">媯滿（胡公）</li><li class="go" aria-hidden="true">→</li></ol>
+</section>
+
+<section id="sx-hu">
+  <h2>陳胡公 <span class="gen">陳氏始祖</span></h2>
+  <p class="desc">舜帝三十四世孫滿，出自媯姓，因被周武王封於陳國而得姓，稱陳侯，卒謚胡，故曰陳胡公，亦稱胡公滿，為陳氏始祖。</p>
+  <ol class="chain"><li class="hl">媯滿</li><li>申公皋侯</li><li>孝公突</li><li>慎公圍戎</li><li>幽公寧</li><li>釐公孝</li><li>武公靈</li><li>平公燮</li><li>文公圍</li><li>桓公鮑</li><li>宣公杵臼</li><li>穆公款</li><li>共公朔</li><li>靈公平國</li><li>成公午</li><li>哀公溺</li><li>偃師</li><li>惠公吳</li><li>懷公柳</li><li>陳閔公</li><li>陳衍（戶牖派）</li><li>陳璉</li><li>陳履</li><li>周昌</li><li>陳裔</li><li>仲丕</li><li>從善</li><li>德紹</li><li>陳述</li><li>陳平</li><li>陳原</li><li>子遠</li><li>陳澄</li><li>與京</li><li>陳考</li><li>陳湯</li><li>陳鴻</li><li>陳晟</li><li>會可</li><li>陳珍</li><li>陳嗣</li><li>陳翔</li><li class="hl">陳寔</li><li class="go" aria-hidden="true">→</li></ol>
+</section>
+
+<section id="sx-ying">
+  <h2>潁川衍派 <span class="gen">胡公四十三世孫陳寔</span></h2>
+  <p class="desc">陳寔，東漢桓帝時為太丘長，至南朝陳宣帝太建元年（西元 569 年）追封潁川侯，被尊為潁川始祖，有「潁川衍派」之稱。</p>
+  <div class="treebox"><ul class="tree"><li><span class="n">陳寔</span><ul><li><span class="run"><span class="n">陳紀</span><i>─</i><span class="n">陳群</span></span><ul><li><span class="n">陳泰</span><ul><li><span class="run"><span class="n">陳訴</span><i>─</i><span class="n">陳謝</span><i>─</i><span class="n">陳頵</span><i>─</i><span class="n">陳潭</span><i>─</i><span class="n">欽約</span><i>─</i><span class="n">陳懷</span><i>─</i><span class="n">建丙 →將軍派</span></span></li><li><span class="n">陳準</span><ul><li><span class="n">陳匡</span><ul><li><span class="run"><span class="n">陳達</span><i>─</i><span class="n">陳康</span><i>─</i><span class="n">陳英</span><i>─</i><span class="n">公弼</span><i>─</i><span class="n">陳鼎 →南朝派</span></span></li><li><span class="run"><span class="n">顯逵</span><i>─</i><span class="n">尚之</span><i>─</i><span class="n">霸圖</span><i>─</i><span class="n">巖公</span><i>─</i><span class="n">亮公 →太傅派</span></span></li></ul></li></ul></li></ul></li></ul></li><li><span class="run"><span class="n">陳憂</span><i>─</i><span class="n">祐</span><i>─</i><span class="n">議</span></span></li><li><span class="run"><span class="n">陳洽</span><i>─</i><span class="n">唐公</span></span></li><li><span class="n">陳諶</span><ul><li><span class="n">孝先</span><ul><li><span class="n">陳矯（琳）</span><ul><li><span class="n">疇</span></li><li><span class="n">壽</span></li></ul></li><li><span class="n">陳坦</span></li></ul></li></ul></li><li><span class="n">陳信</span></li><li><span class="run"><span class="n">陳光</span><i>─</i><span class="n">陳締</span><i>─</i><span class="n">陳岩</span><i>─</i><span class="n">陳亮</span></span></li></ul></li></ul></div>
+</section>
+
+<section id="sx-san">
+  <h2>三派入閩</h2>
+  <p class="desc">潁川派再支分為太傅、將軍、南朝三派入閩。</p>
+  <div class="three">
+    <div class="box"><h3>將軍派</h3><ol class="chain"><li class="hl">建丙</li><li>陳肅</li><li>陳任</li><li>本昭</li><li>時傑</li><li>景文</li><li>伯紹</li><li>霸漢</li><li>果仁</li><li>克耕</li><li>陳政</li><li class="hl">元光</li></ol><p class="desc" class="sm">元光：宋封廣濟王，明封開漳聖王。</p></div>
+    <div class="box"><h3>南朝派</h3><ol class="chain"><li class="hl">陳鼎</li><li>陳安</li><li>陳高</li><li>陳詠</li><li>陳猛</li><li>道巨</li><li>文贊</li><li class="hl">霸先</li></ol></div>
+    <div class="box"><h3>太傅派</h3><ol class="chain"><li class="hl">亮公</li><li>錡公</li><li>範公</li><li>忠公</li><li class="hl">邕公</li></ol></div>
+  </div>
+</section>
+
+<section id="sx-zhang">
+  <h2>開漳聖王派</h2>
+  <div class="treebox"><ul class="tree"><li><span class="run"><span class="n">政公</span><i>─</i><span class="n">元光</span><i>─</i><span class="n">珦公</span></span><ul><li><span class="n">鄷公</span><ul><li><span class="n">詠公「石繩派」</span></li><li><span class="n">謨公「北溪派」</span></li><li><span class="n">訏公「甲州派」</span></li></ul></li></ul></li></ul></div>
+</section>
+
+<section id="sx-bx">
+  <h2>北溪派</h2>
+  <p class="desc">陳淳，朱熹門生，開漳二十世，號北溪，南宋理學家。</p>
+  <ol class="chain"><li class="hl">謨公</li><li>則</li><li>湯</li><li>江</li><li>鵑</li><li>田</li><li>通</li><li>天壽</li><li>紱</li><li>舀</li><li>援</li><li>大謀</li><li>舟</li><li>謾</li><li>元甫</li><li class="hl">陳淳</li><li class="go" aria-hidden="true">→</li></ol>
+  <ol class="chain"><li class="hl">陳淳</li><li>矩</li><li>太燮</li><li>子珏</li><li>世玉</li><li class="hl">均惠</li><li class="go" aria-hidden="true">→</li></ol>
+  <p class="desc">均惠於元朝初拒朝廷徵召，攜眷隱居龍溪縣六都小桃源（龍應寺），後定居於六都峨山之陽俊美，為俊美陳氏一世祖。</p>
+</section>
+
+<section id="sx-jm">
+  <h2>俊美陳氏</h2>
+  <ol class="chain"><li class="hl">均惠</li><li>瑞榮</li><li>淮濟</li><li>佛才</li><li>達生</li><li>古榕</li><li class="hl">屠龍</li><li class="go" aria-hidden="true">→</li></ol>
+  <p class="desc">屠龍（俊美七世），字子宜，古榕公次子，於明正統年間（1436～1449 年）自庵兜社（龍溪縣南鄉）遷居龍溪縣五都留田保禾平霞寮社，為霞寮陳氏始祖。</p>
+</section>
+
+<section id="sx-xl">
+  <h2>霞寮陳氏 <span class="gen">世數以屠龍為一世</span></h2>
+  <div class="treebox"><ul class="tree"><li><span class="run"><span class="n">屠龍<small>一世</small></span><i>─</i><span class="n">劻<small>二世</small></span><i>─</i><span class="n">懷<small>三世</small></span><i>─</i><span class="n">添<small>四世</small></span><i>─</i><span class="n">熾<small>五世</small></span></span><ul><li><span class="n">有績<small>六世</small></span><ul><li><span class="n"><b class="hl">澤</b><small>七世・渡臺始祖</small></span><ul><li><span class="n">安<small>八世・陳亥之子過繼</small></span><ul><li><span class="n">焜</span></li><li><span class="n">煌</span></li><li><span class="n">煒</span></li><li><span class="n">烈</span></li><li><span class="run"><span class="n">炘<small>九世</small></span><i>─</i><span class="n">廷珍</span><i>─</i><span class="n">鉅（祭祀公業陳友建）</span></span></li></ul></li></ul></li><li><span class="n">丑</span></li><li><span class="n">亥<small>陳安生父</small></span></li><li><span class="n">拱</span></li></ul></li></ul></li></ul></div>
+</section>
+
+<div class="hall" id="sx-djt">
+  <h2>堂號：德聚堂</h2>
+  <p>渡臺始祖陳澤。俊美派下霞寮陳澤（俊美十三世）四兄弟一族，傳裔於臺灣。陳澤五十一歲得子，稱為「五一」，因早夭；陳澤病故無嗣，由三弟陳亥之子陳彬過繼，在霞寮正名陳安，承繼陳澤房下作為長子，世代繁衍，今為臺南望族。</p>
+</div>
+
+<div class="note">
+  <p>編修族譜是一項複雜、細緻而艱鉅的任務。為了讓後人清楚家族的來龍去脈，晚輩發現本堂之渡臺始祖已被誤載後，就開始默默繼續追查，在小心求證下，已將上接支系彙整，在此略為介紹本宗直系世系，利於後人追本溯源，也待更多族親陸續提供相關資料，以更臻完備。</p>
+  <p>西元 2014 年 12 月 5 日　陳君豪　增修</p>
+</div>
+</section>
 <footer class="by">cmse.tainan</footer>
 <script>
 {
@@ -58,7 +170,11 @@ const sets={
 const strip=document.getElementById('strip'),count=document.getElementById('count'),note=document.getElementById('note');
 let cur='tv';
 function render(){
-  cur=location.hash==='#book'?'book':'tv';
+  const h=location.hash,sx=h==='#shixi'||h.startsWith('#sx-');
+  document.getElementById('slides').hidden=sx;document.getElementById('sxv').hidden=!sx;
+  document.getElementById('t-shixi').setAttribute('aria-current',sx);
+  if(sx){for(const k of ['tv','book'])document.getElementById('t-'+k).setAttribute('aria-current',false);if(h!=='#shixi'){const t=document.getElementById(h.slice(1));t&&t.scrollIntoView()}return}
+  cur=h==='#book'?'book':'tv';
   const s=sets[cur];
   strip.innerHTML=Array.from({length:s.n},(_,i)=>`<div class="slide"><img src="${(s.over&&s.over[i])||s.dir+'/'+i+'.jpg'}" alt="第 ${i+1} 張" loading="${i<2?'eager':'lazy'}"></div>`).join('');
   note.textContent=s.note;
@@ -70,7 +186,7 @@ function upd(){count.textContent=(idx()+1)+' / '+sets[cur].n}
 function go(d){const i=Math.max(0,Math.min(sets[cur].n-1,idx()+d));strip.children[i].scrollIntoView({block:'nearest',inline:'center'})}
 document.getElementById('prev').addEventListener('click',()=>go(-1));
 document.getElementById('next').addEventListener('click',()=>go(1));
-document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
+document.addEventListener('keydown',e=>{if(!document.getElementById('sxv').hidden)return;if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
 strip.addEventListener('scroll',()=>requestAnimationFrame(upd));
 strip.addEventListener('click',e=>{if(e.target.tagName!=='IMG')return;const i=idx();if(document.fullscreenElement)document.exitFullscreen();else if(strip.requestFullscreen)strip.requestFullscreen().then(()=>strip.children[i].scrollIntoView({block:'nearest',inline:'center'})).catch(()=>{})});
 document.addEventListener('fullscreenchange',()=>{const i=idx();setTimeout(()=>strip.children[i]&&strip.children[i].scrollIntoView({block:'nearest',inline:'center'}),50)});
