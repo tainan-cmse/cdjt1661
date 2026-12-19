@@ -414,7 +414,7 @@ const isAdmin=()=>!!(window.cdjMe&&window.cdjMe.role==="admin");
 
 /* ---- 網站版：Google 試算表後台 ---- */
 /* 第二版：每人一組帳號。把新部署的 Apps Script 網址貼在下面引號裡 */
-const API="__API_V2__";
+const API="https://script.google.com/macros/s/AKfycbwvN-m2zdMNB_oWeP1SzQSIFljhBdhCX7Y78p-JlnnOAu7wr4nEZbwaB4oHmPlKjyY/exec";
 const API_OK=/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(API);
 function setMode(ok){if(!API)return;$("mode").textContent=ok?"已連線到 Google 試算表後台：大家填的資料都會同步（約 20 秒更新一次）。":"暫時連不上後台，請檢查網路；剛剛填的內容可能沒有存到。"}
 if(API){
