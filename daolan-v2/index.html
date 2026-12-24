@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>陳德聚堂導覽展（手繪風格試作）</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="陳德聚堂主題導覽展的完整線上版：導覽首頁、陳澤年表、歷史地圖（臺江內海、熱蘭遮城、鄭氏軍備圖）、歷代世系表、族譜故事（出奔易姓、陳永華譜系）、修復前老照片、德聚堂租單古文書、陳君豪繪製的臺灣八景，以及電視播放版與兒童繪本。素材多由宗親陳君豪提供。金色廟宇匾額風格。">
+<style>
+/* 手繪墨線版：白底、墨黑線、金色與綠色 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap');
+:root{color-scheme:light dark;--bg:light-dark(#c9a05a,#2a1e12);--ink:light-dark(#2b1d12,#f1e2c4);--seal:#a3281c;--panel:light-dark(#b8904a,#1d150d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(ellipse at 70% 0%,light-dark(#e3c27a,#3b2a18),var(--bg) 60%);color:var(--ink);font:16px/1.55 "Noto Serif TC",serif;min-height:100vh;overflow-x:clip}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;padding:24px max(4vw,16px) 12px;max-width:1400px;margin:auto}
+h1{margin:0;font-size:clamp(26px,4vw,40px);font-weight:800;letter-spacing:.12em;line-height:1.1}
+h1 small{display:block;font-size:15px;font-weight:500;letter-spacing:.06em;opacity:.8;margin-top:6px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs a{padding:8px 14px;min-height:44px;border:1px solid currentColor;color:var(--ink);text-decoration:none;border-radius:2px;font-weight:800}
+.tabs a[aria-current=true]{background:var(--seal);border-color:var(--seal);color:#f5e6c8}
+main{max-width:none;margin:0;padding:0 0 24px}
+.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;scrollbar-width:none;padding:0 0 14px}
+.strip::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;display:flex;justify-content:center}
+.slide img{display:block;width:100%;height:auto;max-height:calc(100svh - 150px);object-fit:contain;cursor:zoom-in}
+.strip:fullscreen{background:#000;padding:0}.strip:fullscreen .slide img{max-height:100vh;height:100vh;cursor:zoom-out}
+.bar{display:flex;align-items:center;justify-content:center;gap:18px}
+.bar button{width:48px;height:48px;border-radius:50%;border:1px solid var(--ink);background:transparent;color:var(--ink);font-size:22px;cursor:pointer}
+.bar button:focus-visible,.tabs a:focus-visible{outline:3px solid var(--seal);outline-offset:2px}
+.count{font-weight:800;letter-spacing:.1em;min-width:5em;text-align:center}
+.note{text-align:center;font-size:13px;opacity:.75;margin-top:14px}
+footer.by{text-align:center;font-size:13px;opacity:.7;padding:18px 0 24px;letter-spacing:.08em}
+/* 世系表 */
+#sxv{max-width:1100px;margin:auto;padding:0 max(4vw,16px) 24px;--card:light-dark(#f6ead0,#1d150d);--line:light-dark(#a88246,#6b5232);--gold:light-dark(#8a6326,#c9a05a);--mute:light-dark(#5a4330,#cdb995);line-height:1.75}
+#sxv[hidden]{display:none}
+#sxv .lead{margin:4px 0 6px;color:var(--mute)}
+#sxv nav.toc{display:flex;flex-wrap:wrap;gap:6px 8px;font-size:14px;padding:8px 0 0}
+#sxv nav.toc a{text-decoration:none;border:1px solid var(--line);padding:4px 10px;color:var(--ink);background:var(--card)}
+#sxv nav.toc a:hover,#sxv nav.toc a:focus-visible{border-color:var(--seal);color:var(--seal)}
+#sxv section{padding:26px 0 6px;border-bottom:1px solid var(--line);scroll-margin-top:12px}
+#sxv h2{font-size:clamp(21px,3vw,26px);font-weight:800;letter-spacing:.12em;margin:0 0 2px;display:flex;align-items:center;gap:12px}
+#sxv h2::before{content:"";flex:0 0 10px;height:26px;background:var(--seal)}
+#sxv h2 .gen{font-size:14px;color:var(--gold);letter-spacing:.06em}
+#sxv .desc{margin:4px 0 14px;max-width:46em}
+#sxv .sm{margin:6px 0 0;font-size:14px}
+#sxv ol.chain{list-style:none;margin:0 0 12px;padding:14px 16px;background:var(--card);border:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 0;line-height:1.5}
+#sxv ol.chain li{white-space:nowrap}
+#sxv ol.chain li+li::before{content:"─";color:var(--gold);margin:0 3px}
+#sxv ol.chain li.go::before{content:"";margin:0}
+#sxv ol.chain li.go{color:var(--seal);font-weight:800;margin-left:6px}
+#sxv .treebox{background:var(--card);border:1px solid var(--line);padding:14px 16px 10px;margin:0 0 12px;overflow-x:auto}
+#sxv ul.tree,#sxv ul.tree ul{list-style:none;margin:0;padding:0}
+#sxv ul.tree ul{margin-left:14px;padding-left:16px;border-left:2px solid var(--line)}
+#sxv ul.tree li{position:relative;padding:3px 0}
+#sxv ul.tree ul>li::before{content:"";position:absolute;left:-16px;top:1em;width:12px;border-top:2px solid var(--line)}
+#sxv ul.tree ul>li:last-child::after{content:"";position:absolute;left:-18px;top:calc(1em + 2px);bottom:0;border-left:2px solid var(--card)}
+#sxv .n small{font-size:12px;color:var(--mute);margin-left:4px}
+#sxv .run i{font-style:normal;color:var(--gold);margin:0 2px}
+#sxv .tree>li>.n,#sxv .tree>li>.run>.n:first-child,#sxv .hl{font-weight:800;color:var(--seal)}
+#sxv .three{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+#sxv .three h3{margin:0 0 4px;font-size:17px;letter-spacing:.1em}
+#sxv .three .box{background:var(--card);border:1px solid var(--line);padding:12px 14px}
+#sxv .three ol.chain{padding:0;border:0;background:none;margin:0}
+#sxv .hall{background:var(--seal);color:#f4ecdf;padding:22px 24px;margin:28px 0 8px}
+#sxv .hall h2{color:#f4ecdf}#sxv .hall h2::before{background:#f4ecdf}
+#sxv .hall p{margin:8px 0 0}
+#sxv .note{text-align:left;opacity:1;margin-top:22px;font-size:14px;color:var(--mute)}
+#sxv .note p{margin:6px 0}
+/* 共用文章分頁 */
+.view{max-width:1100px;margin:auto;padding:0 max(4vw,16px) 24px;--card:light-dark(#f6ead0,#1d150d);--line:light-dark(#a88246,#6b5232);--gold:light-dark(#8a6326,#c9a05a);--mute:light-dark(#5a4330,#cdb995);line-height:1.8}
+.view[hidden]{display:none}
+.view a{color:var(--seal)}
+.view .vt{font-size:clamp(24px,3.6vw,34px);font-weight:800;letter-spacing:.12em;margin:8px 0 2px}
+.view .lead{margin:4px 0 8px;color:var(--mute);max-width:52em}
+.view h3{font-size:clamp(19px,2.6vw,23px);letter-spacing:.1em;margin:22px 0 6px}
+.view h3.sec{display:flex;align-items:center;gap:10px;margin-top:30px}
+.view h3.sec::before{content:"";flex:0 0 8px;height:22px;background:var(--seal)}
+.view h4{margin:4px 0;font-size:17px;letter-spacing:.08em}
+.view .src{font-size:13px;color:var(--mute);margin-top:18px}
+.view .note2{font-size:14px;border-left:4px solid var(--seal);padding:6px 12px;background:var(--card)}
+.view nav.toc{display:flex;flex-wrap:wrap;gap:6px 8px;font-size:14px;padding:8px 0 4px}
+.view nav.toc a{text-decoration:none;border:1px solid var(--line);padding:4px 10px;color:var(--ink);background:var(--card)}
+.view nav.toc a:hover,.view nav.toc a:focus-visible{border-color:var(--seal);color:var(--seal)}
+.view figure{margin:0;background:var(--card);border:1px solid var(--line);padding:8px}
+.view figure img{display:block;width:100%;height:auto;cursor:zoom-in;background:#0001}
+.view figcaption{font-size:14px;padding:8px 4px 2px;line-height:1.6}
+.view figcaption small{display:block;color:var(--gold);font-size:12.5px;margin-top:2px}
+.view figcaption b{display:block;font-size:16px;letter-spacing:.1em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.grid figure img{aspect-ratio:4/3;object-fit:cover}
+.grid.three{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.grid.three figure img{aspect-ratio:auto;max-height:520px;object-fit:contain}
+.grid.two-col{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}.grid.two-col figure img{aspect-ratio:auto}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;align-items:start}
+.dots{padding-left:1.2em}.dots li{margin:4px 0}
+.blk{padding:6px 0 18px;border-bottom:1px solid var(--line);scroll-margin-top:12px}
+figure.wide{margin:6px 0 10px}
+.view ol.chain{list-style:none;margin:0 0 12px;padding:12px 14px;background:var(--card);border:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 0}
+.view ol.chain li+li::before{content:"─";color:var(--gold);margin:0 3px}
+.view ol.chain .hl{font-weight:800;color:var(--seal)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:center;margin:10px 0 4px}
+.hero img{width:100%;display:block;border:1px solid var(--line);cursor:zoom-in}
+.hero h2{font-size:clamp(28px,4.6vw,46px);margin:0 0 8px;letter-spacing:.16em;font-weight:800}
+.kicker{margin:0;color:var(--seal);font-weight:800;letter-spacing:.12em}
+@media(max-width:720px){.hero{grid-template-columns:1fr}}
+.txt{max-width:48em}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.card{display:flex;flex-direction:column;text-decoration:none;color:var(--ink)!important;background:var(--card);border:1px solid var(--line)}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.card b{font-size:18px;letter-spacing:.12em;padding:10px 12px 0}
+.card span{font-size:14px;padding:2px 12px 12px;color:var(--mute);line-height:1.6}
+.card:hover,.card:focus-visible{border-color:var(--seal);outline:none}.card:hover b{color:var(--seal)}
+ol.tl{list-style:none;padding:0;margin:14px 0;border-left:3px solid var(--line)}
+ol.tl li{display:grid;grid-template-columns:8.5em 1fr;gap:14px;padding:10px 0 10px 16px;position:relative;border-bottom:1px dashed var(--line)}
+ol.tl li::before{content:"";position:absolute;left:-8px;top:18px;width:13px;height:13px;border-radius:50%;background:var(--seal)}
+ol.tl .yr b{display:block;font-size:22px;color:var(--seal);letter-spacing:.06em}
+ol.tl .yr span{display:block;font-size:14px}ol.tl .yr i{font-style:normal;font-size:13px;color:var(--gold)}
+ol.tl .ev p{margin:0}ol.tl .ev small{color:var(--mute)}ol.tl .sm{font-size:14px;margin-top:4px!important}
+@media(max-width:560px){ol.tl li{grid-template-columns:1fr;gap:2px}}
+details.orig{margin:14px 0}details.orig summary{cursor:pointer;color:var(--seal);font-weight:800}details.orig figure{max-width:560px;margin-top:8px}
+article.map{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;padding:20px 0;border-bottom:1px solid var(--line);scroll-margin-top:12px}
+article.map img{width:100%;display:block;border:1px solid var(--line);cursor:zoom-in}
+article.map h3{margin-top:0}
+@media(max-width:760px){article.map{grid-template-columns:1fr}}
+nav.pn{margin:30px 0 0;padding-top:14px;border-top:2px solid var(--seal)}
+nav.pn .rel{margin:0 0 10px;font-size:14px}
+nav.pn div{display:flex;justify-content:space-between;gap:12px}
+nav.pn div a{font-weight:800;text-decoration:none;border:1px solid var(--line);padding:8px 14px;background:var(--card)}
+dialog#lb{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh}
+dialog#lb::backdrop{background:#000d}
+dialog#lb figure{margin:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px}
+dialog#lb img{max-width:100%;max-height:calc(100vh - 90px);object-fit:contain;cursor:zoom-out}
+dialog#lb figcaption{color:#f1e2c4;font-size:14px;max-width:60em;text-align:center}
+dialog#lb button{position:fixed;top:10px;right:12px;width:48px;height:48px;border-radius:50%;border:1px solid #f1e2c4;background:#0008;color:#f1e2c4;font-size:22px;cursor:pointer}
+@media(prefers-reduced-motion:no-preference){.strip{scroll-behavior:smooth}}
+/* 百棟爺爺導覽 */
+#baidong article>p,#baidong article>ul,#baidong blockquote{max-width:48em}#baidong h4{font-size:18px;color:var(--seal);margin:22px 0 4px}
+:root[data-theme=dark] #baidong h4{color:var(--gold)}@media(prefers-color-scheme:dark){#baidong h4,#baidong a{color:var(--gold)}}
+#baidong blockquote{margin:14px 0;padding:8px 16px;border-left:4px solid var(--gold);background:var(--card)}#baidong blockquote p{margin:4px 0}
+#baidong .zhu{color:var(--mute);font-size:14px}#baidong .tw{overflow-x:auto;margin:12px 0}
+#baidong table{border-collapse:collapse;width:100%;background:var(--card);font-size:15px}#baidong th,#baidong td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}#baidong th{white-space:nowrap}#baidong td:first-child{font-weight:800;min-width:7em}
+
+/* ===== 手繪金綠版 ===== */
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--paper:#fbfaf5;--bg:var(--paper);--ink:#0a0a0a;--gold2:#e9b018;--green:#18a058;--deep:#0b6b3a;--seal:var(--deep);--panel:#fff}
+.view,#sxv{--card:#fff;--line:#0a0a0a;--gold:#0b6b3a;--mute:#4a4a45}
+body{background:var(--paper);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.8}
+h1,.view .vt,.view h3,.view h4,.hero h2,#sxv h2{font-weight:900;letter-spacing:.02em}
+header{padding-top:28px}h1 small{font-weight:400;letter-spacing:0;opacity:1;color:#4a4a45}
+.tabs{gap:8px 10px}
+.tabs a,.view nav.toc a,#sxv nav.toc a,nav.pn div a,.bar button{border:4px solid transparent;border-image:url(art/box-b.svg) 9 / 5px / 0 stretch;background:#fff padding-box;color:var(--ink);border-radius:0;font-weight:700}
+.tabs a{padding:5px 11px;display:inline-flex;align-items:center}
+.view nav.toc a,#sxv nav.toc a{padding:2px 9px}nav.pn div a{padding:6px 14px}
+.tabs a:hover,.view nav.toc a:hover,.view nav.toc a:focus-visible,#sxv nav.toc a:hover,#sxv nav.toc a:focus-visible,nav.pn div a:hover,.bar button:hover{background-color:var(--gold2);color:var(--ink)}
+.tabs a[aria-current=true]{background-color:var(--green);color:var(--ink);border-color:transparent}
+.view .vt{font-size:clamp(30px,5vw,52px);line-height:1.2;margin:20px 0 6px;width:fit-content;padding-bottom:30px;background:url(art/ridge.svg) left bottom/100% 24px no-repeat}
+.hero{display:block;margin:0}
+.hero img{border:0;cursor:auto;width:100%;height:auto;max-width:1100px;margin:auto}
+.hero .htxt{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4px 32px;padding-top:12px}
+.hero .kicker{grid-column:1/-1;letter-spacing:0;font-weight:700}
+.hero h2{font-size:clamp(34px,5.4vw,60px);line-height:1.15;grid-row:2/4;text-wrap:balance}.hero .htxt p{margin:0 0 10px}
+@media(max-width:720px){.hero .htxt{display:block}.hero img{width:calc(100% + 32px);max-width:none;margin:0 -16px}}
+.view h3.sec::before,#sxv h2::before{flex:0 0 46px;width:46px;height:18px;background:url(art/ridge.svg) center/100% 100% no-repeat}
+#sxv h2 .gen{letter-spacing:0}
+.card,.view figure,#sxv .treebox,#sxv .three .box,.view ol.chain,#sxv ol.chain:not(.three ol),#baidong .tw{border:5px solid transparent;border-image:url(art/box-a.svg) 9 / 6px / 0 stretch;background:#fff padding-box}
+#sxv .three ol.chain{border:0;border-image:none}
+.cards{gap:18px}.card b{letter-spacing:.02em;font-weight:900;font-size:19px}
+.card:hover,.card:focus-visible{border-color:transparent;background-color:var(--gold2)}.card:hover b{color:var(--ink)}.card:hover span,.card:focus-visible span{color:var(--ink)}
+.card:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+article.map img,.slide img{border:0}.view figure img{border:0}
+.blk,#sxv section,article.map{border-bottom:0;padding-bottom:26px}
+ol.tl{border-left:4px solid var(--ink)}ol.tl li{border-bottom:0}
+ol.tl li::before{left:-11px;width:18px;height:18px;border:3px solid var(--ink);border-radius:54% 46% 58% 42%;background:var(--gold2)}
+ol.tl .yr b{font-weight:900;font-size:26px;letter-spacing:0}
+#sxv .hall{background:var(--green);color:var(--ink)}#sxv .hall h2{color:var(--ink)}#sxv .hall h2::before{background:url(art/ridge.svg) center/100% 100% no-repeat}section.view{scroll-margin-top:2000px}#sxv .hall a{color:var(--ink)}#sxv .hall .gen{color:var(--ink)}
+.view .note2,#baidong blockquote{background:color-mix(in srgb,var(--gold2) 26%,#fff);border-left:0;padding:10px 16px}
+#baidong blockquote{font-weight:700;font-size:19px}
+#baidong h4{color:var(--ink)!important;font-size:20px}#baidong a{color:var(--deep)!important}#baidong nav.toc a,#baidong nav.pn div a{color:var(--ink)!important}
+#baidong table{background:#fff}#baidong th{background:var(--gold2)}#baidong th,#baidong td{border:0;border-bottom:1.5px solid #0a0a0a}#baidong tr:last-child td{border-bottom:0}
+nav.pn{border-top:0;padding-top:34px;background:url(art/ridge.svg) left top/180px 20px no-repeat}
+#space a[style]{background:var(--gold2)!important;color:var(--ink)!important;border:4px solid transparent;border-image:url(art/box-c.svg) 10 / 7px / 0 stretch}#space img{border:0!important}
+.count{letter-spacing:0;font-weight:900}.bar button{border-radius:0}footer.by{opacity:1;letter-spacing:0}
+</style>
+</head>
+<body>
+<header>
+  <h1><a href="#home" style="color:inherit;text-decoration:none">陳德聚堂導覽展</a><small>線上瀏覽版・完整版</small></h1>
+  <nav class="tabs" aria-label="分頁"><a href="#home" id="t-home">導覽首頁</a><a href="#baidong" id="t-baidong">百棟爺爺導覽</a><a href="#nianbiao" id="t-nianbiao">陳澤年表</a><a href="#maps" id="t-maps">歷史地圖</a><a href="#shixi" id="t-shixi">歷代世系表</a><a href="#zupu" id="t-zupu">族譜故事</a><a href="#photos" id="t-photos">老照片</a><a href="#wenshu" id="t-wenshu">古文書</a><a href="#bajing" id="t-bajing">臺灣八景</a><a href="#space" id="t-space">3D 空間</a><a href="#tv" id="t-tv">電視播放版</a><a href="#book" id="t-book">兒童繪本</a></nav>
+</header>
+<main id="slides" hidden>
+  <div class="strip" id="strip"></div>
+  <div class="bar"><button id="prev" aria-label="上一張">‹</button><span class="count" id="count"></span><button id="next" aria-label="下一張">›</button></div>
+  <p class="note" id="note"></p>
+  <p class="note">點圖可全螢幕，再點一下或按 Esc 回來</p>
+  <div class="view" style="display:block"><nav class="pn" id="slidepn" aria-label="繼續看"></nav></div>
+</main>
+<section class="view" id="home" data-tab="home" hidden aria-label="導覽首頁">
+<div class="hero"><img src="art/hero.webp" width="1800" height="975" alt="陳德聚堂鳥瞰，手繪墨線圖"><div class="htxt"><p class="kicker">臺南市定古蹟・漳州霞寮陳氏家廟</p><h2>統領府到德聚堂</h2><p>本堂為漳州霞寮派陳氏之家廟，以屠龍公為始祖，於明正統年間（1436～1449 年）自庵兜社（龍溪縣南鄉）遷居禾平霞寮社，為霞寮陳氏始祖。</p><p>開臺始祖陳澤，建宅第於「下大程」一帶，稱為「統領府」。康熙三十二年癸酉（西元 1693 年）重修，並改府邸為「德聚堂」。</p></div></div>
+<div class="txt">
+<h3>「德聚」兩個字從哪裡來</h3>
+<p>堂名源自南朝宋元嘉年間劉敬叔《異苑》卷四的記載：太丘長陳寔帶著子姪拜訪名士荀淑父子，宴遊許昌（潁川郡）德星亭。當時朝廷太史觀察天象，發現許昌上空星辰聚集，便上奏說：「德星聚會許昌，五百里內有賢人聚。」派人查看，原來是陳寔祖孫相聚所致。族人於是以「德星」、「德聚」為堂號。</p>
+<h3>陳澤之後</h3>
+<p>陳澤五十一歲得子，因早夭，陳澤病故無嗣，由三弟陳亥之子陳安（原名陳彬）過繼為後，世代繁衍，今為臺南望族。詳見<a href="#nianbiao">陳澤年表</a>與<a href="#sx-djt">世系表・德聚堂</a>。</p>
+</div>
+<h3 class="sec">展覽內容</h3>
+<div class="cards"><a class="card" href="#baidong"><img src="../daolan/img/old/DSC_3106.jpg" alt="" loading="lazy"><b>百棟爺爺導覽</b><span>主任委員陳百棟現場導覽：陳家渡海、老屋三百多年和堂內壁畫。</span></a><a class="card" href="#nianbiao"><img src="../daolan/img/nianbiao.jpg" alt="" loading="lazy"><b>陳澤年表</b><span>開臺始祖陳澤從出生、隨鄭成功征戰、攻臺，到病逝廈門的一生。</span></a><a class="card" href="#maps"><img src="../daolan/img/map-taijiang.jpg" alt="" loading="lazy"><b>歷史地圖</b><span>六張古地圖與版畫，看 1661 年國姓爺攻臺時的臺江內海與熱蘭遮城。</span></a><a class="card" href="#shixi"><img src="../daolan/img/weiming.jpg" alt="" loading="lazy"><b>歷代世系表</b><span>從少典氏、陳胡公一路接到霞寮陳氏與渡臺始祖陳澤。</span></a><a class="card" href="#zupu"><img src="../daolan/img/chuben.jpg" alt="" loading="lazy"><b>族譜故事</b><span>陳國出奔易姓、陳永華譜系，還有陳姓的名人們。</span></a><a class="card" href="#photos"><img src="../daolan/img/old/0059.jpg" alt="" loading="lazy"><b>老照片</b><span>日治明信片、修復前的木雕、彩繪與壁畫。</span></a><a class="card" href="#wenshu"><img src="../daolan/img/zu-02.jpg" alt="" loading="lazy"><b>古文書</b><span>德聚堂在旗尾的收租單，看家廟如何靠祭祀公業維持。</span></a><a class="card" href="#bajing"><img src="../daolan/img/bj/01.jpg" alt="" loading="lazy"><b>臺灣八景</b><span>君豪親手繪製的清代臺灣八景插圖。</span></a><a class="card" href="#space"><img src="../daolan/img/3d.jpg" alt="" loading="lazy"><b>3D 空間</b><span>轉動陳德聚堂的立體模型，從鳥瞰、俯視或人的高度看。</span></a><a class="card" href="#tv"><img src="../daolan/tv-2026/0.jpg" alt="" loading="lazy"><b>電視播放版</b><span>展場電視輪播的 7 張主視覺。</span></a><a class="card" href="#book"><img src="../daolan/book/0.jpg" alt="" loading="lazy"><b>兒童繪本</b><span>《我今天去陳德聚堂玩》12 頁。</span></a></div>
+<p class="src">資料來源：陳德聚堂宗親陳君豪提供（2014 年增修世系表、2023 年展覽素材）。</p>
+<nav class="pn" aria-label="繼續看"><div><span></span><a href="#baidong">百棟爺爺導覽 ›</a></div></nav>
+</section>
+<section class="view" id="baidong" data-tab="baidong" hidden aria-label="百棟爺爺導覽">
+<h2 class="vt">百棟爺爺導覽</h2>
+<p class="lead">陳德聚堂主任委員陳百棟先生，大家叫他「百棟爺爺」。這是他一場約 65 分鐘現場導覽的文字好讀版，保留他說故事的口吻。</p>
+<nav class="toc" aria-label="段落"><a href="#bd-zhuwei">主任委員陳百棟</a><a href="#bd-1">講者是誰</a><a href="#bd-2">1661 年渡海</a><a href="#bd-3">房子的三百多年</a><a href="#bd-4">牌位、匾額、壁畫</a></nav>
+<p class="note2">內容依導覽口述整理並有刪節；「〔註〕」是整理者補充的史實說明。</p>
+<article class="blk" id="bd-zhuwei"><h3 class="sec">特別介紹｜主任委員陳百棟</h3>
+<p>帶大家走這一趟的百棟爺爺，就是陳德聚堂現任主任委員陳百棟先生。他是陳澤將軍來臺後的第 12 代，小時候在這裡捉迷藏，現在負責照顧這座祖厝。</p>
+<ul class="dots">
+<li><strong>赤崁囝仔</strong>：他在赤崁樓一帶長大，爺爺是赤崁里里長，家裡常有鄰里來洽公、請里長調解。</li>
+<li><strong>建築人</strong>：正修工專建築科畢業，在臺北蓋了大約三十棟房子，現任誠美地產開發和誠美社會企業董事長。曾獲選正修科技大學第一屆優秀校友。</li>
+<li><strong>長期做公益</strong>：2007 至 2020 年，他每年捐獎學金給母校建築與室內設計系，合計約 230 萬元。2015 年創辦誠美社會企業，支持原住民當代藝術。</li>
+<li><strong>守護祖厝</strong>：父親過世前交代他「你要認養，你要照顧」。他和太太決定認養陳德聚堂，由誠美出資經營，讓長年關著的宗祠重新開門，成為看戲、聽音樂、辦展覽的地方。</li>
+</ul>
+<p>百棟爺爺最愛講故事，下面就是他帶大家走一趟陳德聚堂的內容。</p>
+<p class="src">資料來源：本次導覽口述、<a href="https://money.udn.com/money/story/5723/5428826">經濟日報</a>（優秀校友、獎學金）、<a href="http://www.chenmeigroup.com/blossom-mansion/person.php?id=9">誠美地產開發</a>（童年與里長爺爺）</p>
+</article>
+<article class="blk" id="bd-1"><h3 class="sec">第一部｜講者是誰：一位建築人的返鄉路</h3>
+<p>陳百棟從工專建築科畢業，在臺北蓋了四十年房子，2015 年把公司和社會企業一起搬回臺南，第一件事就是認養祖厝陳德聚堂。</p>
+<h4>歡迎來到陳德聚堂</h4>
+<p>歡迎大家，剛下高鐵吧。今天比昨天涼，昨天白天快三十度，我一邊走一邊講都在流汗。</p>
+<p>陳德聚堂最適合辦活動的就是這個季節。這裡是古蹟，沒有空調，只能靠電風扇。三百六十年前蓋房子沒有綠建築的觀念，都照風俗坐東朝西。所以臺南很多廟宇和老建築都朝西，面向當年的台江內海。</p>
+<h4>爺爺取的名字</h4>
+<p>我叫陳百棟，全臺灣找不到第二個人叫這個名字。名字是爺爺取的，他就在這裡出生。從中國那邊算，爺爺是第 16 代，我是第 18 代；從來臺灣算，陳澤將軍是第一代，我是第 12 代。</p>
+<p>剛剛 David 說我們是望族，不敢當。我們是老家族，不算旺，但傳得很平穩，沒出過特別大的政治人物，也沒出過特別大的生意人。</p>
+<h4>沒有橡皮擦的童年</h4>
+<p>網路上寫我的故事，常出現一句「沒有橡皮擦的童年」。因為寫功課時，父親把橡皮擦放在他口袋裡。九九乘法不能錯，字寫歪了也不行。</p>
+<p>父親是很平常的公務員，學劍道、學柔道，非常嚴謹。從曾祖父、祖父到父親，每個人都規規矩矩，是很典型的臺灣家庭。</p>
+<h4>一輩子只做建築</h4>
+<p>因為父親的期待，我念了五年制工專的建築科，念了才發現很適合自己。字寫得好，二年級起就被老師找去刻鋼板。那時沒有影印機，也沒有計算機，全部手工。</p>
+<p>這位老師的哥哥是臺南的建築師。我學期中在老師的事務所，寒暑假在他哥哥的事務所，四年都在上班。這兩位建築師帶我走上建築這條路，我這輩子也只做過這一行。我念的正修工專，現在是正修科技大學。</p>
+<h4>21 歲北上</h4>
+<p>21 歲畢業後，我在臺南事務所又做了一年。那時是民國六十一、二年，臺南沒有大案子，畫來畫去都是透天厝。</p>
+<p>我北上準備考試，住在親戚家，看報紙發現一家建設公司在招人，就去試試。一面試就叫我馬上上班，因為施工圖、結構、法令和材料，我已經學了四年。那家公司是剛分家的宏泰建設：老大宏國、老二宏泰、老三聯邦。我是宏泰第一批員工，月薪從臺南的不到三千塊變成四千八，覺得自己發財了。</p>
+<p>民國六十三年到臺北，我經歷了蔣中正過世時南京東路的送靈，也經歷了能源危機。三、四年後被挖角。那時工專出身的建築科學生比大學生好用，理論不行，實務很強。</p>
+<h4>「百棟建築」這個名字取錯了</h4>
+<p>民國七十一年左右，一位地主找我合建：他出地，我出技術，蓋七樓，他分三層，我分四層。這就是我創業的第一個案子。</p>
+<p>我覺得爺爺取名百棟、父親叫我念建築，就是要我發揚光大，就把公司取名「百棟建築」。結果取錯了：投資人說，錢給你蓋，名字是你的，好處都在你身上，就沒人要投資了。</p>
+<p>後來公司改名誠美地產，誠實的誠、美麗的美。常被誤會成台中的「勤美」，他們是勤勞又美麗，我們是誠實又美麗。</p>
+<h4>四十年，三十棟房子</h4>
+<p>我在臺北蓋了大約三十棟，大多是躲在巷子裡的七樓。我們是公務員子弟，買不起地，都靠合建、靠技術。案子只做大安、中山、中正這些蛋黃區，地貴一點沒關係，但案子不要太大，太大就危險。</p>
+<p>天母有一棟四十幾年了，房子還很好。我不求大，先蓋小的，慢慢才有能力蓋大的。我也不在建築外面掛招牌，只在一樓角落小小寫上名字，因為房子是蓋給客戶的。</p>
+<p>二十幾年前臺北找不到地，我開始做都市更新，算是最早投入的幾家之一。但都更越來越難，一個案子十幾年能成功就了不起。我想再做下去，八十歲案子都還沒完成。</p>
+<h4>2015 年回臺南</h4>
+<p>赤崁東街的老房子八、九十年了，屋頂塌下來，鄰居催我趕快回來修。這幾間位在赤崁樓第一排，高度不能超過赤崁樓的視線，大約 17 公尺。我們打算改建成餐飲或古蹟旁的飯店。</p>
+<p>以前一年只回臺南三、四次。媽媽常說：「你不用說要回來，人回來才算數。」修老家時我才發現，父親過世二十年，媽媽一直一個人住。我是長子，就決定回來。現在每個禮拜都跟她在一起，她不敢再講那句話了。</p>
+<h4>社會企業</h4>
+<p>2015 年我們成立誠美社會企業。社會企業要鎖定一個議題，例如環境、獨居老人或偏鄉居民，用公司的方法經營，盈餘有一定比例要做公益，每年還要寫公益報告、請會計師簽證。</p>
+<p>我們鎖定兩群人。第一群是原住民藝術家：我們在臺北開了「臺北原住民當代藝術中心」，我太太經營畫廊和策展，帶他們去參加臺北國際藝術博覽會。第二群是年輕創業家：我們在赤崁東街一帶慢慢收購閒置老屋，現在差不多收齊了，準備找 30 位年輕人進駐開店。陳德聚堂旁邊的廂房，也提供給藝術家使用。這些在臺北做不到，臺北沒有閒置空間可以便宜用。</p>
+<p>疫情來了，原住民畫廊也很難經營，因為作品沒有二級市場，藏家買了很難轉賣。我們結束臺北的畫廊，把誠美地產和社會企業全部搬回臺南。</p>
+<p>臺南只有西拉雅族，經過荷蘭、明鄭、清朝、日本，語言已經失傳，只留下夜祭和阿立祖信仰。臺南漢人文化太強，不容易推原住民藝術。所以社會企業回臺南的第一個任務，就是認養陳德聚堂。</p>
+</article>
+<article class="blk" id="bd-2"><h3 class="sec">第二部｜1661 年：陳澤將軍跟著鄭成功渡海</h3>
+<p>1661 年，陳澤以「宣毅前鎮」先鋒的身分，帶兵從鹿耳門水道殺進台江內海，擊敗兩百多名荷蘭兵，登陸洲仔尾，再拿下普羅民遮城。</p>
+<h4>從海澄霞寮出發</h4>
+<p>1661 年，鄭成功在漳州、泉州招兵兩萬五千人。那時父親鄭芝龍已經降清被押，他卻要反清復明。我們家在福建海澄縣霞寮村，靠海，族人都熟悉水性，祖先很早就跟著他。部隊經過澎湖，要收回臺灣、請荷蘭人離開。</p>
+<p>當時荷蘭人佔中南部，西班牙人在北部，基隆和平島還看得到西班牙城堡的遺構，後來西班牙人也被荷蘭人趕走。臺灣從那時起就很多元，大家的血液裡幾乎都混到各種不同的血統。</p>
+<h4>兩座荷蘭城堡</h4>
+<p>荷蘭人在臺灣只蓋了兩座城：熱蘭遮城就是安平古堡，普羅民遮城就是赤崁樓。</p>
+<p>熱蘭遮城是碉堡，配射程很遠的加農砲，很難攻。普羅民遮城是行政官邸，砲只要打到城下就好。我們小時候都坐在赤崁樓的小砲上玩，到安平古堡才看得到長長的加農砲。</p>
+<h4>這裡以前是海邊</h4>
+<p>連臺南人都不一定知道：我們現在坐的地方，當年已經接近海邊。臺南有個台江內海，兩條河流進來，像個大肚子。河沙海沙進得來出不去，兩百多年就淤成了陸地。</p>
+<p>外面這條新美街以前叫米街，是臺南最早的海灘街道，小船從外海進來在這裡卸米。西門路四百年前也還是海灘，連現在的市政府一帶都是海。台江內海陸化，讓臺南的精華區一直留在這一帶。</p>
+<h4>宣毅前鎮：最前面的先鋒</h4>
+<p>鄭成功任命我的祖先為「宣毅前鎮」：宣傳的宣，毅力的毅，前面的前，鎮守的鎮。我請教歷史老師，他說大概就像陸戰隊，先搶灘，第二波才是正規軍。祖先帶的是自己的子弟兵。</p>
+<h4>鹿耳門水道一戰</h4>
+<p>鹿耳門古名北汕尾，那裡有一條狹長的水道。祖先帶兵走這條水道，避開熱蘭遮城的砲，在水道上遇到兩百多個荷蘭兵。人數差太多，沒幾個小時荷蘭兵就戰敗了。<small class="zhu">〔註：荷蘭隊長是湯瑪士・佩德爾上尉（Thomas Pedel），漢文史料稱他「拔鬼仔」。史料記載他帶 240 名火槍兵在北線尾迎戰，約一半陣亡，佩德爾本人也戰死。〕</small></p>
+<p>他們的骨骸至今還在。四草綠色隧道那一帶以前是海關，有一座砲臺，就是他們駐守的地方。骨骸後來集中在四草大眾廟，廟後面有一座錐形的荷蘭塚，從那裡就可以開始講 1661 年以後的臺灣史。</p>
+<p>四草大眾廟以前叫「大將廟」，拜鎮海大將軍。<small class="zhu">〔註：廟方說法本名陳酉。〕</small>後來拜他香油錢不多，台語「大將」念起來又跟「大眾」很像，就慢慢變成大眾廟，也請進了更多神明。我們陳德聚堂沒有這種功能，所以很窮，管委會要靠自己。</p>
+<blockquote>
+<p>我不是歷史學家，只是根據爸爸的口述和我們知道的，把故事講給你們聽。用學者的話講就很沉重。</p>
+</blockquote>
+<h4>登陸洲仔尾</h4>
+<p>打贏之後，船從鹿耳門順利進來，登陸洲仔尾，就是現在的永康、鹽行一帶。我請教考古學家劉益昌教授，他說從四草算起大約七、八公里。</p>
+<p>很巧，離我們建案兩公里的地方，就是明鄭三王墓遺址，由南紡實業認養。我回臺南認養祖厝，建案又剛好在祖先登陸的地方附近，好像冥冥中被祖先帶著走。我是基督徒，不敢說祖靈，就說是祖先吧。</p>
+<h4>四天拿下普羅民遮城</h4>
+<p>兩萬五千人要吃飯，所以大約三分之二的部隊往北屯墾，到新市、新化、善化、佳里、學甲一帶，也開始和西拉雅族有衝突與協調。</p>
+<p>祖先是武將，帶著另外三分之一走七、八公里打赤崁。鄭軍在 1661 年 4 月 30 日登陸。普羅民遮城沒有什麼防衛，被圍之後缺水又等不到援軍，守將貓難實叮在 5 月 4 日開城投降，前後只有四天，荷蘭牧師和官員都被俘虜。<small class="zhu">〔註：講者口述是「4 月 30 日一天就打下來」，這裡依史料改為 4 月 30 日登陸、5 月 4 日投降。〕</small></p>
+<p>真正難打的是熱蘭遮城，那裡才能號令全臺。荷蘭人從巴達維亞調兵回來反攻，但援軍將領和長官揆一不和，船來了卻不進港。熱蘭遮城打了九個月，荷蘭人才投降離開。</p>
+<h4>鄭成功之死與鄭經繼位</h4>
+<p>鄭成功來臺一年多就過世，才 39 歲，死因有很多說法。其中一種說法是：鄭經在廈門和弟弟的奶媽私通，鄭成功派人去殺他們，派去的人沒有執行，他氣到病逝。</p>
+<p>鄭經後來取得繼承權，從廈門來臺灣，承襲延平郡王，建立「東寧」。臺南的東寧路由此而來。附近的大天后宮是臺灣第一座官建媽祖廟，前身是寧靖王府。</p>
+<h4>三藩之亂與陳近南</h4>
+<p>祖先 44 歲來臺，57 歲跟著鄭經回中國打三藩之亂。那時康熙封了三個漢人王：雲南的平西王吳三桂、廣東的尚可喜、福建的耿精忠，吳三桂起兵造反。</p>
+<p>說到這裡，大家一定想到韋小寶。韋小寶的師父陳近南，原型就是陳永華，曾經在這裡辦公的東寧總制。</p>
+</article>
+<article class="blk" id="bd-3"><h3 class="sec">第三部｜這座房子的三百多年</h3>
+<p>陳德聚堂原是陳澤將軍的官邸和陳家祖厝，日治時期被徵收為憲兵隊宿舍，二戰被炸，戰後捐為陳姓宗親公有，也當過電影院和補習班，2015 年後由誠美認養並對外開放。</p>
+<div class="tw"><table>
+
+<thead>
+<tr>
+<th>時間</th>
+<th>這座房子發生的事</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1661 年起</td>
+<td>陳澤將軍的官邸，族人住在兩側廂房和後院</td>
+</tr>
+<tr>
+<td>陳澤病逝廈門後</td>
+<td>推測陳永華曾借這裡辦公</td>
+</tr>
+<tr>
+<td>日治時期</td>
+<td>被徵收為憲兵隊宿舍，家族搬離</td>
+</tr>
+<tr>
+<td>二戰末期</td>
+<td>美軍轟炸，前半部被炸毀</td>
+</tr>
+<tr>
+<td>戰後</td>
+<td>捐為陳姓宗親公有，第一次整修；開通永福路時賣掉部分前埕繳稅；之後先當古都電影院，再當補習班</td>
+</tr>
+<tr>
+<td>民國七十一、二年</td>
+<td>省政府補助六千多萬元，全面整修</td>
+</tr>
+<tr>
+<td>2015 年後</td>
+<td>誠美地產出資認養，誠美社會企業經營，對外開放</td>
+</tr>
+</tbody>
+</table></div>
+<h4>祖厝，也是官邸</h4>
+<p>我沒有在這裡出生，但父親、爺爺和更上面的每一代都住在這裡。祖先是官，這裡是他的家，也是官邸。族人住在旁邊的廂房和後面的院子。</p>
+<p>最早這裡有 1200 坪。前埕比房子還大，一直通到永福路，連現在那棟七樓的銀行都在範圍內。父親告訴我，前埕可以讓五百個兵操練，因為陳澤有自己的子弟兵。</p>
+<h4>為什麼有人說這裡是陳永華的家</h4>
+<p>有一陣子，我們被誤認為是陳永華的後代，因為族譜裡寫了「永華」兩個字。後來歷史整理清楚了：陳永華比陳澤小十六歲，是泉州人，是文官；我們是漳州人，祖先是武將。不是同一個人。</p>
+<p>這個說法來自連雅堂。他在《臺灣通史》裡寫陳永華是這裡的主人。歷史學家的推敲是：陳澤跟著鄭經回中國，57 歲還沒參戰就病死在廈門，沒有再回來。這裡沒了主人，陳永華跟著鄭經回臺後沒有地方辦公，就借了這裡。這件事沒辦法完全還原，只能這樣推敲。</p>
+<h4>憲兵隊宿舍、電影院、補習班</h4>
+<p>最先是日治時期，這裡被徵收成憲兵隊宿舍。前埕夠大，五百人可以住、可以練兵、可以停車。我們家族就是這時候不得不搬走的。</p>
+<p>後來這裡當過「古都電影院」，放黑白默片，旁邊有一位辯士講解劇情。再後來，有數學老師在這裡開補習班。不管怎麼用，後面的牌位從來沒有人敢動。</p>
+<h4>被炸，然後捐出來</h4>
+<p>美軍知道這裡是日軍宿舍，二戰時就來轟炸。前面被炸掉，裡面也受損，幸好正堂保住了。</p>
+<p>戰後日本人走了，陳家沒有錢修。我們向臺南所有姓陳的宗親說：這雖然是我們家的祖厝，但我們願意把它變成公有，請大家捐錢整修。捐款的宗親成了管理委員會的成員，沒有血緣關係也可以。</p>
+<p>後來政府開通永福路，要徵工程受益費，家族負擔不起，只好切掉一部分前埕賣掉繳稅。</p>
+<h4>古蹟跟人一樣會老</h4>
+<p>古蹟越來越老，像人骨質疏鬆，常常要進醫院。民國七十一、二年，我們向省政府申請到六千多萬元，做了全面整修，才有今天的樣子。</p>
+<p>現在白蟻又來了，木構架又有問題，地震一來我們都很緊張。</p>
+<h4>誠美認養，重新開門</h4>
+<p>修好之後，這裡很長一段時間都關著，只有早上有人來拜拜。它在巷子裡，臺南市的歷史導覽地圖上看不到，很多臺南人不知道有這麼老的家廟。</p>
+<p>父親過世前對我說：「你小時候都在這邊捉迷藏，這個地方是你的根。如果回來，你要認養，你要照顧。」所以我和太太決定認養，由誠美地產出資，誠美社會企業經營。</p>
+<p>開放之後，這裡有音樂、劇場、布袋戲和歌仔戲，臺南藝術節也指定這裡當場地，成大戲劇的畢業製作也來過。電視劇《戲說台灣》在這裡拍過，我們的同仁都去演清兵。<small class="zhu">〔註：講者說是民視，該劇實為三立製作。〕</small>現在還有藝術家駐村。</p>
+</article>
+<article class="blk" id="bd-4"><h3 class="sec">第四部｜堂內細看：牌位、匾額、壁畫</h3>
+<p>正堂有三樣東西值得停下來看：五塊牌位說明陳家從哪裡來，一塊匾說明陳姓怎麼來，四幅壁畫是國寶畫師陳玉峰最後的作品。</p>
+<h4>五塊牌位</h4>
+<p>來到這裡只講我、不講祖先，我晚上一定睡不好。</p><p class="note2">牌位的左右位置依導覽口述整理，請以現場為準。</p>
+<div class="tw"><table>
+
+<thead>
+<tr>
+<th>位置</th>
+<th>牌位</th>
+<th>是誰</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正中</td>
+<td>得姓始祖</td>
+<td>周代陳國的胡公媯滿，陳姓最早的祖先</td>
+</tr>
+<tr>
+<td>右</td>
+<td>潁川始祖</td>
+<td>漢太丘長陳寔，河南潁川這一派的第一代</td>
+</tr>
+<tr>
+<td>左</td>
+<td>開漳始祖</td>
+<td>陳元光，帶著陳姓子弟從河南南下福建，後世尊為開漳聖王</td>
+</tr>
+<tr>
+<td>更右</td>
+<td>霞寮開基始祖</td>
+<td>陳屠龍，遷到福建海澄縣霞寮村的第一代</td>
+</tr>
+<tr>
+<td>最左</td>
+<td>霞寮渡台祖</td>
+<td>陳澤將軍，來臺灣的第一代</td>
+</tr>
+</tbody>
+</table></div>
+<p>祖先的墓碑上都刻「潁川」，姓陳的也分很多派，潁川是其中一派。霞寮在海邊的山頭上，我們這一支就住在那裡。</p>
+<p>依陳君豪 2023 年整編的《歷代世祖世系表》，這五塊牌位串起來是一條線：</p>
+<div class="tw"><table>
+
+<thead>
+<tr>
+<th>祖先</th>
+<th>世代</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>陳胡公媯滿（得姓始祖）</td>
+<td>舜帝第 34 世孫，周武王封於陳國</td>
+</tr>
+<tr>
+<td>陳寔（潁川始祖）</td>
+<td>胡公第 43 世孫，東漢太丘長</td>
+</tr>
+<tr>
+<td>陳元光（開漳始祖）</td>
+<td>陳政之子，後世封開漳聖王</td>
+</tr>
+<tr>
+<td>陳屠龍（霞寮開基始祖）</td>
+<td>俊美陳氏第 7 世，明正統年間（1436 至 1449 年）遷居霞寮</td>
+</tr>
+<tr>
+<td>陳澤（渡台祖）</td>
+<td>俊美陳氏第 13 世，從陳屠龍算起是霞寮第 7 代</td>
+</tr>
+</tbody>
+</table></div>
+<p>從陳屠龍到陳澤七代是：屠龍、劻、懷、添、熾、有績、澤。陳澤親生的兒子早夭，由三弟陳亥的兒子過繼，取名陳安，承繼這一房。陳百棟先生說自己是「第 18 代」，就是從陳屠龍算起的霞寮第 18 代，也是陳澤渡台後的第 12 代，兩個數字對得起來。</p>
+<p>陳澤將軍的牌位上寫著「榮祿大夫」和「東寧統領」。我請教歷史老師，東寧的統領大概像現在的國防部長。牌位上還有「一品夫人」。將軍在廈門過世時，鄭經給他的品級是「從一品」。正一品好比四星上將，從一品好比三星上將。</p>
+<h4>「陳國出奔易姓序」匾</h4>
+<p>陳國是我們陳姓的封國。「出奔」就是逃難，台語叫「走路」。「易姓」就是改姓。這塊匾寫的是祖先逃難、改姓的經過。</p>
+<p>匾文是文言文，從舜帝寫起。裡面出現很多姓：姚、胡、袁、田、孫、陸、虞。這幾個姓和陳姓是同一個祖先，就像臺灣的張姓和簡姓是一家。</p>
+<p>每次導覽我都想跟大家認親，可是這些姓都很少見，常常一個都找不到。我覺得陳家的子孫應該知道：最早的祖先是誰，幾千年前從哪裡逃過來。</p>
+<h4>陳玉峰最後的四幅壁畫</h4>
+<p>牆壁滲水，壁畫已經掉漆，只有其中兩幅保存得比較好。</p>
+<p>這四幅是陳玉峰畫的。他是專畫廟宇門神和壁畫的國寶級畫師，潘麗水、潘岳雄都出自他這一脈，我們現在的門神就是潘岳雄畫的。陳玉峰為陳德聚堂畫完這四幅，一年後就過世了，文史資料記載這是他最後的作品。他的孫子也來認過，說這是阿公最後的作品。</p>
+<p>四幅都取材歷史典故，兩幅圓形、兩幅方形，是陳玉峰從多年畫稿裡挑出適合家族祠堂的題材。</p>
+<div class="tw"><table>
+
+<thead>
+<tr>
+<th>壁畫</th>
+<th>典故</th>
+<th>寓意</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>舜耕歷山</td>
+<td>舜年輕時在歷山耕田，孝順感動天地，傳說大象來幫他犁田、小鳥來幫他除草</td>
+<td>孝順。舜也是匾上寫的陳姓遠祖</td>
+</tr>
+<tr>
+<td>王羲之弄孫自樂</td>
+<td>書聖王羲之晚年辭官，在家含飴弄孫</td>
+<td>子孫和樂，天倫之樂</td>
+</tr>
+<tr>
+<td>郭子儀厥孫最多</td>
+<td>唐朝名將郭子儀子孫滿堂，孫子多到認不得，來請安時只能點頭微笑</td>
+<td>多子多孫，人丁興旺</td>
+</tr>
+<tr>
+<td>龐德遺安</td>
+<td>龐德公不肯做官，說要留給子孫的是平安</td>
+<td>淡泊自持，平安最貴</td>
+</tr>
+</tbody>
+</table></div>
+<p>依導覽資料，「舜耕歷山」和「龐德遺安」在拜殿左右兩側牆上，「郭子儀」和「王羲之」在正殿。<small class="zhu">〔註：講者提到的「講順利」那一幅，應是「舜耕歷山」，「舜」被聽成了「順」。一般資料記載這四幅畫於民國 50 年（1961 年）前後；各家對位置和題名的寫法略有出入，例如「弄孫自樂」也有人寫「弄孫自娛」。〕</small></p>
+<p class="src">資料來源：<a href="https://www.twtainan.net/zh-tw/attractions/detail/695/">台南旅遊網</a>、<a href="https://blog.xuite.net/jessica2006725/pigcity/589200875">旅遊．上癮．鴉片館</a>、<a href="https://blog.xuite.net/alansw640520/twblog/133784719-%E9%99%B3%E5%BE%B7%E8%81%9A%E5%A0%82">府城寺廟紀實</a></p>
+<h4>龐德公：留給子孫平安</h4>
+<p>有一幅我一定要講，因為它和陳家的價值觀有關。這幅畫的是龐德公。</p>
+<p>龐德公是東漢末年的隱士，輩分比諸葛亮高，和水鏡先生司馬徽、臥龍諸葛亮齊名。他不是龐統，也不是戰國的龐涓。</p>
+<p>劉表三次進山請他出來當軍師，他都不肯。第三次劉表忍不住問他：你不肯做官，將來拿什麼留給子孫？</p>
+<blockquote>
+<p>世人皆遺之以危，今獨遺之以安。</p>
+<p>別人留給子孫的是危險，我留給子孫的是平安。</p>
+</blockquote>
+<p><small class="zhu">〔註：影片在劉表發問處中斷，龐德公的回答依典故補上，出自《後漢書・逸民列傳》。〕</small></p>
+<p>陳玉峰老師覺得我們家族保守，不求名、不求利，所以用這一幅當四幅畫的最後一幅：這個家族留給後代的是平安。我覺得很好，我們一直都平平安安。</p>
+<h4>門神捐給市政府</h4>
+<p>陳玉峰也為這裡畫過門神，但木頭裂了，漆也掉了，後人不知情，還用紅漆蓋了上去。這組門神一直收在倉庫裡。</p>
+<p>修復要先除掉紅漆再重繪，專家估價一百多萬元。最後決定捐給市政府，由文化資產管理處負責修復。市政府文化局為此在孔廟表揚我們。</p>
+</article>
+<nav class="pn" aria-label="繼續看"><p class="rel">相關：<a href="#sx-djt">世系表・德聚堂</a>・<a href="#zp-chuben">陳國出奔易姓</a>・<a href="#photos">老照片</a></p><div><a href="#home">‹ 導覽首頁</a><a href="#nianbiao">陳澤年表 ›</a></div></nav>
+</section>
+<section class="view" id="nianbiao" data-tab="nianbiao" hidden aria-label="陳澤年表">
+<h2 class="vt">陳澤年表</h2>
+<p class="lead">陳德聚堂開臺始祖陳澤（1618–1674）的事蹟，以及與陳德聚堂相關的年代。</p>
+<ol class="tl"><li><div class="yr"><b>1618</b><span>萬曆四十六年</span><i>1 歲</i></div><div class="ev"><p>二月十一日辰時生。</p></div></li><li><div class="yr"><b>1651</b><span>永曆五年</span><i>34 歲</i></div><div class="ev"><p>六月，鄭成功初設仁武營、義武營、禮武營、智武營、信武營等五營。<br>六月，陳澤陞信武營。</p></div></li><li><div class="yr"><b>1652</b><span>永曆六年</span><i>35 歲</i></div><div class="ev"><p>三月，鄭軍克漳浦、詔安、海澄、平和。遣北鎮陳六御督信武營陳澤守海澄。<br>四月攻漳州，信武營陳澤為應援。</p></div></li><li><div class="yr"><b>1654</b><span>永曆八年</span><i>37 歲</i></div><div class="ev"><p>十月十九日，鄭軍遣師南下，與晉王等會師勤王，信武營陳澤隨鄭成功南征。</p></div></li><li><div class="yr"><b>1655</b><span>永曆九年</span><i>38 歲</i></div><div class="ev"><p>五月，陳澤因建議請令，往至廣海以探王師聲援，鄭成功因其忠義，而加陞一級，賞銀百兩。</p></div></li><li><div class="yr"><b>1656</b><span>永曆十年</span><i>39 歲</i></div><div class="ev"><p>四月，陳澤拒清師於圍頭，信武營因援劉左內司鎮左協王明而居首功。<br>十月，拔陳澤為護衛中鎮。</p></div></li><li><div class="yr"><b>1657</b><span>永曆十一年</span><i>40 歲</i></div><div class="ev"><p>七月，密畫地圖攻興化等地，並協陳斌守羅星塔；九月助陳堯駐鎮浪琦；十月改護衛鎮為宣毅鎮（陳澤為宣毅中鎮）。</p></div></li><li><div class="yr"><b>1659</b><span>永曆十三年</span><i>42 歲</i></div><div class="ev"><p>隨鄭成功北伐，先後在二月、七月與陳輝、陳忠靖一起保護眷船隨後而行。</p></div></li><li><div class="yr"><b>1660</b><span>永曆十四年</span><i>43 歲</i></div><div class="ev"><p>三月，泊廈門□後獺、窟澳等地，堵防泉港的清師；四月泊崇武，堵禦泉港；五月擊沈清數船，並紮海壇；十一月南下取糧。</p></div></li><li><div class="yr"><b>1661</b><span>永曆十五年</span><i>44 歲</i></div><div class="ev"><p>二月隨鄭軍攻臺，四月於鹿耳門、北線等地殲敵無數；八月再敗敵，使不敢來犯。期間建府⋯⋯（原年表此句未完）</p><p class=sm>看：<a href="#map-taijiang">臺江內海圖</a>・<a href="#map-dayuan">大員島上的熱蘭遮城</a>・<a href="#map-luermen">鹿耳門古港道</a></p></div></li><li><div class="yr"><b>1662</b><span>永曆十六年</span><i>45 歲</i></div><div class="ev"><p>陳澤駐守臺灣，陞任統領屬先鋒右鎮總兵，官都督同知，紮安平縣王城之北以防大港。<small>（據〈台灣軍備圖〉說明）</small></p><p class=sm>看：<a href="#map-junbei">台灣軍備圖</a></p></div></li><li><div class="yr"><b>1664</b><span>永曆十八年</span><i>47 歲</i></div><div class="ev"><p>九月十一日，八世孫陳彬生。〈永曆十八年鄭氏台灣軍備圖〉標出「右先鋒陳澤」駐紮安平城鎮。</p><p class=sm>看：<a href="#map-junbei">台灣軍備圖</a>・<a href="#sx-xl">霞寮陳氏世系</a></p></div></li><li><div class="yr"><b>1668</b><span>永曆二十二年</span><i>51 歲</i></div><div class="ev"><p>陳澤元配郭氏生子，名喚五一，早殤。</p></div></li><li><div class="yr"><b>1674</b><span>永曆二十八年</span><i>57 歲</i></div><div class="ev"><p>任統領署先鋒右鎮總兵，官都督同知，隨鄭經西征三藩之亂，病逝於廈門。葬於廈門思明州西潘保蔡坑山。諡濯源，誥授統領光祿大夫，兼管護營左右先鋒，掛都督大將軍印。</p></div></li><li><div class="yr"><b>1693</b><span>康熙三十二年</span></div><div class="ev"><p>統領府重修，並改府邸為「德聚堂」。<small>（據君豪〈陳氏家乘世系圖〉說明）</small></p><p class=sm>看：<a href="#zp-xl">霞寮陳氏家乘世系圖</a></p></div></li></ol>
+<details class="orig"><summary>看君豪整理的原始年表</summary><figure class=""><img class="zoom" src="../daolan/img/nianbiao.jpg" alt="原始年表（陳君豪整理）" loading="lazy"><figcaption>原始年表（陳君豪整理）</figcaption></figure></details>
+<p class="src">資料來源：陳德聚堂宗親陳君豪提供。1662、1693 兩列取自同一素材包的其他說明文字。</p>
+<nav class="pn" aria-label="繼續看"><p class="rel">相關：<a href="#maps">陳澤出現在哪些古地圖上</a>・<a href="#sx-djt">德聚堂世系</a></p><div><a href="#baidong">‹ 百棟爺爺導覽</a><a href="#maps">歷史地圖 ›</a></div></nav>
+</section>
+<section class="view" id="maps" data-tab="maps" hidden aria-label="歷史地圖">
+<h2 class="vt">歷史地圖</h2>
+<p class="lead">1661 年，陳澤以右先鋒身分隨鄭成功自鹿耳門進入臺江內海。從荷蘭、西班牙與清代留下的地圖與版畫，可以找到他的身影。點圖可以放大看。</p>
+<nav class="toc"><a href="#map-taijiang">臺江內海圖</a><a href="#map-dayuan">大員島上的熱蘭遮城</a><a href="#map-haizhan">熱蘭遮城海戰圖</a><a href="#map-junbei">永曆十八年鄭氏台灣軍備圖</a><a href="#map-gangkou">艾爾摩沙島荷蘭港口圖</a><a href="#map-luermen">鹿耳門古港道</a></nav>
+<article class="map" id="map-taijiang"><img class="zoom" src="../daolan/img/map-taijiang.jpg" alt="臺江內海圖・國姓爺攻臺路線" loading="lazy"><div><h3>臺江內海圖・國姓爺攻臺路線</h3><p>以荷蘭人 C.J. Plockhoy 1652 年手繪本〈臺江內海圖〉為底圖，標出 1661 年鄭軍自鹿耳門進入臺江、登陸禾寮港，荷軍從熱蘭遮城出擊北線尾的路線，以及之後巴達維亞援軍來臺的路線。</p><p class="src">陳君豪繪製；原圖來源：荷蘭檔案館臺灣地圖 VELH0141</p></div></article><article class="map" id="map-dayuan"><img class="zoom" src="../daolan/img/map-dayuan.jpg" alt="大員島上的熱蘭遮城" loading="lazy"><div><h3>大員島上的熱蘭遮城</h3><p>1661 年國姓爺襲擊臺灣，消息傳到歐洲引起震撼，這是當時流傳、描繪福爾摩沙遭圍城的畫報。前景列陣的漢人部隊，統領就是右先鋒陳澤，地點在北線尾（Baxemboy）。</p><p class="src">原圖來源：荷蘭檔案館臺灣地圖 Het Fort Zelandia gelegen op het Iylant Tuwan</p></div></article><article class="map" id="map-haizhan"><img class="zoom" src="../daolan/img/map-haizhan.jpg" alt="熱蘭遮城海戰圖" loading="lazy"><div><h3>熱蘭遮城海戰圖</h3><p>繪者阿伯特（Albrecht Herport）是瑞士籍畫家，服務於荷蘭東印度公司。1660 年隨 Johan van der Laan 來臺增援，後參與熱蘭遮城保衛戰，親眼目睹鄭成功攻臺的經過，他的旅行紀錄是相當重要的見證資料。</p><p class="src">原圖來源：阿伯特《東印度旅行記》Die Festung Selandia auff Teowan，1669 年；中文註解：陳君豪</p></div></article><article class="map" id="map-junbei"><img class="zoom" src="../daolan/img/map-junbei.jpg" alt="永曆十八年鄭氏台灣軍備圖（1664）" loading="lazy"><div><h3>永曆十八年鄭氏台灣軍備圖（1664）</h3><p>圖上標出「偽右先鋒陳澤」駐紮於安平城鎮。1662 年陳澤駐守臺灣，陞任統領屬先鋒右鎮總兵，官都督同知（從一品），紮安平縣王城之北，以防大港。</p><p class="src">原圖原藏清內府，現藏國立中央圖書館</p></div></article><article class="map" id="map-gangkou"><img class="zoom" src="../daolan/img/map-gangkou.jpg" alt="艾爾摩沙島荷蘭港口圖（1626）" loading="lazy"><div><h3>艾爾摩沙島荷蘭港口圖（1626）</h3><p>1626 年在馬尼拉的西班牙人 Pedro de Vera，依據迪亞茲（Salvador Diaz）的描述繪製。圖上有荷蘭商館、熱蘭遮城（奧倫治堡）、日本人區、赤崁漢人漁民村落與新港社、麻豆社等原住民聚落。現存為十八世紀摹繪本，原圖已遺失。</p><p class="src">原圖來源：西班牙馬德里海軍博物館 Museo Naval de Madrid；中文註解：陳君豪</p></div></article><article class="map" id="map-luermen"><img class="zoom" src="../daolan/img/map-luermen.jpg" alt="鹿耳門古港道" loading="lazy"><div><h3>鹿耳門古港道</h3><p>今天的鹿耳門溪是 1871 年曾文溪改道造成的，鹿耳門天后宮在它的南岸，所以很容易被誤以為鹿耳門就在這裡。其實古鹿耳門在北線尾島的北緣，對照 1629 年荷蘭海圖就可以辨別。</p><p class="src">陳君豪（雲海龍吟）以 1629 年荷蘭海圖套疊現代地圖</p></div></article>
+<nav class="pn" aria-label="繼續看"><p class="rel">相關：<a href="#nianbiao">陳澤年表 1661–1664</a>・<a href="#bajing">臺灣八景・鹿耳春潮</a></p><div><a href="#nianbiao">‹ 陳澤年表</a><a href="#shixi">歷代世系表 ›</a></div></nav>
+</section>
+<section class="view" id="sxv" data-tab="shixi" hidden aria-label="歷代世祖世系表">
+  <h2 class="vt">歷代世祖世系表</h2>
+  <p class="lead">從中華炎黃始祖少典氏，經虞舜、陳胡公、潁川陳寔、開漳聖王、北溪陳淳、俊美陳氏，一路接到霞寮陳氏與德聚堂渡臺始祖陳澤。</p>
+<nav class="toc" aria-label="段落">
+  <a href="#sx-yan">炎黃始祖</a><a href="#sx-yu">有虞衍派</a><a href="#sx-hu">陳胡公</a><a href="#sx-ying">潁川衍派</a><a href="#sx-san">三派入閩</a><a href="#sx-zhang">開漳聖王派</a><a href="#sx-bx">北溪派</a><a href="#sx-jm">俊美陳氏</a><a href="#sx-xl">霞寮陳氏</a><a href="#sx-djt">德聚堂</a>
+</nav>
+
+
+<section id="sx-yan">
+  <h2>中華炎黃始祖</h2>
+  <p class="desc">少典氏，「有熊」部落首領。</p>
+  <ol class="chain"><li class="hl">少典氏</li><li>勗其</li><li>巨駓</li><li>芒昧</li><li>夷栗</li><li>柏堅</li><li>諱節</li><li>赫胡</li><li>封胥</li><li>依盧</li><li>啟昆</li><li>黃帝</li><li>昌意</li><li>顓頊</li><li>窮蟬（虞幕）</li><li>敬康</li><li>句望</li><li>橋牛</li><li>瞽叟</li><li class="hl">虞舜</li><li class="go" aria-hidden="true">→</li></ol>
+</section>
+
+<section id="sx-yu">
+  <h2>有虞衍派 <span class="gen">虞舜 → 胡公滿</span></h2>
+  <p class="desc">陳姓上代始祖，出自（黃帝九世）孫虞舜之後，因號有虞，有「有虞衍派」之稱。</p>
+  <ol class="chain"><li class="hl">虞舜</li><li>商均</li><li>箕伯</li><li>強虞</li><li>虞頡</li><li>虞思</li><li>有龍</li><li>壽肸</li><li>叔儀</li><li>康仲</li><li>祖媯</li><li>發</li><li>媯方</li><li>振</li><li>維</li><li>壽固</li><li>敖</li><li>勝</li><li>元捷</li><li>偃</li><li>姑猛</li><li>公允</li><li>蘭</li><li>填叔</li><li>野</li><li>無斁</li><li>菑</li><li>叔正</li><li>獻子</li><li>亞壽</li><li>原壽</li><li>夢延</li><li>閼父</li><li class="hl">媯滿（胡公）</li><li class="go" aria-hidden="true">→</li></ol>
+</section>
+
+<section id="sx-hu">
+  <h2>陳胡公 <span class="gen">陳氏始祖</span></h2>
+  <p class="desc">舜帝三十四世孫滿，出自媯姓，因被周武王封於陳國而得姓，稱陳侯，卒謚胡，故曰陳胡公，亦稱胡公滿，為陳氏始祖。</p>
+  <ol class="chain"><li class="hl">媯滿</li><li>申公皋侯</li><li>孝公突</li><li>慎公圍戎</li><li>幽公寧</li><li>釐公孝</li><li>武公靈</li><li>平公燮</li><li>文公圍</li><li>桓公鮑</li><li>宣公杵臼</li><li>穆公款</li><li>共公朔</li><li>靈公平國</li><li>成公午</li><li>哀公溺</li><li>偃師</li><li>惠公吳</li><li>懷公柳</li><li>陳閔公</li><li>陳衍（戶牖派）</li><li>陳璉</li><li>陳履</li><li>周昌</li><li>陳裔</li><li>仲丕</li><li>從善</li><li>德紹</li><li>陳述</li><li>陳平</li><li>陳原</li><li>子遠</li><li>陳澄</li><li>與京</li><li>陳考</li><li>陳湯</li><li>陳鴻</li><li>陳晟</li><li>會可</li><li>陳珍</li><li>陳嗣</li><li>陳翔</li><li class="hl">陳寔</li><li class="go" aria-hidden="true">→</li></ol>
+</section>
+
+<section id="sx-ying">
+  <h2>潁川衍派 <span class="gen">胡公四十三世孫陳寔</span></h2>
+  <p class="desc">陳寔，東漢桓帝時為太丘長，至南朝陳宣帝太建元年（西元 569 年）追封潁川侯，被尊為潁川始祖，有「潁川衍派」之稱。</p>
+  <div class="treebox"><ul class="tree"><li><span class="n">陳寔</span><ul><li><span class="run"><span class="n">陳紀</span><i>─</i><span class="n">陳群</span></span><ul><li><span class="n">陳泰</span><ul><li><span class="run"><span class="n">陳訴</span><i>─</i><span class="n">陳謝</span><i>─</i><span class="n">陳頵</span><i>─</i><span class="n">陳潭</span><i>─</i><span class="n">欽約</span><i>─</i><span class="n">陳懷</span><i>─</i><span class="n">建丙 →將軍派</span></span></li><li><span class="n">陳準</span><ul><li><span class="n">陳匡</span><ul><li><span class="run"><span class="n">陳達</span><i>─</i><span class="n">陳康</span><i>─</i><span class="n">陳英</span><i>─</i><span class="n">公弼</span><i>─</i><span class="n">陳鼎 →南朝派</span></span></li><li><span class="run"><span class="n">顯逵</span><i>─</i><span class="n">尚之</span><i>─</i><span class="n">霸圖</span><i>─</i><span class="n">巖公</span><i>─</i><span class="n">亮公 →太傅派</span></span></li></ul></li></ul></li></ul></li></ul></li><li><span class="run"><span class="n">陳憂</span><i>─</i><span class="n">祐</span><i>─</i><span class="n">議</span></span></li><li><span class="run"><span class="n">陳洽</span><i>─</i><span class="n">唐公</span></span></li><li><span class="n">陳諶</span><ul><li><span class="n">孝先</span><ul><li><span class="n">陳矯（琳）</span><ul><li><span class="n">疇</span></li><li><span class="n">壽</span></li></ul></li><li><span class="n">陳坦</span></li></ul></li></ul></li><li><span class="n">陳信</span></li><li><span class="run"><span class="n">陳光</span><i>─</i><span class="n">陳締</span><i>─</i><span class="n">陳岩</span><i>─</i><span class="n">陳亮</span></span></li></ul></li></ul></div>
+</section>
+
+<section id="sx-san">
+  <h2>三派入閩</h2>
+  <p class="desc">潁川派再支分為太傅、將軍、南朝三派入閩。</p>
+  <div class="three">
+    <div class="box"><h3>將軍派</h3><ol class="chain"><li class="hl">建丙</li><li>陳肅</li><li>陳任</li><li>本昭</li><li>時傑</li><li>景文</li><li>伯紹</li><li>霸漢</li><li>果仁</li><li>克耕</li><li>陳政</li><li class="hl">元光</li></ol><p class="desc" class="sm">元光：宋封廣濟王，明封開漳聖王。</p></div>
+    <div class="box"><h3>南朝派</h3><ol class="chain"><li class="hl">陳鼎</li><li>陳安</li><li>陳高</li><li>陳詠</li><li>陳猛</li><li>道巨</li><li>文贊</li><li class="hl">霸先</li></ol></div>
+    <div class="box"><h3>太傅派</h3><ol class="chain"><li class="hl">亮公</li><li>錡公</li><li>範公</li><li>忠公</li><li class="hl">邕公</li></ol></div>
+  </div>
+</section>
+
+<section id="sx-zhang">
+  <h2>開漳聖王派</h2>
+  <div class="treebox"><ul class="tree"><li><span class="run"><span class="n">政公</span><i>─</i><span class="n">元光</span><i>─</i><span class="n">珦公</span></span><ul><li><span class="n">鄷公</span><ul><li><span class="n">詠公「石繩派」</span></li><li><span class="n">謨公「北溪派」</span></li><li><span class="n">訏公「甲州派」</span></li></ul></li></ul></li></ul></div>
+</section>
+
+<section id="sx-bx">
+  <h2>北溪派</h2>
+  <p class="desc">陳淳，朱熹門生，開漳二十世，號北溪，南宋理學家。</p>
+  <ol class="chain"><li class="hl">謨公</li><li>則</li><li>湯</li><li>江</li><li>鵑</li><li>田</li><li>通</li><li>天壽</li><li>紱</li><li>舀</li><li>援</li><li>大謀</li><li>舟</li><li>謾</li><li>元甫</li><li class="hl">陳淳</li><li class="go" aria-hidden="true">→</li></ol>
+  <ol class="chain"><li class="hl">陳淳</li><li>矩</li><li>太燮</li><li>子珏</li><li>世玉</li><li class="hl">均惠</li><li class="go" aria-hidden="true">→</li></ol>
+  <p class="desc">均惠於元朝初拒朝廷徵召，攜眷隱居龍溪縣六都小桃源（龍應寺），後定居於六都峨山之陽俊美，為俊美陳氏一世祖。</p>
+</section>
+
+<section id="sx-jm">
+  <h2>俊美陳氏</h2>
+  <ol class="chain"><li class="hl">均惠</li><li>瑞榮</li><li>淮濟</li><li>佛才</li><li>達生</li><li>古榕</li><li class="hl">屠龍</li><li class="go" aria-hidden="true">→</li></ol>
+  <p class="desc">屠龍（俊美七世），字子宜，古榕公次子，於明正統年間（1436～1449 年）自庵兜社（龍溪縣南鄉）遷居龍溪縣五都留田保禾平霞寮社，為霞寮陳氏始祖。</p>
+</section>
+
+<section id="sx-xl">
+  <h2>霞寮陳氏 <span class="gen">世數以屠龍為一世</span></h2>
+  <div class="treebox"><ul class="tree"><li><span class="run"><span class="n">屠龍<small>一世</small></span><i>─</i><span class="n">劻<small>二世</small></span><i>─</i><span class="n">懷<small>三世</small></span><i>─</i><span class="n">添<small>四世</small></span><i>─</i><span class="n">熾<small>五世</small></span></span><ul><li><span class="n">有績<small>六世</small></span><ul><li><span class="n"><b class="hl">澤</b><small>七世・渡臺始祖</small></span><ul><li><span class="n">安<small>八世・陳亥之子過繼</small></span><ul><li><span class="n">焜</span></li><li><span class="n">煌</span></li><li><span class="n">煒</span></li><li><span class="n">烈</span></li><li><span class="run"><span class="n">炘<small>九世</small></span><i>─</i><span class="n">廷珍</span><i>─</i><span class="n">鉅（祭祀公業陳友建）</span></span></li></ul></li></ul></li><li><span class="n">丑</span></li><li><span class="n">亥<small>陳安生父</small></span></li><li><span class="n">拱</span></li></ul></li></ul></li></ul></div>
+</section>
+
+<div class="hall" id="sx-djt">
+  <h2>堂號：德聚堂</h2>
+  <p>渡臺始祖陳澤。俊美派下霞寮陳澤（俊美十三世）四兄弟一族，傳裔於臺灣。陳澤五十一歲得子，稱為「五一」，因早夭；陳澤病故無嗣，由三弟陳亥之子陳彬過繼，在霞寮正名陳安，承繼陳澤房下作為長子，世代繁衍，今為臺南望族。</p>
+</div>
+
+<div class="note">
+  <p>編修族譜是一項複雜、細緻而艱鉅的任務。為了讓後人清楚家族的來龍去脈，晚輩發現本堂之渡臺始祖已被誤載後，就開始默默繼續追查，在小心求證下，已將上接支系彙整，在此略為介紹本宗直系世系，利於後人追本溯源，也待更多族親陸續提供相關資料，以更臻完備。</p>
+  <p>西元 2014 年 12 月 5 日　陳君豪　增修</p>
+</div>
+<nav class="pn" aria-label="繼續看"><p class="rel">相關：<a href="#zp-xl">霞寮陳氏家乘世系圖（手寫）</a>・<a href="#zp-chuben">陳國出奔易姓</a>・<a href="#nianbiao">陳澤年表</a></p><div><a href="#maps">‹ 歷史地圖</a><a href="#zupu">族譜故事 ›</a></div></nav>
+</section>
+<section class="view" id="zupu" data-tab="zupu" hidden aria-label="族譜故事">
+<h2 class="vt">族譜故事</h2>
+<p class="lead">世系表之外，君豪還整理了家乘手寫世系圖、陳國子孫出奔改姓的故事，以及同樣出自潁川陳氏的名人。</p>
+<nav class="toc"><a href="#zp-xl">霞寮陳氏家乘世系圖</a><a href="#zp-chuben">陳國出奔易姓</a><a href="#zp-yh">陳永華譜系</a><a href="#zp-ren">陳姓名人</a></nav>
+<article class="blk" id="zp-xl"><h3>霞寮陳氏家乘世系圖</h3>
+<figure class="wide"><img class="zoom" src="../daolan/img/weiming.jpg" alt="霞寮陳氏家乘世系圖" loading="lazy"><figcaption>〈陳氏家乘世系圖〉：屠龍公（一世）─長劻公─懷公─添公─長熾公（五世）。熾公四子有絲、有績、較、有純；七世澤、汈、亥、拱；陳澤之下，長子陳安（陳亥三子陳彬過繼）、次子五一；九世焜、煌、煒、烈、炘。</figcaption></figure>
+<p>家乘原文：「屠龍公，字學豢，自庵兜遷居禾平，是為霞寮始祖，塋於新庵，生子四，開列于後。」圖中用紫色箭頭標出陳亥三子陳彬過繼給陳澤，成為長子陳安。</p>
+</article>
+<article class="blk" id="zp-chuben"><h3>陳國出奔易姓</h3>
+<div class="two"><figure class=""><img class="zoom" src="../daolan/img/chuben.jpg" alt="陳國出奔易姓世系圖" loading="lazy"><figcaption>〈陳國出奔易姓世系〉</figcaption></figure>
+<div><p>周武王封虞舜後裔媯滿於陳，是為陳胡公。西元前 479 年陳國被楚國所滅，湣公越的子孫為了逃避追殺，多隱姓埋名、四散各地，於是從陳國分出好幾個姓：</p>
+<ul class="dots"><li><b>胡</b>：以胡公滿的諡號為氏。湣公越長子衍逃奔陽武，生二子，長子璉以國為姓曰陳，次子璵以諡為姓曰胡。</li>
+<li><b>田</b>：陳厲公之子陳完（敬仲）避難到齊國，改稱田氏，為田姓始祖；後代田和成為齊太公，田氏取代姜氏擁有齊國。</li>
+<li><b>孫</b>：陳完之後田書，因作戰有功被齊景公賜姓孫，為孫姓始祖；孫書之孫就是孫武，二十五世孫為三國吳大帝孫權。</li>
+<li><b>陸</b>：齊宣王（田氏）之孫通，受封平原縣陸鄉，以陸為氏，史稱陸氏正宗。</li>
+<li><b>袁</b>：申公皋侯之後靖伯庚的十一世孫袁濤塗，為袁姓之祖。</li></ul>
+<p>所以「陳、胡、田、孫、陸、袁」常被說是同源一家。</p></div></div></article>
+<article class="blk" id="zp-yh"><h3>陳永華譜系（參考）</h3>
+<p>鄭氏的諮議參軍陳永華，出自福建漳州角美鎮石美村「寶鏡堂」，屬潁川衍派的陳太傅派（南院）。與陳澤所屬的開漳聖王派、北溪派是不同支系。</p>
+<ol class="chain"><li class="hl">湯選</li><li>省齊</li><li>⋯</li><li>近橋</li><li>明訓</li><li>陳鼎</li><li class="hl">永華</li></ol>
+<ul class="dots"><li><b>陳夢煒</b>：鄭氏澎湖守將，1683 年清軍抵澎湖時奉命納款投降，康熙帝因永華之賢召見，授船廠副將，編入漢軍旗。</li>
+<li><b>陳夢球</b>：字二受，號游龍，隨鄭克塽到北京，入漢軍正白旗，康熙三十三年（1694）中進士，是臺灣第一位進士，官至七省巡按。石美祖厝以「七省巡按陳府」作為燈號。</li>
+<li><b>陳還</b>：永華之孫，康熙三十九年（1700）進士，官至廣東肇慶府開平縣知縣。</li></ul>
+<p class="note2">陳德聚堂裡陳澤與陳永華合祀的由來，是陳耀昌醫師「東寧狂想曲」想解開的謎題之一；這份譜系與德聚堂的關係仍待君豪確認。</p></article>
+<article class="blk" id="zp-ren"><h3>陳姓名人</h3>
+<div class="two"><div><h4>唐三藏玄奘（600–664）</h4><p>俗姓陳，名褘，洛州緱氏（今河南偃師）人。漢末太丘令陳寔之後，高祖陳湛、曾祖陳欽、祖父陳康、父陳惠皆在朝為官，玄奘為陳惠第四子。是佛教史上空前的高僧與翻譯家。</p></div>
+<div><h4>清水祖師陳榮祖</h4><p>潁川陳寔三十五世孫、陳太傅二十二世孫，法名「普足」，宋仁宗慶曆四年生於福建永春小姑鄉。宋神宗元豐六年清溪、永春大旱，他應邀祈雨，甘霖立降，因此被尊稱為「清水祖師」，朝廷敕賜「昭應大師」。</p></div></div></article>
+<p class="src">資料來源：陳德聚堂宗親陳君豪提供（出奔易姓、姓氏始祖、孫氏始祖、其他名人、陳永華譜系等文件）。</p>
+<nav class="pn" aria-label="繼續看"><p class="rel">相關：<a href="#sx-hu">世系表・陳胡公</a>・<a href="#sx-ying">世系表・潁川衍派</a></p><div><a href="#shixi">‹ 歷代世系表</a><a href="#photos">老照片 ›</a></div></nav>
+</section>
+<section class="view" id="photos" data-tab="photos" hidden aria-label="老照片">
+<h2 class="vt">老照片</h2>
+<p class="lead">修復之前的陳德聚堂：日治時期的明信片、黑白正面照，以及大量建築細部──木雕、斗栱、獅座、彩繪與壁畫。</p>
+<h3 class="sec">外觀與街景</h3><div class="grid"><figure class=""><img class="zoom" src="../daolan/img/old/postcard.jpg" alt="日治時期明信片〈台南市街全景 其ノ三（台南醫院方面）〉，編號 Y.107" loading="lazy"><figcaption>日治時期明信片〈台南市街全景 其ノ三（台南醫院方面）〉，編號 Y.107<small>日治時期（確切年份待查）</small></figcaption></figure><figure class=""><img class="zoom" src="../daolan/img/old/0059.jpg" alt="三川門正面" loading="lazy"><figcaption>三川門正面<small>年份待查</small></figcaption></figure><figure class=""><img class="zoom" src="../daolan/img/old/0058.jpg" alt="前埕停滿機車的景象" loading="lazy"><figcaption>前埕停滿機車的景象<small>年份待查</small></figcaption></figure><figure class=""><img class="zoom" src="../daolan/img/old/SDC15868.jpg" alt="從街口看德聚堂屋脊" loading="lazy"><figcaption>從街口看德聚堂屋脊<small>2008 年 1 月 15 日</small></figcaption></figure><figure class=""><img class="zoom" src="../daolan/img/old/SDC15867.jpg" alt="石構件" loading="lazy"><figcaption>石構件<small>2008 年 1 月 15 日</small></figcaption></figure><figure class=""><img class="zoom" src="../daolan/img/old/DSC_3097.jpg" alt="側邊廂房走道" loading="lazy"><figcaption>側邊廂房走道<small>年份待查</small></figcaption></figure><figure class=""><img class="zoom" src="../daolan/img/old/DSC_3106.jpg" alt="修復前的內院" loading="lazy"><figcaption>修復前的內院<small>年份待查</small></figcaption></figure></div><h3 class="sec">空間</h3><div class="grid"><figure class=""><img class="zoom" src="../daolan/img/old/0062.jpg" alt="門廳「崇孝尚義」匾" loading="lazy"><figcaption>門廳「崇孝尚義」匾<small>拍攝年份待查（國家文化記憶庫典藏）</small></figcaption></figure><figure class=""><img class="zoom" src="../daolan/img/old/0063.jpg" alt="中庭望向前殿" loading="lazy"><figcaption>中庭望向前殿<small>拍攝年份待查（國家文化記憶庫典藏）</small></figcaption></figure><figure class=""><img class="zoom" src="../daolan/img/old/0064.jpg" alt="中庭與迴廊" loading="lazy"><figcaption>中庭與迴廊<small>拍攝年份待查（國家文化記憶庫典藏）</small></figcaption></figure><figure class=""><img class="zoom" src="../daolan/img/old/0065.jpg" alt="廊間圓拱門" loading="lazy"><figcaption>廊間圓拱門<small>拍攝年份待查（國家文化記憶庫典藏）</small></figcaption></figure><figure class=""><img class="zoom" src="../daolan/img/old/0066.jpg" alt="廊間圓拱門" loading="lazy"><figcaption>廊間圓拱門<small>拍攝年份待查（國家文化記憶庫典藏）</small></figcaption></figure><figure class=""><img class="zoom" src="../daolan/img/old/0060.jpg" alt="正殿神龕與匾額" loading="lazy"><figcaption>正殿神龕與匾額<small>拍攝年份待查（國家文化記憶庫典藏）</small></figcaption></figure><figure class=""><img class="zoom" src="../daolan/img/old/0085.jpg" alt="神案" loading="lazy"><figcaption>神案<small>拍攝年份待查（國家文化記憶庫典藏）</small></figcaption></figure><figure class=""><img class="zoom" src="../daolan/img/old/0086.jpg" alt="側殿神龕" loading="lazy"><figcaption>側殿神龕<small>拍攝年份待查（國家文化記憶庫典藏）</small></figcaption></figure><figure class=""><img class="zoom" src="../daolan/img/old/0087.jpg" alt="側殿神龕" loading="lazy"><figcaption>側殿神龕<small>拍攝年份待查（國家文化記憶庫典藏）</small></figcaption></figure></div><h3 class="sec">木作與彩繪</h3><div class="grid"><figure class=""><img class="zoom" src="../daolan/img/old/0061.jpg" alt="木雕花窗" loading="lazy"><figcaption>木雕花窗<small>拍攝年份待查（國家文化記憶庫典藏）</small></figcaption></figure><figure class=""><img class="zoom" src="../daolan/img/old/0067.jpg" alt="屋架" loading="lazy"><figcaption>屋架<small>拍攝年份待查（國家文化記憶庫典藏）</small></figcaption></figure><figure class=""><img class="zoom" src="../daolan/img/old/0068.jpg" alt="屋架與燈" loading="lazy"><figcaption>屋架與燈<small>拍攝年份待查（國家文化記憶庫典藏）</small></figcaption></figure><figure class=""><img class="zoom" src="../daolan/img/old/0069.jpg" alt="彩繪樑枋" loading="lazy"><figcaption>彩繪樑枋<small>拍攝年份待查（國家文化記憶庫典藏）</small></figcaption></figure><figure class=""><img class="zoom" src="../daolan/img/old/0070.jpg" alt="吊筒與雀替" loading="lazy"><figcaption>吊筒與雀替<small>拍攝年份待查（國家文化記憶庫典藏）</small></figcaption></figure><figure class=""><img class="zoom" src="../daolan/img/old/0071.jpg" alt="斗栱與雀替" loading="lazy"><figcaption>斗栱與雀替<small>拍攝年份待查（國家文化記憶庫典藏）</small></figcaption></figure><figure class=""><img class="zoom" src="../daolan/img/old/0072.jpg" alt="斗座" loading="lazy"><figcaption>斗座<small>拍攝年份待查（國家文化記憶庫典藏）</small></figcaption></figure><figure class=""><img class="zoom" src="../daolan/img/old/0073.jpg" alt="屋架交接處的木雕" loading="lazy"><figcaption>屋架交接處的木雕<small>拍攝年份待查（國家文化記憶庫典藏）</small></figcaption></figure><figure class=""><img class="zoom" src="../daolan/img/old/0074.jpg" alt="屋架交接處的木雕" loading="lazy"><figcaption>屋架交接處的木雕<small>拍攝年份待查（國家文化記憶庫典藏）</small></figcaption></figure><figure class=""><img class="zoom" src="../daolan/img/old/0075.jpg" alt="獅座木雕" loading="lazy"><figcaption>獅座木雕<small>拍攝年份待查（國家文化記憶庫典藏）</small></figcaption></figure><figure class=""><img class="zoom" src="../daolan/img/old/0076.jpg" alt="獅座木雕" loading="lazy"><figcaption>獅座木雕<small>拍攝年份待查（國家文化記憶庫典藏）</small></figcaption></figure><figure class=""><img class="zoom" src="../daolan/img/old/0077.jpg" alt="人物木雕構件" loading="lazy"><figcaption>人物木雕構件<small>拍攝年份待查（國家文化記憶庫典藏）</small></figcaption></figure><figure class=""><img class="zoom" src="../daolan/img/old/0078.jpg" alt="人物木雕構件" loading="lazy"><figcaption>人物木雕構件<small>拍攝年份待查（國家文化記憶庫典藏）</small></figcaption></figure></div><h3 class="sec">壁畫</h3><div class="grid"><figure class=""><img class="zoom" src="../daolan/img/old/0080.jpg" alt="人物壁畫" loading="lazy"><figcaption>人物壁畫<small>拍攝年份待查（國家文化記憶庫典藏）</small></figcaption></figure><figure class=""><img class="zoom" src="../daolan/img/old/0081.jpg" alt="人物壁畫" loading="lazy"><figcaption>人物壁畫<small>拍攝年份待查（國家文化記憶庫典藏）</small></figcaption></figure><figure class=""><img class="zoom" src="../daolan/img/old/0083.jpg" alt="圓形人物壁畫" loading="lazy"><figcaption>圓形人物壁畫<small>拍攝年份待查（國家文化記憶庫典藏）</small></figcaption></figure><figure class=""><img class="zoom" src="../daolan/img/old/0084.jpg" alt="廊下壁畫與圓門" loading="lazy"><figcaption>廊下壁畫與圓門<small>拍攝年份待查（國家文化記憶庫典藏）</small></figcaption></figure></div>
+<p class="src">照片來源：陳德聚堂宗親陳君豪提供；編號 0058–0087 的照片為文化部國家文化記憶庫典藏掃描檔（cca100002-ar-zhdjt），使用前需確認授權。標示「年份待查」的照片，請知道拍攝年份的宗親協助補上。</p>
+<nav class="pn" aria-label="繼續看"><p class="rel">相關：<a href="#tv">電視播放版（壁畫新照）</a></p><div><a href="#zupu">‹ 族譜故事</a><a href="#wenshu">古文書 ›</a></div></nav>
+</section>
+<section class="view" id="wenshu" data-tab="wenshu" hidden aria-label="古文書">
+<h2 class="vt">古文書：德聚堂的租單</h2>
+<p class="lead">清代家廟靠「祭祀公業」的田產收租來維持祭祀。這幾張租單上都蓋著「業主陳德聚堂」，佃戶在旗尾（今高雄旗山）一帶耕作，用糖或稻穀繳租，可見德聚堂當年的田產遠及鳳山縣。</p>
+<div class="grid three">
+<figure class=""><img class="zoom" src="../daolan/img/zu-01.jpg" alt="旗尾租單" loading="lazy"><figcaption>旗尾租單（佃戶鄭福全）<small>光緒二十一年（1895）</small></figcaption></figure>
+<figure class=""><img class="zoom" src="../daolan/img/zu-02.jpg" alt="陳德聚堂記租金收據" loading="lazy"><figcaption>陳德聚堂記租金收據：業主陳德聚堂記收過埤城庄佃戶金義盛交納光緒二十年份大租糖<small>光緒二十一年（1895）二月｜數位典藏與學習聯合目錄，原始編號 A1_P077，暨南國際大學人類學研究所典藏</small></figcaption></figure>
+<figure class=""><img class="zoom" src="../daolan/img/zu-03.jpg" alt="鄭再來交納租谷租單" loading="lazy"><figcaption>鄭再來交納租谷租單（24×12 cm）<small>明治 35 年（1902）9 月 18 日｜業主德聚堂租館陳元記；座落尾庄，現址高雄縣旗山鎮旗尾東平里；原納租谷 120 石 15 升，附加稅加 35 升（附加稅為經風扇吹乾、隨備車船運送之費用）｜國家圖書館數位典藏・臺灣記憶，典藏者唐榮源（T0516）</small></figcaption></figure>
+</div>
+<p class="note2">租單上的固定文字：「業主陳德聚堂記收過＿庄佃戶＿交納＿年份＿課租糖（谷），隨備車船運費完訖，合給單存炤，倉單無用。」日治時期改由「德聚堂租館陳元記」署名。</p>
+<p class="src">資料來源：陳德聚堂宗親陳君豪整理。</p>
+<nav class="pn" aria-label="繼續看"><div><a href="#photos">‹ 老照片</a><a href="#bajing">臺灣八景 ›</a></div></nav>
+</section>
+<section class="view" id="bajing" data-tab="bajing" hidden aria-label="臺灣八景">
+<h2 class="vt">臺灣八景</h2>
+<p class="lead">1696 年（康熙三十五年）高拱乾纂修的《臺灣府志》，是臺灣第一本府志，首次選出「臺灣八景」。高拱乾時任福建分巡臺灣廈門兵備道，在蔣毓英、季麒光等人的稿本基礎上補纂修輯，1694 年完稿。</p>
+<p class="lead">以下插圖都是陳君豪（筆名雲海龍吟）親手繪製。</p>
+<div class="grid two-col"><figure class=""><img class="zoom" src="../daolan/img/bj/01.jpg" alt="安平晚渡" loading="lazy"><figcaption><b>安平晚渡</b>安平鎮渡口（今安平石門國小一帶），描繪黃昏時船隻往來於安平與府城之間的臺江內海景色。</figcaption></figure><figure class=""><img class="zoom" src="../daolan/img/bj/02.jpg" alt="沙鯤漁火" loading="lazy"><figcaption><b>沙鯤漁火</b>「沙鯤」指過去鳳山縣境內、臺江內海上的七個沙洲（七鯤身），描寫夜間漁船燈火與星光相映的景致。</figcaption></figure><figure class=""><img class="zoom" src="../daolan/img/bj/03.jpg" alt="鹿耳春潮" loading="lazy"><figcaption><b>鹿耳春潮</b>每年春夏之交，臺江內海之水與大洋之水在鹿耳門交會激盪發出的聲響，尤以晨曦、落日時分最美。</figcaption></figure><figure class=""><img class="zoom" src="../daolan/img/bj/04.jpg" alt="雞籠積雪" loading="lazy"><figcaption><b>雞籠積雪</b>位於今天基隆的和平島。島上那座城堡，是近 400 年前西班牙人建立的聖薩爾瓦多堡，到清初雖已不用但仍聳立。</figcaption></figure><figure class=""><img class="zoom" src="../daolan/img/bj/05.jpg" alt="東溟曉日" loading="lazy"><figcaption><b>東溟曉日</b>「東溟」指東方浩瀚的大海，「曉日」是清晨初升的太陽，描繪海上日出。文獻多記載在昔日諸羅縣境，確切地點不詳。</figcaption></figure><figure class=""><img class="zoom" src="../daolan/img/bj/06.jpg" alt="西嶼落霞" loading="lazy"><figcaption><b>西嶼落霞</b>夕陽西下時，彩霞映照澎湖西嶼（漁翁島），可見外垵三仙塔與海面上的壯麗景致。</figcaption></figure><figure class=""><img class="zoom" src="../daolan/img/bj/07.jpg" alt="澄臺觀海" loading="lazy"><figcaption><b>澄臺觀海</b>臺灣府城道署後院（今永福國小內），高拱乾在斐亭左側築起高臺，名為「澄臺」，可遠眺臺江內海。</figcaption></figure><figure class=""><img class="zoom" src="../daolan/img/bj/08.jpg" alt="斐亭聽濤" loading="lazy"><figcaption><b>斐亭聽濤</b>同在道署後院，高拱乾所建，以竹子環繞，名為「斐亭」，可聆聽竹林風聲與海浪拍岸之聲。</figcaption></figure></div>
+<h3 class="sec">番外：臺邑八景・鯽潭霽月</h3>
+<div class="grid two-col"><figure class=""><img class="zoom" src="../daolan/img/bj/jitan.jpg" alt="鯽潭霽月" loading="lazy"><figcaption><b>鯽潭霽月</b>乾隆十七年（1752）王必昌《重修臺灣縣志》選出的「臺邑八景」之五。雲海龍吟摹繪。</figcaption></figure></div>
+<p class="src">資料來源：陳君豪〈臺灣八景－插圖繪畫〉。延伸閱讀：<a href="https://c931011106.pixnet.net/blog/posts/17232143380" target="_blank" rel="noopener">雲海龍吟部落格〈陳德聚堂（之一）〉</a></p>
+<nav class="pn" aria-label="繼續看"><p class="rel">相關：<a href="#maps">歷史地圖・臺江內海</a></p><div><a href="#wenshu">‹ 古文書</a><a href="#space">3D 空間 ›</a></div></nav>
+</section>
+<section class="view" id="space" data-tab="space" hidden aria-label="3D 空間">
+<h2 class="vt">3D 空間</h2>
+<p class="lead">陳德聚堂的立體模型，可以旋轉、縮放，切換鳥瞰、俯視和人的視角。</p>
+<a href="../3d/" aria-label="開啟陳德聚堂 3D 空間模型"><img src="../daolan/img/3d.jpg" alt="陳德聚堂 3D 模型鳥瞰圖" style="display:block;width:100%;height:auto;border:1px solid var(--line)" loading="lazy"></a>
+<p><a href="../3d/" style="display:inline-block;background:var(--seal);color:#f5e6c8;text-decoration:none;font-weight:800;padding:10px 22px">開啟 3D 模型</a></p>
+<nav class="pn" aria-label="繼續看"><div><a href="#bajing">‹ 臺灣八景</a><a href="#tv">電視播放版 ›</a></div></nav>
+</section>
+<dialog id="lb" aria-label="放大圖片"><button type="button" id="lbx" aria-label="關閉">✕</button><figure><img id="lbi" alt=""><figcaption id="lbc"></figcaption></figure></dialog>
+<footer class="by">cmse.tainan</footer>
+<script>
+{
+const sets={
+  tv:{n:7,dir:'../daolan/tv',over:{0:'../daolan/tv-2026/0.jpg',5:'../daolan/tv-2026/5.jpg',6:'../daolan/tv-2026/6.jpg'},note:'電視播放版（金色）｜老照片年份待查，內容核對中'},
+  book:{n:12,dir:'../daolan/book',over:{9:'../daolan/book-2026/9.jpg',10:'../daolan/book-2026/10.jpg'},note:'兒童繪本《我今天去陳德聚堂玩》｜試作版'}
+};
+const TABS=[["home", "導覽首頁"], ["baidong", "百棟爺爺導覽"], ["nianbiao", "陳澤年表"], ["maps", "歷史地圖"], ["shixi", "歷代世系表"], ["zupu", "族譜故事"], ["photos", "老照片"], ["wenshu", "古文書"], ["bajing", "臺灣八景"], ["space", "3D 空間"], ["tv", "電視播放版"], ["book", "兒童繪本"]];
+const strip=document.getElementById('strip'),count=document.getElementById('count'),note=document.getElementById('note'),slides=document.getElementById('slides');
+const views=[...document.querySelectorAll('section.view')];
+let cur='tv';
+function setTab(k){for(const [t] of TABS){const a=document.getElementById('t-'+t);a&&a.setAttribute('aria-current',t===k)}}
+function pn(k){const i=TABS.findIndex(t=>t[0]===k),p=TABS[i-1],n=TABS[i+1];return `<div>${p?`<a href="#${p[0]}">‹ ${p[1]}</a>`:'<span></span>'}${n?`<a href="#${n[0]}">${n[1]} ›</a>`:'<a href="#home">回導覽首頁 ›</a>'}</div>`}
+function render(){
+  const h=decodeURIComponent(location.hash.slice(1))||'home';
+  if(sets[h]){
+    views.forEach(v=>v.hidden=true);slides.hidden=false;cur=h;setTab(h);
+    const s=sets[cur];
+    strip.innerHTML=Array.from({length:s.n},(_,i)=>`<div class="slide"><img src="${(s.over&&s.over[i])||s.dir+'/'+i+'.jpg'}" alt="第 ${i+1} 張" loading="${i<2?'eager':'lazy'}"></div>`).join('');
+    note.textContent=s.note;document.getElementById('slidepn').innerHTML=pn(h);
+    strip.scrollLeft=0;upd();window.scrollTo(0,0);return;
+  }
+  let el=document.getElementById(h==='shixi'?'sxv':h);
+  let v=el&&(el.classList.contains('view')?el:el.closest('section.view'));
+  if(!v){v=document.getElementById('home');el=v}
+  slides.hidden=true;views.forEach(x=>x.hidden=x!==v);setTab(v.dataset.tab);
+  if(el===v){window.scrollTo(0,0);setTimeout(()=>window.scrollTo(0,0),0)}else el.scrollIntoView();
+}
+function idx(){return Math.round(strip.scrollLeft/strip.clientWidth)}
+function upd(){count.textContent=(idx()+1)+' / '+sets[cur].n}
+function go(d){const i=Math.max(0,Math.min(sets[cur].n-1,idx()+d));strip.children[i].scrollIntoView({block:'nearest',inline:'center'})}
+document.getElementById('prev').addEventListener('click',()=>go(-1));
+document.getElementById('next').addEventListener('click',()=>go(1));
+document.addEventListener('keydown',e=>{if(slides.hidden)return;if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
+strip.addEventListener('scroll',()=>requestAnimationFrame(upd));
+strip.addEventListener('click',e=>{if(e.target.tagName!=='IMG')return;const i=idx();if(document.fullscreenElement)document.exitFullscreen();else if(strip.requestFullscreen)strip.requestFullscreen().then(()=>strip.children[i].scrollIntoView({block:'nearest',inline:'center'})).catch(()=>{})});
+document.addEventListener('fullscreenchange',()=>{if(slides.hidden)return;const i=idx();setTimeout(()=>strip.children[i]&&strip.children[i].scrollIntoView({block:'nearest',inline:'center'}),50)});
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc');
+document.addEventListener('click',e=>{const im=e.target.closest('img.zoom');if(!im)return;lbi.src=im.currentSrc||im.src;lbi.alt=im.alt;const fc=im.closest('figure')?.querySelector('figcaption')||im.parentElement.querySelector('h3');lbc.textContent=fc?fc.textContent:'';lb.showModal()});
+lb.addEventListener('click',e=>{if(e.target!==lbc)lb.close()});
+window.addEventListener('hashchange',render);
+render();window.addEventListener('load',render);
+}
+</script>
+</body>
+</html>
