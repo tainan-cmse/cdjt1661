@@ -136,12 +136,18 @@ dialog#lb img{max-width:100%;max-height:calc(100vh - 90px);object-fit:contain;cu
 dialog#lb figcaption{color:#f1e2c4;font-size:14px;max-width:60em;text-align:center}
 dialog#lb button{position:fixed;top:10px;right:12px;width:48px;height:48px;border-radius:50%;border:1px solid #f1e2c4;background:#0008;color:#f1e2c4;font-size:22px;cursor:pointer}
 @media(prefers-reduced-motion:no-preference){.strip{scroll-behavior:smooth}}
+/* 百棟爺爺導覽 */
+#baidong article>p,#baidong article>ul,#baidong blockquote{max-width:48em}#baidong h4{font-size:18px;color:var(--seal);margin:22px 0 4px}
+:root[data-theme=dark] #baidong h4{color:var(--gold)}@media(prefers-color-scheme:dark){#baidong h4,#baidong a{color:var(--gold)}}
+#baidong blockquote{margin:14px 0;padding:8px 16px;border-left:4px solid var(--gold);background:var(--card)}#baidong blockquote p{margin:4px 0}
+#baidong .zhu{color:var(--mute);font-size:14px}#baidong .tw{overflow-x:auto;margin:12px 0}
+#baidong table{border-collapse:collapse;width:100%;background:var(--card);font-size:15px}#baidong th,#baidong td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}#baidong th{white-space:nowrap}#baidong td:first-child{font-weight:800;min-width:7em}
 </style>
 </head>
 <body>
 <header>
   <h1><a href="#home" style="color:inherit;text-decoration:none">陳德聚堂導覽展</a><small>線上瀏覽版・完整版</small></h1>
-  <nav class="tabs" aria-label="分頁"><a href="#home" id="t-home">導覽首頁</a><a href="#nianbiao" id="t-nianbiao">陳澤年表</a><a href="#maps" id="t-maps">歷史地圖</a><a href="#shixi" id="t-shixi">歷代世系表</a><a href="#zupu" id="t-zupu">族譜故事</a><a href="#photos" id="t-photos">老照片</a><a href="#wenshu" id="t-wenshu">古文書</a><a href="#bajing" id="t-bajing">臺灣八景</a><a href="#tv" id="t-tv">電視播放版</a><a href="#book" id="t-book">兒童繪本</a></nav>
+  <nav class="tabs" aria-label="分頁"><a href="#home" id="t-home">導覽首頁</a><a href="#baidong" id="t-baidong">百棟爺爺導覽</a><a href="#nianbiao" id="t-nianbiao">陳澤年表</a><a href="#maps" id="t-maps">歷史地圖</a><a href="#shixi" id="t-shixi">歷代世系表</a><a href="#zupu" id="t-zupu">族譜故事</a><a href="#photos" id="t-photos">老照片</a><a href="#wenshu" id="t-wenshu">古文書</a><a href="#bajing" id="t-bajing">臺灣八景</a><a href="#tv" id="t-tv">電視播放版</a><a href="#book" id="t-book">兒童繪本</a></nav>
 </header>
 <main id="slides" hidden>
   <div class="strip" id="strip"></div>
@@ -159,9 +165,290 @@ dialog#lb button{position:fixed;top:10px;right:12px;width:48px;height:48px;borde
 <p>陳澤五十一歲得子，因早夭，陳澤病故無嗣，由三弟陳亥之子陳安（原名陳彬）過繼為後，世代繁衍，今為臺南望族。詳見<a href="#nianbiao">陳澤年表</a>與<a href="#sx-djt">世系表・德聚堂</a>。</p>
 </div>
 <h3 class="sec">展覽內容</h3>
-<div class="cards"><a class="card" href="#nianbiao"><img src="img/nianbiao.jpg" alt="" loading="lazy"><b>陳澤年表</b><span>開臺始祖陳澤從出生、隨鄭成功征戰、攻臺，到病逝廈門的一生。</span></a><a class="card" href="#maps"><img src="img/map-taijiang.jpg" alt="" loading="lazy"><b>歷史地圖</b><span>六張古地圖與版畫，看 1661 年國姓爺攻臺時的臺江內海與熱蘭遮城。</span></a><a class="card" href="#shixi"><img src="img/weiming.jpg" alt="" loading="lazy"><b>歷代世系表</b><span>從少典氏、陳胡公一路接到霞寮陳氏與渡臺始祖陳澤。</span></a><a class="card" href="#zupu"><img src="img/chuben.jpg" alt="" loading="lazy"><b>族譜故事</b><span>陳國出奔易姓、陳永華譜系，還有陳姓的名人們。</span></a><a class="card" href="#photos"><img src="img/old/0059.jpg" alt="" loading="lazy"><b>老照片</b><span>日治明信片、修復前的木雕、彩繪與壁畫。</span></a><a class="card" href="#wenshu"><img src="img/zu-02.jpg" alt="" loading="lazy"><b>古文書</b><span>德聚堂在旗尾的收租單，看家廟如何靠祭祀公業維持。</span></a><a class="card" href="#bajing"><img src="img/bj/01.jpg" alt="" loading="lazy"><b>臺灣八景</b><span>君豪親手繪製的清代臺灣八景插圖。</span></a><a class="card" href="#tv"><img src="tv-2026/0.jpg" alt="" loading="lazy"><b>電視播放版</b><span>展場電視輪播的 7 張主視覺。</span></a><a class="card" href="#book"><img src="book/0.jpg" alt="" loading="lazy"><b>兒童繪本</b><span>《我今天去陳德聚堂玩》12 頁。</span></a></div>
+<div class="cards"><a class="card" href="#baidong"><img src="img/old/DSC_3106.jpg" alt="" loading="lazy"><b>百棟爺爺導覽</b><span>主任委員陳百棟現場導覽：陳家渡海、老屋三百多年和堂內壁畫。</span></a><a class="card" href="#nianbiao"><img src="img/nianbiao.jpg" alt="" loading="lazy"><b>陳澤年表</b><span>開臺始祖陳澤從出生、隨鄭成功征戰、攻臺，到病逝廈門的一生。</span></a><a class="card" href="#maps"><img src="img/map-taijiang.jpg" alt="" loading="lazy"><b>歷史地圖</b><span>六張古地圖與版畫，看 1661 年國姓爺攻臺時的臺江內海與熱蘭遮城。</span></a><a class="card" href="#shixi"><img src="img/weiming.jpg" alt="" loading="lazy"><b>歷代世系表</b><span>從少典氏、陳胡公一路接到霞寮陳氏與渡臺始祖陳澤。</span></a><a class="card" href="#zupu"><img src="img/chuben.jpg" alt="" loading="lazy"><b>族譜故事</b><span>陳國出奔易姓、陳永華譜系，還有陳姓的名人們。</span></a><a class="card" href="#photos"><img src="img/old/0059.jpg" alt="" loading="lazy"><b>老照片</b><span>日治明信片、修復前的木雕、彩繪與壁畫。</span></a><a class="card" href="#wenshu"><img src="img/zu-02.jpg" alt="" loading="lazy"><b>古文書</b><span>德聚堂在旗尾的收租單，看家廟如何靠祭祀公業維持。</span></a><a class="card" href="#bajing"><img src="img/bj/01.jpg" alt="" loading="lazy"><b>臺灣八景</b><span>君豪親手繪製的清代臺灣八景插圖。</span></a><a class="card" href="#tv"><img src="tv-2026/0.jpg" alt="" loading="lazy"><b>電視播放版</b><span>展場電視輪播的 7 張主視覺。</span></a><a class="card" href="#book"><img src="book/0.jpg" alt="" loading="lazy"><b>兒童繪本</b><span>《我今天去陳德聚堂玩》12 頁。</span></a></div>
 <p class="src">資料來源：陳德聚堂宗親陳君豪提供（2014 年增修世系表、2023 年展覽素材）。</p>
-<nav class="pn" aria-label="繼續看"><div><span></span><a href="#nianbiao">陳澤年表 ›</a></div></nav>
+<nav class="pn" aria-label="繼續看"><div><span></span><a href="#baidong">百棟爺爺導覽 ›</a></div></nav>
+</section>
+<section class="view" id="baidong" data-tab="baidong" hidden aria-label="百棟爺爺導覽">
+<h2 class="vt">百棟爺爺導覽</h2>
+<p class="lead">陳德聚堂主任委員陳百棟先生，大家叫他「百棟爺爺」。這是他一場約 65 分鐘現場導覽的文字好讀版，保留他說故事的口吻。</p>
+<nav class="toc" aria-label="段落"><a href="#bd-zhuwei">主任委員陳百棟</a><a href="#bd-1">講者是誰</a><a href="#bd-2">1661 年渡海</a><a href="#bd-3">房子的三百多年</a><a href="#bd-4">牌位、匾額、壁畫</a></nav>
+<p class="note2">內容依導覽口述整理並有刪節；「〔註〕」是整理者補充的史實說明。</p>
+<article class="blk" id="bd-zhuwei"><h3 class="sec">特別介紹｜主任委員陳百棟</h3>
+<p>帶大家走這一趟的百棟爺爺，就是陳德聚堂現任主任委員陳百棟先生。他是陳澤將軍來臺後的第 12 代，小時候在這裡捉迷藏，現在負責照顧這座祖厝。</p>
+<ul class="dots">
+<li><strong>赤崁囝仔</strong>：他在赤崁樓一帶長大，爺爺是赤崁里里長，家裡常有鄰里來洽公、請里長調解。</li>
+<li><strong>建築人</strong>：正修工專建築科畢業，在臺北蓋了大約三十棟房子，現任誠美地產開發和誠美社會企業董事長。曾獲選正修科技大學第一屆優秀校友。</li>
+<li><strong>長期做公益</strong>：2007 至 2020 年，他每年捐獎學金給母校建築與室內設計系，合計約 230 萬元。2015 年創辦誠美社會企業，支持原住民當代藝術。</li>
+<li><strong>守護祖厝</strong>：父親過世前交代他「你要認養，你要照顧」。他和太太決定認養陳德聚堂，由誠美出資經營，讓長年關著的宗祠重新開門，成為看戲、聽音樂、辦展覽的地方。</li>
+</ul>
+<p>百棟爺爺最愛講故事，下面就是他帶大家走一趟陳德聚堂的內容。</p>
+<p class="src">資料來源：本次導覽口述、<a href="https://money.udn.com/money/story/5723/5428826">經濟日報</a>（優秀校友、獎學金）、<a href="http://www.chenmeigroup.com/blossom-mansion/person.php?id=9">誠美地產開發</a>（童年與里長爺爺）</p>
+</article>
+<article class="blk" id="bd-1"><h3 class="sec">第一部｜講者是誰：一位建築人的返鄉路</h3>
+<p>陳百棟從工專建築科畢業，在臺北蓋了四十年房子，2015 年把公司和社會企業一起搬回臺南，第一件事就是認養祖厝陳德聚堂。</p>
+<h4>歡迎來到陳德聚堂</h4>
+<p>歡迎大家，剛下高鐵吧。今天比昨天涼，昨天白天快三十度，我一邊走一邊講都在流汗。</p>
+<p>陳德聚堂最適合辦活動的就是這個季節。這裡是古蹟，沒有空調，只能靠電風扇。三百六十年前蓋房子沒有綠建築的觀念，都照風俗坐東朝西。所以臺南很多廟宇和老建築都朝西，面向當年的台江內海。</p>
+<h4>爺爺取的名字</h4>
+<p>我叫陳百棟，全臺灣找不到第二個人叫這個名字。名字是爺爺取的，他就在這裡出生。從中國那邊算，爺爺是第 16 代，我是第 18 代；從來臺灣算，陳澤將軍是第一代，我是第 12 代。</p>
+<p>剛剛 David 說我們是望族，不敢當。我們是老家族，不算旺，但傳得很平穩，沒出過特別大的政治人物，也沒出過特別大的生意人。</p>
+<h4>沒有橡皮擦的童年</h4>
+<p>網路上寫我的故事，常出現一句「沒有橡皮擦的童年」。因為寫功課時，父親把橡皮擦放在他口袋裡。九九乘法不能錯，字寫歪了也不行。</p>
+<p>父親是很平常的公務員，學劍道、學柔道，非常嚴謹。從曾祖父、祖父到父親，每個人都規規矩矩，是很典型的臺灣家庭。</p>
+<h4>一輩子只做建築</h4>
+<p>因為父親的期待，我念了五年制工專的建築科，念了才發現很適合自己。字寫得好，二年級起就被老師找去刻鋼板。那時沒有影印機，也沒有計算機，全部手工。</p>
+<p>這位老師的哥哥是臺南的建築師。我學期中在老師的事務所，寒暑假在他哥哥的事務所，四年都在上班。這兩位建築師帶我走上建築這條路，我這輩子也只做過這一行。我念的正修工專，現在是正修科技大學。</p>
+<h4>21 歲北上</h4>
+<p>21 歲畢業後，我在臺南事務所又做了一年。那時是民國六十一、二年，臺南沒有大案子，畫來畫去都是透天厝。</p>
+<p>我北上準備考試，住在親戚家，看報紙發現一家建設公司在招人，就去試試。一面試就叫我馬上上班，因為施工圖、結構、法令和材料，我已經學了四年。那家公司是剛分家的宏泰建設：老大宏國、老二宏泰、老三聯邦。我是宏泰第一批員工，月薪從臺南的不到三千塊變成四千八，覺得自己發財了。</p>
+<p>民國六十三年到臺北，我經歷了蔣中正過世時南京東路的送靈，也經歷了能源危機。三、四年後被挖角。那時工專出身的建築科學生比大學生好用，理論不行，實務很強。</p>
+<h4>「百棟建築」這個名字取錯了</h4>
+<p>民國七十一年左右，一位地主找我合建：他出地，我出技術，蓋七樓，他分三層，我分四層。這就是我創業的第一個案子。</p>
+<p>我覺得爺爺取名百棟、父親叫我念建築，就是要我發揚光大，就把公司取名「百棟建築」。結果取錯了：投資人說，錢給你蓋，名字是你的，好處都在你身上，就沒人要投資了。</p>
+<p>後來公司改名誠美地產，誠實的誠、美麗的美。常被誤會成台中的「勤美」，他們是勤勞又美麗，我們是誠實又美麗。</p>
+<h4>四十年，三十棟房子</h4>
+<p>我在臺北蓋了大約三十棟，大多是躲在巷子裡的七樓。我們是公務員子弟，買不起地，都靠合建、靠技術。案子只做大安、中山、中正這些蛋黃區，地貴一點沒關係，但案子不要太大，太大就危險。</p>
+<p>天母有一棟四十幾年了，房子還很好。我不求大，先蓋小的，慢慢才有能力蓋大的。我也不在建築外面掛招牌，只在一樓角落小小寫上名字，因為房子是蓋給客戶的。</p>
+<p>二十幾年前臺北找不到地，我開始做都市更新，算是最早投入的幾家之一。但都更越來越難，一個案子十幾年能成功就了不起。我想再做下去，八十歲案子都還沒完成。</p>
+<h4>2015 年回臺南</h4>
+<p>赤崁東街的老房子八、九十年了，屋頂塌下來，鄰居催我趕快回來修。這幾間位在赤崁樓第一排，高度不能超過赤崁樓的視線，大約 17 公尺。我們打算改建成餐飲或古蹟旁的飯店。</p>
+<p>以前一年只回臺南三、四次。媽媽常說：「你不用說要回來，人回來才算數。」修老家時我才發現，父親過世二十年，媽媽一直一個人住。我是長子，就決定回來。現在每個禮拜都跟她在一起，她不敢再講那句話了。</p>
+<h4>社會企業</h4>
+<p>2015 年我們成立誠美社會企業。社會企業要鎖定一個議題，例如環境、獨居老人或偏鄉居民，用公司的方法經營，盈餘有一定比例要做公益，每年還要寫公益報告、請會計師簽證。</p>
+<p>我們鎖定兩群人。第一群是原住民藝術家：我們在臺北開了「臺北原住民當代藝術中心」，我太太經營畫廊和策展，帶他們去參加臺北國際藝術博覽會。第二群是年輕創業家：我們在赤崁東街一帶慢慢收購閒置老屋，現在差不多收齊了，準備找 30 位年輕人進駐開店。陳德聚堂旁邊的廂房，也提供給藝術家使用。這些在臺北做不到，臺北沒有閒置空間可以便宜用。</p>
+<p>疫情來了，原住民畫廊也很難經營，因為作品沒有二級市場，藏家買了很難轉賣。我們結束臺北的畫廊，把誠美地產和社會企業全部搬回臺南。</p>
+<p>臺南只有西拉雅族，經過荷蘭、明鄭、清朝、日本，語言已經失傳，只留下夜祭和阿立祖信仰。臺南漢人文化太強，不容易推原住民藝術。所以社會企業回臺南的第一個任務，就是認養陳德聚堂。</p>
+</article>
+<article class="blk" id="bd-2"><h3 class="sec">第二部｜1661 年：陳澤將軍跟著鄭成功渡海</h3>
+<p>1661 年，陳澤以「宣毅前鎮」先鋒的身分，帶兵從鹿耳門水道殺進台江內海，擊敗兩百多名荷蘭兵，登陸洲仔尾，再拿下普羅民遮城。</p>
+<h4>從海澄霞寮出發</h4>
+<p>1661 年，鄭成功在漳州、泉州招兵兩萬五千人。那時父親鄭芝龍已經降清被押，他卻要反清復明。我們家在福建海澄縣霞寮村，靠海，族人都熟悉水性，祖先很早就跟著他。部隊經過澎湖，要收回臺灣、請荷蘭人離開。</p>
+<p>當時荷蘭人佔中南部，西班牙人在北部，基隆和平島還看得到西班牙城堡的遺構，後來西班牙人也被荷蘭人趕走。臺灣從那時起就很多元，大家的血液裡幾乎都混到各種不同的血統。</p>
+<h4>兩座荷蘭城堡</h4>
+<p>荷蘭人在臺灣只蓋了兩座城：熱蘭遮城就是安平古堡，普羅民遮城就是赤崁樓。</p>
+<p>熱蘭遮城是碉堡，配射程很遠的加農砲，很難攻。普羅民遮城是行政官邸，砲只要打到城下就好。我們小時候都坐在赤崁樓的小砲上玩，到安平古堡才看得到長長的加農砲。</p>
+<h4>這裡以前是海邊</h4>
+<p>連臺南人都不一定知道：我們現在坐的地方，當年已經接近海邊。臺南有個台江內海，兩條河流進來，像個大肚子。河沙海沙進得來出不去，兩百多年就淤成了陸地。</p>
+<p>外面這條新美街以前叫米街，是臺南最早的海灘街道，小船從外海進來在這裡卸米。西門路四百年前也還是海灘，連現在的市政府一帶都是海。台江內海陸化，讓臺南的精華區一直留在這一帶。</p>
+<h4>宣毅前鎮：最前面的先鋒</h4>
+<p>鄭成功任命我的祖先為「宣毅前鎮」：宣傳的宣，毅力的毅，前面的前，鎮守的鎮。我請教歷史老師，他說大概就像陸戰隊，先搶灘，第二波才是正規軍。祖先帶的是自己的子弟兵。</p>
+<h4>鹿耳門水道一戰</h4>
+<p>鹿耳門古名北汕尾，那裡有一條狹長的水道。祖先帶兵走這條水道，避開熱蘭遮城的砲，在水道上遇到兩百多個荷蘭兵。人數差太多，沒幾個小時荷蘭兵就戰敗了。<small class="zhu">〔註：荷蘭隊長是湯瑪士・佩德爾上尉（Thomas Pedel），漢文史料稱他「拔鬼仔」。史料記載他帶 240 名火槍兵在北線尾迎戰，約一半陣亡，佩德爾本人也戰死。〕</small></p>
+<p>他們的骨骸至今還在。四草綠色隧道那一帶以前是海關，有一座砲臺，就是他們駐守的地方。骨骸後來集中在四草大眾廟，廟後面有一座錐形的荷蘭塚，從那裡就可以開始講 1661 年以後的臺灣史。</p>
+<p>四草大眾廟以前叫「大將廟」，拜鎮海大將軍。<small class="zhu">〔註：廟方說法本名陳酉。〕</small>後來拜他香油錢不多，台語「大將」念起來又跟「大眾」很像，就慢慢變成大眾廟，也請進了更多神明。我們陳德聚堂沒有這種功能，所以很窮，管委會要靠自己。</p>
+<blockquote>
+<p>我不是歷史學家，只是根據爸爸的口述和我們知道的，把故事講給你們聽。用學者的話講就很沉重。</p>
+</blockquote>
+<h4>登陸洲仔尾</h4>
+<p>打贏之後，船從鹿耳門順利進來，登陸洲仔尾，就是現在的永康、鹽行一帶。我請教考古學家劉益昌教授，他說從四草算起大約七、八公里。</p>
+<p>很巧，離我們建案兩公里的地方，就是明鄭三王墓遺址，由南紡實業認養。我回臺南認養祖厝，建案又剛好在祖先登陸的地方附近，好像冥冥中被祖先帶著走。我是基督徒，不敢說祖靈，就說是祖先吧。</p>
+<h4>四天拿下普羅民遮城</h4>
+<p>兩萬五千人要吃飯，所以大約三分之二的部隊往北屯墾，到新市、新化、善化、佳里、學甲一帶，也開始和西拉雅族有衝突與協調。</p>
+<p>祖先是武將，帶著另外三分之一走七、八公里打赤崁。鄭軍在 1661 年 4 月 30 日登陸。普羅民遮城沒有什麼防衛，被圍之後缺水又等不到援軍，守將貓難實叮在 5 月 4 日開城投降，前後只有四天，荷蘭牧師和官員都被俘虜。<small class="zhu">〔註：講者口述是「4 月 30 日一天就打下來」，這裡依史料改為 4 月 30 日登陸、5 月 4 日投降。〕</small></p>
+<p>真正難打的是熱蘭遮城，那裡才能號令全臺。荷蘭人從巴達維亞調兵回來反攻，但援軍將領和長官揆一不和，船來了卻不進港。熱蘭遮城打了九個月，荷蘭人才投降離開。</p>
+<h4>鄭成功之死與鄭經繼位</h4>
+<p>鄭成功來臺一年多就過世，才 39 歲，死因有很多說法。其中一種說法是：鄭經在廈門和弟弟的奶媽私通，鄭成功派人去殺他們，派去的人沒有執行，他氣到病逝。</p>
+<p>鄭經後來取得繼承權，從廈門來臺灣，承襲延平郡王，建立「東寧」。臺南的東寧路由此而來。附近的大天后宮是臺灣第一座官建媽祖廟，前身是寧靖王府。</p>
+<h4>三藩之亂與陳近南</h4>
+<p>祖先 44 歲來臺，57 歲跟著鄭經回中國打三藩之亂。那時康熙封了三個漢人王：雲南的平西王吳三桂、廣東的尚可喜、福建的耿精忠，吳三桂起兵造反。</p>
+<p>說到這裡，大家一定想到韋小寶。韋小寶的師父陳近南，原型就是陳永華，曾經在這裡辦公的東寧總制。</p>
+</article>
+<article class="blk" id="bd-3"><h3 class="sec">第三部｜這座房子的三百多年</h3>
+<p>陳德聚堂原是陳澤將軍的官邸和陳家祖厝，日治時期被徵收為憲兵隊宿舍，二戰被炸，戰後捐為陳姓宗親公有，也當過電影院和補習班，2015 年後由誠美認養並對外開放。</p>
+<div class="tw"><table>
+
+<thead>
+<tr>
+<th>時間</th>
+<th>這座房子發生的事</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1661 年起</td>
+<td>陳澤將軍的官邸，族人住在兩側廂房和後院</td>
+</tr>
+<tr>
+<td>陳澤病逝廈門後</td>
+<td>推測陳永華曾借這裡辦公</td>
+</tr>
+<tr>
+<td>日治時期</td>
+<td>被徵收為憲兵隊宿舍，家族搬離</td>
+</tr>
+<tr>
+<td>二戰末期</td>
+<td>美軍轟炸，前半部被炸毀</td>
+</tr>
+<tr>
+<td>戰後</td>
+<td>捐為陳姓宗親公有，第一次整修；開通永福路時賣掉部分前埕繳稅；之後先當古都電影院，再當補習班</td>
+</tr>
+<tr>
+<td>民國七十一、二年</td>
+<td>省政府補助六千多萬元，全面整修</td>
+</tr>
+<tr>
+<td>2015 年後</td>
+<td>誠美地產出資認養，誠美社會企業經營，對外開放</td>
+</tr>
+</tbody>
+</table></div>
+<h4>祖厝，也是官邸</h4>
+<p>我沒有在這裡出生，但父親、爺爺和更上面的每一代都住在這裡。祖先是官，這裡是他的家，也是官邸。族人住在旁邊的廂房和後面的院子。</p>
+<p>最早這裡有 1200 坪。前埕比房子還大，一直通到永福路，連現在那棟七樓的銀行都在範圍內。父親告訴我，前埕可以讓五百個兵操練，因為陳澤有自己的子弟兵。</p>
+<h4>為什麼有人說這裡是陳永華的家</h4>
+<p>有一陣子，我們被誤認為是陳永華的後代，因為族譜裡寫了「永華」兩個字。後來歷史整理清楚了：陳永華比陳澤小十六歲，是泉州人，是文官；我們是漳州人，祖先是武將。不是同一個人。</p>
+<p>這個說法來自連雅堂。他在《臺灣通史》裡寫陳永華是這裡的主人。歷史學家的推敲是：陳澤跟著鄭經回中國，57 歲還沒參戰就病死在廈門，沒有再回來。這裡沒了主人，陳永華跟著鄭經回臺後沒有地方辦公，就借了這裡。這件事沒辦法完全還原，只能這樣推敲。</p>
+<h4>憲兵隊宿舍、電影院、補習班</h4>
+<p>最先是日治時期，這裡被徵收成憲兵隊宿舍。前埕夠大，五百人可以住、可以練兵、可以停車。我們家族就是這時候不得不搬走的。</p>
+<p>後來這裡當過「古都電影院」，放黑白默片，旁邊有一位辯士講解劇情。再後來，有數學老師在這裡開補習班。不管怎麼用，後面的牌位從來沒有人敢動。</p>
+<h4>被炸，然後捐出來</h4>
+<p>美軍知道這裡是日軍宿舍，二戰時就來轟炸。前面被炸掉，裡面也受損，幸好正堂保住了。</p>
+<p>戰後日本人走了，陳家沒有錢修。我們向臺南所有姓陳的宗親說：這雖然是我們家的祖厝，但我們願意把它變成公有，請大家捐錢整修。捐款的宗親成了管理委員會的成員，沒有血緣關係也可以。</p>
+<p>後來政府開通永福路，要徵工程受益費，家族負擔不起，只好切掉一部分前埕賣掉繳稅。</p>
+<h4>古蹟跟人一樣會老</h4>
+<p>古蹟越來越老，像人骨質疏鬆，常常要進醫院。民國七十一、二年，我們向省政府申請到六千多萬元，做了全面整修，才有今天的樣子。</p>
+<p>現在白蟻又來了，木構架又有問題，地震一來我們都很緊張。</p>
+<h4>誠美認養，重新開門</h4>
+<p>修好之後，這裡很長一段時間都關著，只有早上有人來拜拜。它在巷子裡，臺南市的歷史導覽地圖上看不到，很多臺南人不知道有這麼老的家廟。</p>
+<p>父親過世前對我說：「你小時候都在這邊捉迷藏，這個地方是你的根。如果回來，你要認養，你要照顧。」所以我和太太決定認養，由誠美地產出資，誠美社會企業經營。</p>
+<p>開放之後，這裡有音樂、劇場、布袋戲和歌仔戲，臺南藝術節也指定這裡當場地，成大戲劇的畢業製作也來過。電視劇《戲說台灣》在這裡拍過，我們的同仁都去演清兵。<small class="zhu">〔註：講者說是民視，該劇實為三立製作。〕</small>現在還有藝術家駐村。</p>
+</article>
+<article class="blk" id="bd-4"><h3 class="sec">第四部｜堂內細看：牌位、匾額、壁畫</h3>
+<p>正堂有三樣東西值得停下來看：五塊牌位說明陳家從哪裡來，一塊匾說明陳姓怎麼來，四幅壁畫是國寶畫師陳玉峰最後的作品。</p>
+<h4>五塊牌位</h4>
+<p>來到這裡只講我、不講祖先，我晚上一定睡不好。</p><p class="note2">牌位的左右位置依導覽口述整理，請以現場為準。</p>
+<div class="tw"><table>
+
+<thead>
+<tr>
+<th>位置</th>
+<th>牌位</th>
+<th>是誰</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正中</td>
+<td>得姓始祖</td>
+<td>周代陳國的胡公媯滿，陳姓最早的祖先</td>
+</tr>
+<tr>
+<td>右</td>
+<td>潁川始祖</td>
+<td>漢太丘長陳寔，河南潁川這一派的第一代</td>
+</tr>
+<tr>
+<td>左</td>
+<td>開漳始祖</td>
+<td>陳元光，帶著陳姓子弟從河南南下福建，後世尊為開漳聖王</td>
+</tr>
+<tr>
+<td>更右</td>
+<td>霞寮開基始祖</td>
+<td>陳屠龍，遷到福建海澄縣霞寮村的第一代</td>
+</tr>
+<tr>
+<td>最左</td>
+<td>霞寮渡台祖</td>
+<td>陳澤將軍，來臺灣的第一代</td>
+</tr>
+</tbody>
+</table></div>
+<p>祖先的墓碑上都刻「潁川」，姓陳的也分很多派，潁川是其中一派。霞寮在海邊的山頭上，我們這一支就住在那裡。</p>
+<p>依陳君豪 2023 年整編的《歷代世祖世系表》，這五塊牌位串起來是一條線：</p>
+<div class="tw"><table>
+
+<thead>
+<tr>
+<th>祖先</th>
+<th>世代</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>陳胡公媯滿（得姓始祖）</td>
+<td>舜帝第 34 世孫，周武王封於陳國</td>
+</tr>
+<tr>
+<td>陳寔（潁川始祖）</td>
+<td>胡公第 43 世孫，東漢太丘長</td>
+</tr>
+<tr>
+<td>陳元光（開漳始祖）</td>
+<td>陳政之子，後世封開漳聖王</td>
+</tr>
+<tr>
+<td>陳屠龍（霞寮開基始祖）</td>
+<td>俊美陳氏第 7 世，明正統年間（1436 至 1449 年）遷居霞寮</td>
+</tr>
+<tr>
+<td>陳澤（渡台祖）</td>
+<td>俊美陳氏第 13 世，從陳屠龍算起是霞寮第 7 代</td>
+</tr>
+</tbody>
+</table></div>
+<p>從陳屠龍到陳澤七代是：屠龍、劻、懷、添、熾、有績、澤。陳澤親生的兒子早夭，由三弟陳亥的兒子過繼，取名陳安，承繼這一房。陳百棟先生說自己是「第 18 代」，就是從陳屠龍算起的霞寮第 18 代，也是陳澤渡台後的第 12 代，兩個數字對得起來。</p>
+<p>陳澤將軍的牌位上寫著「榮祿大夫」和「東寧統領」。我請教歷史老師，東寧的統領大概像現在的國防部長。牌位上還有「一品夫人」。將軍在廈門過世時，鄭經給他的品級是「從一品」。正一品好比四星上將，從一品好比三星上將。</p>
+<h4>「陳國出奔易姓序」匾</h4>
+<p>陳國是我們陳姓的封國。「出奔」就是逃難，台語叫「走路」。「易姓」就是改姓。這塊匾寫的是祖先逃難、改姓的經過。</p>
+<p>匾文是文言文，從舜帝寫起。裡面出現很多姓：姚、胡、袁、田、孫、陸、虞。這幾個姓和陳姓是同一個祖先，就像臺灣的張姓和簡姓是一家。</p>
+<p>每次導覽我都想跟大家認親，可是這些姓都很少見，常常一個都找不到。我覺得陳家的子孫應該知道：最早的祖先是誰，幾千年前從哪裡逃過來。</p>
+<h4>陳玉峰最後的四幅壁畫</h4>
+<p>牆壁滲水，壁畫已經掉漆，只有其中兩幅保存得比較好。</p>
+<p>這四幅是陳玉峰畫的。他是專畫廟宇門神和壁畫的國寶級畫師，潘麗水、潘岳雄都出自他這一脈，我們現在的門神就是潘岳雄畫的。陳玉峰為陳德聚堂畫完這四幅，一年後就過世了，文史資料記載這是他最後的作品。他的孫子也來認過，說這是阿公最後的作品。</p>
+<p>四幅都取材歷史典故，兩幅圓形、兩幅方形，是陳玉峰從多年畫稿裡挑出適合家族祠堂的題材。</p>
+<div class="tw"><table>
+
+<thead>
+<tr>
+<th>壁畫</th>
+<th>典故</th>
+<th>寓意</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>舜耕歷山</td>
+<td>舜年輕時在歷山耕田，孝順感動天地，傳說大象來幫他犁田、小鳥來幫他除草</td>
+<td>孝順。舜也是匾上寫的陳姓遠祖</td>
+</tr>
+<tr>
+<td>王羲之弄孫自樂</td>
+<td>書聖王羲之晚年辭官，在家含飴弄孫</td>
+<td>子孫和樂，天倫之樂</td>
+</tr>
+<tr>
+<td>郭子儀厥孫最多</td>
+<td>唐朝名將郭子儀子孫滿堂，孫子多到認不得，來請安時只能點頭微笑</td>
+<td>多子多孫，人丁興旺</td>
+</tr>
+<tr>
+<td>龐德遺安</td>
+<td>龐德公不肯做官，說要留給子孫的是平安</td>
+<td>淡泊自持，平安最貴</td>
+</tr>
+</tbody>
+</table></div>
+<p>依導覽資料，「舜耕歷山」和「龐德遺安」在拜殿左右兩側牆上，「郭子儀」和「王羲之」在正殿。<small class="zhu">〔註：講者提到的「講順利」那一幅，應是「舜耕歷山」，「舜」被聽成了「順」。一般資料記載這四幅畫於民國 50 年（1961 年）前後；各家對位置和題名的寫法略有出入，例如「弄孫自樂」也有人寫「弄孫自娛」。〕</small></p>
+<p class="src">資料來源：<a href="https://www.twtainan.net/zh-tw/attractions/detail/695/">台南旅遊網</a>、<a href="https://blog.xuite.net/jessica2006725/pigcity/589200875">旅遊．上癮．鴉片館</a>、<a href="https://blog.xuite.net/alansw640520/twblog/133784719-%E9%99%B3%E5%BE%B7%E8%81%9A%E5%A0%82">府城寺廟紀實</a></p>
+<h4>龐德公：留給子孫平安</h4>
+<p>有一幅我一定要講，因為它和陳家的價值觀有關。這幅畫的是龐德公。</p>
+<p>龐德公是東漢末年的隱士，輩分比諸葛亮高，和水鏡先生司馬徽、臥龍諸葛亮齊名。他不是龐統，也不是戰國的龐涓。</p>
+<p>劉表三次進山請他出來當軍師，他都不肯。第三次劉表忍不住問他：你不肯做官，將來拿什麼留給子孫？</p>
+<blockquote>
+<p>世人皆遺之以危，今獨遺之以安。</p>
+<p>別人留給子孫的是危險，我留給子孫的是平安。</p>
+</blockquote>
+<p><small class="zhu">〔註：影片在劉表發問處中斷，龐德公的回答依典故補上，出自《後漢書・逸民列傳》。〕</small></p>
+<p>陳玉峰老師覺得我們家族保守，不求名、不求利，所以用這一幅當四幅畫的最後一幅：這個家族留給後代的是平安。我覺得很好，我們一直都平平安安。</p>
+<h4>門神捐給市政府</h4>
+<p>陳玉峰也為這裡畫過門神，但木頭裂了，漆也掉了，後人不知情，還用紅漆蓋了上去。這組門神一直收在倉庫裡。</p>
+<p>修復要先除掉紅漆再重繪，專家估價一百多萬元。最後決定捐給市政府，由文化資產管理處負責修復。市政府文化局為此在孔廟表揚我們。</p>
+</article>
+<nav class="pn" aria-label="繼續看"><p class="rel">相關：<a href="#sx-djt">世系表・德聚堂</a>・<a href="#zp-chuben">陳國出奔易姓</a>・<a href="#photos">老照片</a></p><div><a href="#home">‹ 導覽首頁</a><a href="#nianbiao">陳澤年表 ›</a></div></nav>
 </section>
 <section class="view" id="nianbiao" data-tab="nianbiao" hidden aria-label="陳澤年表">
 <h2 class="vt">陳澤年表</h2>
@@ -169,7 +456,7 @@ dialog#lb button{position:fixed;top:10px;right:12px;width:48px;height:48px;borde
 <ol class="tl"><li><div class="yr"><b>1618</b><span>萬曆四十六年</span><i>1 歲</i></div><div class="ev"><p>二月十一日辰時生。</p></div></li><li><div class="yr"><b>1651</b><span>永曆五年</span><i>34 歲</i></div><div class="ev"><p>六月，鄭成功初設仁武營、義武營、禮武營、智武營、信武營等五營。<br>六月，陳澤陞信武營。</p></div></li><li><div class="yr"><b>1652</b><span>永曆六年</span><i>35 歲</i></div><div class="ev"><p>三月，鄭軍克漳浦、詔安、海澄、平和。遣北鎮陳六御督信武營陳澤守海澄。<br>四月攻漳州，信武營陳澤為應援。</p></div></li><li><div class="yr"><b>1654</b><span>永曆八年</span><i>37 歲</i></div><div class="ev"><p>十月十九日，鄭軍遣師南下，與晉王等會師勤王，信武營陳澤隨鄭成功南征。</p></div></li><li><div class="yr"><b>1655</b><span>永曆九年</span><i>38 歲</i></div><div class="ev"><p>五月，陳澤因建議請令，往至廣海以探王師聲援，鄭成功因其忠義，而加陞一級，賞銀百兩。</p></div></li><li><div class="yr"><b>1656</b><span>永曆十年</span><i>39 歲</i></div><div class="ev"><p>四月，陳澤拒清師於圍頭，信武營因援劉左內司鎮左協王明而居首功。<br>十月，拔陳澤為護衛中鎮。</p></div></li><li><div class="yr"><b>1657</b><span>永曆十一年</span><i>40 歲</i></div><div class="ev"><p>七月，密畫地圖攻興化等地，並協陳斌守羅星塔；九月助陳堯駐鎮浪琦；十月改護衛鎮為宣毅鎮（陳澤為宣毅中鎮）。</p></div></li><li><div class="yr"><b>1659</b><span>永曆十三年</span><i>42 歲</i></div><div class="ev"><p>隨鄭成功北伐，先後在二月、七月與陳輝、陳忠靖一起保護眷船隨後而行。</p></div></li><li><div class="yr"><b>1660</b><span>永曆十四年</span><i>43 歲</i></div><div class="ev"><p>三月，泊廈門□後獺、窟澳等地，堵防泉港的清師；四月泊崇武，堵禦泉港；五月擊沈清數船，並紮海壇；十一月南下取糧。</p></div></li><li><div class="yr"><b>1661</b><span>永曆十五年</span><i>44 歲</i></div><div class="ev"><p>二月隨鄭軍攻臺，四月於鹿耳門、北線等地殲敵無數；八月再敗敵，使不敢來犯。期間建府⋯⋯（原年表此句未完）</p><p class=sm>看：<a href="#map-taijiang">臺江內海圖</a>・<a href="#map-dayuan">大員島上的熱蘭遮城</a>・<a href="#map-luermen">鹿耳門古港道</a></p></div></li><li><div class="yr"><b>1662</b><span>永曆十六年</span><i>45 歲</i></div><div class="ev"><p>陳澤駐守臺灣，陞任統領屬先鋒右鎮總兵，官都督同知，紮安平縣王城之北以防大港。<small>（據〈台灣軍備圖〉說明）</small></p><p class=sm>看：<a href="#map-junbei">台灣軍備圖</a></p></div></li><li><div class="yr"><b>1664</b><span>永曆十八年</span><i>47 歲</i></div><div class="ev"><p>九月十一日，八世孫陳彬生。〈永曆十八年鄭氏台灣軍備圖〉標出「右先鋒陳澤」駐紮安平城鎮。</p><p class=sm>看：<a href="#map-junbei">台灣軍備圖</a>・<a href="#sx-xl">霞寮陳氏世系</a></p></div></li><li><div class="yr"><b>1668</b><span>永曆二十二年</span><i>51 歲</i></div><div class="ev"><p>陳澤元配郭氏生子，名喚五一，早殤。</p></div></li><li><div class="yr"><b>1674</b><span>永曆二十八年</span><i>57 歲</i></div><div class="ev"><p>任統領署先鋒右鎮總兵，官都督同知，隨鄭經西征三藩之亂，病逝於廈門。葬於廈門思明州西潘保蔡坑山。諡濯源，誥授統領光祿大夫，兼管護營左右先鋒，掛都督大將軍印。</p></div></li><li><div class="yr"><b>1693</b><span>康熙三十二年</span></div><div class="ev"><p>統領府重修，並改府邸為「德聚堂」。<small>（據君豪〈陳氏家乘世系圖〉說明）</small></p><p class=sm>看：<a href="#zp-xl">霞寮陳氏家乘世系圖</a></p></div></li></ol>
 <details class="orig"><summary>看君豪整理的原始年表</summary><figure class=""><img class="zoom" src="img/nianbiao.jpg" alt="原始年表（陳君豪整理）" loading="lazy"><figcaption>原始年表（陳君豪整理）</figcaption></figure></details>
 <p class="src">資料來源：陳德聚堂宗親陳君豪提供。1662、1693 兩列取自同一素材包的其他說明文字。</p>
-<nav class="pn" aria-label="繼續看"><p class="rel">相關：<a href="#maps">陳澤出現在哪些古地圖上</a>・<a href="#sx-djt">德聚堂世系</a></p><div><a href="#home">‹ 導覽首頁</a><a href="#maps">歷史地圖 ›</a></div></nav>
+<nav class="pn" aria-label="繼續看"><p class="rel">相關：<a href="#maps">陳澤出現在哪些古地圖上</a>・<a href="#sx-djt">德聚堂世系</a></p><div><a href="#baidong">‹ 百棟爺爺導覽</a><a href="#maps">歷史地圖 ›</a></div></nav>
 </section>
 <section class="view" id="maps" data-tab="maps" hidden aria-label="歷史地圖">
 <h2 class="vt">歷史地圖</h2>
@@ -322,7 +609,7 @@ const sets={
   tv:{n:7,dir:'tv',over:{0:'tv-2026/0.jpg',5:'tv-2026/5.jpg',6:'tv-2026/6.jpg'},note:'電視播放版（金色）｜老照片年份待查，內容核對中'},
   book:{n:12,dir:'book',over:{9:'book-2026/9.jpg',10:'book-2026/10.jpg'},note:'兒童繪本《我今天去陳德聚堂玩》｜試作版'}
 };
-const TABS=[["home", "導覽首頁"], ["nianbiao", "陳澤年表"], ["maps", "歷史地圖"], ["shixi", "歷代世系表"], ["zupu", "族譜故事"], ["photos", "老照片"], ["wenshu", "古文書"], ["bajing", "臺灣八景"], ["tv", "電視播放版"], ["book", "兒童繪本"]];
+const TABS=[["home", "導覽首頁"], ["baidong", "百棟爺爺導覽"], ["nianbiao", "陳澤年表"], ["maps", "歷史地圖"], ["shixi", "歷代世系表"], ["zupu", "族譜故事"], ["photos", "老照片"], ["wenshu", "古文書"], ["bajing", "臺灣八景"], ["tv", "電視播放版"], ["book", "兒童繪本"]];
 const strip=document.getElementById('strip'),count=document.getElementById('count'),note=document.getElementById('note'),slides=document.getElementById('slides');
 const views=[...document.querySelectorAll('section.view')];
 let cur='tv';
