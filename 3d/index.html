@@ -18,7 +18,8 @@ LAYOUT: 左側工具欄、右側全幅 3D；窄螢幕時工具欄收到下方
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow:hidden}
-.app{display:grid;grid-template-columns:320px minmax(0,1fr);height:100vh}
+.app{display:grid;grid-template-columns:320px minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;height:100vh;height:100dvh}
+.credit{grid-column:1/-1;border-top:1px solid var(--line);background:var(--panel);color:var(--ink);text-align:center;font-size:14px;padding:7px 12px calc(7px + env(safe-area-inset-bottom,0px))}
 aside{background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;padding:16px 16px 40px}
 h1{font-size:22px;line-height:1.15;margin:0 0 4px;text-wrap:balance}
 .sub{color:var(--mute);font-size:13px;margin:0 0 14px}
@@ -47,7 +48,7 @@ main{position:relative}
 .hud{position:absolute;left:12px;bottom:12px;background:color-mix(in srgb,var(--bg) 88%,transparent);border:1px solid var(--line);border-radius:7px;padding:6px 10px;font-size:13px;pointer-events:none;white-space:nowrap}
 .tip{position:absolute;right:12px;top:12px;max-width:280px;background:color-mix(in srgb,var(--bg) 88%,transparent);border:1px solid var(--line);border-radius:7px;padding:8px 10px;font-size:13px}
 #loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute)}
-@media(max-width:760px){.app{grid-template-columns:1fr;grid-template-rows:58vh 1fr}aside{order:2;border-right:0;border-top:1px solid var(--line)}.tip{display:none}}
+@media(max-width:760px){.app{grid-template-columns:1fr;grid-template-rows:58vh minmax(0,1fr) auto}.credit{order:3}aside{order:2;border-right:0;border-top:1px solid var(--line)}.tip{display:none}}
 </style>
 </head>
 <body>
@@ -118,6 +119,7 @@ main{position:relative}
   <div class="hud" id="hud">游標位置：—</div>
   <div class="tip">左鍵拖曳旋轉、右鍵拖曳平移、滾輪縮放。要擺展架時按「擺展架模式」，會拿掉屋頂、把牆剖到 120 cm。</div>
 </main>
+<footer class="credit">由 ewen chen 詮釋</footer>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
