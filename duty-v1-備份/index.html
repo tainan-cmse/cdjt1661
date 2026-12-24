@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>陳德聚堂工作台</title>
-<meta name="claude:search" content="每日例行工作確認表，分柑仔店與陳德聚堂兩區。選日期後逐項打勾，每日、每週結束與不定期工作分開列出，勾選時記下填寫人與時間，可自行新增或移除工作項目，並可留下當日回報。另有代班人員記錄分頁，登記代班日期、時段、代班與原值班人員，並由代班人員寫工作日誌與特別事項交接；每日到訪人數分頁，散客按鍵計數、團體登記並看月統計；以及後台分頁，彙整所有紀錄、年度統計、匯出 CSV，並以權限密碼保護。像值班巡檢表或開店檢查清單。">
+<meta name="description" content="每日例行工作確認表，分柑仔店與陳德聚堂兩區。選日期後逐項打勾，每日、每週結束與不定期工作分開列出，勾選時記下填寫人與時間，可自行新增或移除工作項目，並可留下當日回報。另有代班人員記錄分頁，登記代班日期、時段、代班與原值班人員，並由代班人員寫工作日誌與特別事項交接；每日到訪人數分頁，散客按鍵計數、團體登記並看月統計；以及後台分頁，彙整所有紀錄、年度統計、匯出 CSV，並以權限密碼保護。像值班巡檢表或開店檢查清單。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -430,7 +430,7 @@ if(API){
   });
 }
 async function saveFile(fn,csv,msgEl){
-  try{const c=window.claude;const dl=c&&c.use?await c.use("downloads"):null;
+  try{const c=window.appKit;const dl=c&&c.use?await c.use("downloads"):null;
     if(dl){await dl.save({filename:fn,data:csv});$(msgEl).textContent="已匯出。";return}
     const u=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);$(msgEl).textContent="已匯出。"}
   catch(e){try{await navigator.clipboard.writeText(csv.slice(1));$(msgEl).textContent="無法直接下載，已複製到剪貼簿，可貼到 Excel。"}catch(e2){$(msgEl).textContent="匯出被取消。"}}
@@ -831,7 +831,7 @@ else{
 const timer=setTimeout(()=>start(false),10000);
 (async()=>{
   try{
-    const c=window.claude;if(!c||!c.use){clearTimeout(timer);start(false);return}
+    const c=window.appKit;if(!c||!c.use){clearTimeout(timer);start(false);return}
     const [d,u]=await Promise.all([c.use("db"),c.use("user")]);
     if(started)return;clearTimeout(timer);
     if(d){db=d;user=u;try{me=(u&&await u.id())||"anon"}catch(e){me="anon"}try{isOwner=!!(u&&await u.isOwner())}catch(e){}}

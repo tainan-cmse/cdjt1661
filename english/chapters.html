@@ -11,7 +11,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="英文導覽">
 <title>陳德聚堂英文導覽練習</title>
-<meta name="claude:search" content="An interactive practice tool for giving a heritage-site tour in English, split into 21 chapters. Each chapter has vocabulary flashcards and a quiz, a model script to listen to, a speaking drill with cue cards and coverage check, and visitor question role-play. Like a language-learning app or a tour-guide training workbook, in a temple-red and gold style.">
+<meta name="description" content="An interactive practice tool for giving a heritage-site tour in English, split into 21 chapters. Each chapter has vocabulary flashcards and a quiz, a model script to listen to, a speaking drill with cue cards and coverage check, and visitor question role-play. Like a language-learning app or a tour-guide training workbook, in a temple-red and gold style.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -79,7 +79,7 @@ footer{margin-top:28px;font-size:13px;color:var(--mute)}
 <script>
 (()=>{
 const ua=navigator.userAgent||"";
-if(/\bLine\//i.test(ua)&&location.protocol==="https:"&&!/openExternalBrowser=1/.test(location.search)&&!/claude\.ai|claudeusercontent/.test(location.host)){location.replace(location.pathname+"?openExternalBrowser=1"+location.hash);return}
+if(/\bLine\//i.test(ua)&&location.protocol==="https:"&&!/openExternalBrowser=1/.test(location.search)){location.replace(location.pathname+"?openExternalBrowser=1"+location.hash);return}
 const css=document.createElement("style");css.textContent=".saynote{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:50;max-width:min(92vw,520px);background:#22190f;color:#fff6ea;border-radius:12px;padding:12px 40px 12px 14px;font:15px/1.5 'Noto Sans TC',sans-serif;box-shadow:0 6px 24px #0005}.saynote button{position:absolute;right:6px;top:6px;border:0;background:none;color:#fff6ea;font-size:18px;width:32px;height:32px;cursor:pointer;min-height:0;padding:0}";
 document.head.appendChild(css);
 let box=null,tmr=null;
@@ -126,7 +126,7 @@ if(inApp)addEventListener("load",()=>NOTE("建議用 Safari 或 Chrome 開啟這
   <footer>內容整理自〈百棟爺爺導覽〉英文譯稿，改寫成導覽員以第三人稱講述的版本；練習紀錄只存在這台裝置的瀏覽器裡。想按天數循序練習，或背單字，到 <a href="index.html" style="color:var(--red)">英文導覽學習本</a>。</footer>
 </div>
 <script>
-if(!window.claude&&(window.SpeechRecognition||window.webkitSpeechRecognition)){
+if(!window.appKit&&(window.SpeechRecognition||window.webkitSpeechRecognition)){
   const R=window.SpeechRecognition||window.webkitSpeechRecognition;let r=null;const h={p:[],f:[],s:[]};
   const emit=(k,v)=>h[k].forEach(f=>{try{f(v)}catch(e){}});
   const sh={
@@ -139,7 +139,7 @@ if(!window.claude&&(window.SpeechRecognition||window.webkitSpeechRecognition)){
       r.start()}catch(e){rej(e)}})},
     stop(){return new Promise(res=>{if(!r)return res();const x=r;x.addEventListener("end",()=>res());x.stop()})},
     onPartial(f){h.p.push(f)},onFinal(f){h.f.push(f)},onState(f){h.s.push(f)}};
-  window.claude={use:n=>Promise.resolve(n==="dictation"?sh:null)};
+  window.appKit={use:n=>Promise.resolve(n==="dictation"?sh:null)};
 }
 
 </script>
@@ -294,13 +294,13 @@ function render(){
     <ul class="cues">${c.c.map((k,i)=>`<li data-k="${i}"><span class="n">${i+1}</span><span>${esc(k[0])}<span class="hint" hidden> · ${esc(k[1].split("|")[0])}</span></span></li>`).join("")}</ul>
     <div class="row"><button class="btn" id="hints">顯示英文關鍵字</button><span class="timer" id="timer">0:00</span></div>
     <textarea id="ans" placeholder="Say it in English… 例如：Welcome to Chen De Ju Tang…"></textarea>
-    <div class="row"><button class="btn mic" id="mic" hidden>🎤 開始說</button><button class="btn pri" id="check">檢查</button><button class="btn" id="ask" hidden>請 Claude 給回饋</button><button class="btn" id="show">看範例稿</button></div>
+    <div class="row"><button class="btn mic" id="mic" hidden>🎤 開始說</button><button class="btn pri" id="check">檢查</button><button class="btn" id="ask" hidden>請 AI 給回饋</button><button class="btn" id="show">看範例稿</button></div>
     <div id="res"></div>`;
   }else{
     body=`<div class="visitor"><span class="av">?</span><div class="bubble" id="qtext">${esc(c.q[0])}</div></div>
     <div class="row"><button class="btn" id="hear">🔊 聽訪客問</button><button class="btn" id="rand">隨機換一題（全部章節）</button></div>
     <textarea id="ans" placeholder="Your answer…"></textarea>
-    <div class="row"><button class="btn mic" id="mic" hidden>🎤 開始說</button><button class="btn" id="ask" hidden>請 Claude 給回饋</button><button class="btn pri" id="show">看參考回答</button></div>
+    <div class="row"><button class="btn mic" id="mic" hidden>🎤 開始說</button><button class="btn" id="ask" hidden>請 AI 給回饋</button><button class="btn pri" id="show">看參考回答</button></div>
     <div id="res"></div>`;
   }
   $("#card").innerHTML=`<h2>${st.ch+1}. ${esc(c.z)}</h2><p class="sub">${esc(c.t)}</p>
@@ -330,7 +330,7 @@ function check(){
 }
 async function feedback(){
   const c=C[st.ch],a=$("#ans").value.trim();
-  if(!a){$("#res").innerHTML=`<div class="fb">先說或打一段英文，再請 Claude 給回饋。</div>`;return}
+  if(!a){$("#res").innerHTML=`<div class="fb">先說或打一段英文，再請 AI 給回饋。</div>`;return}
   const isQ=st.tab==="qa",q=isQ?$("#qtext").textContent:"";
   const ref=isQ?(C.find(x=>x.q[0]===q)||c).q[1]:c.s;
   const prompt=`你是英文導覽教練，學員是台南陳德聚堂的導覽員，正在練習用英文帶外國旅客導覽。
@@ -342,9 +342,9 @@ ${isQ?`訪客問題：${q}\n參考回答：${ref}`:`本段範例稿：${ref}\n�
 2. 用字與文法：最多 3 處，寫成「原句 → 建議」
 3. 更自然的說法：給一段 2–3 句、口語好講的英文版本
 最後一句鼓勵。`;
-  const out=document.createElement("div");out.className="fb";out.textContent="Claude 思考中…";$("#res").replaceChildren(out);
+  const out=document.createElement("div");out.className="fb";out.textContent="AI 思考中…";$("#res").replaceChildren(out);
   try{await smp(prompt,{modelTier:"quick",cache:false,onText:({text})=>{out.textContent=text}});mark(isQ?"qa":"speak")}
-  catch(e){out.textContent=e?.code==="not_granted"?"沒有開啟 Claude 回饋權限，可以先用「檢查」和範例稿自我比對。":"暫時無法取得回饋，請稍後再試。";if(e?.code==="not_granted"){smp=null;$("#ask").hidden=true}}
+  catch(e){out.textContent=e?.code==="not_granted"?"沒有開啟 AI 回饋權限，可以先用「檢查」和範例稿自我比對。":"暫時無法取得回饋，請稍後再試。";if(e?.code==="not_granted"){smp=null;$("#ask").hidden=true}}
 }
 let listening=false,base="";
 async function mic(btn){
@@ -389,10 +389,10 @@ document.addEventListener("click",e=>{
 document.addEventListener("keydown",e=>{if(e.target.tagName==="TEXTAREA")return;if(e.key==="ArrowRight"&&st.ch<C.length-1){st.ch++;render()}if(e.key==="ArrowLeft"&&st.ch>0){st.ch--;render()}});
 if(!C[st.ch])st.ch=0;
 render();
-if(window.claude?.use){
-  claude.use("tts").then(t=>{tts=t}).catch(()=>{});
-  claude.use("dictation").then(d=>{if(!d)return;dic=d;wireDic();const m=$("#mic");if(m)m.hidden=false}).catch(()=>{});
-  claude.use("sample").then(s=>{if(!s)return;smp=s;const a=$("#ask");if(a)a.hidden=false}).catch(()=>{});
+if(window.appKit?.use){
+  appKit.use("tts").then(t=>{tts=t}).catch(()=>{});
+  appKit.use("dictation").then(d=>{if(!d)return;dic=d;wireDic();const m=$("#mic");if(m)m.hidden=false}).catch(()=>{});
+  appKit.use("sample").then(s=>{if(!s)return;smp=s;const a=$("#ask");if(a)a.hidden=false}).catch(()=>{});
 }
 }
 </script>

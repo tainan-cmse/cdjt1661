@@ -11,7 +11,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="英文導覽">
 <title>陳德聚堂英文導覽學習本</title>
-<meta name="claude:search" content="An interactive English study book for a heritage-site tour guide, with two tabs: a 30-day guided-tour course (listen, shadow, recall from Chinese cues, visitor Q&A, a stamp card per day) and a vocabulary notebook of over 200 words sorted by 21 tour chapters with spaced-repetition daily review, flashcards, quizzes, spelling, dictation, speaking and sentence-making. Like a language-learning app or tour-guide training workbook in temple red and gold.">
+<meta name="description" content="An interactive English study book for a heritage-site tour guide, with two tabs: a 30-day guided-tour course (listen, shadow, recall from Chinese cues, visitor Q&A, a stamp card per day) and a vocabulary notebook of over 200 words sorted by 21 tour chapters with spaced-repetition daily review, flashcards, quizzes, spelling, dictation, speaking and sentence-making. Like a language-learning app or tour-guide training workbook in temple red and gold.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -186,7 +186,7 @@ body{margin:0;background:var(--bg);overflow-x:clip}
 <script>
 (()=>{
 const ua=navigator.userAgent||"";
-if(/\bLine\//i.test(ua)&&location.protocol==="https:"&&!/openExternalBrowser=1/.test(location.search)&&!/claude\.ai|claudeusercontent/.test(location.host)){location.replace(location.pathname+"?openExternalBrowser=1"+location.hash);return}
+if(/\bLine\//i.test(ua)&&location.protocol==="https:"&&!/openExternalBrowser=1/.test(location.search)){location.replace(location.pathname+"?openExternalBrowser=1"+location.hash);return}
 const css=document.createElement("style");css.textContent=".saynote{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:50;max-width:min(92vw,520px);background:#22190f;color:#fff6ea;border-radius:12px;padding:12px 40px 12px 14px;font:15px/1.5 'Noto Sans TC',sans-serif;box-shadow:0 6px 24px #0005}.saynote button{position:absolute;right:6px;top:6px;border:0;background:none;color:#fff6ea;font-size:18px;width:32px;height:32px;cursor:pointer;min-height:0;padding:0}";
 document.head.appendChild(css);
 let box=null,tmr=null;
@@ -237,7 +237,7 @@ if(inApp)addEventListener("load",()=>NOTE("建議用 Safari 或 Chrome 開啟這
   <details><summary>完整英文導覽稿（10 站）</summary><div id="full"></div></details>
   <details><summary>導覽常用句</summary><ul class="phr" id="phr"></ul></details>
   <details><summary>使用說明與重設</summary>
-    <p>語音朗讀、語音輸入、Claude 回饋需要在 Claude 裡開啟這個頁面；不能用時，仍可用打字練習，朗讀改用瀏覽器內建語音。分數是和範例句的字詞比對，只是參考，意思對、說得自然最重要。</p>
+    <p>語音輸入請用 Chrome 開啟這個頁面，並允許麥克風；不能用時，仍可用打字練習，朗讀使用瀏覽器內建語音。分數是和範例句的字詞比對，只是參考，意思對、說得自然最重要。</p>
     <p>講稿依 21 支百棟爺爺導覽影片整理，改寫成導覽員可以直接講的版本。</p>
     <button id="reset">清除進度，從第 1 天重新開始</button></details>
 </main>
@@ -270,7 +270,7 @@ if(inApp)addEventListener("load",()=>NOTE("建議用 Safari 或 Chrome 開啟這
     <li><b>由易到難、混合題型</b>：新字先看介紹、再選擇題；熟一點改拼字；再熟就聽寫、開口說、造句。題型交錯，大腦才不會只記住「題目長相」。</li>
     <li><b>每日小目標＋連續天數</b>：每天新學 5～20 個字就好，少量天天做，比週末一次猛背有效。</li>
     <li><b>放進情境</b>：每個字都附導覽時真的會說的例句，造句時也請寫你帶團會講的句子。</li>
-    <li><b>記憶小撇步</b>：在單字表按 ✎ 寫下自己的聯想（諧音、畫面、在陳德聚堂的哪個位置），也可以請 Claude 幫你想一個。</li>
+    <li><b>記憶小撇步</b>：在單字表按 ✎ 寫下自己的聯想（諧音、畫面、在陳德聚堂的哪個位置）。</li>
     <li><b>開口說出來</b>：導覽要用說的，按 🎤 唸單字或例句，練發音也加深記憶。</li>
   </ul></details>
   <footer>紀錄只存在這台裝置的瀏覽器。單字表裡的「新／學習中／已熟」可以手動點選切換。搭配練習：<a href="chapters.html">英文導覽練習（21 章）</a>、<a href="index.html#course">英文導覽 30 天</a>。</footer>
@@ -279,7 +279,7 @@ if(inApp)addEventListener("load",()=>NOTE("建議用 Safari 或 Chrome 開啟這
 </div>
 <script id="data" type="application/json">{"titles":["導覽常用句","歡迎與開場","名字與建築之路","北上台北","百棟建築與都市更新","2015 回到台南","社會企業與返鄉","台南第一個建案","西拉雅與鄭成功東征","熱蘭遮城、普羅民遮城與台江內海","陳澤從鹿耳門進軍","四草大眾廟與洲仔尾登陸","拿下普羅民遮城","鄭經繼位與三藩之亂","陳永華與家廟的變遷","轟炸、捐獻與修復","成美認養與對外開放","神主牌位與陳澤將軍","〈奔陳改姓〉匾額","陳玉峰的壁畫","龐德公「遺之以安」","平安傳家與捐出的門神"],"W":[[0,"s","Please come this way.","請往這邊走。","Please come this way, the tablets are inside."],[0,"s","Watch your step.","小心腳步。","Watch your step, the threshold is high."],[0,"s","Feel free to take photos.","歡迎拍照。","Feel free to take photos, but no flash, please."],[0,"s","Does anyone have any questions?","大家有沒有問題？","Before we move on, does anyone have any questions?"],[0,"s","Let's move on to the next room.","我們往下一個空間走。","Now let's move on to the next room."],[0,"s","Please don't touch the murals.","請不要觸摸壁畫。","Please don't touch the murals; the paint is fragile."],[0,"s","If you look up, you'll see...","抬頭看，可以看到……","If you look up, you'll see the roof beams."],[0,"s","That's a great question.","這是個好問題。","That's a great question. Let me explain."],[0,"s","We'll stay here for about ten minutes.","這裡停留大約十分鐘。","We'll stay here for about ten minutes."],[0,"s","The restroom is over there.","洗手間在那邊。","The restroom is over there, on the right."],[0,"s","Thank you for coming today.","謝謝大家今天來。","Thank you for coming today. Enjoy Tainan!"],[1,"w","municipal historic site","市定古蹟","Chen De Ju Tang is a municipal historic site."],[1,"w","ancestral hall","宗祠、家廟","This ancestral hall is about 360 years old."],[1,"w","face west","坐東朝西","Many temples in Tainan face west."],[1,"w","electric fan","電風扇","We only have electric fans here."],[1,"w","ventilation","通風","The ventilation isn't great in summer."],[1,"p","Chen De Ju Tang","陳德聚堂","Welcome to Chen De Ju Tang."],[1,"w","air conditioning","冷氣","There's no air conditioning in the hall."],[1,"w","custom","習俗、慣例","The building follows old custom."],[1,"p","Taijiang Inner Sea","台江內海","The hall once faced the Taijiang Inner Sea."],[2,"w","descendant","後代、子孫","He is an 18th-generation descendant."],[2,"w","generation","代、世代","He is the 12th generation in Taiwan."],[2,"w","strict","嚴格的","His father was very strict."],[2,"w","mentor","恩師","His teacher became an important mentor."],[2,"w","eraser","橡皮擦","He had a childhood without an eraser."],[2,"w","civil servant","公務員","His father was a civil servant."],[2,"w","junior college","專科學校","He studied at a five-year junior college."],[2,"w","make a mistake","犯錯","He couldn't make a single mistake."],[2,"w","multiplication table","九九乘法表","He had to know the multiplication table perfectly."],[2,"p","Cheng Mei Real Estate","成美建設","He runs Cheng Mei Real Estate."],[3,"w","move north","北上","At 21 he moved north to Taipei."],[3,"w","construction company","建設公司","He joined a new construction company."],[3,"w","salary","薪水","His salary was 4,800 NT dollars a month."],[3,"w","hands-on","實作的、務實的","Junior college graduates were very hands-on."],[3,"w","headhunt","挖角","A few years later he was headhunted."],[3,"w","employee","員工","He was one of the first employees."],[3,"w","funeral procession","送葬隊伍","Crowds lined the road for the funeral procession."],[3,"w","energy crisis","能源危機","He lived through the energy crisis."],[3,"w","construction drawings","施工圖","He could draw construction drawings."],[3,"w","regulations","法規","He spent four years learning building regulations."],[4,"w","joint development","合建","His first project was a joint development."],[4,"w","landowner","地主","The landowner provided the land."],[4,"w","seven-story building","七層樓建築","He built a seven-story building."],[4,"w","urban renewal","都市更新","Urban renewal projects take a long time."],[4,"w","prime location","精華地段","He only chose prime locations."],[4,"w","investor","投資人","Nobody wanted to invest, so he had no investors."],[4,"w","setback","挫折","He had a lot of setbacks."],[4,"w","lane","巷子","Most of his buildings are in quiet lanes."],[4,"w","reconstruction","重建","The buildings are old enough for reconstruction."],[4,"w","risky","有風險的","Big projects are risky."],[4,"w","dispute","糾紛","Urban renewal often involves disputes."],[5,"w","ancestral home","祖厝","This hall was the family's ancestral home."],[5,"w","collapse","倒塌","The roofs had collapsed."],[5,"w","height limit","限高","There's a height limit near Chihkan Tower."],[5,"w","live alone","獨居","His mother lives alone."],[5,"w","neighbor","鄰居","The neighbors asked him to fix the houses."],[5,"w","great-grandfather","曾祖父","His great-grandfather was born here."],[5,"w","side wing","護龍、廂房","The family lived in the side wings."],[5,"w","residence","宅邸、住所","It was both a home and an official residence."],[5,"w","roof","屋頂","The roofs had collapsed."],[5,"w","eldest son","長子","He is the eldest son."],[6,"w","social enterprise","社會企業","Cheng Mei Social Enterprise was founded in 2015."],[6,"w","public benefit","公益","Part of the profit goes to public benefit."],[6,"w","vacant","閒置的","They bought vacant old houses."],[6,"w","entrepreneur","創業者","They work with young entrepreneurs."],[6,"w","Indigenous","原住民的","They support Indigenous artists."],[6,"w","shareholder","股東","Part of the profit goes to shareholders."],[6,"w","profit","利潤","If it makes a profit, part goes to public benefit."],[6,"w","curate","策展","His wife curates exhibitions."],[6,"w","remote area","偏鄉","Some social enterprises help people in remote areas."],[7,"w","childhood friend","兒時玩伴","He met a childhood friend on the train."],[7,"w","developer","建商、開發商","To a Taipei developer, the land looked cheap."],[7,"w","high-rise","高樓","They built to high-rise standards."],[7,"w","pandemic","疫情","Then the pandemic hit."],[7,"w","secondary market","次級市場","Indigenous art has almost no secondary market."],[7,"w","board meeting","董事會","He went to Tainan for board meetings."],[7,"w","ping","坪（約 3.3 平方公尺）","The land was over 900 ping."],[7,"w","collector","收藏家","Collectors find it hard to resell the works."],[7,"w","exhibition","展覽","Nobody came to exhibitions."],[7,"w","competition","競爭","Taipei has too much competition."],[8,"w","plains Indigenous people","平埔族","The Siraya are a plains Indigenous people."],[8,"w","assimilate","同化","They were assimilated by the Han Chinese."],[8,"w","expedition","遠征","Koxinga's expedition began in 1661."],[8,"w","drive out","驅逐","He wanted to drive the Dutch out."],[8,"w","troops","部隊","He led about 25,000 troops."],[8,"p","Koxinga (Zheng Chenggong)","鄭成功","Koxinga came to Taiwan in 1661."],[8,"p","Siraya","西拉雅族","The Siraya are the Indigenous people of Tainan."],[8,"p","Zhangzhou / Quanzhou","漳州／泉州","He raised troops in Zhangzhou and Quanzhou."],[8,"w","ancestry","血統","Many Taiwanese have mixed ancestry."],[8,"w","diverse","多元的","Taiwan is very diverse."],[8,"w","ceremony","祭典","The Siraya still hold a night ceremony."],[9,"w","fortress","堡壘","Fort Zeelandia was a strong fortress."],[9,"w","cannon","大砲","It had long-range cannons."],[9,"w","administrative center","行政中心","Fort Provintia was an administrative center."],[9,"w","lagoon","潟湖","The Taijiang Inner Sea was a lagoon."],[9,"w","silt up","淤積","The inner sea slowly silted up."],[9,"p","Fort Zeelandia","熱蘭遮城（安平古堡）","Fort Zeelandia is today's Anping Old Fort."],[9,"p","Fort Provintia","普羅民遮城（赤崁樓）","Fort Provintia is today's Chihkan Tower."],[9,"w","long-range","長程的","It had long-range cannons."],[9,"w","governor","長官、總督","The Dutch governor lived in Fort Zeelandia."],[9,"w","shore","岸邊","This spot was once close to the shore."],[9,"w","unload","卸貨","Boats unloaded rice on Rice Street."],[10,"w","vanguard","先鋒部隊","He led the vanguard."],[10,"w","marines","海軍陸戰隊","It was a bit like today's marines."],[10,"w","channel","水道","They sailed through a narrow channel."],[10,"w","avoid","避開","They wanted to avoid the cannons."],[10,"w","outnumber","人數勝過","The Dutch were outnumbered."],[10,"p","Lu'ermen","鹿耳門","They sailed through Lu'ermen."],[10,"w","battle","戰役","The battle lasted only a few hours."],[10,"w","front line","前線","The vanguard fights on the front line."],[10,"w","title","頭銜、封號","Xuanyi Qianzhen was his title."],[10,"w","ruins","遺址","There are still ruins there."],[11,"w","remains","遺骸","Their remains were gathered and buried."],[11,"w","tomb","墳墓","You can still see the Dutch Tomb."],[11,"w","cone-shaped","圓錐形的","It's a cone-shaped tomb."],[11,"w","land","登陸","They landed at Zhouziwei."],[11,"w","archaeologist","考古學家","An archaeologist estimated the landing site."],[11,"p","Sicao Dazhong Temple","四草大眾廟","The Dutch soldiers were buried at Sicao Dazhong Temple."],[11,"p","Zhouziwei","洲仔尾","They landed at Zhouziwei."],[11,"w","deity","神明","The temple has many deities."],[11,"w","donation","捐款、香油錢","We get few donations."],[11,"w","worship","祭拜","Locals came to worship here."],[11,"w","bury","埋葬","The soldiers were buried behind the temple."],[12,"w","farming garrison","屯田、屯墾","They set up farming garrisons."],[12,"w","surrender","投降","Fort Provintia surrendered quickly."],[12,"w","prisoner","俘虜","The Dutch officials were taken prisoner."],[12,"w","reinforcements","援軍","The Dutch asked Batavia for reinforcements."],[12,"w","siege","圍城","The siege of Fort Zeelandia took months."],[12,"p","Southern Taiwan Science Park","南部科學園區","They farmed in today's Science Park area."],[12,"w","defense","防禦","Fort Provintia had few defenses."],[12,"w","attack","攻擊","Chen Ze led the attack."],[12,"p","Batavia","巴達維亞（今雅加達）","The Dutch asked Batavia for help."],[12,"w","command","俯瞰、控制","From the fort you could command the coast."],[13,"w","successor","繼承人","Zheng Jing was Koxinga's successor."],[13,"w","take over","接手、繼位","His son took over."],[13,"w","kingdom","王國","He named the kingdom Dongning."],[13,"w","revolt","叛亂","The Revolt of the Three Feudatories began."],[13,"w","feudatory","藩王","Wu Sangui was one of the three feudatories."],[13,"p","Zheng Jing","鄭經","Zheng Jing was Koxinga's son."],[13,"p","Dongning","東寧","He named the kingdom Dongning."],[13,"p","Revolt of the Three Feudatories","三藩之亂","Chen Ze went back during the Revolt of the Three Feudatories."],[13,"w","wet nurse","奶媽","The story involves a wet nurse."],[13,"w","inherit","繼承","He inherited the title Prince of Yanping."],[13,"p","Grand Matsu Temple","大天后宮","The Grand Matsu Temple is just down the road."],[14,"w","martial arts novel","武俠小說","Wei Xiaobao is from a martial arts novel."],[14,"w","civil official","文官","Chen Yonghua was a civil official."],[14,"w","general","將軍、武將","Chen Ze was a military general."],[14,"w","cinema","電影院","The hall was once a cinema."],[14,"w","cram school","補習班","Later it became a cram school."],[14,"p","Chen Yonghua","陳永華","Chen Yonghua was a civil official."],[14,"w","adviser","謀士、顧問","He was an adviser to Zheng Jing."],[14,"w","genealogy","族譜","The name appears in the family genealogy."],[14,"w","silent film","默片","The cinema showed silent films."],[14,"w","narrator","旁白、辯士","A narrator told the story beside the screen."],[14,"w","rites","儀式","You must perform rites before moving the tablets."],[15,"w","courtyard","前埕、庭院","The front courtyard was huge."],[15,"w","dormitory","宿舍","It became a military police dormitory."],[15,"w","bomb","轟炸","It was bombed in World War II."],[15,"w","restoration","修復","The first restoration was after the war."],[15,"w","termite","白蟻","Now there are termites again."],[15,"w","clan","宗親、宗族","Chen clan members donated money."],[15,"w","requisition","徵用","The hall was requisitioned in the Japanese era."],[15,"w","drill","操練","500 soldiers could drill in the courtyard."],[15,"w","management committee","管理委員會","The management committee runs the hall."],[15,"w","feudal","封建的","The membership rules are very feudal."],[15,"w","earthquake","地震","Every earthquake makes us nervous."],[15,"w","structure","結構","There are problems with the structure."],[16,"w","adopt","認養","Cheng Mei adopted the hall."],[16,"w","open to the public","對外開放","Now it's open to the public."],[16,"w","venue","場地","It's a venue for the Tainan Arts Festival."],[16,"w","glove puppetry","布袋戲","Glove puppetry suits this place well."],[16,"w","artist in residence","駐村藝術家","There are artists in residence here."],[16,"w","tucked away","隱身、藏在","The hall is tucked away in a lane."],[16,"p","Tainan Arts Festival","台南藝術節","It's a venue for the Tainan Arts Festival."],[16,"w","Taiwanese opera","歌仔戲","Taiwanese opera suits this place."],[16,"w","props","道具","The TV crew kept their props here."],[16,"w","roots","根、根源","This place is your roots."],[17,"w","ancestral tablet","神主牌位","These are the ancestral tablets."],[17,"w","founding ancestor","始祖","The founding ancestor is in the middle."],[17,"w","branch","支派","They belong to the Yingchuan branch."],[17,"w","rank","品級、官階","His rank was like a three-star general."],[17,"w","commander","統領、指揮官","He died as a commander."],[17,"p","Duke Hu of Chen","陳胡公","Duke Hu of Chen is the founding ancestor."],[17,"p","Chen Yuanguang","陳元光（開漳聖王）","Chen Yuanguang opened up Zhangzhou."],[17,"w","tombstone","墓碑","'Yingchuan' is carved on the tombstones."],[17,"w","settle","定居","The family settled in Xialiao Village."],[17,"w","lineage","世系、血脈","This is a very old lineage."],[18,"w","plaque","匾額","This plaque is beautifully written."],[18,"w","flee","逃亡","The ancestors had to flee."],[18,"w","surname","姓氏","They changed their surname."],[18,"w","classical Chinese","文言文","It's written in classical Chinese."],[18,"w","share an ancestor","同一個祖先","These surnames share an ancestor."],[18,"p","Emperor Shun","舜帝","The ancestors go back to Emperor Shun."],[18,"w","fief","封地","The State of Chen was a fief."],[18,"w","rare","罕見的","These surnames are quite rare."],[18,"w","preface","序文","It's called a preface."],[18,"w","kinship","宗親關係","You should claim kinship!"],[19,"w","mural","壁畫","These four murals are very special."],[19,"w","national treasure","國寶","He was a national treasure."],[19,"w","allusion","典故","Each painting is full of allusions."],[19,"w","flake off","剝落","The paint has flaked off."],[19,"w","disciple","徒弟","Pan Yue-xiong was his disciple."],[19,"p","Chen Yu-feng","陳玉峰","Chen Yu-feng painted these murals."],[19,"w","seep","滲入","Water has seeped into the bricks."],[19,"w","temple painting","廟宇彩繪","He was a master of temple painting."],[19,"w","pay respects","請安、致敬","The grandchildren came to pay their respects."],[19,"p","Guo Ziyi","郭子儀","Guo Ziyi had many grandchildren."],[20,"w","sage","賢人","Pang Degong was a great sage."],[20,"w","strategist","謀士","Liu Biao wanted him as a strategist."],[20,"w","refuse","拒絕","He refused to take office."],[20,"w","take office","出仕、做官","He would not take office."],[20,"w","legacy","留給後人的東西","His legacy was safety."],[20,"p","Pang Degong","龐德公","This mural shows Pang Degong."],[20,"p","Liu Biao","劉表","Liu Biao visited him three times."],[20,"p","Eastern Han","東漢","He lived in the late Eastern Han."],[20,"w","chancellor","宰相","If I win, you'll be chancellor."],[20,"s","Others leave their descendants danger; I leave mine safety.","人皆遺之以危，今獨遺之以安。","This is Pang Degong's famous answer."],[21,"w","crack","龜裂","The wood is cracked."],[21,"w","paint over","覆蓋上漆","Someone painted over them."],[21,"w","donate","捐贈","They donated the door gods to the city."],[21,"w","crowdfunding","群眾募資","They thought about crowdfunding."],[21,"w","commendation","表揚","The city gave them a commendation."],[21,"w","peace","平安","The family leaves peace to its descendants."],[21,"w","labor-intensive","費工的","Restoration is very labor-intensive."],[21,"p","Cultural Affairs Bureau","文化局","The Cultural Affairs Bureau gave an award."],[21,"w","conservative","保守的","The committee is rather conservative."],[21,"w","storeroom","倉庫","The door gods are kept in the storeroom."]]}</script>
 <script>
-if(!window.claude&&(window.SpeechRecognition||window.webkitSpeechRecognition)){
+if(!window.appKit&&(window.SpeechRecognition||window.webkitSpeechRecognition)){
   const R=window.SpeechRecognition||window.webkitSpeechRecognition;let r=null;const h={p:[],f:[],s:[]};
   const emit=(k,v)=>h[k].forEach(f=>{try{f(v)}catch(e){}});
   const sh={
@@ -292,7 +292,7 @@ if(!window.claude&&(window.SpeechRecognition||window.webkitSpeechRecognition)){
       r.start()}catch(e){rej(e)}})},
     stop(){return new Promise(res=>{if(!r)return res();const x=r;x.addEventListener("end",()=>res());x.stop()})},
     onPartial(f){h.p.push(f)},onFinal(f){h.f.push(f)},onState(f){h.s.push(f)}};
-  window.claude={use:n=>Promise.resolve(n==="dictation"?sh:null)};
+  window.appKit={use:n=>Promise.resolve(n==="dictation"?sh:null)};
 }
 
 window.HUB={p:{},f:{},s:{}};
@@ -410,7 +410,7 @@ function renderCard(){const now=curDay();let h="";for(let w=0;w<4;w++){const a=w
 function sentRow(s,i){return `<div class="sent"><button class="ico" data-say="${esc(s[0])}" aria-label="播放">▶</button><div><div class="en">${esc(s[0])}</div><div class="zh">${esc(s[1])}</div></div></div>`}
 function drill(id,cue,target,kind){return `<div class="drill" data-id="${id}" data-t="${esc(target)}" data-k="${kind}"><div class="cue">${cue}</div>
   <textarea id="in-${id}" placeholder="用說的（按麥克風）或直接打英文"></textarea>
-  <div class="row"><button class="rec${dic?"":" hidden"} micb" data-for="in-${id}">麥克風</button><button class="pri chk">檢查</button><button class="ask${smp?"":" hidden"}">請 Claude 給建議</button><button class="show">看範例</button></div>
+  <div class="row"><button class="rec${dic?"":" hidden"} micb" data-for="in-${id}">麥克風</button><button class="pri chk">檢查</button><button class="ask${smp?"":" hidden"}">請 AI 給建議</button><button class="show">看範例</button></div>
   <div class="out"></div></div>`}
 let stepN=0;
 function step(t,why,body){stepN++;return `<section class="step"><div class="num">${stepN}</div><div><h3>${t}</h3><p class="why">${why}</p>${body}</div></section>`}
@@ -424,7 +424,7 @@ function renderDay(){stepN=0;const p=D[sel-1];$("dTitle").textContent=`第 ${sel
   if(p.r){const pool=[];p.r.forEach(i=>S[i].s.forEach(s=>pool.push([i,s])));const pick=p.r.length>3?Array.from({length:8},(_,k)=>pool[(Math.floor(k*pool.length/8)+sel)%pool.length]):pool;
     h+=step("回想：看中文說英文","不要先看答案。說完按「檢查」，意思對就算過，不必和範例一字不差。",pick.map(([i,s],k)=>drill(`rc${k}`,`第 ${i+1} 站｜${esc(s[1])}`,s[0],"recall")).join(""))}
   if(p.h){const tgt=p.h.map(i=>S[i].s.map(s=>s[0]).join(" ")).join("\n");
-    h+=step("演練：只看提示，連續講完","按下計時，看著每站的單字提示，像真的在帶團一樣講。講完用麥克風或打字記下來，請 Claude 給整體建議。",
+    h+=step("演練：只看提示，連續講完","按下計時，看著每站的單字提示，像真的在帶團一樣講。講完用麥克風或打字記下來，請 AI 給整體建議。",
     `<div class="drill">${p.h.map(i=>`<p><b>第 ${i+1} 站 ${esc(S[i].en)}</b>：${S[i].v.map(v=>esc(v[0])).join(" · ")}</p>`).join("")}
     <div class="row"><span class="timer" id="tm">0:00</span><button class="pri" id="tmb">開始計時</button><span class="note">參考：每站約 1 分鐘</span></div></div>`+drill("rh",`把剛剛講的內容記在這裡`,tgt,"rehearse"))}
   if(p.q){h+=step("遊客問答","先聽問題，自己回答，再看範例回答。",p.q.map(k=>drill(`qa${k}`,`<button class="ico" data-say="${esc(Q[k][0])}" aria-label="播放">▶</button> ${esc(Q[k][0])} <span class="note">${esc(Q[k][1])}</span>`,Q[k][2],"qa")).join(""))}
@@ -446,27 +446,27 @@ document.addEventListener("click",async e=>{const b=e.target.closest("button");i
     document.querySelectorAll(".micb.on").forEach(x=>x.classList.remove("on"));
     dic.start().catch(()=>{b.classList.add("hidden")});b.classList.add("on");b.textContent="聽寫中，再按停止";window._ta=ta;window._mb=b;window._base=ta.value?ta.value+" ":"";return}
   if(b.classList.contains("chk")){if(!ta.value.trim()){out.innerHTML=`<p class="note">先說或打一句再檢查。</p>`;return}
-    if(k==="rehearse"){out.innerHTML=`<p class="note">演練請按「請 Claude 給建議」取得整體回饋。</p>`;return}
+    if(k==="rehearse"){out.innerHTML=`<p class="note">演練請按「請 AI 給建議」取得整體回饋。</p>`;return}
     const sc=match(tgt,ta.value);out.innerHTML=`<p><span class="score">${sc} 分</span>　${sc>=80?"很好！":sc>=60?"不錯，再對照範例補上漏掉的字。":"再聽一次範例，先跟讀再試。"}</p>`;if(sc<80)out.innerHTML+=`<p class="ans">${esc(tgt)}</p>`;return}
   if(b.classList.contains("show")){out.innerHTML=`<p class="ans">${esc(tgt).replace(/\n/g,"<br>")}</p>`;return}
   if(b.classList.contains("ask")&&smp){if(!ta.value.trim()){out.innerHTML=`<p class="note">先說或打出你的英文。</p>`;return}
-    const fb=document.createElement("div");fb.className="fb";fb.textContent="Claude 正在看你的英文⋯";out.innerHTML="";out.appendChild(fb);b.disabled=true;
+    const fb=document.createElement("div");fb.className="fb";fb.textContent="AI 正在看你的英文⋯";out.innerHTML="";out.appendChild(fb);b.disabled=true;
     const role=k==="qa"?"a visitor question was answered by the guide. Model answer":k==="rehearse"?"the guide rehearsed tour stations from memory. Reference script":"the guide tried to say this tour sentence. Target sentence";
     const prompt=`You are a friendly English speaking coach for a Taiwanese tour guide who is learning to give an English tour of Chen De Ju Tang, a 17th-century family ancestral hall in Tainan, Taiwan. In this exercise ${role}:\n"""${tgt}"""\nThe guide's attempt (may come from speech-to-text, so ignore punctuation, capitals and obvious transcription slips):\n"""${ta.value}"""\nReply in Traditional Chinese (Taiwan), under ${k==="rehearse"?160:90} words, plain text, no markdown. Give: 1) 分數（1 到 5）2) 做得好的地方 3) 漏掉或不正確的重點 4) 一句更自然的英文說法（英文）。Accept answers that keep the meaning even if worded differently.`;
-    try{const r=await smp(prompt,{modelTier:"quick",onText:({text})=>{fb.textContent=text}});fb.textContent=r.text}catch(er){fb.textContent=er&&er.code==="rate_limited"?"太多次了，稍等一下再試。":"現在無法取得 Claude 的建議，可以先按「看範例」對照。";if(er&&er.code==="not_granted")document.querySelectorAll(".ask").forEach(x=>x.classList.add("hidden"))}
+    try{const r=await smp(prompt,{modelTier:"quick",onText:({text})=>{fb.textContent=text}});fb.textContent=r.text}catch(er){fb.textContent=er&&er.code==="rate_limited"?"太多次了，稍等一下再試。":"現在無法取得 AI 的建議，可以先按「看範例」對照。";if(er&&er.code==="not_granted")document.querySelectorAll(".ask").forEach(x=>x.classList.add("hidden"))}
     b.disabled=false}
 });
 $("zhT").addEventListener("change",e=>$("course").classList.toggle("hidezh",!e.target.checked));
 renderRef();renderDay();
-(async()=>{if(!window.claude||!window.claude.use)return;
-  claude.use("tts").then(t=>{tts=t}).catch(()=>{});
-  claude.use("dictation").then(d=>{if(!d)return;dic=d;
+(async()=>{if(!window.appKit||!window.appKit.use)return;
+  appKit.use("tts").then(t=>{tts=t}).catch(()=>{});
+  appKit.use("dictation").then(d=>{if(!d)return;dic=d;
     HUB.p.course=({text})=>{if(window._ta)window._ta.value=window._base+text};
     HUB.f.course=({text})=>{if(window._ta){window._base=window._base+text+" ";window._ta.value=window._base}};
     HUB.s.course=({state})=>{if(state!=="listening"&&window._mb){window._mb.classList.remove("on");window._mb.textContent="麥克風"}};
     document.querySelectorAll(".micb").forEach(x=>x.classList.remove("hidden"))}).catch(()=>{});
-  claude.use("sample").then(s=>{if(!s)return;smp=s;document.querySelectorAll(".ask").forEach(x=>x.classList.remove("hidden"))}).catch(()=>{});
-  try{const [d,u]=await Promise.all([claude.use("db"),claude.use("user")]);if(!d||!u)return;const id=await u.id();if(!id)return;
+  appKit.use("sample").then(s=>{if(!s)return;smp=s;document.querySelectorAll(".ask").forEach(x=>x.classList.remove("hidden"))}).catch(()=>{});
+  try{const [d,u]=await Promise.all([appKit.use("db"),appKit.use("user")]);if(!d||!u)return;const id=await u.id();if(!id)return;
     db=d;docRef=d.collection("data/users/"+id).doc("progress");
     docRef.onSnapshot(snap=>{if(snap.exists){const v=snap.data();if(v&&v.start){const local=st;st={start:v.start<local.start?v.start:local.start,done:Object.assign({},local.done,v.done||{})};try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}renderDay()}}else if(!snap.metadata||!snap.metadata.fromCache){save()}
       $("saveLbl").textContent="進度已同步到你的帳號"},()=>{})}catch(e){}
@@ -548,7 +548,7 @@ function render(){
   if(S.m==="card"){deck=shuffle(P).sort((a,b)=>box(a)-box(b));di=0;flip=false;return card()}
   if(S.m==="today")return startToday(P);
   if(S.m==="make")return make(P);
-  if(S.m==="say"&&!dic){$("#main").innerHTML=`<p class="empty">開口說需要語音輸入。請用 Chrome 或 Claude App 打開這頁，並允許麥克風。</p>`;return}
+  if(S.m==="say"&&!dic){$("#main").innerHTML=`<p class="empty">開口說需要語音輸入。請用 Chrome 打開這頁，並允許麥克風。</p>`;return}
   const order=shuffle(P).sort((a,b)=>(due(b)-due(a))||(box(a)-box(b)));
   qs={list:order.slice(0,10).map(w=>({w,t:S.m})),i:0,ok:0,today:false};ask()
 }
@@ -560,7 +560,7 @@ function list(P){
     h+=`<li><span class="en">${k}<span class="tag">${TY[w.ty]}</span></span><span class="zh">${esc(w.zh)}</span><span class="ex">${esc(w.ex)}</span>${memo(w)}<span class="act"><button class="ico" data-say="${k}" aria-label="發音">🔊</button><button class="ico star ${S.star[w.en]?"on":""}" data-star="${k}" aria-label="收藏">${S.star[w.en]?"★":"☆"}</button><button class="ico" data-note="${k}" aria-label="記憶小撇步">✎</button><button class="lv l${lv(w)}" data-lv="${k}">${LV[lv(w)]}</button></span>${openNote===w.en?noteEd(w):""}</li>`});
   $("#main").innerHTML=h+"</ul>"
 }
-const noteEd=w=>`<div class="ned"><textarea id="nt" placeholder="例如：諧音、畫面聯想、在陳德聚堂的哪個位置會用到">${esc(S.note[w.en]||"")}</textarea><div class="row" style="justify-content:flex-start;margin:0"><button class="btn pri" id="nsave">儲存</button>${smp?`<button class="btn" id="nai">請 Claude 想一個</button>`:""}<button class="btn" id="ncancel">取消</button></div></div>`;
+const noteEd=w=>`<div class="ned"><textarea id="nt" placeholder="例如：諧音、畫面聯想、在陳德聚堂的哪個位置會用到">${esc(S.note[w.en]||"")}</textarea><div class="row" style="justify-content:flex-start;margin:0"><button class="btn pri" id="nsave">儲存</button>${smp?`<button class="btn" id="nai">請 AI 想一個</button>`:""}<button class="btn" id="ncancel">取消</button></div></div>`;
 function card(){
   if(di>=deck.length){$("#main").innerHTML=`<div class="done"><div class="big">這一疊翻完了</div><p>${deck.length} 張卡。</p><button class="btn pri" id="again">再洗一次牌</button></div>`;return}
   const w=deck[di],en=S.dir==="en";
@@ -621,12 +621,12 @@ function make(P){
   const pick=shuffle(P).sort((a,b)=>(lv(a)===1?0:1)-(lv(b)===1?0:1))[0];mk=pick;
   $("#main").innerHTML=`<div class="fc"><p class="prog">造句：把字放進你帶團時真的會說的話</p><div class="qq">${esc(pick.en)}</div><p style="text-align:center">${esc(pick.zh)}</p>
   <textarea id="mt" placeholder="例如：${esc(pick.ex)}"></textarea>
-  <div class="row">${dic?`<button class="btn mic" id="mic">🎤 用說的</button>`:""}${smp?`<button class="btn pri" id="mcheck">請 Claude 批改</button>`:""}<button class="btn" id="mex">看例句</button><button class="btn" id="mnext">換一個字</button></div><div id="mres"></div></div>`;
+  <div class="row">${dic?`<button class="btn mic" id="mic">🎤 用說的</button>`:""}${smp?`<button class="btn pri" id="mcheck">請 AI 批改</button>`:""}<button class="btn" id="mex">看例句</button><button class="btn" id="mnext">換一個字</button></div><div id="mres"></div></div>`;
 }
 async function ai(prompt,out,done){
-  out.textContent="Claude 思考中…";
+  out.textContent="AI 思考中…";
   try{const r=await smp(prompt,{modelTier:"quick",cache:false,onText:({text})=>{out.textContent=text}});done&&done(r.text)}
-  catch(e){out.textContent=e?.code==="not_granted"?"沒有開啟 Claude 功能的權限。":"暫時無法取得回應，請稍後再試。";if(e?.code==="not_granted")smp=null}
+  catch(e){out.textContent=e?.code==="not_granted"?"沒有開啟 AI 功能的權限。":"暫時無法取得回應，請稍後再試。";if(e?.code==="not_granted")smp=null}
 }
 let listening=false,micTarget=null,base="";
 function stopMic(){if(listening&&dic)dic.stop().catch(()=>{})}
@@ -681,10 +681,10 @@ $("#fch").addEventListener("change",e=>{S.ch=e.target.value;save();render()});
 $("#fq").addEventListener("input",()=>{if(S.m==="list")render()});
 $("#fq").addEventListener("change",()=>{if(S.m!=="list")render()});
 chOpts();meter();render();save();
-if(window.claude?.use){
-  claude.use("tts").then(t=>{tts=t}).catch(()=>{});
-  claude.use("sample").then(s=>{if(!s)return;smp=s;if(S.m==="make")render()}).catch(()=>{});
-  claude.use("dictation").then(d=>{if(!d)return;dic=d;
+if(window.appKit?.use){
+  appKit.use("tts").then(t=>{tts=t}).catch(()=>{});
+  appKit.use("sample").then(s=>{if(!s)return;smp=s;if(S.m==="make")render()}).catch(()=>{});
+  appKit.use("dictation").then(d=>{if(!d)return;dic=d;
     HUB.p.vocab=({text})=>onHeard(text,false);HUB.f.vocab=({text})=>onHeard(text,true);
     HUB.s.vocab=(({state})=>{listening=state==="listening";document.querySelectorAll(".mic").forEach(b=>{b.classList.toggle("on",listening);b.textContent=listening?"■ 停止":(S.m==="make"?"🎤 用說的":"🎤 開始說")})});
     if(S.m==="make"||S.m==="say")render()}).catch(()=>{});
@@ -697,7 +697,7 @@ let a=(location.hash||"").slice(1);
 if(a!=="course"&&a!=="vocab"){try{a=localStorage.getItem("cdjt-app")}catch(e){}}
 APPGO(a==="vocab"?"vocab":"course",true);
 addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h==="course"||h==="vocab")APPGO(h,true)});
-if(window.claude&&claude.use)claude.use("dictation").then(d=>{if(!d)return;
+if(window.appKit&&appKit.use)appKit.use("dictation").then(d=>{if(!d)return;
   d.onPartial(x=>HUB.p[APP]&&HUB.p[APP](x));d.onFinal(x=>HUB.f[APP]&&HUB.f[APP](x));d.onState(x=>{for(const k in HUB.s)HUB.s[k](x)})}).catch(()=>{});
 }
 </script>
