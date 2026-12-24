@@ -6,7 +6,7 @@
 <title>陳德聚堂導覽展</title>
 <meta name="description" content="陳德聚堂主題導覽展的完整線上版：導覽首頁、陳澤年表、歷史地圖（臺江內海、熱蘭遮城、鄭氏軍備圖）、歷代世系表、族譜故事（出奔易姓、陳永華譜系）、修復前老照片、德聚堂租單古文書、陳君豪繪製的臺灣八景，以及電視播放版與兒童繪本。素材多由宗親陳君豪提供。金色廟宇匾額風格。">
 <style>
-/* 手繪墨線版：白底、墨黑線、金色與綠色 */
+/* 手繪墨線版：白底、墨黑線、金色 */
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap');
 :root{color-scheme:light dark;--bg:light-dark(#c9a05a,#2a1e12);--ink:light-dark(#2b1d12,#f1e2c4);--seal:#a3281c;--panel:light-dark(#b8904a,#1d150d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -140,8 +140,8 @@ dialog#lb button{position:fixed;top:10px;right:12px;width:48px;height:48px;borde
 #baidong table{border-collapse:collapse;width:100%;background:var(--card);font-size:15px}#baidong th,#baidong td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}#baidong th{white-space:nowrap}#baidong td:first-child{font-weight:800;min-width:7em}
 
 /* ===== 手繪金綠版 ===== */
-:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--paper:#fbfaf5;--bg:var(--paper);--ink:#0a0a0a;--gold2:#e9b018;--green:#18a058;--deep:#0b6b3a;--seal:var(--deep);--panel:#fff}
-.view,#sxv{--card:#fff;--line:#0a0a0a;--gold:#0b6b3a;--mute:#4a4a45}
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--paper:#fbfaf5;--bg:var(--paper);--ink:#0a0a0a;--gold2:#e9b018;--green:#e9b018;--deep:#7a5600;--seal:var(--deep);--panel:#fff}
+.view,#sxv{--card:#fff;--line:#0a0a0a;--gold:#7a5600;--mute:#4a4a45}
 body{background:var(--paper);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.8}
 h1,.view .vt,.view h3,.view h4,.hero h2,#sxv h2{font-weight:900;letter-spacing:.02em}
 header{padding-top:28px}h1 small{font-weight:400;letter-spacing:0;opacity:1;color:#4a4a45}
@@ -149,7 +149,7 @@ header{padding-top:28px}h1 small{font-weight:400;letter-spacing:0;opacity:1;colo
 .tabs a,.view nav.toc a,#sxv nav.toc a,nav.pn div a,.bar button{border:4px solid transparent;border-image:url(art/box-b.svg) 9 / 5px / 0 stretch;background:#fff padding-box;color:var(--ink);border-radius:0;font-weight:700}
 .tabs a{padding:5px 11px;display:inline-flex;align-items:center}
 .view nav.toc a,#sxv nav.toc a{padding:2px 9px}nav.pn div a{padding:6px 14px}
-.tabs a:hover,.view nav.toc a:hover,.view nav.toc a:focus-visible,#sxv nav.toc a:hover,#sxv nav.toc a:focus-visible,nav.pn div a:hover,.bar button:hover{background-color:var(--gold2);color:var(--ink)}
+.tabs a:hover{background-color:#fae4a8}.view nav.toc a:hover,.view nav.toc a:focus-visible,#sxv nav.toc a:hover,#sxv nav.toc a:focus-visible,nav.pn div a:hover,.bar button:hover{background-color:var(--gold2);color:var(--ink)}
 .tabs a[aria-current=true]{background-color:var(--green);color:var(--ink);border-color:transparent}
 .view .vt{font-size:clamp(30px,5vw,52px);line-height:1.2;margin:20px 0 6px;width:fit-content;padding-bottom:30px;background:url(art/ridge.svg) left bottom/100% 24px no-repeat}
 .hero{display:block;margin:0}
@@ -164,7 +164,7 @@ header{padding-top:28px}h1 small{font-weight:400;letter-spacing:0;opacity:1;colo
 #sxv .three ol.chain{border:0;border-image:none}
 .cards{gap:18px}.card b{letter-spacing:.02em;font-weight:900;font-size:19px}
 .card:hover,.card:focus-visible{border-color:transparent;background-color:var(--gold2)}.card:hover b{color:var(--ink)}.card:hover span,.card:focus-visible span{color:var(--ink)}
-.card:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.card:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 article.map img,.slide img{border:0}.view figure img{border:0}
 .blk,#sxv section,article.map{border-bottom:0;padding-bottom:26px}
 ol.tl{border-left:4px solid var(--ink)}ol.tl li{border-bottom:0}
@@ -193,7 +193,7 @@ nav.pn{border-top:0;padding-top:34px;background:url(art/ridge.svg) left top/180p
   <div class="view" style="display:block"><nav class="pn" id="slidepn" aria-label="繼續看"></nav></div>
 </main>
 <section class="view" id="home" data-tab="home" hidden aria-label="導覽首頁">
-<div class="hero"><img src="art/hero.webp" width="1800" height="975" alt="陳德聚堂鳥瞰，手繪墨線圖"><div class="htxt"><p class="kicker">臺南市定古蹟・漳州霞寮陳氏家廟</p><h2>統領府到德聚堂</h2><p>本堂為漳州霞寮派陳氏之家廟，以屠龍公為始祖，於明正統年間（1436～1449 年）自庵兜社（龍溪縣南鄉）遷居禾平霞寮社，為霞寮陳氏始祖。</p><p>開臺始祖陳澤，建宅第於「下大程」一帶，稱為「統領府」。康熙三十二年癸酉（西元 1693 年）重修，並改府邸為「德聚堂」。</p></div></div>
+<div class="hero"><img src="art/hero-gold.webp" width="1800" height="975" alt="陳德聚堂鳥瞰，手繪墨線圖"><div class="htxt"><p class="kicker">臺南市定古蹟・漳州霞寮陳氏家廟</p><h2>統領府到德聚堂</h2><p>本堂為漳州霞寮派陳氏之家廟，以屠龍公為始祖，於明正統年間（1436～1449 年）自庵兜社（龍溪縣南鄉）遷居禾平霞寮社，為霞寮陳氏始祖。</p><p>開臺始祖陳澤，建宅第於「下大程」一帶，稱為「統領府」。康熙三十二年癸酉（西元 1693 年）重修，並改府邸為「德聚堂」。</p></div></div>
 <div class="txt">
 <h3>「德聚」兩個字從哪裡來</h3>
 <p>堂名源自南朝宋元嘉年間劉敬叔《異苑》卷四的記載：太丘長陳寔帶著子姪拜訪名士荀淑父子，宴遊許昌（潁川郡）德星亭。當時朝廷太史觀察天象，發現許昌上空星辰聚集，便上奏說：「德星聚會許昌，五百里內有賢人聚。」派人查看，原來是陳寔祖孫相聚所致。族人於是以「德星」、「德聚」為堂號。</p>
@@ -645,7 +645,7 @@ nav.pn{border-top:0;padding-top:34px;background:url(art/ridge.svg) left top/180p
 <nav class="pn" aria-label="繼續看"><div><a href="#bajing">‹ 臺灣八景</a><a href="#tv">電視播放版 ›</a></div></nav>
 </section>
 <dialog id="lb" aria-label="放大圖片"><button type="button" id="lbx" aria-label="關閉">✕</button><figure><img id="lbi" alt=""><figcaption id="lbc"></figcaption></figure></dialog>
-<footer class="by">cmse.tainan</footer>
+<footer class="by">cmse.tainan / ewen chen</footer>
 <script>
 {
 const sets={
