@@ -31,41 +31,43 @@ main{max-width:none;margin:0;padding:0 0 24px}
 .note{text-align:center;font-size:13px;opacity:.75;margin-top:14px}
 footer.by{text-align:center;font-size:13px;opacity:.7;padding:18px 0 24px;letter-spacing:.08em}
 /* 世系表 */
-#sxv{max-width:1100px;margin:auto;padding:0 max(4vw,16px) 24px;--card:light-dark(#f6ead0,#1d150d);--line:light-dark(#a88246,#6b5232);--gold:light-dark(#8a6326,#c9a05a);--mute:light-dark(#5a4330,#cdb995);line-height:1.75}
-#sxv[hidden]{display:none}
-#sxv .lead{margin:4px 0 6px;color:var(--mute)}
-#sxv nav.toc{display:flex;flex-wrap:wrap;gap:6px 8px;font-size:14px;padding:8px 0 0}
-#sxv nav.toc a{text-decoration:none;border:1px solid var(--line);padding:4px 10px;color:var(--ink);background:var(--card)}
-#sxv nav.toc a:hover,#sxv nav.toc a:focus-visible{border-color:var(--seal);color:var(--seal)}
-#sxv section{padding:26px 0 6px;border-bottom:1px solid var(--line);scroll-margin-top:12px}
-#sxv h2{font-size:clamp(21px,3vw,26px);font-weight:800;letter-spacing:.12em;margin:0 0 2px;display:flex;align-items:center;gap:12px}
-#sxv h2::before{content:"";flex:0 0 10px;height:26px;background:var(--seal)}
-#sxv h2 .gen{font-size:14px;color:var(--gold);letter-spacing:.06em}
-#sxv .desc{margin:4px 0 14px;max-width:46em}
-#sxv .sm{margin:6px 0 0;font-size:14px}
-#sxv ol.chain{list-style:none;margin:0 0 12px;padding:14px 16px;background:var(--card);border:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 0;line-height:1.5}
-#sxv ol.chain li{white-space:nowrap}
-#sxv ol.chain li+li::before{content:"─";color:var(--gold);margin:0 3px}
-#sxv ol.chain li.go::before{content:"";margin:0}
-#sxv ol.chain li.go{color:var(--seal);font-weight:800;margin-left:6px}
-#sxv .treebox{background:var(--card);border:1px solid var(--line);padding:14px 16px 10px;margin:0 0 12px;overflow-x:auto}
-#sxv ul.tree,#sxv ul.tree ul{list-style:none;margin:0;padding:0}
-#sxv ul.tree ul{margin-left:14px;padding-left:16px;border-left:2px solid var(--line)}
-#sxv ul.tree li{position:relative;padding:3px 0}
-#sxv ul.tree ul>li::before{content:"";position:absolute;left:-16px;top:1em;width:12px;border-top:2px solid var(--line)}
-#sxv ul.tree ul>li:last-child::after{content:"";position:absolute;left:-18px;top:calc(1em + 2px);bottom:0;border-left:2px solid var(--card)}
-#sxv .n small{font-size:12px;color:var(--mute);margin-left:4px}
-#sxv .run i{font-style:normal;color:var(--gold);margin:0 2px}
-#sxv .tree>li>.n,#sxv .tree>li>.run>.n:first-child,#sxv .hl{font-weight:800;color:var(--seal)}
-#sxv .three{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
-#sxv .three h3{margin:0 0 4px;font-size:17px;letter-spacing:.1em}
-#sxv .three .box{background:var(--card);border:1px solid var(--line);padding:12px 14px}
-#sxv .three ol.chain{padding:0;border:0;background:none;margin:0}
-#sxv .hall{background:var(--seal);color:#f4ecdf;padding:22px 24px;margin:28px 0 8px}
-#sxv .hall h2{color:#f4ecdf}#sxv .hall h2::before{background:#f4ecdf}
-#sxv .hall p{margin:8px 0 0}
-#sxv .note{text-align:left;opacity:1;margin-top:22px;font-size:14px;color:var(--mute)}
-#sxv .note p{margin:6px 0}
+#sxv .sec,#sxv [id^=sx-]{scroll-margin-top:12px}
+#sxv h4{margin:26px 0 8px}
+#sxv{--red:light-dark(#a3281c,#ff9c84);--blue:light-dark(#1f3f8f,#a9c0ff)}
+#sxv ol.way{list-style:none;margin:12px 0 0;padding:0 0 0 22px;border-left:3px solid var(--line);max-width:52em}
+#sxv ol.way li{position:relative;padding:0 0 20px}
+#sxv ol.way li:last-child{padding-bottom:4px}
+#sxv ol.way li::before{content:"";position:absolute;left:-30px;top:7px;width:13px;height:13px;border-radius:50%;background:var(--seal)}
+#sxv .wh{display:block;font-size:14px;color:var(--mute)}
+#sxv .nm{font-size:22px;letter-spacing:.08em;margin-right:12px}
+#sxv .ti{color:var(--red);font-weight:800}
+#sxv ol.way p{margin:2px 0 0}
+#sxv .fam{background:var(--card);border:1px solid var(--line);padding:4px 16px;max-width:52em}
+#sxv .gn{display:grid;grid-template-columns:6em 1fr;gap:12px;padding:12px 0;align-items:start}
+#sxv .gn+.gn{border-top:1px dashed var(--line)}
+#sxv .g{font-weight:800}
+#sxv .fam small{display:block;font-size:13px;font-weight:400;color:var(--mute);line-height:1.4}
+#sxv .ps{display:flex;flex-wrap:wrap;gap:8px 24px}
+#sxv .ps .me,#sxv .ps .ad{font-weight:800;color:var(--red)}
+#sxv .fam+.txt{margin-top:12px}
+#sxv dl.gl{margin:0 0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:6px 28px}
+#sxv dl.gl div{display:grid;grid-template-columns:4.5em 1fr;gap:8px}
+#sxv dt{font-weight:800}#sxv dd{margin:0}
+#sxv .sheet{background:var(--card);border:1px solid var(--line);padding:clamp(18px,4vw,44px);line-height:1.9;margin-top:10px}
+#sxv .sheet p{margin:0 0 10px}
+#sxv .sheet .tt{text-align:center;font-size:clamp(22px,3.4vw,30px);font-weight:800;letter-spacing:.08em;margin-bottom:14px}
+#sxv .sheet .hd{font-weight:800;margin:16px 0 0}
+#sxv .sheet .nb{font-weight:400}
+#sxv .sheet .ch span{white-space:nowrap}
+#sxv .sheet em{font-style:normal}#sxv em.r{color:var(--red)}#sxv em.b{color:var(--blue)}
+#sxv .tr{overflow-x:auto;margin:0 0 10px;letter-spacing:0;font-kerning:none;font-feature-settings:"palt" 0,"halt" 0;text-spacing-trim:space-all}
+#sxv .tr>div{width:max-content}
+#sxv .tr .ln{display:block;white-space:pre;height:1.9em;line-height:1.9em}
+#sxv .tr i{display:inline-block;width:1em;height:1.9em;vertical-align:top;color:transparent;overflow:hidden;font-style:normal;--v:linear-gradient(var(--ink),var(--ink));background-repeat:no-repeat;background-image:var(--v),var(--v)}
+#sxv .tr i.h{background-size:100% 1px,0 0;background-position:0 50%}
+#sxv .tr i.t{background-size:100% 1px,1px 50%;background-position:0 50%,50% 100%}
+#sxv .tr i.e{background-size:50% 1px,1px 100%;background-position:100% 50%,50% 0}
+#sxv .tr i.l{background-size:50% 1px,1px 50%;background-position:100% 50%,50% 0}
 /* 共用文章分頁 */
 .view{max-width:1100px;margin:auto;padding:0 max(4vw,16px) 24px;--card:light-dark(#f6ead0,#1d150d);--line:light-dark(#a88246,#6b5232);--gold:light-dark(#8a6326,#c9a05a);--mute:light-dark(#5a4330,#cdb995);line-height:1.8}
 .view[hidden]{display:none}
@@ -467,78 +469,83 @@ nav.pn{border-top:0;padding-top:34px;background:url(art/ridge.svg) left top/180p
 </section>
 <section class="view" id="sxv" data-tab="shixi" hidden aria-label="歷代世祖世系表">
   <h2 class="vt">歷代世祖世系表</h2>
-  <p class="lead">從中華炎黃始祖少典氏，經虞舜、陳胡公、潁川陳寔、開漳聖王、北溪陳淳、俊美陳氏，一路接到霞寮陳氏與德聚堂渡臺始祖陳澤。</p>
-<nav class="toc" aria-label="段落">
-  <a href="#sx-yan">炎黃始祖</a><a href="#sx-yu">有虞衍派</a><a href="#sx-hu">陳胡公</a><a href="#sx-ying">潁川衍派</a><a href="#sx-san">三派入閩</a><a href="#sx-zhang">開漳聖王派</a><a href="#sx-bx">北溪派</a><a href="#sx-jm">俊美陳氏</a><a href="#sx-xl">霞寮陳氏</a><a href="#sx-djt">德聚堂</a>
-</nav>
-
-
-<section id="sx-yan">
-  <h2>中華炎黃始祖</h2>
-  <p class="desc">少典氏，「有熊」部落首領。</p>
-  <ol class="chain"><li class="hl">少典氏</li><li>勗其</li><li>巨駓</li><li>芒昧</li><li>夷栗</li><li>柏堅</li><li>諱節</li><li>赫胡</li><li>封胥</li><li>依盧</li><li>啟昆</li><li>黃帝</li><li>昌意</li><li>顓頊</li><li>窮蟬（虞幕）</li><li>敬康</li><li>句望</li><li>橋牛</li><li>瞽叟</li><li class="hl">虞舜</li><li class="go" aria-hidden="true">→</li></ol>
-</section>
-
-<section id="sx-yu">
-  <h2>有虞衍派 <span class="gen">虞舜 → 胡公滿</span></h2>
-  <p class="desc">陳姓上代始祖，出自（黃帝九世）孫虞舜之後，因號有虞，有「有虞衍派」之稱。</p>
-  <ol class="chain"><li class="hl">虞舜</li><li>商均</li><li>箕伯</li><li>強虞</li><li>虞頡</li><li>虞思</li><li>有龍</li><li>壽肸</li><li>叔儀</li><li>康仲</li><li>祖媯</li><li>發</li><li>媯方</li><li>振</li><li>維</li><li>壽固</li><li>敖</li><li>勝</li><li>元捷</li><li>偃</li><li>姑猛</li><li>公允</li><li>蘭</li><li>填叔</li><li>野</li><li>無斁</li><li>菑</li><li>叔正</li><li>獻子</li><li>亞壽</li><li>原壽</li><li>夢延</li><li>閼父</li><li class="hl">媯滿（胡公）</li><li class="go" aria-hidden="true">→</li></ol>
-</section>
-
-<section id="sx-hu">
-  <h2>陳胡公 <span class="gen">陳氏始祖</span></h2>
-  <p class="desc">舜帝三十四世孫滿，出自媯姓，因被周武王封於陳國而得姓，稱陳侯，卒謚胡，故曰陳胡公，亦稱胡公滿，為陳氏始祖。</p>
-  <ol class="chain"><li class="hl">媯滿</li><li>申公皋侯</li><li>孝公突</li><li>慎公圍戎</li><li>幽公寧</li><li>釐公孝</li><li>武公靈</li><li>平公燮</li><li>文公圍</li><li>桓公鮑</li><li>宣公杵臼</li><li>穆公款</li><li>共公朔</li><li>靈公平國</li><li>成公午</li><li>哀公溺</li><li>偃師</li><li>惠公吳</li><li>懷公柳</li><li>陳閔公</li><li>陳衍（戶牖派）</li><li>陳璉</li><li>陳履</li><li>周昌</li><li>陳裔</li><li>仲丕</li><li>從善</li><li>德紹</li><li>陳述</li><li>陳平</li><li>陳原</li><li>子遠</li><li>陳澄</li><li>與京</li><li>陳考</li><li>陳湯</li><li>陳鴻</li><li>陳晟</li><li>會可</li><li>陳珍</li><li>陳嗣</li><li>陳翔</li><li class="hl">陳寔</li><li class="go" aria-hidden="true">→</li></ol>
-</section>
-
-<section id="sx-ying">
-  <h2>潁川衍派 <span class="gen">胡公四十三世孫陳寔</span></h2>
-  <p class="desc">陳寔，東漢桓帝時為太丘長，至南朝陳宣帝太建元年（西元 569 年）追封潁川侯，被尊為潁川始祖，有「潁川衍派」之稱。</p>
-  <div class="treebox"><ul class="tree"><li><span class="n">陳寔</span><ul><li><span class="run"><span class="n">陳紀</span><i>─</i><span class="n">陳群</span></span><ul><li><span class="n">陳泰</span><ul><li><span class="run"><span class="n">陳訴</span><i>─</i><span class="n">陳謝</span><i>─</i><span class="n">陳頵</span><i>─</i><span class="n">陳潭</span><i>─</i><span class="n">欽約</span><i>─</i><span class="n">陳懷</span><i>─</i><span class="n">建丙 →將軍派</span></span></li><li><span class="n">陳準</span><ul><li><span class="n">陳匡</span><ul><li><span class="run"><span class="n">陳達</span><i>─</i><span class="n">陳康</span><i>─</i><span class="n">陳英</span><i>─</i><span class="n">公弼</span><i>─</i><span class="n">陳鼎 →南朝派</span></span></li><li><span class="run"><span class="n">顯逵</span><i>─</i><span class="n">尚之</span><i>─</i><span class="n">霸圖</span><i>─</i><span class="n">巖公</span><i>─</i><span class="n">亮公 →太傅派</span></span></li></ul></li></ul></li></ul></li></ul></li><li><span class="run"><span class="n">陳憂</span><i>─</i><span class="n">祐</span><i>─</i><span class="n">議</span></span></li><li><span class="run"><span class="n">陳洽</span><i>─</i><span class="n">唐公</span></span></li><li><span class="n">陳諶</span><ul><li><span class="n">孝先</span><ul><li><span class="n">陳矯（琳）</span><ul><li><span class="n">疇</span></li><li><span class="n">壽</span></li></ul></li><li><span class="n">陳坦</span></li></ul></li></ul></li><li><span class="n">陳信</span></li><li><span class="run"><span class="n">陳光</span><i>─</i><span class="n">陳締</span><i>─</i><span class="n">陳岩</span><i>─</i><span class="n">陳亮</span></span></li></ul></li></ul></div>
-</section>
-
-<section id="sx-san">
-  <h2>三派入閩</h2>
-  <p class="desc">潁川派再支分為太傅、將軍、南朝三派入閩。</p>
-  <div class="three">
-    <div class="box"><h3>將軍派</h3><ol class="chain"><li class="hl">建丙</li><li>陳肅</li><li>陳任</li><li>本昭</li><li>時傑</li><li>景文</li><li>伯紹</li><li>霸漢</li><li>果仁</li><li>克耕</li><li>陳政</li><li class="hl">元光</li></ol><p class="desc" class="sm">元光：宋封廣濟王，明封開漳聖王。</p></div>
-    <div class="box"><h3>南朝派</h3><ol class="chain"><li class="hl">陳鼎</li><li>陳安</li><li>陳高</li><li>陳詠</li><li>陳猛</li><li>道巨</li><li>文贊</li><li class="hl">霸先</li></ol></div>
-    <div class="box"><h3>太傅派</h3><ol class="chain"><li class="hl">亮公</li><li>錡公</li><li>範公</li><li>忠公</li><li class="hl">邕公</li></ol></div>
-  </div>
-</section>
-
-<section id="sx-zhang">
-  <h2>開漳聖王派</h2>
-  <div class="treebox"><ul class="tree"><li><span class="run"><span class="n">政公</span><i>─</i><span class="n">元光</span><i>─</i><span class="n">珦公</span></span><ul><li><span class="n">鄷公</span><ul><li><span class="n">詠公「石繩派」</span></li><li><span class="n">謨公「北溪派」</span></li><li><span class="n">訏公「甲州派」</span></li></ul></li></ul></li></ul></div>
-</section>
-
-<section id="sx-bx">
-  <h2>北溪派</h2>
-  <p class="desc">陳淳，朱熹門生，開漳二十世，號北溪，南宋理學家。</p>
-  <ol class="chain"><li class="hl">謨公</li><li>則</li><li>湯</li><li>江</li><li>鵑</li><li>田</li><li>通</li><li>天壽</li><li>紱</li><li>舀</li><li>援</li><li>大謀</li><li>舟</li><li>謾</li><li>元甫</li><li class="hl">陳淳</li><li class="go" aria-hidden="true">→</li></ol>
-  <ol class="chain"><li class="hl">陳淳</li><li>矩</li><li>太燮</li><li>子珏</li><li>世玉</li><li class="hl">均惠</li><li class="go" aria-hidden="true">→</li></ol>
-  <p class="desc">均惠於元朝初拒朝廷徵召，攜眷隱居龍溪縣六都小桃源（龍應寺），後定居於六都峨山之陽俊美，為俊美陳氏一世祖。</p>
-</section>
-
-<section id="sx-jm">
-  <h2>俊美陳氏</h2>
-  <ol class="chain"><li class="hl">均惠</li><li>瑞榮</li><li>淮濟</li><li>佛才</li><li>達生</li><li>古榕</li><li class="hl">屠龍</li><li class="go" aria-hidden="true">→</li></ol>
-  <p class="desc">屠龍（俊美七世），字子宜，古榕公次子，於明正統年間（1436～1449 年）自庵兜社（龍溪縣南鄉）遷居龍溪縣五都留田保禾平霞寮社，為霞寮陳氏始祖。</p>
-</section>
-
-<section id="sx-xl">
-  <h2>霞寮陳氏 <span class="gen">世數以屠龍為一世</span></h2>
-  <div class="treebox"><ul class="tree"><li><span class="run"><span class="n">屠龍<small>一世</small></span><i>─</i><span class="n">劻<small>二世</small></span><i>─</i><span class="n">懷<small>三世</small></span><i>─</i><span class="n">添<small>四世</small></span><i>─</i><span class="n">熾<small>五世</small></span></span><ul><li><span class="n">有績<small>六世</small></span><ul><li><span class="n"><b class="hl">澤</b><small>七世・渡臺始祖</small></span><ul><li><span class="n">安<small>八世・陳亥之子過繼</small></span><ul><li><span class="n">焜</span></li><li><span class="n">煌</span></li><li><span class="n">煒</span></li><li><span class="n">烈</span></li><li><span class="run"><span class="n">炘<small>九世</small></span><i>─</i><span class="n">廷珍</span><i>─</i><span class="n">鉅（祭祀公業陳友建）</span></span></li></ul></li></ul></li><li><span class="n">丑</span></li><li><span class="n">亥<small>陳安生父</small></span></li><li><span class="n">拱</span></li></ul></li></ul></li></ul></div>
-</section>
-
-<div class="hall" id="sx-djt">
-  <h2>堂號：德聚堂</h2>
-  <p>渡臺始祖陳澤。俊美派下霞寮陳澤（俊美十三世）四兄弟一族，傳裔於臺灣。陳澤五十一歲得子，稱為「五一」，因早夭；陳澤病故無嗣，由三弟陳亥之子陳彬過繼，在霞寮正名陳安，承繼陳澤房下作為長子，世代繁衍，今為臺南望族。</p>
+  <p class="lead">先看白話版，知道陳家怎麼從中原一路來到臺南；再往下看陳君豪整理的完整原表。</p>
+<nav class="toc" aria-label="段落"><a href="#sx-easy">白話版</a><a href="#sx-orig">完整原表</a></nav>
+<h3 class="sec" id="sx-easy">白話版：陳家怎麼來到臺南</h3>
+<p class="lead">整張表有一百多代，抓住下面八個人就看得懂。</p>
+<ol class="way">
+<li><span class="wh">傳說時代</span><b class="nm">黃帝與虞舜</b><span class="ti">古書裡的遠祖</span><p>從少典氏算起，傳到黃帝，再傳到賢君虞舜。陳家把自己的源頭追溯到這裡。</p></li>
+<li><span class="wh">西周初年</span><b class="nm">胡公滿</b><span class="ti">第一個姓陳的人</span><p>虞舜的第 34 世孫。周武王把他封在「陳國」，後代就用國名當姓，所以他是陳姓的始祖。</p></li>
+<li><span class="wh">東漢</span><b class="nm">陳寔</b><span class="ti">「潁川」的由來</span><p>胡公的第 43 世孫，當過太丘縣的長官，後來被追封為潁川侯。陳家祖先的墓碑上刻「潁川」，就是指他這一派。</p></li>
+<li><span class="wh">唐代</span><b class="nm">陳元光</b><span class="ti">開漳聖王</span><p>陳寔的後代分成將軍、南朝、太傅三派進入福建。德聚堂出自將軍派，這一派的陳元光後來被尊為「開漳聖王」。</p></li>
+<li><span class="wh">南宋</span><b class="nm">陳淳</b><span class="ti">朱熹的學生</span><p>開漳第二十世，號北溪，是有名的理學家。</p></li>
+<li><span class="wh">元朝初年</span><b class="nm">均惠</b><span class="ti">搬到俊美</span><p>不願意替元朝做官，帶著家人隱居漳州龍溪，後來定居俊美，成為俊美陳氏第一世。</p></li>
+<li><span class="wh">明朝 1436～1449 年</span><b class="nm">屠龍</b><span class="ti">搬到霞寮</span><p>俊美第七世，從庵兜社搬到霞寮社，成為霞寮陳氏第一世。德聚堂就是霞寮陳氏的家廟。</p></li>
+<li class=me><span class="wh">明末清初 1618～1674 年</span><b class="nm">陳澤</b><span class="ti">渡海來臺灣</span><p>霞寮第七世。1661 年隨鄭成功攻臺，是這一家的渡臺始祖。他的宅第「統領府」就是後來的德聚堂。</p></li>
+</ol>
+<h4>陳澤之後，由姪子接下香火</h4>
+<div class="fam">
+<div class="gn"><span class="g">七世<small>四兄弟</small></span><div class="ps"><span class="me">陳澤<small>渡臺始祖</small></span><span>陳丑</span><span class="ad">陳亥<small>陳安的生父</small></span><span>陳拱</span></div></div>
+<div class="gn"><span class="g">八世</span><div class="ps"><span class="ad">陳安<small>原名陳彬，過繼給陳澤</small></span></div></div>
+<div class="gn"><span class="g">九世<small>陳安的兒子</small></span><div class="ps"><span>陳焜</span><span>陳煌</span><span>陳煒</span><span>陳烈</span><span>陳炘</span></div></div>
 </div>
+<p class="txt">陳澤 51 歲才有兒子，取名「五一」，可惜很小就過世了。陳澤過世後，由三弟陳亥的兒子陳彬過繼，改名陳安，當作陳澤的長子。今天臺南的這一族，就是從陳安傳下來的。</p>
+<h4>看原表會遇到的詞</h4>
+<dl class="gl">
+<div><dt>─</dt><dd>橫線接著下一代，由左往右讀。</dd></div>
+<div><dt>┬ ├ └</dt><dd>分岔，表示同一位父親的幾個兒子。</dd></div>
+<div><dt>始祖</dt><dd>一個家族開始計算世代的第一人。</dd></div>
+<div><dt>幾世</dt><dd>從始祖算起的第幾代。換一位始祖就重新算，所以陳澤是俊美十三世，也是霞寮七世。</dd></div>
+<div><dt>衍派</dt><dd>從某個地方或某位祖先分出來的一支。</dd></div>
+<div><dt>過繼</dt><dd>把兄弟或親戚的孩子立為自己的後代。</dd></div>
+<div><dt>堂號</dt><dd>家族共同的名號，這一家的堂號是「德聚堂」。</dd></div>
+</dl>
+<p class="note2">年代越早的部分，越多是古書傳說和族譜的記載，適合當作家族記憶來看，不一定都能用史料證實。</p>
 
-<div class="note">
-  <p>編修族譜是一項複雜、細緻而艱鉅的任務。為了讓後人清楚家族的來龍去脈，晚輩發現本堂之渡臺始祖已被誤載後，就開始默默繼續追查，在小心求證下，已將上接支系彙整，在此略為介紹本宗直系世系，利於後人追本溯源，也待更多族親陸續提供相關資料，以更臻完備。</p>
-  <p>西元 2014 年 12 月 5 日　陳君豪　增修</p>
+<h3 class="sec" id="sx-orig">完整原表</h3>
+<p class="lead">照陳君豪的原檔排列，文字未更動。手機上分岔的地方可以左右滑動。</p>
+<div class="sheet">
+<p class="tt">歷代世祖世系表</p>
+<p class="hd" id="sx-yan">中華炎黃始祖：少典氏「有熊」部落首領</p>
+<p class="ch"><span>少典氏</span>─<wbr><span>勗其</span>─<wbr><span>巨駓</span>─<wbr><span>芒昧</span>─<wbr><span>夷栗</span>─<wbr><span>柏堅</span>─<wbr><span>諱節</span>─<wbr><span>赫胡</span>─<wbr><span>封胥</span>─<wbr><span>依盧</span>─<wbr><span>啟昆</span>─<wbr><span>黃帝</span>─<wbr><span>昌意</span>─<wbr><span>顓頊</span>─<wbr><span>窮蟬(虞幕)</span>─<wbr><span>敬康</span>─<wbr><span>句望</span>─<wbr><span>橋牛</span>─<wbr><span>瞽叟</span>─<wbr><span>虞舜</span>→<wbr></p>
+<p class="hd" id="sx-yu">陳姓上代始祖，出自（黃帝九世）孫虞舜之後，因號有虞，有「<em class="r">有虞衍派</em>」之稱。</p>
+<p class="ch"><span>虞舜</span>─<wbr><span>商均</span>─<wbr><span>箕伯</span>─<wbr><span>強虞</span>─<wbr><span>虞頡</span>─<wbr><span>虞思</span>─<wbr><span>有龍</span>─<wbr><span>壽肸</span>─<wbr><span>叔儀</span>─<wbr><span>康仲</span>─<wbr><span>祖媯</span>─<wbr><span>發</span>─<wbr><span>媯方</span>─<wbr><span>振</span>─<wbr><span>維</span>─<wbr><span>壽固</span>─<wbr><span>敖</span>─<wbr><span>勝</span>─<wbr><span>元捷</span>─<wbr><span>偃</span>─<wbr><span>姑猛</span>─<wbr><span>公允</span>─<wbr><span>蘭</span>─<wbr><span>填叔</span>─<wbr><span>野</span>─<wbr><span>無斁</span>─<wbr><span>菑</span>─<wbr><span>叔正</span>─<wbr><span>獻子</span>─<wbr><span>亞壽</span>─<wbr><span>原壽</span>─<wbr><span>夢延</span>─<wbr><span>閼父</span>─<wbr><span>媯滿(胡公)</span>→<wbr></p>
+<p class="hd" id="sx-hu">舜帝34世孫滿，出自媯姓，因被周武王封於陳國而得姓，稱陳侯，卒謚胡，故曰陳胡公，亦稱胡公滿，為陳氏始祖。</p>
+<p class="ch"><span>媯滿</span>─<wbr><span>申公皋侯</span>─<wbr><span>孝公突</span>─<wbr><span>慎公圍戎</span>─<wbr><span>幽公寧</span>─<wbr><span>釐公孝</span>─<wbr><span>武公靈</span>─<wbr><span>平公燮</span>─<wbr><span>文公圍</span>─<wbr><span>桓公鮑</span>─<wbr><span>宣公杵臼</span>─<wbr><span>穆公款</span>─<wbr><span>共公朔</span>─<wbr><span>靈公平國</span>─<wbr><span>成公午</span>─<wbr><span>哀公溺</span>─<wbr><span>偃師</span>─<wbr><span>惠公吳</span>─<wbr><span>懷公柳</span>─<wbr><span>陳閔公</span>─<wbr><span>陳衍（<em class="r">戶牖派</em>）</span>─<wbr><span>陳璉</span>─<wbr><span>陳履</span>─<wbr><span>周昌</span>─<wbr><span>陳裔</span>─<wbr><span>仲丕</span>→<wbr><span>從善</span>─<wbr><span>德紹</span>─<wbr><span>陳述</span>─<wbr><span>陳平</span>─<wbr><span>陳原</span>─<wbr><span>子遠</span>─<wbr><span>陳澄</span>─<wbr><span>與京</span>─<wbr><span>陳考</span>─<wbr><span>陳湯</span>─<wbr><span>陳鴻</span>─<wbr><span>陳晟</span>─<wbr><span>會可</span>─<wbr><span>陳珍</span>─<wbr><span>陳嗣</span>─<wbr><span>陳翔</span>─<wbr><span>陳寔</span>→<wbr></p>
+<p class="hd" id="sx-ying">胡公43世孫寔，東漢桓帝時為太丘長，至南朝陳宣帝太建元年（西元五六九年），追封潁川侯，被尊為潁川始祖，有「<em class="r">潁川衍派</em>」之稱。</p>
+<div class="tr" tabindex="0" role="group" aria-label="潁川衍派世系，可左右捲動"><div><span class="ln">陳寔<i class="t">┬</i>陳紀<i class="h">─</i>陳群<i class="h">─</i>陳泰<i class="t">┬</i>陳訴<i class="h">─</i>陳謝<i class="h">─</i>陳頵<i class="h">─</i>陳潭<i class="h">─</i>欽約<i class="h">─</i>陳懷<i class="h">─</i>建丙→</span>
+<span class="ln">　　<i class="e">├</i>陳憂<i class="h">─</i>祐<i class="h">─</i>議　　<i class="l">└</i>陳準<i class="h">─</i>陳匡<i class="t">┬</i>陳達<i class="h">─</i>陳康<i class="h">─</i>陳英<i class="h">─</i>公弼<i class="h">─</i>陳鼎→</span>
+<span class="ln">　　<i class="e">├</i>陳洽<i class="h">─</i>唐公　　　　　　　　　<i class="l">└</i>顯逵<i class="h">─</i>尚之<i class="h">─</i>霸圖<i class="h">─</i>巖公<i class="h">─</i>亮公→</span>
+<span class="ln">　　<i class="e">├</i>陳諶<i class="h">─</i>孝先<i class="t">┬</i>陳矯（琳）<i class="t">┬</i>疇</span>
+<span class="ln">　　<i class="e">├</i>陳信　　　<i class="l">└</i>陳坦　　　<i class="l">└</i>壽</span>
+<span class="ln">　　<i class="l">└</i>陳光<i class="h">─</i>陳締<i class="h">─</i>陳岩<i class="h">─</i>陳亮</span></div></div>
+<div id="sx-san">
+<p class="ch">→<wbr><span>建丙</span>─<wbr><span>陳肅</span>─<wbr><span>陳任</span>─<wbr><span>本昭</span>─<wbr><span>時傑</span>─<wbr><span>景文</span>─<wbr><span>伯紹</span>─<wbr><span>霸漢</span>─<wbr><span>果仁</span>─<wbr><span>克耕</span>─<wbr><span>陳政</span>─<wbr>元光「宋封廣濟王，明封開漳聖王」。→<wbr><span>（<em class="b">將軍派</em>）</span></p>
+<p class="ch">→<wbr><span>陳鼎</span>─<wbr><span>陳安</span>─<wbr><span>陳高</span>─<wbr><span>陳詠</span>─<wbr><span>陳猛</span>─<wbr><span>道巨</span>─<wbr><span>文贊</span>─<wbr><span>霸先</span>→<wbr><span>（<em class="b">南朝派</em>）</span></p>
+<p class="ch">→<wbr><span>亮公</span>─<wbr><span>錡公</span>─<wbr><span>範公</span>─<wbr><span>忠公</span>─<wbr><span>邕公</span>→<wbr><span>（<em class="b">太傅派</em>）</span></p>
+<p class="hd">潁川派再支分為：太傅、將軍、南朝，三派入閩。</p>
+</div>
+<p class="hd" id="sx-zhang">《<em class="r">開漳聖王派</em>》</p>
+<div class="tr" tabindex="0" role="group" aria-label="開漳聖王派世系，可左右捲動"><div><span class="ln">政公<i class="h">─</i>元光<i class="h">─</i>珦公<i class="h">─</i>鄷公<i class="t">┬</i>詠公「<b>石繩派</b>」</span>
+<span class="ln">　　　　　　　　　　　<i class="e">├</i>謨公「<b>北溪派</b>」</span>
+<span class="ln">　　　　　　　　　　　<i class="l">└</i>訏公「<b>甲州派</b>」</span></div></div>
+<p class="hd" id="sx-bx">《<em class="r">北溪派</em>》</p>
+<p class="ch"><span>謨公</span>─<wbr><span>則</span>─<wbr><span>湯</span>─<wbr><span>江</span>─<wbr><span>鵑</span>─<wbr><span>田</span>─<wbr><span>通</span>─<wbr><span>天壽</span>─<wbr><span>紱</span>─<wbr><span>舀</span>─<wbr><span>援</span>─<wbr><span>大謀</span>─<wbr><span>舟</span>─<wbr><span>謾</span>─<wbr><span>元甫</span>─<wbr>陳淳（為朱熹的門生，開漳二十世，號北溪，南宋理學家。）</p>
+<p class="ch"><span>陳淳</span>─<wbr><span>矩</span>─<wbr><span>太燮</span>─<wbr><span>子珏</span>─<wbr><span>世玉</span>─<wbr><span>均惠</span></p>
+<p>均惠於元朝初，拒朝廷徵召，攜眷隱居龍溪縣六都小桃源（龍應寺），後定居於六都峨山之陽俊美，為俊美陳氏一世祖。</p>
+<p class="hd" id="sx-jm">《<em class="r">俊美陳氏</em>》</p>
+<p class="ch"><span>均惠</span>─<wbr><span>瑞榮</span>─<wbr><span>淮濟</span>─<wbr><span>佛才</span>─<wbr><span>達生</span>─<wbr><span>古榕</span>─<wbr><span>屠龍</span></p>
+<p>屠龍（俊美七世）字子宜，古榕公次子，於明正統年間（1436～1449年）自庵兜社「龍溪縣南鄉」遷居龍溪縣五都留田保禾平霞寮社，為霞寮陳氏始祖。</p>
+<p class="hd" id="sx-xl">《<em class="r">霞寮陳氏</em>》</p>
+<div class="tr" tabindex="0" role="group" aria-label="霞寮陳氏世系，可左右捲動"><div><span class="ln">屠龍<i class="h">─</i>劻<i class="h">─</i>懷<i class="h">─</i>添<i class="h">─</i>熾<i class="h">─</i>有績<i class="t">┬</i>澤<i class="h">─</i>安<i class="t">┬</i>焜</span>
+<span class="ln">　　　　　　　　　　　　　<i class="e">├</i>丑　　<i class="e">├</i>煌</span>
+<span class="ln">　　　　　　　　　　　　　<i class="e">├</i>亥　　<i class="e">├</i>煒</span>
+<span class="ln">　　　　　　　　　　　　　<i class="l">└</i>拱　　<i class="e">├</i>烈</span>
+<span class="ln">　　　　　　　　　　　　　　　　　<i class="l">└</i>炘<i class="h">─</i>廷珍<i class="h">─</i>鉅（祭祀公業陳友建）</span></div></div>
+<p class="hd" id="sx-djt"><b>堂號：德聚堂</b><span class="nb">（渡臺始祖陳澤）</span></p>
+<p>俊美派下霞寮陳澤（俊美十三世）四兄弟一族，傳裔於台灣。陳澤五十一歲得子稱為「五一」因早夭，陳澤病故無嗣，由三弟陳亥之子陳彬過繼，在霞寮正名陳安承繼陳澤房下作為長子，世代繁衍，今為臺南望族。</p>
+<p>編修族譜是一項複雜、細緻而艱鉅的任務，為了讓後人清楚家族的來龍去脈，晚輩發現本堂之渡臺始祖已被誤載後，就開始默默的繼續追查，在小心求證下、已將上接支系彙整，在此略為介紹本宗直系世系，利於後人追本溯源，也待更多的族親陸續提供相關資料，以更臻完備。</p>
+<p>西元二○一四年十二月五日 陳君豪 增修</p>
 </div>
 <nav class="pn" aria-label="繼續看"><p class="rel">相關：<a href="#zp-xl">霞寮陳氏家乘世系圖（手寫）</a>・<a href="#zp-chuben">陳國出奔易姓</a>・<a href="#nianbiao">陳澤年表</a></p><div><a href="#maps">‹ 歷史地圖</a><a href="#zupu">族譜故事 ›</a></div></nav>
 </section>
