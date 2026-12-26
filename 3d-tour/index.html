@@ -330,8 +330,8 @@ mural('shun',1930,232,226,150,true);mural('pangde',1930,232,226,150,false);mural
 floorMat.map=tileFloor;THREE.DefaultLoadingManager.onLoad=redraw;
 ctl.addEventListener('change',redraw);ctl.minDistance=1;ctl.maxDistance=90;
 // 3D 導覽員：卡通化人物，依參考照的髮型、眼鏡與穿著製作。每個零件外包一層黑色做墨線輪廓
-const guy=new THREE.Group(),inkM=new THREE.MeshBasicMaterial({color:0x0a0a0a,side:THREE.BackSide});guy.visible=false;scene.add(guy);
-const C3=c=>new THREE.MeshLambertMaterial({color:new THREE.Color(c).convertSRGBToLinear()}),skin=C3(0xe9bb93),denim=C3(0x7aa3c4),denimD=C3(0x5a84a6),hairM=C3(0x211d1b),pantM=C3(0x1f2a40),btn=C3(0xf2efe6),blk=new THREE.MeshBasicMaterial({color:0x0a0a0a});
+const guy=new THREE.Group(),inkM=new THREE.MeshBasicMaterial({color:0x020202,side:THREE.BackSide});guy.visible=false;scene.add(guy);
+const C3=c=>new THREE.MeshLambertMaterial({color:new THREE.Color(c).convertSRGBToLinear()}),skin=C3(0xe9bb93),denim=C3(0x7aa3c4),denimD=C3(0x5a84a6),hairM=C3(0x211d1b),pantM=C3(0x1f2a40),btn=C3(0xf2efe6),blk=new THREE.MeshBasicMaterial({color:0x020202});
 function part(g,geo,m,x,y,z,sx=1,sy=1,sz=1,o=.013){const a=new THREE.Mesh(geo,m);a.position.set(x,y,z);a.scale.set(sx,sy,sz);a.castShadow=true;g.add(a);
  if(o){const p=geo.attributes.position,n=geo.attributes.normal,e=geo.clone(),q=e.attributes.position;for(let i=0;i<p.count;i++)q.setXYZ(i,p.getX(i)+n.getX(i)*o/sx,p.getY(i)+n.getY(i)*o/sy,p.getZ(i)+n.getZ(i)*o/sz);const h=new THREE.Mesh(e,inkM);h.position.copy(a.position);h.scale.copy(a.scale);h.rotation.copy(a.rotation);a.userData.ink=h;g.add(h)}return a}
 const Cy=(a,c,h)=>new THREE.CylinderGeometry(a,c,h,24,1),Sp=r=>new THREE.SphereGeometry(r,28,20),Ca=(r,l)=>new THREE.CapsuleGeometry(r,l,8,18),Bx=(a,b,c)=>new THREE.BoxGeometry(a,b,c);
@@ -343,8 +343,14 @@ for(const s of[-1,1]){tilt(part(guy,Bx(.1,.085,.012),denimD,s*.105,1.14,.142,1,1
 part(guy,Cy(.062,.066,.1),skin,0,1.345,0);
 const head=new THREE.Group();head.position.y=1.39;guy.add(head);
 part(head,Sp(.165),skin,0,.16,0,1,1.1,.98);
-tilt(part(head,new THREE.SphereGeometry(.178,28,16,0,Math.PI*2,0,1.5),hairM,0,.19,-.02,1.03,1.1,1.03),-.3,0,0);
-tilt(part(head,Sp(.1),hairM,.03,.318,.09,1.5,.42,.85,.008),.5,0,-.16);
+// 髮型：側分、瀏海往一邊撥、頭頂蓬、兩側服貼
+const hairL=C3(0x3a3430);
+tilt(part(head,new THREE.SphereGeometry(.176,28,16,0,Math.PI*2,0,1.42),hairM,0,.185,-.026,1.04,1.1,1.05),-.42,0,0);
+tilt(part(head,Sp(.13),hairM,-.012,.338,-.005,1.2,.52,1.25),.06,0,-.1);
+for(const s of[-1,1])part(head,Sp(.08),hairM,s*.157,.248,-.035,.24,.6,.95,.005);
+tilt(part(head,Sp(.1),hairM,.012,.307,.098,1.5,.43,.8,.008),.45,0,-.24);
+tilt(part(head,Sp(.05),hairM,.118,.268,.07,1.1,.55,.8,.006),.3,-.75,-.75);
+tilt(part(head,Sp(.06),hairL,-.02,.356,.05,1.9,.3,.6,0),.3,0,-.2);
 for(const s of[-1,1]){part(head,Sp(.034),skin,s*.166,.14,0,.6,1,.8,.007);part(head,Sp(.015),blk,s*.06,.172,.153,1,1.2,.6,0);
  const r=new THREE.Mesh(new THREE.TorusGeometry(.047,.011,10,32),blk);r.scale.set(1.12,.88,1);r.position.set(s*.063,.17,.168);head.add(r);
  const tm=new THREE.Mesh(Bx(.012,.014,.16),blk);tm.position.set(s*.158,.176,.088);head.add(tm);
@@ -355,7 +361,7 @@ const mouth=new THREE.Mesh(new THREE.TorusGeometry(.04,.0065,8,20,Math.PI),blk);
 function arm(s){const a=new THREE.Group();a.position.set(s*.24,1.25,0);guy.add(a);part(a,Ca(.062,.2),denim,0,-.13,0);const f=new THREE.Group();f.position.y=-.28;a.add(f);part(f,Cy(.066,.064,.1),denimD,0,-.035,0);part(f,Ca(.047,.15),skin,0,-.14,0);part(f,Sp(.06),skin,0,-.27,0,1,1.1,.75);a.rotation.set(-.35,0,s*.2);f.rotation.x=-1.25;return{a,f}}
 const aL=arm(-1),aR=arm(1);
 let talk=0;self.speak=()=>{talk=performance.now()+(calm?0:3200);redraw()};
-function act(n){if(!guy.visible)return;guy.rotation.y=Math.atan2(cam.position.x-guy.position.x,cam.position.z-guy.position.z);const on=n<talk,t=n/1000;
+function act(n){if(!guy.visible)return;guy.rotation.y=Math.atan2(cam.position.x-guy.position.x,cam.position.z-guy.position.z)+(self.__yaw||0);const on=n<talk,t=n/1000;
  head.rotation.set(on?Math.sin(t*7)*.05:0,0,on?Math.sin(t*3)*.05:0);aL.f.rotation.x=-1.25+(on?Math.sin(t*5)*.32:0);aR.f.rotation.x=-1.25+(on?Math.sin(t*5+1.7)*.32:0);aL.a.rotation.z=-.2-(on?Math.max(0,Math.sin(t*2.5))*.25:0);aR.a.rotation.z=.2+(on?Math.max(0,Math.sin(t*2.5+1))*.25:0);mouth.scale.y=on?1+Math.sin(t*16)*.5:1;if(on)dirty=2}
 $('msg').remove();
 const marks=STOPS.slice(1).map((s,k)=>{const b=document.createElement('button');b.className='mark';b.textContent=s.name;b.onclick=()=>go(k+1);view.append(b);
@@ -371,7 +377,7 @@ function place(){const w=view.clientWidth,h=view.clientHeight,on=!an&&!STOPS[cur
  for(let g=0;g<30&&used.some(u=>Math.abs(u[1]-y)<m.b.offsetHeight+4&&x<u[0]+u[2]+6&&u[0]<x+bw+6);g++)y+=10;used.push([x,y,bw]);m.b.style.transform=`translate(${x}px,${y}px)`})}
 function tick(n){requestAnimationFrame(tick);if(an){const k=Math.min(1,Math.max(0,(n-an.b)/an.d)),e=k*k*(3-2*k);cam.position.lerpVectors(an.c0,an.c,e);ctl.target.lerpVectors(an.t0,an.t,e);cam.lookAt(ctl.target);if(k>=1){const s=an.s;an=null;ctl.enabled=true;ctl.minDistance=s.man?.6:8;ctl.maxDistance=s.man?14:90;self.ready=1;if(s.man)speak()}redraw()}
  if(!an)ctl.update();act(n);if(dirty>0){dirty--;renderer.render(scene,cam);place()}}
-new ResizeObserver(size).observe(view);cam.position.set(...STOPS[0].cam);ctl.target.set(...STOPS[0].at);size();self.fly(STOPS[cur]);requestAnimationFrame(tick);
+if(location.hash==='#dbg')self.__d={cam,ctl,guy,redraw};new ResizeObserver(size).observe(view);cam.position.set(...STOPS[0].cam);ctl.target.set(...STOPS[0].at);size();self.fly(STOPS[cur]);requestAnimationFrame(tick);
 
 }catch(e){console.error(e);const d=document.getElementById('msg');if(d)d.textContent='這台裝置沒辦法顯示 3D，仍然可以在旁邊看每一站的介紹和提問。'}
 </script>
