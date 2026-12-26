@@ -74,7 +74,7 @@ const STOPS=[
  ['這裡被炸過嗎？','二戰時美軍知道這裡是日軍宿舍，就來轟炸。前面被炸掉，裡面也受損，幸好正堂保住了。','炸 轟炸 二戰 美軍 戰爭 空襲']]},
 {id:'court',name:'內埕',cam:[9.9,1.9,16.6],at:[19,2.6,13.2],man:[14.2,0,12.6],
  say:'走過大門就是內埕。這座房子換過很多身分，不管怎麼用，後面的牌位從來沒有人敢動。',
- note:'點八卦門可以開門走過去。八卦門依舊照重建，尺寸為推估；露天地面的石板也是推估，請以現場為準。',
+ note:'點八卦門可以走過去。八卦門是磚砌的八角門洞，位置依修復規劃報告和舊照，形狀細節是推估。內埕和天井依報告鋪花崗石板。',
  look:[['走近看：八卦門',[11.6,1.9,12.6],[11,1.6,8.3]]],
  q:[['它還當過什麼？','日治時期被徵收成憲兵隊宿舍，我們家族就是那時候不得不搬走的。後來當過「古都電影院」，放黑白默片，旁邊有一位辯士講解劇情。再後來，有數學老師在這裡開補習班。','當過 電影院 補習班 憲兵 宿舍 日治 用途 以前做什麼'],
  ['為什麼有人說是陳永華的家？','連雅堂在《臺灣通史》裡寫陳永華是這裡的主人，所以我們有一陣子被誤認為他的後代。其實陳永華是泉州人，是文官；我們是漳州人，祖先是武將。學者推測，陳澤過世後，陳永華可能借這裡辦公。','陳永華 永華 連雅堂 臺灣通史 陳近南 誰的家'],
@@ -82,7 +82,7 @@ const STOPS=[
  ['現在有哪些活動？','開放之後，這裡有音樂、劇場、布袋戲和歌仔戲，臺南藝術節也指定這裡當場地。電視劇《戲說台灣》在這裡拍過，現在還有藝術家駐村。','活動 表演 音樂 劇場 布袋戲 歌仔戲 藝術節 駐村 現在']]},
 {id:'pav',name:'拜亭與壁畫',cam:[19.4,2.2,17.2],at:[24.2,2.3,8.4],man:[21.4,.36,13],
  say:'這裡是拜亭。陳玉峰為我們畫完四幅，一年後就過世了，這是他最後的作品。',
- note:'點月門的柵門可以打開走出去。壁畫和月門的位置依舊照排列，大小是推估，請以現場為準。',
+ note:'點藍色的門可以打開，走到外面的天井。月門的紅磚拱和藍門依今年的現場照片，壁畫和門的大小是推估。',
  look:[['走近看：舜耕歷山',[22.39,2.3,16.2],[22.39,2.22,19.7]],['走近看：龐德遺安',[22.39,2.3,11.9],[22.39,2.22,8.4]],['走近看：月門',[24.8,2.1,11.6],[24.8,1.75,8.4]],['走近看：王羲之弄孫自樂',[28.45,2.4,16.5],[28.45,2.32,19.7]],['走近看：郭子儀厥孫最多',[28.45,2.4,11.6],[28.45,2.32,8.4]]],
  q:[['四幅畫了什麼？','四幅是舜耕歷山、王羲之弄孫自樂、郭子儀厥孫最多，還有龐德遺安。都是歷史典故，適合放在家族祠堂。','四幅 壁畫 畫了什麼 題材 舜 王羲之 郭子儀 典故'],
  ['你最想講哪一幅？','一定要講龐德公。劉表三次請他出來做官，他都不肯。劉表問他拿什麼留給子孫，他說別人留的是危險，他留的是平安。陳玉峰老師覺得我們家族不求名、不求利，所以用了這一幅。','龐德 龐德公 平安 最喜歡 哪一幅 劉表 家風'],
@@ -334,24 +334,23 @@ const tx=f=>{const t=new THREE.TextureLoader().load('img/'+f+'.jpg',()=>redraw()
 }
 // 八卦門、月門：位置與形狀依中庭、拜殿舊照（方形壁畫、月門、圓形壁畫依序排在同一面牆）；尺寸為推估，南北兩側對稱
 function holeWall(x0,x1,yc,t,H,hole,mat){const s=new THREE.Shape();s.moveTo(x0*S,0);s.lineTo(x1*S,0);s.lineTo(x1*S,H*S);s.lineTo(x0*S,H*S);s.closePath();s.holes.push(hole);const q=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:t*S,bevelEnabled:false,curveSegments:24}),mat);q.position.z=(yc-t/2)*S;q.castShadow=q.receiveShadow=true;walls.add(q)}
-function trim(outer,inner,z,d,mat){outer.holes=[inner];const q=new THREE.Mesh(new THREE.ExtrudeGeometry(outer,{depth:d*S,bevelEnabled:false,curveSegments:24}),mat);q.position.z=z*S;walls.add(q)}
+function trim(outer,inner,z,d,mat){outer.holes=[inner];const q=new THREE.Mesh(new THREE.ExtrudeGeometry(outer,{depth:d*S,bevelEnabled:false,curveSegments:24}),mat);q.position.z=z*S;walls.add(q);return q}
 const arch=(cx,b,w,sp)=>{const p=new THREE.Shape();p.moveTo((cx-w/2)*S,b*S);p.lineTo((cx-w/2)*S,(b+sp)*S);p.absarc(cx*S,(b+sp)*S,w/2*S,Math.PI,0,true);p.lineTo((cx+w/2)*S,b*S);p.closePath();return p};
 const oct=(cx,b,k)=>{const p=new THREE.Shape();[[-45,0],[45,0],[85,45],[85,136],[38,240],[-38,240],[-85,136],[-85,45]].forEach(([x,y],i)=>p[i?'lineTo':'moveTo']((cx+x*k)*S,(b+120+(y-120)*k)*S));p.closePath();return p};
 const doorM=LM(0x7a3324),plasterM=new THREE.MeshLambertMaterial({color:0xf3f0ea}),trimM=LM(0xa8402e),octM=LM(0x97503a),plaqueM=LM(0x4f79b8);
 for(const yc of[813.2,2000.3]){const g=yc<1400?1:-1,hall=yc+g*25.2;
  // 月門（拜殿通往天井）
  holeWall(2401.2,2559.9,yc,50.4,466,arch(2480.5,38,84,177),plasterM);
- for(const f of[hall+(g>0?0:-3),yc-g*25.2+(g>0?-3:0)])trim(arch(2480.5,38,106,177),arch(2480.5,38,84,177),f,3,trimM);
- B(2454,2507,Math.min(hall,hall+g*2),Math.max(hall,hall+g*2),292,312,trimM);B(2458,2503,Math.min(hall,hall+g*3),Math.max(hall,hall+g*3),296,308,plaqueM);
+ for(const f of[hall+(g>0?0:-3),yc-g*25.2+(g>0?-3:0)])trim(arch(2480.5,38,124,177),arch(2480.5,38,84,177),f,3,brickMat);
+ B(2446,2515,Math.min(hall,hall+g*3),Math.max(hall,hall+g*3),290,326,brickMat);B(2454,2507,Math.min(hall,hall+g*4),Math.max(hall,hall+g*4),297,319,plasterM);
  B(2436,2525,yc-27,yc+27,38,56,stoneM);
- {const gate=(hx,sg)=>{const G=new THREE.Group();G.position.set(hx*S,56*S,(hall+g*4)*S);const bar=(x0,x1,y0,y1)=>{const q=new THREE.Mesh(new THREE.BoxGeometry((x1-x0)*S,(y1-y0)*S,4*S),trimM);q.position.set(sg*(x0+x1)/2*S,(y0+y1)/2*S,0);q.castShadow=true;G.add(q)};bar(0,4,0,96);bar(37,41,0,118);bar(4,37,10,15);bar(4,37,70,75);for(let i=0;i<4;i++){const x=8+i*7.5;bar(x,x+3,15,88+i*7)}return G};
-  door([2480.5,yc],'z',[{g:gate(2438.5,1),a:g*1.5},{g:gate(2522.5,-1),a:-g*1.5}])}
+ {const G=new THREE.Group();G.position.set(2431*S,56*S,(hall+g*2.6)*S);const bl=LM(0x2b5f95),bd=LM(0x1f4a78),pc=(x0,x1,y0,y1,t,m)=>{const q=new THREE.Mesh(new THREE.BoxGeometry((x1-x0)*S,(y1-y0)*S,t*S),m);q.position.set((x0+x1)/2*S,(y0+y1)/2*S,0);q.castShadow=true;G.add(q)};
+  pc(0,99,0,210,4,bl);for(const [a,b,c,d] of[[8,91,12,92],[8,91,104,198]])pc(a,b,c,d,5.4,bd);const k=new THREE.Mesh(new THREE.SphereGeometry(3*S,12,10),goldM);k.position.set(90*S,100*S,g*4*S);G.add(k);
+  door([2480.5,yc],'z',[{g:G,a:-g*1.75}])}
  // 八卦門（內埕廊下）
  holeWall(921.5,1276.3,yc,50.4,385,oct(1099,42,1),plasterM);
- for(const f of[hall+(g>0?0:-3),yc-g*25.2+(g>0?-3:0)])trim(oct(1099,42,1.19),oct(1099,42,1),f,3,octM);
+ {const d=door([1099,yc],'z',[]);d.open=true;d.k=1;for(const f of[hall+(g>0?0:-3),yc-g*25.2+(g>0?-3:0)])trim(oct(1099,42,1.26),oct(1099,42,1),f,3,brickMat).userData.door=d}
  for(const [a,c] of[[921.5,1006],[1192,1276.3]])B(a,c,yc-27,yc+27,0,55,baseMat);
- {const leaf=(hx,sg)=>{const G=new THREE.Group();G.position.set(hx*S,42*S,yc*S);const sh=new THREE.Shape();[[40,0],[85,0],[85,240],[47,240],[0,136],[0,45]].forEach(([x,y],i)=>sh[i?'lineTo':'moveTo'](sg*x*S,y*S));sh.closePath();const q=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:5*S,bevelEnabled:false}),doorM);q.position.z=-2.5*S;q.castShadow=true;const r=new THREE.Mesh(new THREE.TorusGeometry(5*S,1*S,8,20),goldM);r.position.set(sg*75*S,112*S,g*3.6*S);G.add(q,r);return G};
-  door([1099,yc],'z',[{g:leaf(1014,1),a:g*1.7},{g:leaf(1184,-1),a:-g*1.7}])}
  B(1042,1156,Math.min(hall,hall+g*62),Math.max(hall,hall+g*62),20,31,stoneM);B(1052,1146,Math.min(hall,hall+g*34),Math.max(hall,hall+g*34),31,42,stoneM)}
 // 壁畫：龍邊為南側、虎邊為北側（拜殿：舜耕歷山、龐德遺安；正殿：王羲之、郭子儀）。牆上確切位置與大小為推估
 const blueM=LM(0x5b7f97);
@@ -360,6 +359,8 @@ function mural(f,x,y,w,h,south,round){const g=new THREE.Group(),z=south?1973:840
  q.position.z=.035;g.add(q);const fr=round?new THREE.Mesh(new THREE.TorusGeometry(w/2*S,.035,10,72),blueM):new THREE.Mesh(new THREE.BoxGeometry((w+26)*S,(h+26)*S,.05),blueM);g.add(fr);
  if(!round){const l=new THREE.Mesh(new THREE.BoxGeometry((w+5)*S,(h+5)*S,.056),goldM);g.add(l)}
  g.position.set(x*S,y*S,z*S);if(south)g.rotation.y=Math.PI;walls.add(g)}
+const ventT=mapM(cvTex(128,64,x=>{x.fillStyle='#e9e6dd';x.fillRect(0,0,128,64);x.strokeStyle='#3f8f6a';x.lineWidth=7;for(const cx of[32,96]){x.beginPath();x.arc(cx,32,19,0,7);x.stroke();x.beginPath();x.moveTo(cx-26,32);x.lineTo(cx+26,32);x.moveTo(cx,6);x.lineTo(cx,58);x.stroke()}x.strokeRect(3,3,122,58)}));
+for(const south of[true,false])for(const x of[3035,3205]){const q=new THREE.Mesh(new THREE.PlaneGeometry(.48,.26),ventT);q.position.set(x*S,(55+338)*S,(south?1974.6:838.9)*S);if(south)q.rotation.y=Math.PI;walls.add(q)}
 mural('shun',2239,222,200,133,true);mural('pangde',2239,222,200,133,false);mural('wangxizhi',2845,232,172,172,true,true);mural('guoziyi',2845,232,172,172,false,true);
 
 // 露天的內埕與兩側天井：灰色石板（依修復前舊照的淺灰色地面推估）
