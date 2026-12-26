@@ -374,7 +374,14 @@ pave(928,1108,1700,1727,0);[[363,470,895,795,0],[1290,470,2185,795,0],[2354,470,
   door([86,1407],'x',[{g:mk(1265,1,0),a:1.45},{g:mk(1549,-1,.5),a:-1.45}])}}
 // 外門正面八卦窗：窗心有「陳」字（花格樣式為示意）
 {const g8=walls.children.filter(m=>m.geometry&&m.geometry.type==='CylinderGeometry'&&m.geometry.parameters.radialSegments===8&&Math.abs(m.geometry.parameters.radiusTop-.55)<.01);
- const octT=sign(512,512,(x,W,H)=>{x.clearRect(0,0,W,H);const P=(r,i)=>[W/2+r*Math.cos(Math.PI/8+i*Math.PI/4),H/2+r*Math.sin(Math.PI/8+i*Math.PI/4)];x.beginPath();for(let i=0;i<8;i++)x[i?'lineTo':'moveTo'](...P(250,i));x.closePath();x.fillStyle='#1d2a33';x.fill();x.save();x.clip();x.strokeStyle='#cfd2cc';x.lineWidth=20;for(let i=0;i<8;i++){x.beginPath();x.moveTo(W/2,H/2);x.lineTo(...P(262,i));x.stroke();x.beginPath();x.moveTo(...P(178,i));x.lineTo(...P(178,i+1));x.stroke()}x.restore();x.beginPath();x.arc(W/2,H/2,112,0,7);x.fillStyle='#d9dbd4';x.fill();x.lineWidth=12;x.strokeStyle='#9aa09a';x.stroke();word(x,'陳',W/2,H/2+6,150,'#8f2a1e',0)});
+ const octT=sign(512,512,(x,W,H)=>{x.clearRect(0,0,W,H);const P=(r,i)=>[W/2+r*Math.cos(Math.PI/8+i*Math.PI/4),H/2+r*Math.sin(Math.PI/8+i*Math.PI/4)],oc=r=>{x.beginPath();for(let i=0;i<8;i++)x[i?'lineTo':'moveTo'](...P(r,i));x.closePath()},C='#b3a184',D='#8d7c62';
+  oc(252);x.fillStyle='#14100c';x.fill();x.save();oc(250);x.clip();x.lineCap='round';x.lineJoin='round';
+  // 透雕卷草：每一圈排一串正反相間的卷渦，中間用小圓點補滿
+  const curl=(cx,cy,r,a0,dir,w)=>{x.beginPath();for(let t=0;t<=1;t+=.04){const a=a0+dir*t*4.6,rr=r*(1-.78*t);x[t?'lineTo':'moveTo'](cx+rr*Math.cos(a),cy+rr*Math.sin(a))}x.lineWidth=w;x.stroke()};
+  for(const [R,n,r,w] of[[214,24,25,9],[166,20,23,8.5],[122,14,22,8]])for(let k=0;k<n;k++){const a=k/n*Math.PI*2+(R===166?Math.PI/n:0),cx=W/2+R*Math.cos(a),cy=H/2+R*Math.sin(a);x.strokeStyle=k%2?C:D;curl(cx,cy,r,a+(k%2?0:Math.PI),k%2?1:-1,w);x.strokeStyle=C;x.lineWidth=6;x.beginPath();x.moveTo(cx+r*Math.cos(a+Math.PI/2),cy+r*Math.sin(a+Math.PI/2));const b=(k+1)/n*Math.PI*2+(R===166?Math.PI/n:0);x.lineTo(W/2+R*Math.cos(b)-r*Math.cos(b+Math.PI/2),H/2+R*Math.sin(b)-r*Math.sin(b+Math.PI/2));x.stroke()}
+  x.fillStyle=D;for(const [R,n] of[[190,44],[144,34],[244,52]])for(let k=0;k<n;k++){const a=(k+.5)/n*Math.PI*2;x.beginPath();x.arc(W/2+R*Math.cos(a),H/2+R*Math.sin(a),5,0,7);x.fill()}
+  x.restore();oc(246);x.lineWidth=12;x.strokeStyle=C;x.stroke();
+  x.beginPath();x.arc(W/2,H/2,92,0,7);x.fillStyle='#14100c';x.fill();x.lineWidth=11;x.strokeStyle=C;x.stroke();x.beginPath();x.arc(W/2,H/2,76,0,7);x.lineWidth=4;x.strokeStyle=D;x.stroke();word(x,'陳',W/2,H/2+6,112,'#c9b896',0)});
  octT.alphaTest=.5;g8.forEach(m=>{for(const s of[-1,1]){const f=new THREE.Mesh(new THREE.PlaneGeometry(1.12,1.12),octT);f.rotation.y=-s*Math.PI/2;f.position.set(m.position.x-s*.06+(s>0?0:.02),m.position.y,m.position.z);walls.add(f)}});console.log('oct windows',g8.length)}
 // 兩側廂房朝天井的門：補上藍色門扇，關著時看不到室內的柱子；點一下可以打開
 {const blue=LM(0x2b5f95),dark=LM(0x1f4a78);let n=0;
