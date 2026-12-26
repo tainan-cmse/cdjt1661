@@ -96,8 +96,9 @@ const STOPS=[
  ['陳澤的官有多大？','牌位上寫著「榮祿大夫」和「東寧統領」。我請教歷史老師，東寧的統領大概像現在的國防部長。','官 榮祿大夫 東寧 統領 國防部長 品級 一品'],
  ['匾上寫什麼？','那塊匾叫「陳國出奔易姓序」。出奔就是逃難，台語叫「走路」；易姓就是改姓。裡面有姚、胡、袁、田、孫、陸、虞，這幾個姓和陳姓是同一個祖先。','匾 出奔 易姓 改姓 逃難 姓 姚 胡 袁 田 孫 陸 虞'],
  ['為什麼決定照顧這裡？','父親過世前對我說：「你小時候都在這邊捉迷藏，這個地方是你的根。如果回來，你要認養，你要照顧。」所以我和太太決定認養。','認養 照顧 父親 為什麼 誠美 回來 返鄉 捉迷藏']]},
-{id:'wing',name:'天井與廂房',cam:[30.6,3.1,7.4],at:[24.5,2,5.2],man:[26,.38,6.4],
- say:'正廳旁邊是天井和廂房。以前族人就住在旁邊的廂房和後面的院子。',
+{id:'wing',name:'廂房與天井',cam:[20.6,1.75,7.3],at:[14.5,1.7,4.1],man:[16.6,0,5.6],
+ say:'左右兩側這一排都是廂房，和中間的廳堂隔著天井。以前族人就住在旁邊的廂房和後面的院子。',
+ note:'點藍色的門可以打開。廂房裡面的陳設還沒有建模。',
  q:[['現在廂房做什麼？','旁邊的廂房提供給藝術家使用。','廂房 護龍 藝術家 房間 住 誰住'],
  ['老房子最怕什麼？','古蹟跟人一樣會老，像人骨質疏鬆，常常要進醫院。現在白蟻又來了，木構架又有問題，地震一來我們都很緊張。','怕 白蟻 地震 老 維護 木構架 問題'],
  ['什麼時候大修過？','民國七十一、二年，我們向省政府申請到六千多萬元，做了全面整修，才有今天的樣子。','大修 整修 六千 省政府 民國 經費 修過'],
@@ -371,6 +372,20 @@ pave(928,1108,1700,1727,0);[[363,470,895,795,0],[1290,470,2185,795,0],[2354,470,
 {const old=walls.children.filter(m=>m.geometry&&m.geometry.type==='PlaneGeometry'&&Math.abs(m.position.z-14.07)<.02&&Math.abs(m.position.y-1.5)<.02&&m.position.x<1.1),tex=old.find(m=>m.material.map);
  if(tex){old.forEach(m=>walls.remove(m));const mk=(hz,sg,u0)=>{const G=new THREE.Group();G.position.set(.86,.2,hz*S);const ge=new THREE.PlaneGeometry(1.42,2.6),uv=ge.attributes.uv;for(let i=0;i<uv.count;i++)uv.setX(i,u0+uv.getX(i)*.5);const f=new THREE.Mesh(ge,tex.material);f.rotation.y=-Math.PI/2;f.position.set(0,1.3,sg*.71);const bk=new THREE.Mesh(new THREE.BoxGeometry(.05,2.6,1.42),doorM);bk.position.set(.03,1.3,sg*.71);G.add(f,bk);return G};
   door([86,1407],'x',[{g:mk(1265,1,0),a:1.45},{g:mk(1549,-1,.5),a:-1.45}])}}
+// 外門正面八卦窗：窗心有「陳」字（花格樣式為示意）
+{const g8=walls.children.filter(m=>m.geometry&&m.geometry.type==='CylinderGeometry'&&m.geometry.parameters.radialSegments===8&&Math.abs(m.geometry.parameters.radiusTop-.55)<.01);
+ const octT=sign(512,512,(x,W,H)=>{x.clearRect(0,0,W,H);const P=(r,i)=>[W/2+r*Math.cos(Math.PI/8+i*Math.PI/4),H/2+r*Math.sin(Math.PI/8+i*Math.PI/4)];x.beginPath();for(let i=0;i<8;i++)x[i?'lineTo':'moveTo'](...P(250,i));x.closePath();x.fillStyle='#1d2a33';x.fill();x.save();x.clip();x.strokeStyle='#cfd2cc';x.lineWidth=20;for(let i=0;i<8;i++){x.beginPath();x.moveTo(W/2,H/2);x.lineTo(...P(262,i));x.stroke();x.beginPath();x.moveTo(...P(178,i));x.lineTo(...P(178,i+1));x.stroke()}x.restore();x.beginPath();x.arc(W/2,H/2,112,0,7);x.fillStyle='#d9dbd4';x.fill();x.lineWidth=12;x.strokeStyle='#9aa09a';x.stroke();word(x,'陳',W/2,H/2+6,150,'#8f2a1e',0)});
+ octT.alphaTest=.5;g8.forEach(m=>{for(const s of[-1,1]){const f=new THREE.Mesh(new THREE.PlaneGeometry(1.12,1.12),octT);f.rotation.y=-s*Math.PI/2;f.position.set(m.position.x-s*.06+(s>0?0:.02),m.position.y,m.position.z);walls.add(f)}});console.log('oct windows',g8.length)}
+// 兩側廂房朝天井的門：補上藍色門扇，關著時看不到室內的柱子；點一下可以打開
+{const blue=LM(0x2b5f95),dark=LM(0x1f4a78);let n=0;
+ W.door.forEach(([o,a,b,c,t])=>{if(o!=='h'||!(c<430||c>2400)||c<60||c>2790||b-a<60||isSite(o,a,b,c))return;const g=c<1400?1:-1,top=((b-a)>200?280:250)-9,z0=levelAt((a+b)/2,c+20),x0=a+9,x1=b-9,two=x1-x0>150,w=two?(x1-x0)/2:x1-x0;
+  const leaf=(hx,sg)=>{const G=new THREE.Group();G.position.set(hx*S,z0*S,c*S);const pc=(u0,u1,y0,y1,th,m)=>{const q=new THREE.Mesh(new THREE.BoxGeometry((u1-u0)*S,(y1-y0)*S,th*S),m);q.position.set(sg*(u0+u1)/2*S,(y0+y1)/2*S,0);q.castShadow=true;G.add(q)},h=top-z0;pc(0,w,0,h,4,blue);pc(7,w-7,10,h*.42,5.4,dark);pc(7,w-7,h*.48,h-10,5.4,dark);return G};
+  door([(a+b)/2,c],'z',two?[{g:leaf(x0,1),a:g*1.6},{g:leaf(x1,-1),a:-g*1.6}]:[{g:leaf(x0,1),a:g*1.6}]);n++});console.log('wing doors',n)}
+// 正面兩側藍色小門：把照片拆成兩扇可以打開的門
+{const ph=walls.children.filter(m=>m.geometry&&m.geometry.type==='PlaneGeometry'&&m.material.map&&Math.abs(m.geometry.parameters.width-1.4)<.01&&Math.abs(m.geometry.parameters.height-2.25)<.01&&m.position.x<0);
+ const bl=walls.children.filter(m=>m.geometry&&m.geometry.type==='BoxGeometry'&&m.material.color&&m.material.color.getHex()===0x2f5d8a&&Math.abs(m.geometry.parameters.height-2.25)<.01);bl.forEach(m=>walls.remove(m));
+ const back=LM(0x2f5d8a);ph.forEach(m=>{walls.remove(m);const yc=m.position.z/S,mk=(hz,sg,u0)=>{const G=new THREE.Group();G.position.set(.02,0,hz*S);const ge=new THREE.PlaneGeometry(.7,2.25),uv=ge.attributes.uv;for(let i=0;i<uv.count;i++)uv.setX(i,u0+uv.getX(i)*.5);const f=new THREE.Mesh(ge,m.material);f.rotation.y=-Math.PI/2;f.position.set(0,1.125,sg*.35);const bk=new THREE.Mesh(new THREE.BoxGeometry(.04,2.25,.7),back);bk.position.set(.025,1.125,sg*.35);G.add(f,bk);return G};
+  door([15,yc],'x',[{g:mk(yc-70,1,0),a:1.45},{g:mk(yc+70,-1,.5),a:-1.45}])});console.log('side doors',ph.length,bl.length)}
 
 floorMat.map=tileFloor;THREE.DefaultLoadingManager.onLoad=redraw;
 ctl.addEventListener('change',redraw);ctl.minDistance=1;ctl.maxDistance=90;
@@ -410,7 +425,7 @@ function act(n){if(!guy.visible)return;guy.rotation.y=Math.atan2(cam.position.x-
  head.rotation.set(on?Math.sin(t*7)*.05:0,0,on?Math.sin(t*3)*.05:0);aL.f.rotation.x=-1.25+(on?Math.sin(t*5)*.32:0);aR.f.rotation.x=-1.25+(on?Math.sin(t*5+1.7)*.32:0);aL.a.rotation.z=-.2-(on?Math.max(0,Math.sin(t*2.5))*.25:0);aR.a.rotation.z=.2+(on?Math.max(0,Math.sin(t*2.5+1))*.25:0);mouth.scale.y=on?1+Math.sin(t*16)*.5:1;if(on)dirty=2}
 $('msg').remove();
 const marks=STOPS.slice(1).map((s,k)=>{const b=document.createElement('button');b.className='mark';b.textContent=s.name;b.onclick=()=>go(k+1);view.append(b);
- return {b,p:new THREE.Vector3({front:-4,court:13,pav:19.7,hall:29,wing:27}[s.id],{front:1,court:1,pav:7.4,hall:9.6,wing:5}[s.id],{front:14,court:14.2,pav:14.2,hall:14.2,wing:6.2}[s.id])}});
+ return {b,p:new THREE.Vector3({front:-4,court:13,pav:19.7,hall:29,wing:17.4}[s.id],{front:1,court:1,pav:7.4,hall:9.6,wing:5}[s.id],{front:14,court:14.2,pav:14.2,hall:14.2,wing:5.6}[s.id])}});
 const home=document.createElement('button');home.id='home';home.textContent='回到全景';home.onclick=()=>go(0);const back=document.createElement('a');back.id='back';back.href='../daolan/#space';back.textContent='‹ 回導覽展';view.append(back,home);
 const hint=document.createElement('p');hint.className='hint';hint.textContent='拖曳可以轉動，滾輪或兩指可以縮放';view.append(hint);
 let an=null;const V=a=>new THREE.Vector3(a[0],a[1],a[2]);
