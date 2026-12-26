@@ -345,9 +345,9 @@ for(const yc of[813.2,2000.3]){const g=yc<1400?1:-1,hall=yc+g*25.2;
  for(const f of[hall+(g>0?0:-3),yc-g*25.2+(g>0?-3:0)])trim(arch(2480.5,38,124,177),arch(2480.5,38,84,177),f,3,brickMat);
  B(2446,2515,Math.min(hall,hall+g*3),Math.max(hall,hall+g*3),290,326,brickMat);B(2454,2507,Math.min(hall,hall+g*4),Math.max(hall,hall+g*4),297,319,plasterM);
  B(2436,2525,yc-27,yc+27,38,56,stoneM);
- {const G=new THREE.Group();G.position.set(2431*S,56*S,(hall+g*2.6)*S);const bl=LM(0x2b5f95),bd=LM(0x1f4a78),pc=(x0,x1,y0,y1,t,m)=>{const q=new THREE.Mesh(new THREE.BoxGeometry((x1-x0)*S,(y1-y0)*S,t*S),m);q.position.set((x0+x1)/2*S,(y0+y1)/2*S,0);q.castShadow=true;G.add(q)};
-  pc(0,99,0,210,4,bl);for(const [a,b,c,d] of[[8,91,12,92],[8,91,104,198]])pc(a,b,c,d,5.4,bd);const k=new THREE.Mesh(new THREE.SphereGeometry(3*S,12,10),goldM);k.position.set(90*S,100*S,g*4*S);G.add(k);
-  door([2480.5,yc],'z',[{g:G,a:-g*1.75}])}
+ {const bl=LM(0x2b5f95),bd=LM(0x1f4a78),mk=(hx,sg)=>{const G=new THREE.Group();G.position.set(hx*S,56*S,(hall+g*2.6)*S);const pc=(x0,x1,y0,y1,t,m)=>{const q=new THREE.Mesh(new THREE.BoxGeometry((x1-x0)*S,(y1-y0)*S,t*S),m);q.position.set(sg*(x0+x1)/2*S,(y0+y1)/2*S,0);q.castShadow=true;G.add(q)};
+  pc(0,49.2,0,210,4,bl);for(const [a,b,c,d] of[[6,43,12,92],[6,43,104,198]])pc(a,b,c,d,5.4,bd);const k=new THREE.Mesh(new THREE.SphereGeometry(2.6*S,12,10),goldM);k.position.set(sg*43*S,100*S,g*4*S);G.add(k);return G};
+  door([2480.5,yc],'z',[{g:mk(2431,1),a:-g*1.6},{g:mk(2530,-1),a:g*1.6}])}
  // 八卦門（內埕廊下）
  holeWall(921.5,1276.3,yc,50.4,385,oct(1099,42,1),plasterM);
  {const d=door([1099,yc],'z',[]);d.open=true;d.k=1;for(const f of[hall+(g>0?0:-3),yc-g*25.2+(g>0?-3:0)])trim(oct(1099,42,1.26),oct(1099,42,1),f,3,brickMat).userData.door=d}
