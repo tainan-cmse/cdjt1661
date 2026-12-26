@@ -6,7 +6,7 @@
 <title>陳德聚堂 3D 導覽</title>
 <meta name="description" content="走進陳德聚堂的 3D 模型，六個站點邊看邊問：陳澤將軍、牌位、壁畫、門神和老屋的三百多年。">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=LXGW+WenKai+TC:wght@700&display=swap');
 :root{color-scheme:light;--paper:#fbfaf5;--ink:#0a0a0a;--gold:#e9b018;--pale:#fae4a8;--mute:#4a4a45}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -30,6 +30,7 @@ h1{font-size:26px;font-weight:900;line-height:1.15;margin:0 0 10px}
 #log p{margin:0;padding:10px 14px;border:2px solid var(--ink);background:#fff;max-width:94%;align-self:flex-start;border-radius:4px 14px 12px 15px/4px 12px 15px 13px}
 #log p.me{align-self:flex-end;background:var(--gold);font-weight:700;border-radius:14px 4px 13px 12px/12px 4px 15px 13px}
 #log p.sys{border-style:dashed;background:none;color:var(--mute);font-size:14px}
+#log .look{display:flex;flex-wrap:wrap;gap:7px}#log .look button{background:var(--pale);font-size:14px;padding:4px 11px}
 #log small{display:block;color:var(--mute);font-size:13px;margin-top:6px}
 .ask{border-top:3px solid var(--ink);padding:10px 18px 12px;background:var(--pale)}
 #qs{display:flex;gap:7px;overflow-x:auto;padding:3px 3px 8px;margin:0 -3px}#qs button{flex:none;font-size:14px;padding:4px 11px;max-width:290px}
@@ -46,7 +47,7 @@ form{display:flex;gap:7px}input{flex:1;height:44px;border:2px solid var(--ink);b
 <div id="log" role="log" aria-live="polite" tabindex="0" aria-label="對話"></div>
 <div class="ask"><div id="qs" role="group" aria-label="可以問的問題"></div>
 <form id="f"><input id="q" maxlength="80" autocomplete="off" placeholder="想問什麼？例如：誰住在這裡" aria-label="輸入問題"><button>問</button></form>
-<p class="src">回答整理自陳百棟先生的導覽口述與導覽資料，由程式比對問題選出，不是本人即時回覆。人物為示意。</p></div>
+<p class="src">回答整理自陳百棟先生的導覽口述與導覽資料，由程式比對問題選出，不是本人即時回覆。人物是卡通造型。</p></div>
 </section>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
@@ -74,12 +75,15 @@ const STOPS=[
  ['現在有哪些活動？','開放之後，這裡有音樂、劇場、布袋戲和歌仔戲，臺南藝術節也指定這裡當場地。電視劇《戲說台灣》在這裡拍過，現在還有藝術家駐村。','活動 表演 音樂 劇場 布袋戲 歌仔戲 藝術節 駐村 現在']]},
 {id:'pav',name:'拜亭與壁畫',cam:[18.6,2.1,17],at:[21.6,2.6,9.4],man:[20.4,.36,12.4],
  say:'這裡是拜亭。陳玉峰為我們畫完四幅，一年後就過世了，這是他最後的作品。',
- note:'3D 模型還沒有放上壁畫圖像，請以現場為準。',
+ note:'壁畫在牆上的確切位置和大小是推估，請以現場為準。',
+ look:[['走近看：舜耕歷山',[19.3,2.5,16.2],[19.3,2.32,19.7]],['走近看：龐德遺安',[19.3,2.5,11.9],[19.3,2.32,8.4]],['走近看：王羲之弄孫自樂',[28.45,2.7,16.3],[28.45,2.62,19.7]],['走近看：郭子儀厥孫最多',[28.45,2.7,11.8],[28.45,2.62,8.4]]],
  q:[['四幅畫了什麼？','四幅是舜耕歷山、王羲之弄孫自樂、郭子儀厥孫最多，還有龐德遺安。都是歷史典故，適合放在家族祠堂。','四幅 壁畫 畫了什麼 題材 舜 王羲之 郭子儀 典故'],
  ['你最想講哪一幅？','一定要講龐德公。劉表三次請他出來做官，他都不肯。劉表問他拿什麼留給子孫，他說別人留的是危險，他留的是平安。陳玉峰老師覺得我們家族不求名、不求利，所以用了這一幅。','龐德 龐德公 平安 最喜歡 哪一幅 劉表 家風'],
  ['陳玉峰是誰？','他是專畫廟宇門神和壁畫的國寶級畫師，潘麗水、潘岳雄都出自他這一脈。','陳玉峰 畫師 國寶 潘麗水'],
  ['壁畫保存得好嗎？','牆壁滲水，壁畫已經掉漆，只有其中兩幅保存得比較好。','保存 掉漆 滲水 剝落 損壞']]},
-{id:'hall',name:'正廳與牌位',cam:[25.2,2.2,14.9],at:[32,2,13.5],man:[29,.55,12.3],
+{id:'hall',name:'正廳與牌位',cam:[25,2.3,14.3],at:[32,2.95,14],man:[29.2,.55,12.2],
+ note:'神龕、匾額依舊照重建，尺寸為推估；牌位上的字是標示稱號，不是原文，左右順序請以現場為準。',
+ look:[['走近看：五座牌位',[30.6,2.35,14.07],[34,2.12,14.07]],['走近看：匾額',[27.2,2.7,14.07],[33,4.55,14.07]],['走近看：側龕',[30.6,2.1,17.4],[34.4,1.9,18.2]]],
  say:'來到正廳。來到這裡只講我、不講祖先，我晚上一定睡不好。',
  q:[['五塊牌位是誰？','正中是得姓始祖胡公媯滿。旁邊有潁川始祖陳寔、開漳始祖陳元光、霞寮開基始祖陳屠龍，還有來臺灣的第一代陳澤將軍。','牌位 五塊 祖先 始祖 媯滿 陳寔 陳元光 屠龍 拜誰'],
  ['陳澤的官有多大？','牌位上寫著「榮祿大夫」和「東寧統領」。我請教歷史老師，東寧的統領大概像現在的國防部長。','官 榮祿大夫 東寧 統領 國防部長 品級 一品'],
@@ -98,7 +102,7 @@ function say(t,c,n){const p=document.createElement('p');if(c)p.className=c;p.tex
 function show(el){$('log').scrollTo({top:el.offsetTop-$('log').offsetTop-10,behavior:calm?'auto':'smooth'})}
 function chips(){$('qs').replaceChildren(...STOPS[cur].q.map(x=>{const b=document.createElement('button');b.type='button';b.textContent=x[0];b.onclick=()=>{const m=say(x[0],'me');say(x[1]);show(m);self.speak?.()};return b}));$('qs').scrollLeft=0}
 function go(i,quiet){cur=i;const s=STOPS[i];[...$('stops').children].forEach((b,k)=>{b.setAttribute('aria-current',k===i);if(k===i&&!quiet)b.parentNode.scrollTo({left:b.offsetLeft-60})});
-  const h=document.createElement('h2');h.textContent=s.name;$('log').append(h);say(s.say,'',s.note);
+  const h=document.createElement('h2');h.textContent=s.name;$('log').append(h);say(s.say,'',s.note);if(s.look){const d=document.createElement('div');d.className='look';s.look.forEach(([n,c,t])=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{if(cur!==i)go(i);self.fly?.({cam:c,at:t,man:s.man,near:1})};d.append(b)});const k=document.createElement('button');k.textContent='退回這一站';k.onclick=()=>{if(cur!==i)go(i);else self.fly?.(s)};d.append(k);$('log').append(d)}
   if(i<STOPS.length-1){const b=document.createElement('button');b.textContent='下一站：'+STOPS[i+1].name;b.style.alignSelf='flex-start';b.onclick=()=>{b.remove();go(i+1)};$('log').append(b)}
   show(h);chips();if(self.fly)self.fly(s)}
 STOPS.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.name;b.onclick=()=>go(i);$('stops').append(b)});
@@ -172,7 +176,7 @@ function zoneH(x,y){
 function bx(o,a,b,c,t,z0,z1,mat,g=walls){if(b-a<1||z1-z0<1)return;const L=b-a;const m=new THREE.Mesh(new THREE.BoxGeometry((o==='h'?L:t)*S,(z1-z0)*S,(o==='h'?t:L)*S),mat);
   m.position.set((o==='h'?(a+b)/2:c)*S,(z0+z1)/2*S,(o==='h'?c:(a+b)/2)*S);m.castShadow=m.receiveShadow=true;g.add(m);return m}
 const inAltar=(o,a,b,c)=>{const x=o==='h'?(a+b)/2:c,y=o==='h'?c:(a+b)/2;return x>3290&&x<3490&&y>1140&&y<1680};
-function wallPiece(o,a,b,c,t){const mx=o==='h'?(a+b)/2:c,my=o==='h'?c:(a+b)/2;if(inAltar(o,a,b,c)){bx(o,a,b,c,t,0,300,altarMat);return}const H=zoneH(mx,my);const site=H<=265&&(mx<-30||my>2860);
+function wallPiece(o,a,b,c,t){const mx=o==='h'?(a+b)/2:c,my=o==='h'?c:(a+b)/2;if(inAltar(o,a,b,c)){return}const H=zoneH(mx,my);const site=H<=265&&(mx<-30||my>2860);
   if(o==='v'&&c<70&&!site){const fac=my>790&&my<2047;const gm=M(0xffffff,{map:graniteTex((b-a)/120,(fac?H:115)/60)});cutMats.push(gm);
     if(fac){bx(o,a,b,c,t,0,H,gm);return}bx(o,a,b,c,t,0,H,wallMat);bx(o,a,b,c,t+3,0,115,gm);return}
   bx(o,a,b,c,t,0,H,site?siteMat:wallMat);if(!site&&H>200)bx(o,a,b,c,t+3,0,55,baseMat)}
@@ -187,8 +191,8 @@ function octWin(c,y,H){const g=new THREE.Mesh(new THREE.CylinderGeometry(75*S,75
 const isSite=(o,a,b,c)=>{const x=o==='h'?(a+b)/2:c,y=o==='h'?c:(a+b)/2;return x<-30||y>2860};
 W.win.forEach(([o,a,b,c,t])=>{const H=zoneH(o==='h'?(a+b)/2:c,o==='h'?c:(a+b)/2);if(isSite(o,a,b,c)){bx(o,a,b,c,t,0,H,siteMat);return}
   if(o==='v'&&c<80&&a>790&&b<2047){bx(o,a,b,c,t,0,H,wallMat);bx(o,a,b,c,t+3,0,55,baseMat);octWin(c,(a+b)/2,H)}else windowIn(o,a,b,c,t,H,false)});
-W.bar.forEach(([o,a,b,c,t])=>{const H=zoneH(o==='h'?(a+b)/2:c,o==='h'?c:(a+b)/2);if(isSite(o,a,b,c)){bx(o,a,b,c,t,0,H,siteMat);return}if(inAltar(o,a,b,c)){bx(o,a,b,c,t,0,300,altarMat);return}if(o==='v'&&c>3400){bx(o,a,b,c,t,0,H,wallMat);return}windowIn(o,a,b,c,t,H,true)});
-W.door.forEach(([o,a,b,c,t])=>{if(inAltar(o,a,b,c)){bx(o,a,b,c,t,0,300,altarMat);return}const H=zoneH(o==='h'?(a+b)/2:c,o==='h'?c:(a+b)/2);const top=(b-a)>200?280:250;if(H>top+10&&H<=520){bx(o,a,b,c,t,top,H,wallMat);if(!isSite(o,a,b,c)&&b-a<400&&!(o==='v'&&c<40)){const z0=levelAt(o==='h'?(a+b)/2:c+(c<1700?20:-20),o==='h'?c+20:(a+b)/2);bx(o,a,a+9,c,t+4,z0,top,frameMat);bx(o,b-9,b,c,t+4,z0,top,frameMat);bx(o,a,b,c,t+4,top-9,top,frameMat)}}});
+W.bar.forEach(([o,a,b,c,t])=>{const H=zoneH(o==='h'?(a+b)/2:c,o==='h'?c:(a+b)/2);if(isSite(o,a,b,c)){bx(o,a,b,c,t,0,H,siteMat);return}if(inAltar(o,a,b,c)){return}if(o==='v'&&c>3400){bx(o,a,b,c,t,0,H,wallMat);return}windowIn(o,a,b,c,t,H,true)});
+W.door.forEach(([o,a,b,c,t])=>{if(inAltar(o,a,b,c)){return}const H=zoneH(o==='h'?(a+b)/2:c,o==='h'?c:(a+b)/2);const top=(b-a)>200?280:250;if(H>top+10&&H<=520){bx(o,a,b,c,t,top,H,wallMat);if(!isSite(o,a,b,c)&&b-a<400&&!(o==='v'&&c<40)){const z0=levelAt(o==='h'?(a+b)/2:c+(c<1700?20:-20),o==='h'?c+20:(a+b)/2);bx(o,a,a+9,c,t+4,z0,top,frameMat);bx(o,b-9,b,c,t+4,z0,top,frameMat);bx(o,a,b,c,t+4,top-9,top,frameMat)}}});
 // 外門正面南側八角窗：平面線條未斷開，依西向立面（與北側對稱）補上
 octWin(10,2837-969,408);
 // 外門大門門神：取自圖說 A3-01 西向立面現況照片(C)，貼在平面圖大門位置（x≈92, y 1265~1549）
@@ -204,7 +208,7 @@ octWin(10,2837-969,408);
 const tj=[[363,470,895,795],[1290,470,2185,795],[2354,470,3118,795]];
 tj.forEach(([a,b,c,d])=>[[b,d],[2837-d,2837-b]].forEach(([p,q])=>{bx('h',a,c,p+10,20,0,45,M(0x9b968d));bx('h',a,c,q-10,20,0,45,M(0x9b968d));bx('v',p,q,a+10,20,0,45,M(0x9b968d));bx('v',p,q,c-10,20,0,45,M(0x9b968d))}));
 // 正廳 供桌（平面位置取自 A2-01，高度推估；神龕由平面線條自動生成，高度推估 300）
-bx('v',1246,1546,3231,92,55,145,tableMat);
+
 // floor levels (A2-01 標高)
 LV.forEach(([a,b,c,d,z])=>{const g=new THREE.PlaneGeometry((c-a)*S,(d-b)*S);const uv=g.attributes.uv;
   for(let i=0;i<uv.count;i++){const px=a+(uv.getX(i))*(c-a),py=d-(uv.getY(i))*(d-b);uv.setXY(i,(px-FX0)/(FX1-FX0),1-(py-FY0)/(FY1-FY0))}
@@ -253,40 +257,114 @@ roof('y',760,2077,1690,2210,1947,507,672,507,25);
 roof('y',760,2077,2210,3560,2870,455,821,450,171);
 
 let dirty=2;function redraw(){dirty=2}
+
+// ---------- 正廳神龕、匾額、壁畫：構件與比例參考正殿舊照，尺寸為推估 ----------
+const lin=c=>new THREE.Color(c).convertSRGBToLinear(),LM=(c,o)=>new THREE.MeshLambertMaterial({color:lin(c),...o});
+const redM=LM(0xb32a1e),darkM=LM(0x3b2018),goldM=LM(0xd9a52a),clothM=LM(0xe08a1c,{side:THREE.DoubleSide}),brownM=LM(0x9a642c),stoneM=LM(0xc9cbc8);
+function B(x0,x1,z0,z1,y0,y1,m,g=walls){const q=new THREE.Mesh(new THREE.BoxGeometry((x1-x0)*S,(y1-y0)*S,(z1-z0)*S),m);q.position.set((x0+x1)/2*S,(y0+y1)/2*S,(z0+z1)/2*S);q.castShadow=q.receiveShadow=true;g.add(q);return q}
+function face(x,z,y,w,h,m){const q=new THREE.Mesh(new THREE.PlaneGeometry(w*S,h*S),m);q.rotation.y=-Math.PI/2;q.position.set(x*S,y*S,z*S);walls.add(q);return q} // 朝西
+const mapM=t=>new THREE.MeshLambertMaterial({map:t}),litM=t=>new THREE.MeshBasicMaterial({map:t});
+// 雕花板：卷草紋
+function carve(w,h,bg,hi,lo,step){return mapM(cvTex(w,h,x=>{x.fillStyle=bg;x.fillRect(0,0,w,h);x.lineCap='round';for(let j=0;j*step<h+step;j++)for(let i=0;i*step<w+step;i++){const cx=i*step+(j%2)*step/2,cy=j*step,d=(i+j)%2?1:-1;for(const [c,o,l] of[[lo,2,step*.17],[hi,0,step*.11]]){x.strokeStyle=c;x.lineWidth=l;x.beginPath();for(let a=0;a<10;a+=.35){const r=step*.05*a;x.lineTo(cx+o+Math.cos(a*d)*r,cy+o+Math.sin(a*d)*r)}x.stroke()}}}))}
+const goldCarve=carve(256,384,'#2c2a1c','#b99a4c','#15130c',46),smallCarve=carve(256,128,'#2c2a1c','#b99a4c','#15130c',46),woodCarve=carve(512,256,'#8f5c28','#bd8743','#5f3a16',30),darkCarve=carve(256,96,'#3a2117','#8a5a34','#1c0e08',30);
+const keyT=mapM(cvTex(256,256,x=>{x.fillStyle='#c6c9c8';x.fillRect(0,0,256,256);x.strokeStyle='#7f8788';x.lineWidth=5;x.strokeRect(16,16,224,224);x.strokeRect(92,92,72,72);x.beginPath();x.moveTo(128,40);x.lineTo(216,128);x.lineTo(128,216);x.lineTo(40,128);x.closePath();x.stroke();[[16,16,1,1],[240,16,-1,1],[16,240,1,-1],[240,240,-1,-1]].forEach(([a,b,u,v])=>{x.beginPath();x.moveTo(a+u*62,b);x.lineTo(a+u*62,b+v*44);x.lineTo(a+u*22,b+v*44);x.lineTo(a+u*22,b+v*22);x.lineTo(a+u*42,b+v*22);x.stroke()})}));
+// 有字的匾與牌位：先畫一次，字型載入後重畫
+const letters=[];const KAI='"LXGW WenKai TC","BiauKai","DFKai-SB","Kaiti TC","Noto Serif TC",serif';
+function sign(w,h,f){const c=document.createElement('canvas');c.width=w;c.height=h;const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;const d=()=>{f(c.getContext('2d'),w,h);t.needsUpdate=true};d();letters.push(d);return mapM(t)}
+const word=(x,s,cx,cy,px,col,gap,vert)=>{x.font='700 '+px+'px '+KAI;x.fillStyle=col;x.textAlign='center';x.textBaseline='middle';[...s].forEach((k,i)=>{const o=(i-(s.length-1)/2)*gap;x.fillText(k,vert?cx:cx-o,vert?cy+o:cy)})}; // 橫匾由右往左
+const zongde=sign(1024,410,(x,w,h)=>{x.fillStyle='#c8952a';x.fillRect(0,0,w,h);x.fillStyle='#8a5c12';for(let i=0;i<60;i++){x.beginPath();x.arc(i*18,14,6,0,7);x.arc(i*18,h-14,6,0,7);x.fill()}for(let i=0;i<24;i++){x.beginPath();x.arc(14,i*18,6,0,7);x.arc(w-14,i*18,6,0,7);x.fill()}x.fillStyle='#2f8f72';x.fillRect(40,40,w-80,h-80);word(x,'宗德流芳',w/2,h/2,190,'#f0cf5a',205)});
+const dejt=sign(900,150,(x,w,h)=>{x.fillStyle='#d8801d';x.fillRect(0,0,w,h);x.strokeStyle='#f1c14a';x.lineWidth=8;x.strokeRect(8,8,w-16,h-16);x.fillStyle='#b4551a';for(let i=0;i<9;i++){x.beginPath();x.arc(55+i*99,h/2,26,0,7);x.fill()}word(x,'德聚堂',w/2,h/2,104,'#ffe27a',250)});
+const tabletT=s=>sign(200,520,(x,w,h)=>{x.fillStyle='#2a1512';x.fillRect(0,0,w,h);x.strokeStyle='#c99a38';x.lineWidth=9;x.strokeRect(16,16,w-32,h-32);word(x,s,w/2,h/2,s.length>5?66:80,'#f0cb62',s.length>5?74:98,true)});
+const clothT=sign(400,300,(x,w,h)=>{x.fillStyle='#b3221c';x.fillRect(0,0,w,h);x.fillStyle='#e0aa35';x.fillRect(0,0,w,70);word(x,'德聚堂',w/2,36,46,'#8b1a12',100);x.beginPath();x.arc(w/2,180,64,0,7);x.fillStyle='#d99a2a';x.fill();word(x,'陳',w/2,182,92,'#8b1a12',0);x.fillStyle='#e0aa35';for(let i=0;i<20;i++)x.fillRect(i*20+4,h-22,10,22)});
+if(document.fonts)document.fonts.load('700 90px "LXGW WenKai TC"','宗德流芳聚堂陳得姓始祖潁川開漳霞寮基渡台').then(()=>{letters.forEach(d=>d());redraw()}).catch(()=>{});
+const tx=f=>{const t=new THREE.TextureLoader().load('img/'+f+'.jpg',()=>redraw());t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return t};
+{const F=55,X=3303,Z=1407;
+ // 朱紅格扇牆：下堵裙板、雕花窗、中央龕口
+ for(const s of[-1,1]){const z=s<0?[Z-238,Z-118]:[Z+118,Z+238],c=(z[0]+z[1])/2;B(X-6,X+8,z[0],z[1],F,F+112,stoneM);face(X-7,c,F+56,104,100,keyT);B(X-6,X+8,z[0],z[1],F+112,F+380,redM);
+  for(const [y,h,m] of[[F+137,34,smallCarve],[F+232,132,goldCarve],[F+336,54,smallCarve]]){B(X-9,X-5,c-45,c+45,y-h/2-6,y+h/2+6,goldM);face(X-10,c,y,80,h,m)}
+  B(X-14,X+10,Z+s*118-7,Z+s*118+7,F,F+380,redM)}
+ B(X-12,X+10,Z-240,Z+240,F+372,F+392,redM);B(X-16,X+12,Z-240,Z+240,F+452,F+476,redM);B(X-4,X+4,Z-240,Z+240,F+392,F+452,darkM);
+ B(X-9,X+4,Z-116,Z+116,F+304,F+372,redM);
+ const dn=mapM(tx('dongning'));B(X-14,X-9,Z-104,Z+104,F+317,F+361,goldM);face(X-15,Z,F+339,200,38.6,dn);
+ B(X-19,X-12,Z-104,Z+104,F+383,F+462,goldM);face(X-20,Z,F+422.5,198,71,mapM(tx('hanzao')));
+ face(X-12,Z,F+284,222,37,dejt);
+ // 龕內
+ B(X+150,X+156,Z-118,Z+118,F,F+372,LM(0xc9a24a));B(X+10,X+150,Z-118,Z+118,F+296,F+304,darkM);for(const s of[-1,1])B(X+10,X+150,Z+s*117-2,Z+s*117+2,F,F+304,darkM);
+ face(X-3,Z,F+254,150,22,darkCarve);
+ // 繡幔：左右收束
+ for(const s of[-1,1]){const g=new THREE.PlaneGeometry(1,1,14,18),p=g.attributes.position;for(let i=0;i<p.count;i++){const u=p.getX(i)+.5,v=p.getY(i)+.5,w=.16+.32*Math.pow(Math.abs(v-.28)/.72,1.5)+(v<.28?.06:0);p.setXYZ(i,(-10-3*Math.cos(u*26))*S,(F+118+v*150)*S,s*(114-u*w*150)*S)}g.computeVertexNormals();const q=new THREE.Mesh(g,clothM);q.position.set(X*S,0,Z*S);walls.add(q)}
+ // 階座與五座牌位
+ B(X+14,X+148,Z-114,Z+114,F,F+112,darkM);B(X+70,X+148,Z-114,Z+114,F+112,F+128,redM);
+ [['得姓始祖',0,96,36,112],['潁川始祖',46,72,27,96],['開漳始祖',-46,72,27,96],['霞寮開基始祖',86,62,25,84],['霞寮渡台祖',-86,62,25,84]].forEach(([t,dz,h,w,dx])=>{const x=X+dx,y0=F+(dx>100?128:128),z=Z+dz;
+  B(x-9,x+9,z-w/2-4,z+w/2+4,y0,y0+8,goldM);B(x-4,x+4,z-w/2,z+w/2,y0+8,y0+h,darkM);face(x-5,z,y0+8+(h-8)/2,w-3,h-11,tabletT(t));
+  const ar=new THREE.Shape();ar.absellipse(0,0,(w/2+2)*S,(w*.34)*S,0,Math.PI,false,0);const cr=new THREE.Mesh(new THREE.ExtrudeGeometry(ar,{depth:9*S,bevelEnabled:false}),goldM);cr.rotation.y=-Math.PI/2;cr.position.set((x+4.5)*S,(y0+h)*S,z*S);walls.add(cr)});
+ // 翹頭長案與雕花神案
+ const sh=new THREE.Shape([[-148,108],[-150,60],[-112,22],[-108,0],[-92,0],[-92,96],[92,96],[92,0],[108,0],[112,22],[150,60],[148,108]].map(([a,b])=>new THREE.Vector2(a*S,b*S)));const lg=new THREE.ExtrudeGeometry(sh,{depth:44*S,bevelEnabled:false});const uv=lg.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*.6,uv.getY(i)*1.1);
+ const la=new THREE.Mesh(lg,woodCarve);la.rotation.y=-Math.PI/2;la.position.set((X-20)*S,F*S,Z*S);la.castShadow=true;walls.add(la);B(X-68,X-16,Z-152,Z+152,F+108,F+113,brownM);
+ const tX=X-150;B(tX,tX+72,Z-78,Z+78,F+6,F+98,brownM);B(tX-5,tX+77,Z-83,Z+83,F+98,F+104,brownM);B(tX-4,tX+76,Z-82,Z+82,F,F+7,brownM);
+ face(tX-1,Z,F+46,150,72,woodCarve);face(tX-1.5,Z,F+90,150,13,smallCarve);
+ {const m=new THREE.Mesh(new THREE.SphereGeometry(17*S,20,14),brownM);m.scale.set(.45,.9,1.15);m.position.set((tX-3)*S,(F+66)*S,Z*S);walls.add(m);for(const s of[-1,1]){const e=new THREE.Mesh(new THREE.SphereGeometry(3.4*S,12,10),goldM);e.position.set((tX-10)*S,(F+70)*S,(Z+s*7)*S);walls.add(e);const w=new THREE.Mesh(new THREE.TorusGeometry(11*S,2.6*S,8,20,4.4),brownM);w.rotation.y=-Math.PI/2;w.position.set((tX-3)*S,(F+42)*S,(Z+s*16)*S);walls.add(w)}}
+ // 案上：香爐、燭臺、花瓶、對聯燈箱
+ const cy=(x,z,y0,y1,r0,r1,m)=>{const q=new THREE.Mesh(new THREE.CylinderGeometry(r1*S,r0*S,(y1-y0)*S,20),m);q.position.set(x*S,(y0+y1)/2*S,z*S);q.castShadow=true;walls.add(q)};
+ const T=F+104,brz=LM(0x7a6230),wax=LM(0xd8281c),flame=new THREE.MeshBasicMaterial({color:0xffc04a});
+ cy(tX+34,Z,T,T+4,10,13,brz);cy(tX+34,Z,T+4,T+19,15,12,brz);cy(tX+34,Z,T+19,T+22,15,15,brz);for(const d of[-3,0,3])cy(tX+34,Z+d,T+22,T+46,.5,.5,wax);
+ for(const s of[-1,1]){cy(tX+36,Z+s*27,T,T+22,6,2,brz);cy(tX+36,Z+s*27,T+22,T+42,3,3,wax);const f=new THREE.Mesh(new THREE.SphereGeometry(2.6*S,10,8),flame);f.scale.y=1.8;f.position.set((tX+36)*S,(T+46)*S,(Z+s*27)*S);walls.add(f);
+  B(tX+22,tX+44,Z+s*58-12,Z+s*58+12,T,T+94,darkM);face(tX+21,Z+s*58,T+47,18,86,LM(0xf3ece0));
+  cy(X-44,Z+s*118,F+113,F+134,7,5,LM(0x2f5d8a));for(let i=0;i<7;i++){const q=new THREE.Mesh(new THREE.SphereGeometry(6*S,10,8),i%3?LM(0x3f7d3a):LM(0xd6452f));q.position.set((X-44+Math.cos(i*2)*7)*S,(F+142+(i%3)*7)*S,(Z+s*118+Math.sin(i*2)*8)*S);walls.add(q)}}
+ // 前方大匾「宗德流芳」
+ B(3098,3106,Z-122,Z+122,F+494,F+590,goldM);face(3097,Z,F+542,238,92,zongde);B(3108,3130,1140,1674,F+474,F+500,redM);for(const z of[1154,1659])B(3103,3127,z-12,z+12,F+405,F+476,redM);
+ // 左右側龕
+ for(const s of[-1,1]){const c=Z+s*412;B(3440,3488,c-92,c+92,F+88,F+98,darkM);B(3440,3488,c-92,c+92,F+262,F+284,darkM);for(const e of[-1,1])B(3440,3488,c+e*88-5,c+e*88+5,F+98,F+262,darkM);face(3438,c,F+273,180,22,darkCarve);B(3482,3488,c-84,c+84,F+98,F+262,LM(0xbf9a55));B(3444,3488,c-80,c+80,F,F+88,stoneM);
+  for(let r=0;r<2;r++)for(let i=0;i<7;i++){B(3452+r*14,3457+r*14,c-63+i*19,c-51+i*19,F+98+r*16,F+140+r*20,LM(0x5a1f17));face(3451.6+r*14,c-57+i*19,F+119+r*18,4,28,goldM)}
+  B(3372,3420,c-64,c+64,F,F+84,darkM);face(3371,c,F+46,128,78,clothT)}
+}
+// 壁畫：龍邊為南側、虎邊為北側（拜殿：舜耕歷山、龐德遺安；正殿：王羲之、郭子儀）。牆上確切位置與大小為推估
+const blueM=LM(0x5b7f97);
+function mural(f,x,y,w,h,south,round){const g=new THREE.Group(),z=south?1973:840,q=new THREE.Mesh(round?new THREE.CircleGeometry(w/2*S,72):new THREE.PlaneGeometry(w*S,h*S),litM(tx(f)));
+ if(round){const u=q.geometry.attributes.uv;for(let i=0;i<u.count;i++)u.setXY(i,.5+(u.getX(i)-.5)*.965,.5+(u.getY(i)-.5)*.965)}
+ q.position.z=.035;g.add(q);const fr=round?new THREE.Mesh(new THREE.TorusGeometry(w/2*S,.035,10,72),blueM):new THREE.Mesh(new THREE.BoxGeometry((w+26)*S,(h+26)*S,.05),blueM);g.add(fr);
+ if(!round){const l=new THREE.Mesh(new THREE.BoxGeometry((w+5)*S,(h+5)*S,.056),goldM);g.add(l)}
+ g.position.set(x*S,y*S,z*S);if(south)g.rotation.y=Math.PI;walls.add(g)}
+mural('shun',1930,232,226,150,true);mural('pangde',1930,232,226,150,false);mural('wangxizhi',2845,262,186,186,true,true);mural('guoziyi',2845,262,186,186,false,true);
+
 floorMat.map=tileFloor;THREE.DefaultLoadingManager.onLoad=redraw;
 ctl.addEventListener('change',redraw);ctl.minDistance=1;ctl.maxDistance=90;
-// 3D 導覽員：一般化的卡通人物，不是肖像。每個零件外面包一層黑色，做出墨線輪廓
+// 3D 導覽員：卡通化人物，依參考照的髮型、眼鏡與穿著製作。每個零件外包一層黑色做墨線輪廓
 const guy=new THREE.Group(),inkM=new THREE.MeshBasicMaterial({color:0x0a0a0a,side:THREE.BackSide});guy.visible=false;scene.add(guy);
-const C3=c=>new THREE.MeshLambertMaterial({color:new THREE.Color(c).convertSRGBToLinear()}),skin=C3(0xf0c49a),gold=C3(0xe9b018),white=C3(0xffffff),hairM=C3(0xf1efe8),pantM=C3(0x55554f),blk=new THREE.MeshBasicMaterial({color:0x0a0a0a});
+const C3=c=>new THREE.MeshLambertMaterial({color:new THREE.Color(c).convertSRGBToLinear()}),skin=C3(0xe9bb93),denim=C3(0x7aa3c4),denimD=C3(0x5a84a6),hairM=C3(0x211d1b),pantM=C3(0x1f2a40),btn=C3(0xf2efe6),blk=new THREE.MeshBasicMaterial({color:0x0a0a0a});
 function part(g,geo,m,x,y,z,sx=1,sy=1,sz=1,o=.013){const a=new THREE.Mesh(geo,m);a.position.set(x,y,z);a.scale.set(sx,sy,sz);a.castShadow=true;g.add(a);
- if(o){geo.computeBoundingSphere();const p=geo.attributes.position,n=geo.attributes.normal,e=geo.clone(),q=e.attributes.position;for(let i=0;i<p.count;i++)q.setXYZ(i,p.getX(i)+n.getX(i)*o/sx,p.getY(i)+n.getY(i)*o/sy,p.getZ(i)+n.getZ(i)*o/sz);const h=new THREE.Mesh(e,inkM);h.position.copy(a.position);h.scale.copy(a.scale);g.add(h)}return a}
-const Cy=(a,c,h)=>new THREE.CylinderGeometry(a,c,h,24,1),Sp=r=>new THREE.SphereGeometry(r,28,20),Ca=(r,l)=>new THREE.CapsuleGeometry(r,l,8,18);
-for(const s of[-1,1]){part(guy,Cy(.085,.075,.72),pantM,s*.1,.44,0);part(guy,Sp(.1),blk,s*.105,.06,.05,.85,.6,1.45,0)}
-part(guy,Ca(.2,.36),white,0,1.02,0,1.06,1,.78);
-const vest=new THREE.CylinderGeometry(.218,.25,.56,32,1,true,.16,Math.PI*2-.32);gold.side=THREE.DoubleSide;part(guy,vest,gold,0,1.0,0,1.06,1,.84);
-for(const s of[-1,1]){part(guy,new THREE.BoxGeometry(.11,.1,.02),gold,s*.125,.86,.187,1,1,1,.007).rotation.y=s*.42}
-part(guy,Cy(.06,.065,.1),skin,0,1.34,0);
-const head=new THREE.Group();head.position.y=1.38;guy.add(head);
-part(head,Sp(.165),skin,0,.16,0,1,1.1,.98);part(head,new THREE.SphereGeometry(.178,28,16,0,Math.PI*2,0,1.45),hairM,0,.185,-.024,1.02,1.08,1.02).rotation.x=-.42;
-for(const s of[-1,1]){part(head,Sp(.034),skin,s*.166,.15,0,.6,1,.8,.007);part(head,Sp(.016),blk,s*.06,.175,.153,1,1.2,.6,0);
- const r=new THREE.Mesh(new THREE.TorusGeometry(.043,.0065,8,28),blk);r.position.set(s*.06,.172,.17);head.add(r);const br=new THREE.Mesh(new THREE.BoxGeometry(.06,.014,.012),hairM);br.position.set(s*.062,.243,.152);br.rotation.z=-s*.12;head.add(br)}
-{const r=new THREE.Mesh(new THREE.BoxGeometry(.036,.007,.007),blk);r.position.set(0,.178,.175);head.add(r)}
-part(head,Sp(.024),skin,0,.13,.166,1,.9,1,.006);
-const mouth=new THREE.Mesh(new THREE.TorusGeometry(.045,.0065,8,20,Math.PI),blk);mouth.rotation.z=Math.PI;mouth.position.set(0,.092,.157);head.add(mouth);
-function arm(s){const a=new THREE.Group();a.position.set(s*.235,1.25,0);guy.add(a);part(a,Ca(.058,.2),white,0,-.13,0);const f=new THREE.Group();f.position.y=-.28;a.add(f);part(f,Ca(.05,.17),white,0,-.09,0);part(f,Sp(.058),skin,0,-.235,0);return{a,f}}
-const aL=arm(-1),aR=arm(1);aL.a.rotation.z=-.16;aR.a.rotation.z=.5;aR.f.rotation.z=2.3;
-part(aR.f,Cy(.009,.009,.62),blk,0,-.36,.05,1,1,1,0);{const fl=new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape([new THREE.Vector2(0,0),new THREE.Vector2(.26,.09),new THREE.Vector2(0,.18)])),gold);fl.position.set(0,-.67,.05);fl.rotation.z=Math.PI;aR.f.add(fl)}
+ if(o){const p=geo.attributes.position,n=geo.attributes.normal,e=geo.clone(),q=e.attributes.position;for(let i=0;i<p.count;i++)q.setXYZ(i,p.getX(i)+n.getX(i)*o/sx,p.getY(i)+n.getY(i)*o/sy,p.getZ(i)+n.getZ(i)*o/sz);const h=new THREE.Mesh(e,inkM);h.position.copy(a.position);h.scale.copy(a.scale);h.rotation.copy(a.rotation);a.userData.ink=h;g.add(h)}return a}
+const Cy=(a,c,h)=>new THREE.CylinderGeometry(a,c,h,24,1),Sp=r=>new THREE.SphereGeometry(r,28,20),Ca=(r,l)=>new THREE.CapsuleGeometry(r,l,8,18),Bx=(a,b,c)=>new THREE.BoxGeometry(a,b,c);
+const tilt=(m,x,y,z)=>{m.rotation.set(x,y,z);if(m.userData.ink)m.userData.ink.rotation.set(x,y,z);return m};
+for(const s of[-1,1]){part(guy,Cy(.09,.078,.74),pantM,s*.1,.45,0);part(guy,Sp(.1),blk,s*.105,.06,.05,.85,.6,1.45,0)}
+part(guy,Ca(.2,.4),denim,0,1.02,0,1.06,1,.78);part(guy,Cy(.214,.218,.05),denimD,0,.72,0,1.06,1,.8,0);
+part(guy,Bx(.034,.52,.012),denimD,0,1.03,.157,1,1,1,0);for(let i=0;i<4;i++)part(guy,Sp(.011),btn,0,1.2-i*.13,.166,1,1,.5,0);
+for(const s of[-1,1]){tilt(part(guy,Bx(.1,.085,.012),denimD,s*.105,1.14,.142,1,1,1,0),0,s*.4,0);tilt(part(guy,Bx(.1,.05,.02),denim,s*.062,1.335,.085,1,1,1,.008),-.5,s*.5,s*.5)}
+part(guy,Cy(.062,.066,.1),skin,0,1.345,0);
+const head=new THREE.Group();head.position.y=1.39;guy.add(head);
+part(head,Sp(.165),skin,0,.16,0,1,1.1,.98);
+tilt(part(head,new THREE.SphereGeometry(.178,28,16,0,Math.PI*2,0,1.5),hairM,0,.19,-.02,1.03,1.1,1.03),-.3,0,0);
+tilt(part(head,Sp(.1),hairM,.03,.318,.09,1.5,.42,.85,.008),.5,0,-.16);
+for(const s of[-1,1]){part(head,Sp(.034),skin,s*.166,.14,0,.6,1,.8,.007);part(head,Sp(.015),blk,s*.06,.172,.153,1,1.2,.6,0);
+ const r=new THREE.Mesh(new THREE.TorusGeometry(.047,.011,10,32),blk);r.scale.set(1.12,.88,1);r.position.set(s*.063,.17,.168);head.add(r);
+ const tm=new THREE.Mesh(Bx(.012,.014,.16),blk);tm.position.set(s*.158,.176,.088);head.add(tm);
+ const br=new THREE.Mesh(Bx(.066,.016,.012),hairM);br.position.set(s*.063,.236,.15);br.rotation.z=-s*.1;head.add(br)}
+{const r=new THREE.Mesh(Bx(.03,.012,.01),blk);r.position.set(0,.18,.172);head.add(r)}
+part(head,Sp(.024),skin,0,.125,.166,1,.9,1,.006);
+const mouth=new THREE.Mesh(new THREE.TorusGeometry(.04,.0065,8,20,Math.PI),blk);mouth.rotation.z=Math.PI;mouth.position.set(0,.085,.157);head.add(mouth);
+function arm(s){const a=new THREE.Group();a.position.set(s*.24,1.25,0);guy.add(a);part(a,Ca(.062,.2),denim,0,-.13,0);const f=new THREE.Group();f.position.y=-.28;a.add(f);part(f,Cy(.066,.064,.1),denimD,0,-.035,0);part(f,Ca(.047,.15),skin,0,-.14,0);part(f,Sp(.06),skin,0,-.27,0,1,1.1,.75);a.rotation.set(-.35,0,s*.2);f.rotation.x=-1.25;return{a,f}}
+const aL=arm(-1),aR=arm(1);
 let talk=0;self.speak=()=>{talk=performance.now()+(calm?0:3200);redraw()};
 function act(n){if(!guy.visible)return;guy.rotation.y=Math.atan2(cam.position.x-guy.position.x,cam.position.z-guy.position.z);const on=n<talk,t=n/1000;
- head.rotation.set(on?Math.sin(t*7)*.05:0,0,on?Math.sin(t*3)*.05:0);aR.f.rotation.z=2.3+(on?Math.sin(t*6)*.28:0);aL.a.rotation.x=on?-.5+Math.sin(t*4)*.2:0;mouth.scale.y=on?1+Math.sin(t*16)*.5:1;if(on)dirty=2}
+ head.rotation.set(on?Math.sin(t*7)*.05:0,0,on?Math.sin(t*3)*.05:0);aL.f.rotation.x=-1.25+(on?Math.sin(t*5)*.32:0);aR.f.rotation.x=-1.25+(on?Math.sin(t*5+1.7)*.32:0);aL.a.rotation.z=-.2-(on?Math.max(0,Math.sin(t*2.5))*.25:0);aR.a.rotation.z=.2+(on?Math.max(0,Math.sin(t*2.5+1))*.25:0);mouth.scale.y=on?1+Math.sin(t*16)*.5:1;if(on)dirty=2}
 $('msg').remove();
 const marks=STOPS.slice(1).map((s,k)=>{const b=document.createElement('button');b.className='mark';b.textContent=s.name;b.onclick=()=>go(k+1);view.append(b);
  return {b,p:new THREE.Vector3({front:-4,court:13,pav:19.7,hall:29,wing:27}[s.id],{front:1,court:1,pav:7.4,hall:9.6,wing:5}[s.id],{front:14,court:14.2,pav:14.2,hall:14.2,wing:6.2}[s.id])}});
 const home=document.createElement('button');home.id='home';home.textContent='回到全景';home.onclick=()=>go(0);const back=document.createElement('a');back.id='back';back.href='../daolan/#space';back.textContent='‹ 回導覽展';view.append(back,home);
 const hint=document.createElement('p');hint.className='hint';hint.textContent='拖曳可以轉動，滾輪或兩指可以縮放';view.append(hint);
 let an=null;const V=a=>new THREE.Vector3(...a);
-function pose(s){const c=V(s.cam),t=V(s.at);if(!s.man){const k=Math.max(.74,1.05/cam.aspect);c.sub(t).multiplyScalar(k).add(t)}return[c,t]}
-self.fly=s=>{const [c,t]=pose(s);guy.visible=!!s.man;if(s.man)guy.position.set(...s.man);marks.forEach(m=>m.b.hidden=true);home.hidden=!s.man;ctl.enabled=false;
+function pose(s){const c=V(s.cam),t=V(s.at);if(s.near&&cam.aspect<1.2)c.sub(t).multiplyScalar(1.2/cam.aspect*.9).add(t);if(!s.man){const k=Math.max(.74,1.05/cam.aspect);c.sub(t).multiplyScalar(k).add(t)}return[c,t]}
+self.fly=s=>{const [c,t]=pose(s);guy.visible=!!s.man&&!s.near;if(guy.visible)guy.position.set(...s.man);marks.forEach(m=>m.b.hidden=true);home.hidden=!s.man;ctl.enabled=false;
  an={c0:cam.position.clone(),t0:ctl.target.clone(),c,t,s,b:performance.now(),d:calm||!self.ready?1:1600};redraw()};
 function size(){const w=view.clientWidth,h=view.clientHeight;if(!w||!h)return;renderer.setSize(w,h);cam.aspect=w/h;cam.fov=w<h*1.2?58:50;cam.updateProjectionMatrix();if(!an&&!STOPS[cur].man)self.fly(STOPS[cur]);redraw()}
 function place(){const w=view.clientWidth,h=view.clientHeight,on=!an&&!STOPS[cur].man;const used=[];if(on)marks.forEach(m=>m.k=m.p.clone().project(cam).y);[...marks].sort((a,z)=>z.k-a.k).forEach(m=>{m.b.hidden=!on;if(!on)return;const p=m.p.clone().project(cam),bw=m.b.offsetWidth;let x=Math.min(w-bw-6,Math.max(6,(p.x+1)/2*w-bw/2)),y=Math.min(h-50,Math.max(60,(1-p.y)/2*h-22));
