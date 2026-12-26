@@ -69,14 +69,16 @@ const STOPS=[
  ['這裡被炸過嗎？','二戰時美軍知道這裡是日軍宿舍，就來轟炸。前面被炸掉，裡面也受損，幸好正堂保住了。','炸 轟炸 二戰 美軍 戰爭 空襲']]},
 {id:'court',name:'內埕',cam:[9.9,1.9,16.6],at:[19,2.6,13.2],man:[14.2,0,12.6],
  say:'走過大門就是內埕。這座房子換過很多身分，不管怎麼用，後面的牌位從來沒有人敢動。',
+ note:'兩側廊下的八卦門依舊照重建，尺寸為推估，請以現場為準。',
+ look:[['走近看：八卦門',[11.6,1.9,12.6],[11,1.6,8.3]]],
  q:[['它還當過什麼？','日治時期被徵收成憲兵隊宿舍，我們家族就是那時候不得不搬走的。後來當過「古都電影院」，放黑白默片，旁邊有一位辯士講解劇情。再後來，有數學老師在這裡開補習班。','當過 電影院 補習班 憲兵 宿舍 日治 用途 以前做什麼'],
  ['為什麼有人說是陳永華的家？','連雅堂在《臺灣通史》裡寫陳永華是這裡的主人，所以我們有一陣子被誤認為他的後代。其實陳永華是泉州人，是文官；我們是漳州人，祖先是武將。學者推測，陳澤過世後，陳永華可能借這裡辦公。','陳永華 永華 連雅堂 臺灣通史 陳近南 誰的家'],
  ['後來怎麼變成大家的？','戰後陳家沒有錢修。我們向臺南所有姓陳的宗親說，願意把祖厝變成公有，請大家捐錢整修。捐款的宗親成了管理委員會的成員，沒有血緣關係也可以。','公有 宗親 捐錢 管理委員會 戰後 整修 誰的'],
  ['現在有哪些活動？','開放之後，這裡有音樂、劇場、布袋戲和歌仔戲，臺南藝術節也指定這裡當場地。電視劇《戲說台灣》在這裡拍過，現在還有藝術家駐村。','活動 表演 音樂 劇場 布袋戲 歌仔戲 藝術節 駐村 現在']]},
-{id:'pav',name:'拜亭與壁畫',cam:[18.6,2.1,17],at:[21.6,2.6,9.4],man:[20.4,.36,12.4],
+{id:'pav',name:'拜亭與壁畫',cam:[19.4,2.2,17.2],at:[24.2,2.3,8.4],man:[21.4,.36,13],
  say:'這裡是拜亭。陳玉峰為我們畫完四幅，一年後就過世了，這是他最後的作品。',
- note:'壁畫在牆上的確切位置和大小是推估，請以現場為準。',
- look:[['走近看：舜耕歷山',[19.3,2.5,16.2],[19.3,2.32,19.7]],['走近看：龐德遺安',[19.3,2.5,11.9],[19.3,2.32,8.4]],['走近看：王羲之弄孫自樂',[28.45,2.7,16.3],[28.45,2.62,19.7]],['走近看：郭子儀厥孫最多',[28.45,2.7,11.8],[28.45,2.62,8.4]]],
+ note:'壁畫和月門的位置依舊照排列（方形壁畫、月門、圓形壁畫），大小是推估，請以現場為準。',
+ look:[['走近看：舜耕歷山',[22.39,2.3,16.2],[22.39,2.22,19.7]],['走近看：龐德遺安',[22.39,2.3,11.9],[22.39,2.22,8.4]],['走近看：月門',[24.8,2.1,11.6],[24.8,1.75,8.4]],['走近看：王羲之弄孫自樂',[28.45,2.4,16.5],[28.45,2.32,19.7]],['走近看：郭子儀厥孫最多',[28.45,2.4,11.6],[28.45,2.32,8.4]]],
  q:[['四幅畫了什麼？','四幅是舜耕歷山、王羲之弄孫自樂、郭子儀厥孫最多，還有龐德遺安。都是歷史典故，適合放在家族祠堂。','四幅 壁畫 畫了什麼 題材 舜 王羲之 郭子儀 典故'],
  ['你最想講哪一幅？','一定要講龐德公。劉表三次請他出來做官，他都不肯。劉表問他拿什麼留給子孫，他說別人留的是危險，他留的是平安。陳玉峰老師覺得我們家族不求名、不求利，所以用了這一幅。','龐德 龐德公 平安 最喜歡 哪一幅 劉表 家風'],
  ['陳玉峰是誰？','他是專畫廟宇門神和壁畫的國寶級畫師，潘麗水、潘岳雄都出自他這一脈。','陳玉峰 畫師 國寶 潘麗水'],
@@ -180,7 +182,7 @@ function wallPiece(o,a,b,c,t){const mx=o==='h'?(a+b)/2:c,my=o==='h'?c:(a+b)/2;if
   if(o==='v'&&c<70&&!site){const fac=my>790&&my<2047;const gm=M(0xffffff,{map:graniteTex((b-a)/120,(fac?H:115)/60)});cutMats.push(gm);
     if(fac){bx(o,a,b,c,t,0,H,gm);return}bx(o,a,b,c,t,0,H,wallMat);bx(o,a,b,c,t+3,0,115,gm);return}
   bx(o,a,b,c,t,0,H,site?siteMat:wallMat);if(!site&&H>200)bx(o,a,b,c,t+3,0,55,baseMat)}
-W.h.forEach(([a,b,c,t])=>wallPiece('h',a,b,c,t));W.v.forEach(([a,b,c,t])=>wallPiece('v',a,b,c,t));
+W.h=W.h.filter(([a,b,c])=>!((Math.abs(a-2401.2)<1||Math.abs(a-921.5)<1)&&(Math.abs(c-813.2)<1||Math.abs(c-2000.3)<1)));W.h.forEach(([a,b,c,t])=>wallPiece('h',a,b,c,t));W.v.forEach(([a,b,c,t])=>wallPiece('v',a,b,c,t));
 W.ht.forEach(([a,b,c,t])=>wallPiece('h',a,b,c,t));W.vt.forEach(([a,b,c,t])=>wallPiece('v',a,b,c,t));
 // openings
 function windowIn(o,a,b,c,t,H,bars){bx(o,a,b,c,t,0,105,wallMat);bx(o,a,b,c,t+3,0,55,baseMat);bx(o,a,b,c,t,230,H,wallMat);
@@ -318,6 +320,23 @@ const tx=f=>{const t=new THREE.TextureLoader().load('img/'+f+'.jpg',()=>redraw()
   for(let r=0;r<2;r++)for(let i=0;i<7;i++){B(3452+r*14,3457+r*14,c-63+i*19,c-51+i*19,F+98+r*16,F+140+r*20,LM(0x5a1f17));face(3451.6+r*14,c-57+i*19,F+119+r*18,4,28,goldM)}
   B(3372,3420,c-64,c+64,F,F+84,darkM);face(3371,c,F+46,128,78,clothT)}
 }
+// 八卦門、月門：位置與形狀依中庭、拜殿舊照（方形壁畫、月門、圓形壁畫依序排在同一面牆）；尺寸為推估，南北兩側對稱
+function holeWall(x0,x1,yc,t,H,hole,mat){const s=new THREE.Shape();s.moveTo(x0*S,0);s.lineTo(x1*S,0);s.lineTo(x1*S,H*S);s.lineTo(x0*S,H*S);s.closePath();s.holes.push(hole);const q=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:t*S,bevelEnabled:false,curveSegments:24}),mat);q.position.z=(yc-t/2)*S;q.castShadow=q.receiveShadow=true;walls.add(q)}
+function trim(outer,inner,z,d,mat){outer.holes=[inner];const q=new THREE.Mesh(new THREE.ExtrudeGeometry(outer,{depth:d*S,bevelEnabled:false,curveSegments:24}),mat);q.position.z=z*S;walls.add(q)}
+const arch=(cx,b,w,sp)=>{const p=new THREE.Shape();p.moveTo((cx-w/2)*S,b*S);p.lineTo((cx-w/2)*S,(b+sp)*S);p.absarc(cx*S,(b+sp)*S,w/2*S,Math.PI,0,true);p.lineTo((cx+w/2)*S,b*S);p.closePath();return p};
+const oct=(cx,b,k)=>{const p=new THREE.Shape();[[-45,0],[45,0],[85,45],[85,136],[38,240],[-38,240],[-85,136],[-85,45]].forEach(([x,y],i)=>p[i?'lineTo':'moveTo']((cx+x*k)*S,(b+120+(y-120)*k)*S));p.closePath();return p};
+const plasterM=new THREE.MeshLambertMaterial({color:0xf3f0ea}),trimM=LM(0xa8402e),octM=LM(0x97503a),plaqueM=LM(0x4f79b8);
+for(const yc of[813.2,2000.3]){const g=yc<1400?1:-1,hall=yc+g*25.2;
+ // 月門（拜殿通往天井）
+ holeWall(2401.2,2559.9,yc,50.4,466,arch(2480.5,38,84,177),plasterM);
+ for(const f of[hall+(g>0?0:-3),yc-g*25.2+(g>0?-3:0)])trim(arch(2480.5,38,106,177),arch(2480.5,38,84,177),f,3,trimM);
+ B(2454,2507,Math.min(hall,hall+g*2),Math.max(hall,hall+g*2),292,312,trimM);B(2458,2503,Math.min(hall,hall+g*3),Math.max(hall,hall+g*3),296,308,plaqueM);
+ B(2436,2525,yc-27,yc+27,38,56,stoneM);
+ // 八卦門（內埕廊下）
+ holeWall(921.5,1276.3,yc,50.4,385,oct(1099,42,1),plasterM);
+ for(const f of[hall+(g>0?0:-3),yc-g*25.2+(g>0?-3:0)])trim(oct(1099,42,1.19),oct(1099,42,1),f,3,octM);
+ for(const [a,c] of[[921.5,1006],[1192,1276.3]])B(a,c,yc-27,yc+27,0,55,baseMat);
+ B(1042,1156,Math.min(hall,hall+g*62),Math.max(hall,hall+g*62),20,31,stoneM);B(1052,1146,Math.min(hall,hall+g*34),Math.max(hall,hall+g*34),31,42,stoneM)}
 // 壁畫：龍邊為南側、虎邊為北側（拜殿：舜耕歷山、龐德遺安；正殿：王羲之、郭子儀）。牆上確切位置與大小為推估
 const blueM=LM(0x5b7f97);
 function mural(f,x,y,w,h,south,round){const g=new THREE.Group(),z=south?1973:840,q=new THREE.Mesh(round?new THREE.CircleGeometry(w/2*S,72):new THREE.PlaneGeometry(w*S,h*S),litM(tx(f)));
@@ -325,7 +344,7 @@ function mural(f,x,y,w,h,south,round){const g=new THREE.Group(),z=south?1973:840
  q.position.z=.035;g.add(q);const fr=round?new THREE.Mesh(new THREE.TorusGeometry(w/2*S,.035,10,72),blueM):new THREE.Mesh(new THREE.BoxGeometry((w+26)*S,(h+26)*S,.05),blueM);g.add(fr);
  if(!round){const l=new THREE.Mesh(new THREE.BoxGeometry((w+5)*S,(h+5)*S,.056),goldM);g.add(l)}
  g.position.set(x*S,y*S,z*S);if(south)g.rotation.y=Math.PI;walls.add(g)}
-mural('shun',1930,232,226,150,true);mural('pangde',1930,232,226,150,false);mural('wangxizhi',2845,262,186,186,true,true);mural('guoziyi',2845,262,186,186,false,true);
+mural('shun',2239,222,200,133,true);mural('pangde',2239,222,200,133,false);mural('wangxizhi',2845,232,172,172,true,true);mural('guoziyi',2845,232,172,172,false,true);
 
 floorMat.map=tileFloor;THREE.DefaultLoadingManager.onLoad=redraw;
 ctl.addEventListener('change',redraw);ctl.minDistance=1;ctl.maxDistance=90;
