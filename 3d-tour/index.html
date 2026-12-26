@@ -337,7 +337,7 @@ const tx=f=>{const t=new THREE.TextureLoader().load('img/'+f+'.jpg',()=>redraw()
 function holeWall(x0,x1,yc,t,H,hole,mat){const s=new THREE.Shape();s.moveTo(x0*S,0);s.lineTo(x1*S,0);s.lineTo(x1*S,H*S);s.lineTo(x0*S,H*S);s.closePath();s.holes.push(hole);const q=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:t*S,bevelEnabled:false,curveSegments:24}),mat);q.position.z=(yc-t/2)*S;q.castShadow=q.receiveShadow=true;walls.add(q)}
 function trim(outer,inner,z,d,mat){outer.holes=[inner];const q=new THREE.Mesh(new THREE.ExtrudeGeometry(outer,{depth:d*S,bevelEnabled:false,curveSegments:24}),mat);q.position.z=z*S;walls.add(q);return q}
 const arch=(cx,b,w,sp)=>{const p=new THREE.Shape();p.moveTo((cx-w/2)*S,b*S);p.lineTo((cx-w/2)*S,(b+sp)*S);p.absarc(cx*S,(b+sp)*S,w/2*S,Math.PI,0,true);p.lineTo((cx+w/2)*S,b*S);p.closePath();return p};
-const oct=(cx,b,k)=>{const p=new THREE.Shape();[[-45,0],[45,0],[85,45],[85,136],[38,240],[-38,240],[-85,136],[-85,45]].forEach(([x,y],i)=>p[i?'lineTo':'moveTo']((cx+x*k)*S,(b+120+(y-120)*k)*S));p.closePath();return p};
+const oct=(cx,b,k)=>{const p=new THREE.Shape();[[-43.5,0],[43.5,0],[105,61.5],[105,148.5],[43.5,210],[-43.5,210],[-105,148.5],[-105,61.5]].forEach(([x,y],i)=>p[i?'lineTo':'moveTo']((cx+x*k)*S,(b+105+(y-105)*k)*S));p.closePath();return p};
 const doorM=LM(0x7a3324),plasterM=new THREE.MeshLambertMaterial({color:0xf3f0ea}),trimM=LM(0xa8402e),octM=LM(0x97503a),plaqueM=LM(0x4f79b8);
 for(const yc of[813.2,2000.3]){const g=yc<1400?1:-1,hall=yc+g*25.2;
  // 月門（拜殿通往天井）
