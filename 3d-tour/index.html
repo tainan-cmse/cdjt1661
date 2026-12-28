@@ -484,7 +484,7 @@ const railG=new THREE.Group();scene.add(railG);
 // 石碑與門前花臺
 {const st=sign(128,640,(x,w,h)=>{x.fillStyle='#cfc4b6';x.fillRect(0,0,w,h);word(x,'陳德聚堂',w/2,h/2-20,74,'#8a4a3a',118,true)});B(-62,-40,776,802,0,162,LM(0xcfc4b6));face(-62.6,789,96,22,110,st);
  const pot=LM(0x9aa39c),leafs=[LM(0x5f8f3a),LM(0x7aa548),LM(0x4d7c34)];
- [300,420,540,905,1010,1800,1912,2190,2490].forEach((z,k)=>{B(-88,-44,z-44,z+44,6,44,pot);B(-92,-40,z-48,z+48,40,47,pot);for(const e of[-1,1])B(-86,-46,z+e*34-6,z+e*34+6,0,8,pot);
+ [230,340,450,905,1010,1800,1912,2364,2474].forEach((z,k)=>{B(-88,-44,z-44,z+44,6,44,pot);B(-92,-40,z-48,z+48,40,47,pot);for(const e of[-1,1])B(-86,-46,z+e*34-6,z+e*34+6,0,8,pot);
   for(let i=0;i<9;i++){const q=new THREE.Mesh(new THREE.IcosahedronGeometry((13+(i*7+k*5)%9)*S,1),leafs[(i+k)%3]);q.position.set((-66+((i*37+k*11)%30-15))*S,(60+((i*23+k*17)%(k%2?62:34)))*S,(z+((i*29+k*13)%64-32))*S);q.castShadow=true;walls.add(q)}})}
 // 側院的福木：樹形直立、葉子厚密（棵數與位置為示意）
 {const leafT=cvTex(256,256,x=>{x.fillStyle='#1f4a26';x.fillRect(0,0,256,256);for(let i=0;i<420;i++){const a=(i*137.5)%256,b=(i*71.3)%256;x.save();x.translate(a,b);x.rotate((i%8)*.8);x.fillStyle=['#2f6a35','#3b7d3f','#285c2e','#4a8f4a'][i%4];x.beginPath();x.ellipse(0,0,13,5.4,0,0,7);x.fill();x.strokeStyle='rgba(190,220,150,.35)';x.lineWidth=1;x.beginPath();x.moveTo(-11,0);x.lineTo(11,0);x.stroke();x.restore()}},3,2);
