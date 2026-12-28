@@ -222,6 +222,7 @@ function wallPiece(o,a,b,c,t){const mx=o==='h'?(a+b)/2:c,my=o==='h'?c:(a+b)/2;if
   if(o==='v'&&c<70&&!site){const fac=my>790&&my<2047;const gm=M(0xffffff,{map:graniteTex((b-a)/120,115/60)});cutMats.push(gm);
     if(fac){facade(o,a,b,c,t,H,gm);return}bx(o,a,b,c,t,0,H,wallMat);bx(o,a,b,c,t+3,0,115,gm);return}
   bx(o,a,b,c,t,0,H,site?siteMat:wallMat);if(!site&&H>200)bx(o,a,b,c,t+3,0,55,baseMat)}
+{const i=W.v.findIndex(e=>Math.abs(e[2]-750.9)<1&&Math.abs(e[0]-838.4)<1);if(i>=0){W.v.splice(i,1,[940,1019,750.9,10.2],[1085,1154.2,750.9,10.2]);W.win.push(['v',1019,1085,750.9,10.2]);W.door.push(['v',838.4,940,750.9,10.2],['v',1875.2,1975,750.9,10.2])}}
 W.h=W.h.filter(([a,b,c])=>!((Math.abs(a-2401.2)<1||Math.abs(a-921.5)<1)&&(Math.abs(c-813.2)<1||Math.abs(c-2000.3)<1)));W.h.forEach(([a,b,c,t])=>wallPiece('h',a,b,c,t));W.v.forEach(([a,b,c,t])=>wallPiece('v',a,b,c,t));
 W.ht.forEach(([a,b,c,t])=>wallPiece('h',a,b,c,t));W.vt.forEach(([a,b,c,t])=>wallPiece('v',a,b,c,t));
 // openings
@@ -391,7 +392,7 @@ for(const yc of[813.2,2000.3]){const g=yc<1400?1:-1,hall=yc+g*25.2;
  holeWall(921.5,1276.3,yc,50.4,385,oct(1099,42,1),plasterM);
  {const d=door([1099,yc],'z',[]);d.open=true;d.k=1;for(const f of[hall+(g>0?0:-3),yc-g*25.2+(g>0?-3:0)])trim(oct(1099,42,1.26),oct(1099,42,1),f,3,brickMat).userData.door=d}
  for(const [a,c] of[[921.5,1006],[1192,1276.3]])B(a,c,yc-27,yc+27,0,55,baseMat);
- B(1042,1156,Math.min(hall,hall+g*62),Math.max(hall,hall+g*62),20,31,stoneM);B(1052,1146,Math.min(hall,hall+g*34),Math.max(hall,hall+g*34),31,42,stoneM)}
+}
 // 壁畫：龍邊為南側、虎邊為北側（拜殿：舜耕歷山、龐德遺安；正殿：王羲之、郭子儀）。牆上確切位置與大小為推估
 const blueM=LM(0x5b7f97);
 function mural(f,x,y,w,h,south,round){const g=new THREE.Group(),z=south?1973:840,q=new THREE.Mesh(round?new THREE.CircleGeometry(w/2*S,72):new THREE.PlaneGeometry(w*S,h*S),litM(tx(f)));
@@ -595,7 +596,7 @@ function standAt(s){const dx=s.at[0]-s.cam[0],dz=s.at[2]-s.cam[2],l=Math.hypot(d
 function heroCam(){ctl.target.copy(behind()[1]);ctl.minDistance=ctl.maxDistance=Math.min(DIST,cam.position.distanceTo(ctl.target));ctl.rotateSpeed=.55;ctl.enableZoom=ctl.enablePan=false;ctl.minPolarAngle=Math.PI*.2;ctl.maxPolarAngle=Math.PI*.56}
 const solid=h=>{for(let o=h.object;o;o=o.parent)if(o.userData.door)return !o.userData.door.open;return true};
 // 走到某一點：前面有牆或關著的門就停在前面
-function goTo(x,z){went=true;if(bmode==='talk')setB('');const o=hero.position,d=new THREE.Vector3(x-o.x,0,z-o.z);let L=d.length();if(L<.05)return;d.normalize();ray.set(new THREE.Vector3(o.x,o.y+.95,o.z),d);ray.far=L+.4;const h=ray.intersectObjects([walls,doorG],true).find(solid);ray.far=Infinity;if(h)L=Math.max(0,Math.min(L,h.distance-.4));ray.set(new THREE.Vector3(o.x,o.y+.5,o.z),d);ray.far=L+.4;const k=ray.intersectObjects(railG.children,false)[0];ray.far=Infinity;if(k)L=Math.max(0,Math.min(L,k.distance-.35));if(L<.05)return;mv={pts:[[o.x+d.x*L,o.z+d.z*L]]};redraw()}
+function goTo(x,z){went=true;if(nearV){nearV=false;near.hidden=true;$('stops').hidden=false;if(bmode==='info')setB('')}if(bmode==='talk')setB('');const o=hero.position,d=new THREE.Vector3(x-o.x,0,z-o.z);let L=d.length();if(L<.05)return;d.normalize();ray.set(new THREE.Vector3(o.x,o.y+.95,o.z),d);ray.far=L+.4;const h=ray.intersectObjects([walls,doorG],true).find(solid);ray.far=Infinity;if(h)L=Math.max(0,Math.min(L,h.distance-.4));ray.set(new THREE.Vector3(o.x,o.y+.5,o.z),d);ray.far=L+.4;const k=ray.intersectObjects(railG.children,false)[0];ray.far=Infinity;if(k)L=Math.max(0,Math.min(L,k.distance-.35));if(L<.05)return;mv={pts:[[o.x+d.x*L,o.z+d.z*L]]};redraw()}
 let heroN=0,pace=0,drag=false;
 function heroTick(n){const dt=Math.min(.05,(n-heroN)/1000);heroN=n;if(!hero||!hero.visible)return;const u=hero.userData;let go=false;
  if(mv&&!an){const p=mv.pts[0],dx=p[0]-hero.position.x,dz=p[1]-hero.position.z,L=Math.hypot(dx,dz),st=dt*2.1;
@@ -622,6 +623,7 @@ function openPick(f){pickCb=f;pickBack=document.activeElement;if(!shots){shots=t
   pick.querySelector('.none').onclick=()=>choose(null);pick.addEventListener('keydown',e=>{if(e.key==='Escape'){choose(hero?WHO.find(k=>k.id===last()):null);return}if(e.key!=='Tab')return;const q=[...pick.querySelectorAll('button')],i=q.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();q[q.length-1].focus()}else if(!e.shiftKey&&i===q.length-1){e.preventDefault();q[0].focus()}})}
  pick.querySelectorAll('.who button').forEach(b=>b.classList.toggle('last',b.dataset.id===last()));pick.hidden=false;(pick.querySelector('.who .last')||pick.querySelector('.who button')).focus()}
 {const G=new THREE.Group();G.position.set(31.23,.55,6.03);const l=new THREE.Mesh(new THREE.BoxGeometry(.05,2.38,.96),LM(0x1f4f86));l.position.set(0,1.19,.49);l.castShadow=true;G.add(l);for(const e of[-1,1]){const k=new THREE.Mesh(new THREE.SphereGeometry(.035,10,8),goldM);k.position.set(e*.04,1.1,.86);G.add(k)}door([3123,651],'x',[{g:G,a:-1.5}])}
+for(const [hz,sg,cz] of[[8.40,1,889],[19.74,-1,1925]]){const y0=levelAt(760,cz)*S,h=2.41-y0,G=new THREE.Group();G.position.set(7.509,y0,hz);const l=new THREE.Mesh(new THREE.BoxGeometry(.05,h,.98),LM(0x1f4f86));l.position.set(0,h/2,sg*.5);l.castShadow=true;G.add(l);for(const [a,b] of[[.08,.42],[.5,.92]]){const p=new THREE.Mesh(new THREE.BoxGeometry(.064,h*(b-a),.8),LM(0x1f4a78));p.position.set(0,h*(a+b)/2,sg*.5);G.add(p)}for(const e of[-1,1]){const k=new THREE.Mesh(new THREE.SphereGeometry(.035,10,8),goldM);k.position.set(e*.045,1.05,sg*.88);G.add(k)}door([751,cz],'x',[{g:G,a:-sg*1.5}])}
 // ---------- 走動與開門 ----------
 let hero=null,mv=null,nearV=false,picked=false;const me=()=>tp()?hero.position:cam.position,tp=()=>!!hero&&!nearV&&hero.visible;
 let walkOn=false,lastN=0;const ray=new THREE.Raycaster(),flat=scene.background;
