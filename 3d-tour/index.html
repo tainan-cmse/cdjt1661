@@ -223,6 +223,7 @@ function wallPiece(o,a,b,c,t){const mx=o==='h'?(a+b)/2:c,my=o==='h'?c:(a+b)/2;if
     if(fac){facade(o,a,b,c,t,H,gm);return}bx(o,a,b,c,t,0,H,wallMat);bx(o,a,b,c,t+3,0,115,gm);return}
   bx(o,a,b,c,t,0,H,site?siteMat:wallMat);if(!site&&H>200)bx(o,a,b,c,t+3,0,55,baseMat)}
 {const i=W.v.findIndex(e=>Math.abs(e[2]-750.9)<1&&Math.abs(e[0]-838.4)<1);if(i>=0){W.v.splice(i,1,[940,1019,750.9,10.2],[1085,1154.2,750.9,10.2]);W.win.push(['v',1019,1085,750.9,10.2]);W.door.push(['v',838.4,940,750.9,10.2],['v',1875.2,1975,750.9,10.2])}}
+{const cut=(k,a,b,c)=>{const i=W[k].findIndex(e=>Math.abs(e[2]-c)<3&&e[0]<=a&&e[1]>=b);if(i<0){console.log('no wall',k,a,b,c);return}const [p,q,cc,t]=W[k][i],r=[];if(a-p>1)r.push([p,a,cc,t]);if(q-b>1)r.push([b,q,cc,t]);W[k].splice(i,1,...r);W.door.push([k,a,b,cc,t])};cut('h',966,1040,8.2);cut('v',440,534,3507.2)}
 W.h=W.h.filter(([a,b,c])=>!((Math.abs(a-2401.2)<1||Math.abs(a-921.5)<1)&&(Math.abs(c-813.2)<1||Math.abs(c-2000.3)<1)));W.h.forEach(([a,b,c,t])=>wallPiece('h',a,b,c,t));W.v.forEach(([a,b,c,t])=>wallPiece('v',a,b,c,t));
 W.ht.forEach(([a,b,c,t])=>wallPiece('h',a,b,c,t));W.vt.forEach(([a,b,c,t])=>wallPiece('v',a,b,c,t));
 // openings
@@ -390,7 +391,8 @@ for(const yc of[813.2,2000.3]){const g=yc<1400?1:-1,hall=yc+g*25.2;
   door([2480.5,yc],'z',[{g:mk(2431,1),a:-g*1.6},{g:mk(2530,-1),a:g*1.6}])}
  // 八卦門（內埕廊下）
  holeWall(921.5,1276.3,yc,50.4,385,oct(1099,42,1),plasterM);
- {const d=door([1099,yc],'z',[]);d.open=true;d.k=1;for(const f of[hall+(g>0?0:-3),yc-g*25.2+(g>0?-3:0)])trim(oct(1099,42,1.26),oct(1099,42,1),f,3,brickMat).userData.door=d}
+ {const bl=LM(0x2b5f95),bd=LM(0x1f4a78),lf=(hx,sg)=>{const G=new THREE.Group();G.position.set(hx*S,42*S,(hall+g*6)*S);const pc=(x0,x1,y0,y1,t,m)=>{const q=new THREE.Mesh(new THREE.BoxGeometry((x1-x0)*S,(y1-y0)*S,t*S),m);q.position.set(sg*(x0+x1)/2*S,(y0+y1)/2*S,0);q.castShadow=true;G.add(q)};pc(0,104.5,0,212,4,bl);for(const [a,b,c,e] of[[8,96,12,92],[8,96,104,200]])pc(a,b,c,e,5.4,bd);const k=new THREE.Mesh(new THREE.SphereGeometry(2.6*S,12,10),goldM);k.position.set(sg*96*S,100*S,g*4*S);G.add(k);return G};
+  const d=door([1099,yc],'z',[{g:lf(994,1),a:-g*3.06},{g:lf(1204,-1),a:g*3.06}]);d.open=true;d.k=1;d.leaves.forEach(l=>l.g.rotation.y=l.a);for(const f of[hall+(g>0?0:-3),yc-g*25.2+(g>0?-3:0)])trim(oct(1099,42,1.26),oct(1099,42,1),f,3,brickMat).userData.door=d}
  for(const [a,c] of[[921.5,1006],[1192,1276.3]])B(a,c,yc-27,yc+27,0,55,baseMat);
 }
 // 壁畫：龍邊為南側、虎邊為北側（拜殿：舜耕歷山、龐德遺安；正殿：王羲之、郭子儀）。牆上確切位置與大小為推估
@@ -624,6 +626,9 @@ function openPick(f){pickCb=f;pickBack=document.activeElement;if(!shots){shots=t
  pick.querySelectorAll('.who button').forEach(b=>b.classList.toggle('last',b.dataset.id===last()));pick.hidden=false;(pick.querySelector('.who .last')||pick.querySelector('.who button')).focus()}
 {const G=new THREE.Group();G.position.set(31.23,.55,6.03);const l=new THREE.Mesh(new THREE.BoxGeometry(.05,2.38,.96),LM(0x1f4f86));l.position.set(0,1.19,.49);l.castShadow=true;G.add(l);for(const e of[-1,1]){const k=new THREE.Mesh(new THREE.SphereGeometry(.035,10,8),goldM);k.position.set(e*.04,1.1,.86);G.add(k)}door([3123,651],'x',[{g:G,a:-1.5}])}
 for(const [hz,sg,cz] of[[8.40,1,889],[19.74,-1,1925]]){const y0=levelAt(760,cz)*S,h=2.41-y0,G=new THREE.Group();G.position.set(7.509,y0,hz);const l=new THREE.Mesh(new THREE.BoxGeometry(.05,h,.98),LM(0x1f4f86));l.position.set(0,h/2,sg*.5);l.castShadow=true;G.add(l);for(const [a,b] of[[.08,.42],[.5,.92]]){const p=new THREE.Mesh(new THREE.BoxGeometry(.064,h*(b-a),.8),LM(0x1f4a78));p.position.set(0,h*(a+b)/2,sg*.5);G.add(p)}for(const e of[-1,1]){const k=new THREE.Mesh(new THREE.SphereGeometry(.035,10,8),goldM);k.position.set(e*.045,1.05,sg*.88);G.add(k)}door([751,cz],'x',[{g:G,a:-sg*1.5}])}
+{const bl=LM(0x1f4f86),dk=LM(0x1f4a78),mk=(x,z,ax,sg,w,y0)=>{const h=2.41-y0,G=new THREE.Group();G.position.set(x,y0,z);const b=(t,hh,ww,m,yy)=>{const q=new THREE.Mesh(ax==='z'?new THREE.BoxGeometry(ww,hh,t):new THREE.BoxGeometry(t,hh,ww),m);q.position.set(ax==='z'?sg*w/2:0,yy,ax==='z'?0:sg*w/2);q.castShadow=true;G.add(q)};b(.05,h,w,bl,h/2);b(.064,h*.34,w*.8,dk,h*.25);b(.064,h*.42,w*.8,dk,h*.71);return G};
+ {const y=levelAt(1003,30)*S;door([1003,8],'z',[{g:mk(9.75,.082,'z',1,.28,y),a:1.5},{g:mk(10.31,.082,'z',-1,.28,y),a:-1.5}])}
+ {const y=levelAt(3490,487)*S;door([3507,487],'x',[{g:mk(35.072,4.49,'x',1,.42,y),a:1.5},{g:mk(35.072,5.25,'x',-1,.42,y),a:-1.5}])}}
 // ---------- 走動與開門 ----------
 let hero=null,mv=null,nearV=false,picked=false;const me=()=>tp()?hero.position:cam.position,tp=()=>!!hero&&!nearV&&hero.visible;
 let walkOn=false,lastN=0;const ray=new THREE.Raycaster(),flat=scene.background;
