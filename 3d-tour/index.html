@@ -265,7 +265,7 @@ W.circ.forEach(([x,y,r])=>{const H=zoneH(x,y),z0=levelAt(x,y);const m=new THREE.
 // roofs (ridge directions from A2-04 屋頂平面現況圖; heights from sections)
 const tcv=document.createElement('canvas');tcv.width=64;tcv.height=64;{const x=tcv.getContext('2d');x.fillStyle='#a8513a';x.fillRect(0,0,64,64);x.fillStyle='#7d3727';x.fillRect(0,0,14,64);x.fillStyle='#c26a4f';x.fillRect(16,0,6,64);x.fillStyle='rgba(0,0,0,.18)';for(let i=0;i<64;i+=16)x.fillRect(0,i,64,2)}
 const tileTex=new THREE.CanvasTexture(tcv);tileTex.wrapS=tileTex.wrapT=THREE.RepeatWrapping;tileTex.encoding=THREE.sRGBEncoding;
-const roofMat=new THREE.MeshLambertMaterial({map:tileTex,side:THREE.DoubleSide}),ridgeMat=M(0xe9e4da),ridgeBody=new THREE.MeshLambertMaterial({color:new THREE.Color(0x8d8a82).convertSRGBToLinear(),side:THREE.DoubleSide}),ridgeCap=new THREE.MeshLambertMaterial({color:new THREE.Color(0x4f4d49).convertSRGBToLinear(),side:THREE.DoubleSide}),ceilMat=new THREE.MeshLambertMaterial({map:cvTex(64,16,x=>{x.fillStyle='#e39a26';x.fillRect(0,0,64,16);x.fillStyle='#d58c1e';x.fillRect(30,0,2,16);x.fillStyle='#b8453a';x.fillRect(0,0,14,16)}),side:THREE.DoubleSide,emissive:0x3a2208});
+const roofMat=new THREE.MeshLambertMaterial({map:tileTex,side:THREE.DoubleSide}),ridgeMat=M(0xe9e4da),gableBand=new THREE.MeshLambertMaterial({color:new THREE.Color(0xf1efe9).convertSRGBToLinear(),side:THREE.DoubleSide}),ridgeBody=new THREE.MeshLambertMaterial({color:new THREE.Color(0x8d8a82).convertSRGBToLinear(),side:THREE.DoubleSide}),ridgeCap=new THREE.MeshLambertMaterial({color:new THREE.Color(0x4f4d49).convertSRGBToLinear(),side:THREE.DoubleSide}),ceilMat=new THREE.MeshLambertMaterial({map:cvTex(64,16,x=>{x.fillStyle='#e39a26';x.fillRect(0,0,64,16);x.fillStyle='#d58c1e';x.fillRect(30,0,2,16);x.fillStyle='#b8453a';x.fillRect(0,0,14,16)}),side:THREE.DoubleSide,emissive:0x3a2208});
 // ridge along 'x' or 'y'; a1..a2 along ridge, p1..p2 across; rp ridge position; heights at p1, ridge, p2; up = swallowtail rise at ends
 function roof(ax,a1,a2,p1,p2,rp,h1,hr,h2,up=0){
   const V=(a,p,h)=>ax==='x'?[a*S,h*S,p*S]:[p*S,h*S,a*S];
@@ -283,7 +283,10 @@ function roof(ax,a1,a2,p1,p2,rp,h1,hr,h2,up=0){
   [a1,a2].forEach(a=>{const pts=[];for(let j=0;j<=16;j++){const p=p1+(p2-p1)*j/16;pts.push([p,H(a,p)-6])}
     const P=[],U=[];for(let j=0;j<16;j++){const [pa,ha]=pts[j],[pb,hb]=pts[j+1];[[pa,ha],[pb,hb],[pb,bot],[pa,ha],[pb,bot],[pa,bot]].forEach(([p,h])=>{P.push(...V(a,p,h));U.push(p/96,h/48)})}
     const e=new THREE.BufferGeometry();e.setAttribute('position',new THREE.Float32BufferAttribute(P,3));e.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));e.computeVertexNormals();
-    roofs.add(new THREE.Mesh(e,(ax==='x'&&(a<0||a>3500))?brickMat:gableMat))});
+    const bk=ax==='x'&&(a<0||a>3500);roofs.add(new THREE.Mesh(e,bk?brickMat:gableMat));
+    {const sg=a===a1?-1:1,Q=[];for(let j=0;j<16;j++){const [pa,ha]=pts[j],[pb,hb]=pts[j+1];[[pa,ha+2],[pb,hb+2],[pb,hb-22],[pa,ha+2],[pb,hb-22],[pa,ha-22]].forEach(([p,h])=>Q.push(...V(a+sg*2.5,p,h)))}
+     const b=new THREE.BufferGeometry();b.setAttribute('position',new THREE.Float32BufferAttribute(Q,3));b.computeVertexNormals();const bm=new THREE.Mesh(b,gableBand);roofs.add(bm);
+     if(bk){const c=new THREE.Mesh(new THREE.CircleGeometry(17*S,20),gableBand);c.position.set(...V(a+sg*3,rp,H(a,rp)-44));c.rotation.y=sg*Math.PI/2;c.scale.x=1.5;roofs.add(c)}}});
   // ridge with upswept ends
   const rc=u=>up*.42*Math.pow(Math.abs(u),2.4),ext=up>100?up*.95:up>20?up*.8:0,hb=up>100?34:up>20?24:17,wb=up>100?13:9,sec=[],fork=[[],[]];
   for(let i=0;i<=40;i++){const u=-1+i/20;sec.push([mid+u*L/2,hr+rc(u)+3,hb,wb])}
@@ -365,9 +368,8 @@ const tx=f=>{const t=new THREE.TextureLoader().load('img/'+f+'.jpg',()=>redraw()
  // 前方大匾「宗德流芳」
  B(3108,3130,1140,1674,F+474,F+500,redM);for(const z of[1154,1659])B(3103,3127,z-12,z+12,F+405,F+476,redM);
  {const g=new THREE.Group(),h=2.12,w=.78,q=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mapM(tx('yixing'))),bk=new THREE.Mesh(new THREE.BoxGeometry(w,h,.04),LM(0x8a5a2c));q.position.z=.022;g.add(bk,q);g.rotation.x=-.13;g.position.set(33.55,(F*S)+h/2*Math.cos(.13)+.01,8.34+h/2*Math.sin(.13)+.05);walls.add(g)}
- // 左右側龕
- for(const s of[-1,1]){const c=Z+s*412;B(3440,3488,c-92,c+92,F+88,F+98,darkM);B(3440,3488,c-92,c+92,F+262,F+284,darkM);for(const e of[-1,1])B(3440,3488,c+e*88-5,c+e*88+5,F+98,F+262,darkM);face(3438,c,F+273,180,22,darkCarve);B(3482,3488,c-84,c+84,F+98,F+262,LM(0xbf9a55));B(3444,3488,c-80,c+80,F,F+88,stoneM);
-  for(let r=0;r<2;r++)for(let i=0;i<7;i++){B(3452+r*14,3457+r*14,c-63+i*19,c-51+i*19,F+98+r*16,F+140+r*20,LM(0x5a1f17));face(3451.6+r*14,c-57+i*19,F+119+r*18,4,28,goldM)}
+ // 左右側龕（現場照；南北兩側用同一張）
+ for(const s of[-1,1]){const c=Z+s*412,wh=LM(0xe6e2da);B(3444,3488,c-88,c+88,F,F+64,wh);B(3438,3488,c-97,c+97,F+64,F+72,wh);B(3450,3488,c-85,c+85,F+72,F+284,darkM);face(3449,c,F+178,170,212,mapM(tx('sn')));
   B(3372,3420,c-64,c+64,F,F+84,darkM);face(3371,c,F+46,128,78,clothT)}
 }
 // 八卦門、月門：位置與形狀依中庭、拜殿舊照（方形壁畫、月門、圓形壁畫依序排在同一面牆）；尺寸為推估，南北兩側對稱
@@ -432,6 +434,8 @@ for(const e of[-1,1]){const t=sign(256,128,(x,w,h)=>{x.fillStyle='#ecd06a';x.fil
  for(let i=0;i<8;i++){const u=i-3.5,h=new THREE.Group();h.position.set(u*10*S,24*S,0);h.rotation.z=-u*.075;g.add(h);P(new THREE.CylinderGeometry(1.5*S,1.5*S,140*S,8),0,70,0,0,h);P(Sq(3.4),0,124,0,0,h);
   [()=>{P(new THREE.CylinderGeometry(11*S,11*S,2*S,20,1,false,0,Math.PI),4,140,0,0,h).rotation.set(Math.PI/2,0,0);P(Cn(2,16),0,152,0,0,h)},()=>P(To(9,1.8,6.3),0,142,0,0,h),()=>{P(Cn(5,24,4),0,144,0,0,h);P(Bz(18,3,3),0,132,0,0,h)},()=>P(Sq(7),0,140,0,0,h).scale.set(1,1.7,.6),()=>{P(new THREE.CylinderGeometry(6*S,6*S,13*S,14),0,137,0,0,h);P(Cn(3,22),0,155,0,0,h)},()=>{P(Cn(3,26,4),0,146,0,0,h);P(To(8,1.6,3.14),0,136,0,Math.PI,h)},()=>{P(To(7,1.6,6.3),0,140,0,0,h);P(Cn(2.4,14),0,154,0,0,h)},()=>P(Bz(10,34,2),3,146,0,-.12,h)][i]()}
  g.position.set(5.7,.2,16.2);g.rotation.y=Math.PI;walls.add(g)}
+{const t=tx('fascia');t.wrapS=THREE.RepeatWrapping;const P=[],U=[],N=48,y=a=>400+174*.35*Math.pow(Math.abs(a-1418.5)/635.5,3)-9;for(let i=0;i<N;i++){const a0=783+1271*i/N,a1=783+1271*(i+1)/N;[[a0,0],[a1,0],[a1,1],[a0,0],[a1,1],[a0,1]].forEach(([a,v])=>{P.push(-52*S,(y(a)-30*(1-v))*S,a*S);U.push(a/128,v)})}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.computeVertexNormals();const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({map:t,side:THREE.DoubleSide}));roofs.add(m)}
 // 大門：往內凹的門廊。平面依 2024 平面圖，雕花、門神、字匾用 2026.6 現場照，高度為推估
 {walls.children.filter(m=>m.geometry&&m.geometry.type==='PlaneGeometry'&&Math.abs(m.position.z-14.07)<.02&&Math.abs(m.position.y-1.5)<.02&&m.position.x<1.1).forEach(m=>walls.remove(m));
  const bl=LM(0x4d78ad),bd=LM(0x345a88),rd=LM(0x9c2a22),gs=LM(0x7d8f8c),gsD=LM(0x5f716f),latM=carve(256,128,'#20262c','#5b4a34','#11151a',22),P=f=>mapM(tx(f)),och=mapM(cvTex(128,128,x=>{x.fillStyle='#c9b79a';x.fillRect(0,0,128,128);for(let r=0;r<8;r++)for(let k=-1;k<3;k++){const o=r%2?24:0;x.fillStyle=['#a5763f','#9a6c39','#ad7f49'][(r+k+3)%3];x.fillRect(k*48+o+1,r*16+1,46,14);x.fillStyle='rgba(60,35,10,.18)';for(let i=0;i<9;i++)x.fillRect(k*48+o+4+i*5,r*16+1,1.5,14)}},1,2));
