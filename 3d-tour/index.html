@@ -117,7 +117,7 @@ const STOPS=[
  ['壁畫保存得好嗎？','牆壁滲水，壁畫已經掉漆，只有其中兩幅保存得比較好。','保存 掉漆 滲水 剝落 損壞']]},
 {id:'hall',name:'正廳與牌位',cam:[25,2.3,14.3],at:[32,2.95,14],man:[29.2,.55,12.2],
  note:'神龕、牌位、供桌和匾額用 2026 年 6 月的現場照片貼在模型上，尺寸和高度為推估。',
- look:[['走近看：三尊神像',[32.3,2.25,14.07],[34.4,1.95,14.07]],['走近看：神龕與牌位',[30.2,2.7,14.07],[34,2.25,14.07]],['走近看：匾額',[27.2,2.7,14.07],[33,4.55,14.07]],['走近看：源遠流長匾',[28,2.7,16.6],[31.1,5,18.1]],['走近看：崇孝永昌匾',[28,2.7,11.5],[31.1,5,10]],['走近看：陳國出奔易姓序',[31.9,1.9,10.9],[33.55,1.6,8.5]],['走近看：側龕',[30.6,2.1,17.4],[34.4,1.9,18.2]]],
+ look:[['走近看：三尊神像',[32.3,2.25,14.07],[34.4,1.95,14.07]],['走近看：神龕與牌位',[30.2,2.7,14.07],[34,2.25,14.07]],['走近看：匾額',[27.2,2.7,14.07],[33,4.55,14.07]],['走近看：源遠流長匾',[28,2.7,16.6],[31.1,5,18.1]],['走近看：崇孝永昌匾',[28,2.7,11.5],[31.1,5,10]],['走近看：陳國出奔易姓序',[33.2,1.75,11.0],[33.55,1.6,8.6]],['走近看：側龕',[30.6,2.1,17.4],[34.4,1.9,18.2]]],
  say:'來到正廳。來到這裡只講我、不講祖先，我晚上一定睡不好。',
  q:[['五塊牌位是誰？','正中是得姓始祖胡公媯滿。旁邊有潁川始祖陳寔、開漳始祖陳元光、霞寮開基始祖陳屠龍，還有來臺灣的第一代陳澤將軍。','牌位 五塊 祖先 始祖 媯滿 陳寔 陳元光 屠龍 拜誰'],
  ['陳澤的官有多大？','牌位上寫著「榮祿大夫」和「東寧統領」。我請教歷史老師，東寧的統領大概像現在的國防部長。','官 榮祿大夫 東寧 統領 國防部長 品級 一品'],
@@ -224,6 +224,7 @@ function wallPiece(o,a,b,c,t){const mx=o==='h'?(a+b)/2:c,my=o==='h'?c:(a+b)/2;if
   bx(o,a,b,c,t,0,H,site?siteMat:wallMat);if(!site&&H>200)bx(o,a,b,c,t+3,0,55,baseMat)}
 {const i=W.v.findIndex(e=>Math.abs(e[2]-750.9)<1&&Math.abs(e[0]-838.4)<1);if(i>=0){W.v.splice(i,1,[940,1019,750.9,10.2],[1085,1154.2,750.9,10.2]);W.win.push(['v',1019,1085,750.9,10.2]);W.door.push(['v',838.4,940,750.9,10.2],['v',1875.2,1975,750.9,10.2])}}
 {const cut=(k,a,b,c)=>{const i=W[k].findIndex(e=>Math.abs(e[2]-c)<3&&e[0]<=a&&e[1]>=b);if(i<0){console.log('no wall',k,a,b,c);return}const [p,q,cc,t]=W[k][i],r=[];if(a-p>1)r.push([p,a,cc,t]);if(q-b>1)r.push([b,q,cc,t]);W[k].splice(i,1,...r);W.door.push([k,a,b,cc,t])};cut('h',966,1040,8.2);cut('v',440,534,3507.2)}
+W.vt=W.vt.filter(e=>!(Math.abs(e[2]-209.8)<1&&Math.abs(e[0]-1281.7)<1));
 W.h=W.h.filter(([a,b,c])=>!((Math.abs(a-2401.2)<1||Math.abs(a-921.5)<1)&&(Math.abs(c-813.2)<1||Math.abs(c-2000.3)<1)));W.h.forEach(([a,b,c,t])=>wallPiece('h',a,b,c,t));W.v.forEach(([a,b,c,t])=>wallPiece('v',a,b,c,t));
 W.ht.forEach(([a,b,c,t])=>wallPiece('h',a,b,c,t));W.vt.forEach(([a,b,c,t])=>wallPiece('v',a,b,c,t));
 // openings
@@ -233,7 +234,7 @@ function windowIn(o,a,b,c,t,H,bars){bx(o,a,b,c,t,0,105,wallMat);bx(o,a,b,c,t+3,0
 function octWin(c,y,H){const g=new THREE.Mesh(new THREE.CylinderGeometry(75*S,75*S,8*S,8,1,false),whiteM);{const L=(z0,y0,z1,y1)=>{const q=new THREE.Mesh(new THREE.BoxGeometry(17*S,8*S,(Math.hypot(z1-z0,y1-y0)+4)*S),whiteM);q.position.set((c-28)*S,(y0+y1)/2*S,(y+(z0+z1)/2)*S);q.rotation.x=-Math.atan2(y1-y0,z1-z0);q.castShadow=true;walls.add(q)};L(-34,278,34,278);L(34,278,66,248);L(-66,248,-34,278);L(64,248,80,248);L(-80,248,-64,248)}g.rotation.z=Math.PI/2;g.rotation.x=Math.PI/8;g.position.set((c-24)*S,190*S,y*S);walls.add(g);
   const k=new THREE.Mesh(new THREE.CylinderGeometry(55*S,55*S,10*S,8),glassMat);k.rotation.copy(g.rotation);k.position.set((c-26)*S,190*S,y*S);walls.add(k)}
 const isSite=(o,a,b,c)=>{const x=o==='h'?(a+b)/2:c,y=o==='h'?c:(a+b)/2;return x<-30||y>2860};
-W.win=W.win.filter(e=>{const k=e[0]==='v'&&Math.abs(e[3]-3123.2)<2&&Math.abs(e[1]-601.3)<2;if(k)W.door.push(e);return !k});
+W.win=W.win.filter(e=>{const k=e[0]==='v'&&Math.abs(e[3]-3123.2)<2&&(Math.abs(e[1]-601.3)<2||Math.abs(e[1]-2112.5)<3);if(k)W.door.push(e);return !k});
 W.win.forEach(([o,a,b,c,t])=>{const H=zoneH(o==='h'?(a+b)/2:c,o==='h'?c:(a+b)/2);if(isSite(o,a,b,c)){if(!inYard(o==='h'?(a+b)/2:c,o==='h'?c:(a+b)/2))bx(o,a,b,c,t,0,H,siteMat);return}
   if(o==='v'&&c<80&&a>790&&b<2047){facade(o,a,b,c,t,H,M(0xffffff,{map:graniteTex((b-a)/120,115/60)}));octWin(c,(a+b)/2,H)}else windowIn(o,a,b,c,t,H,false)});
 W.bar.forEach(([o,a,b,c,t])=>{const H=zoneH(o==='h'?(a+b)/2:c,o==='h'?c:(a+b)/2);if(isSite(o,a,b,c)){if(!inYard(o==='h'?(a+b)/2:c,o==='h'?c:(a+b)/2))bx(o,a,b,c,t,0,H,siteMat);return}if(inAltar(o,a,b,c)){return}if(o==='v'&&c>3400){bx(o,a,b,c,t,0,H,wallMat);return}windowIn(o,a,b,c,t,H,true)});
@@ -369,7 +370,7 @@ const tx=f=>{const t=new THREE.TextureLoader().load('img/'+f+'.jpg',()=>redraw()
  for(const s of[-1,1]){altarLamp(tX+52,Z+s*46,T);stoneLion(tX+30,Z+s*50,T,-s);}
  // 前方大匾「宗德流芳」
  B(3108,3130,1140,1674,F+474,F+500,redM);for(const z of[1154,1659])B(3103,3127,z-12,z+12,F+405,F+476,redM);
- {const g=new THREE.Group(),h=2.12,w=.78,q=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mapM(tx('yixing'))),bk=new THREE.Mesh(new THREE.BoxGeometry(w,h,.04),LM(0x8a5a2c));q.position.z=.022;g.add(bk,q);g.rotation.x=-.13;g.position.set(33.55,(F*S)+h/2*Math.cos(.13)+.01,8.34+h/2*Math.sin(.13)+.05);walls.add(g)}
+ {const g=new THREE.Group(),h=2.06,w=.8,q=new THREE.Mesh(new THREE.PlaneGeometry(w,h),litM(tx('yixing'))),bk=new THREE.Mesh(new THREE.BoxGeometry(w,h,.04),LM(0x8a5a2c));q.position.z=.022;g.add(bk,q);g.position.set(33.55,(F*S)+h/2+.01,8.62);walls.add(g)}
  // 左右側龕（現場照；南北兩側用同一張）
  for(const s of[-1,1]){const c=Z+s*412,wh=LM(0xe6e2da);B(3444,3488,c-88,c+88,F,F+64,wh);B(3438,3488,c-97,c+97,F+64,F+72,wh);B(3450,3488,c-85,c+85,F+72,F+284,darkM);face(3449,c,F+178,170,212,mapM(tx('sn')));
   B(3372,3420,c-64,c+64,F,F+84,darkM);face(3371,c,F+46,128,78,clothT)}
@@ -624,7 +625,7 @@ function openPick(f){pickCb=f;pickBack=document.activeElement;if(!shots){shots=t
   WHO.forEach(k=>{const b=document.createElement('button');b.type='button';b.dataset.id=k.id;if(r){const h=makeHero(k);h.rotation.y=.35;sc.add(h);const H=1.82*k.h;c2.position.set(0,H*.62,H*2.75);c2.lookAt(0,H*.52,0);r.render(sc,c2);const i=new Image();i.alt='';i.src=r.domElement.toDataURL();b.append(i);sc.remove(h)}b.append(k.name);const sm=document.createElement('small');sm.textContent=k.sub;b.append(sm);b.onclick=()=>choose(k);box.append(b)});if(r){r.dispose();r.forceContextLoss()}
   pick.querySelector('.none').onclick=()=>choose(null);pick.addEventListener('keydown',e=>{if(e.key==='Escape'){choose(hero?WHO.find(k=>k.id===last()):null);return}if(e.key!=='Tab')return;const q=[...pick.querySelectorAll('button')],i=q.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();q[q.length-1].focus()}else if(!e.shiftKey&&i===q.length-1){e.preventDefault();q[0].focus()}})}
  pick.querySelectorAll('.who button').forEach(b=>b.classList.toggle('last',b.dataset.id===last()));pick.hidden=false;(pick.querySelector('.who .last')||pick.querySelector('.who button')).focus()}
-{const G=new THREE.Group();G.position.set(31.23,.55,6.03);const l=new THREE.Mesh(new THREE.BoxGeometry(.05,2.38,.96),LM(0x1f4f86));l.position.set(0,1.19,.49);l.castShadow=true;G.add(l);for(const e of[-1,1]){const k=new THREE.Mesh(new THREE.SphereGeometry(.035,10,8),goldM);k.position.set(e*.04,1.1,.86);G.add(k)}door([3123,651],'x',[{g:G,a:-1.5}])}
+{const G=new THREE.Group();G.position.set(31.23,.55,6.03);const l=new THREE.Mesh(new THREE.BoxGeometry(.05,2.38,.96),LM(0x1f4f86));l.position.set(0,1.19,.49);l.castShadow=true;G.add(l);for(const e of[-1,1]){const k=new THREE.Mesh(new THREE.SphereGeometry(.035,10,8),goldM);k.position.set(e*.04,1.1,.86);G.add(k)}const G2=G.clone();G2.position.z=21.16;door([3123,651],'x',[{g:G,a:-1.5}]);door([3123,2162],'x',[{g:G2,a:-1.5}])}
 for(const [hz,sg,cz] of[[8.40,1,889],[19.74,-1,1925]]){const y0=levelAt(760,cz)*S,h=2.41-y0,G=new THREE.Group();G.position.set(7.509,y0,hz);const l=new THREE.Mesh(new THREE.BoxGeometry(.05,h,.98),LM(0x1f4f86));l.position.set(0,h/2,sg*.5);l.castShadow=true;G.add(l);for(const [a,b] of[[.08,.42],[.5,.92]]){const p=new THREE.Mesh(new THREE.BoxGeometry(.064,h*(b-a),.8),LM(0x1f4a78));p.position.set(0,h*(a+b)/2,sg*.5);G.add(p)}for(const e of[-1,1]){const k=new THREE.Mesh(new THREE.SphereGeometry(.035,10,8),goldM);k.position.set(e*.045,1.05,sg*.88);G.add(k)}door([751,cz],'x',[{g:G,a:-sg*1.5}])}
 {const bl=LM(0x1f4f86),dk=LM(0x1f4a78),mk=(x,z,ax,sg,w,y0)=>{const h=2.41-y0,G=new THREE.Group();G.position.set(x,y0,z);const b=(t,hh,ww,m,yy)=>{const q=new THREE.Mesh(ax==='z'?new THREE.BoxGeometry(ww,hh,t):new THREE.BoxGeometry(t,hh,ww),m);q.position.set(ax==='z'?sg*w/2:0,yy,ax==='z'?0:sg*w/2);q.castShadow=true;G.add(q)};b(.05,h,w,bl,h/2);b(.064,h*.34,w*.8,dk,h*.25);b(.064,h*.42,w*.8,dk,h*.71);return G};
  {const y=levelAt(1003,30)*S;door([1003,8],'z',[{g:mk(9.75,.082,'z',1,.28,y),a:1.5},{g:mk(10.31,.082,'z',-1,.28,y),a:-1.5}])}
@@ -663,7 +664,7 @@ const INFO={'門神':['現在大門上的門神是潘岳雄畫的。更早的一
 '神龕與牌位':['正中的牌位並列三位始祖：得姓始祖胡公媯滿、潁川始祖陳寔、開漳始祖陳元光。兩旁是霞寮開基始祖，和來臺第一代陳澤。','現場牌位、百棟爺爺導覽口述'],
 '三尊神像':['牌位前供著三尊神像：開漳聖王陳元光、抱子觀音，還有明鄭時期的東寧總制使陳永華。開漳聖王是帶陳姓子弟開拓漳州的祖先，後來被當成神來拜。','陳德聚堂管理團隊說明、德聚堂導覽資料'],
 '匾額':['「翰藻生華」相傳是清康熙年間臺廈道陳璸為陳家子弟陳焜題的匾。匾上的年代和官銜有幾處對不起來，學者還在考證。','德聚堂導覽資料'],
-'陳國出奔易姓序':['「出奔」是逃難，「易姓」是改姓。這篇序記陳國的後代逃難之後改了姓：胡、袁、田、孫、陸幾個姓，和陳姓是同一個祖先。','堂內〈陳國出奔易姓序〉、百棟爺爺導覽口述']};
+'陳國出奔易姓序':['「出奔」是逃難，「易姓」是改姓。這篇序記陳國的後代逃難之後改了姓：胡、袁、田、孫、陸幾個姓，和陳姓是同一個祖先。落款是陳作舟，甲午年寫給德聚堂留念。','堂內〈陳國出奔易姓序〉、百棟爺爺導覽口述']};
 let nearKey='';
 // ---------- 場景裡的導覽 ----------
 let went=false,zoneN=0,hintT=0,bmode='talk';const been=new Set([0]),mkB=(t,f,c)=>{const b=document.createElement('button');b.type='button';b.textContent=t;if(c)b.className=c;b.onclick=f;return b};
