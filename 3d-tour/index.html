@@ -344,7 +344,7 @@ function spirit(t,x,z,y0,w,h){const sh=spiritShape(w,h),body=new THREE.Mesh(new 
    const bw=w*.66*K,bh=h*.5*K,bx0=W/2-bw/2,by0=H-h*.72*K;c.fillStyle='#2a1210';c.fillRect(bx0,by0,bw,bh);c.strokeStyle='#f3d27a';c.lineWidth=K*.35;c.strokeRect(bx0+K*.7,by0+K*.7,bw-K*1.4,bh-K*1.4);c.restore();
    const n=t.length,px=Math.min(bw*.6,bh*.84/n);word(c,t,W/2,by0+bh/2,px,'#f0cb62',px*1.1,true)});
  m.alphaTest=.5;const f=new THREE.Mesh(new THREE.PlaneGeometry(w*1.36*S,h*S),m);f.rotation.y=-Math.PI/2;f.position.set((x-7.4)*S,(y0+h/2)*S,z*S);walls.add(f)}
-if(document.fonts)document.fonts.load('700 90px "LXGW WenKai TC"','宗德流芳聚堂陳得姓始祖潁川開漳霞寮基渡台').then(()=>{letters.forEach(d=>d());redraw()}).catch(()=>{});
+if(document.fonts)document.fonts.load('700 90px "LXGW WenKai TC"','宗德流芳聚堂陳得姓始祖潁川開漳霞寮基渡台裔蕃島廟祀春秋稼歷山傳孝悌衍派四千年寶嶼經三百載績太常官之禮書因統領府為家').then(()=>{letters.forEach(d=>d());redraw()}).catch(()=>{});
 const tx=f=>{const t=new THREE.TextureLoader().load('img/'+f+'.jpg',()=>redraw());t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return t};
 {const F=55,X=3303,Z=1407;
  // 朱紅格扇牆：下堵裙板、雕花窗、中央龕口
@@ -630,11 +630,11 @@ for(const [hz,sg,cz] of[[8.40,1,889],[19.74,-1,1925]]){const y0=levelAt(760,cz)*
 {const bl=LM(0x1f4f86),dk=LM(0x1f4a78),mk=(x,z,ax,sg,w,y0)=>{const h=2.41-y0,G=new THREE.Group();G.position.set(x,y0,z);const b=(t,hh,ww,m,yy)=>{const q=new THREE.Mesh(ax==='z'?new THREE.BoxGeometry(ww,hh,t):new THREE.BoxGeometry(t,hh,ww),m);q.position.set(ax==='z'?sg*w/2:0,yy,ax==='z'?0:sg*w/2);q.castShadow=true;G.add(q)};b(.05,h,w,bl,h/2);b(.064,h*.34,w*.8,dk,h*.25);b(.064,h*.42,w*.8,dk,h*.71);return G};
  {const y=levelAt(1003,30)*S;door([1003,8],'z',[{g:mk(9.75,.082,'z',1,.28,y),a:1.5},{g:mk(10.31,.082,'z',-1,.28,y),a:-1.5}])}
  {const y=levelAt(3490,487)*S;door([3507,487],'x',[{g:mk(35.072,4.49,'x',1,.42,y),a:1.5},{g:mk(35.072,5.25,'x',-1,.42,y),a:-1.5}])}}
-{const gold='#d8a21c',col=(x,z,r)=>{const H=zoneH(x,z),z0=levelAt(x,z),h=(H-z0)*.6,q=new THREE.Mesh(new THREE.CylinderGeometry((r+.6)*S,(r+1.6)*S,h*S,20),stoneColM);q.position.set(x*S,(z0+h/2)*S,z*S);q.castShadow=true;cols.add(q);const u=new THREE.Mesh(new THREE.CylinderGeometry(r*S*.9,r*S,(H-z0-h)*S,20),colMat);u.position.set(x*S,(z0+h+(H-z0-h)/2)*S,z*S);cols.add(u);const c=new THREE.Mesh(new THREE.CylinderGeometry((r+4)*S,(r+1.2)*S,12*S,16),stoneColM);c.position.set(x*S,(z0+h-6)*S,z*S);cols.add(c);const p=new THREE.Mesh(new THREE.CylinderGeometry((r+5)*S,(r+7)*S,30*S,12),plinthMat);p.position.set(x*S,(z0+15)*S,z*S);cols.add(p)};
+{const gold='#bfa163',col=(x,z,r)=>{const H=zoneH(x,z),z0=levelAt(x,z),h=(H-z0)*.6,q=new THREE.Mesh(new THREE.CylinderGeometry((r+.6)*S,(r+1.6)*S,h*S,20),stoneColM);q.position.set(x*S,(z0+h/2)*S,z*S);q.castShadow=true;cols.add(q);const u=new THREE.Mesh(new THREE.CylinderGeometry(r*S*.9,r*S,(H-z0-h)*S,20),colMat);u.position.set(x*S,(z0+h+(H-z0-h)/2)*S,z*S);cols.add(u);const c=new THREE.Mesh(new THREE.CylinderGeometry((r+4)*S,(r+1.2)*S,12*S,16),stoneColM);c.position.set(x*S,(z0+h-6)*S,z*S);cols.add(c);const p=new THREE.Mesh(new THREE.CylinderGeometry((r+5)*S,(r+7)*S,30*S,12),plinthMat);p.position.set(x*S,(z0+15)*S,z*S);cols.add(p)};
  col(1712,1116,12);col(1712,1697,12);
  for(const [x,z,r,t] of[[1660.1,1079.5,15,'裔蕃台島廟祀春秋'],[1660.9,1734.4,15,'祖稼歷山宗傳孝悌'],[1712,1116,12,'潁川衍派歷四千年'],[1712,1697,12,'寶嶼傳宗經三百載'],[1760.8,1153.6,15,'績太常官之禮書'],[1760.8,1659.1,15,'因統領府為家廟']]){
-  const n=t.length,H=zoneH(x,z),z0=levelAt(x,z),h=(H-z0)*.6,ph=Math.min(n*19,h-70),m=sign(96,Math.round(96*ph/19),(c,W,Hh)=>{c.clearRect(0,0,W,Hh);word(c,t,W/2,Hh/2,Math.round(Hh/n*.8),gold,Hh/n,true)});m.alphaTest=.35;
-  const f=new THREE.Mesh(new THREE.PlaneGeometry(.19,ph*S),m);f.rotation.y=-Math.PI/2;f.position.set((x-r-3.4)*S,(z0+h*.56)*S,z*S);walls.add(f)}}
+  const n=t.length,H=zoneH(x,z),z0=levelAt(x,z),h=(H-z0)*.6,ph=Math.min(n*15,h-70),m=sign(96,Math.round(96*ph/15),(c,W,Hh)=>{c.clearRect(0,0,W,Hh);word(c,t,W/2,Hh/2,Math.round(Hh/n*.74),gold,Hh/n,true)});m.alphaTest=.35;
+  const f=new THREE.Mesh(new THREE.PlaneGeometry(.15,ph*S),m);f.rotation.y=-Math.PI/2;f.position.set((x-r-3.4)*S,(z0+h*.6)*S,z*S);walls.add(f)}}
 // ---------- 走動與開門 ----------
 let hero=null,mv=null,nearV=false,picked=false;const me=()=>tp()?hero.position:cam.position,tp=()=>!!hero&&!nearV&&hero.visible;
 let walkOn=false,lastN=0;const ray=new THREE.Raycaster(),flat=scene.background;
