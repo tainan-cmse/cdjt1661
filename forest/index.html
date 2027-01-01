@@ -6,107 +6,7 @@
 <title>森之生活誌</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-/* VOICE everyday, an exhibition guide read on a phone while walking the park
-   IDEA the printed panels re-set as a pocket field guide, word for word, unit by unit
-   PICTURE the exhibition's own main visual, then every map, photo and illustration from the panels, tap to see whole
-   COLOUR paper ground, ink brown-black, lake blue leading, leaf green supporting, lantern amber accent
-   TYPE Noto Serif TC display + Noto Sans TC text
-   LAYOUT laptop: chapters in two columns (text | images); phone: stacked, sticky chapter chips */
-:root{color-scheme:light dark;--bg:light-dark(#f6f2ea,#121815);--paper:light-dark(#fffdf8,#1a221e);--ink:light-dark(#1f2620,#e9eee6);--mute:light-dark(#5b6459,#a8b2a6);--line:light-dark(#ddd5c6,#2d3832);--lake:light-dark(#1f5f86,#7cbbe0);--lakebg:light-dark(#e3eef4,#16303d);--leaf:light-dark(#2f6b3a,#86c58f);--leafbg:light-dark(#e6efe1,#1b2d20);--amber:light-dark(#b8661c,#f0a95a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{background:var(--bg);color:var(--ink);font:17px/1.8 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip;margin:0}
-h1,h2,h3,.serif{font-family:"Noto Serif TC",serif}
-h1,h2,h3{line-height:1.3;letter-spacing:.01em;margin:0}
-p{margin:0 0 1em}
-img{display:block;width:100%;height:auto;border-radius:6px;background:var(--line)}
-.wrap{max-width:1180px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.hero{background:#2f4a2c;color:#eef3e8}
-.hero img{border-radius:0;max-width:980px;margin:0 auto;background:#2f4a2c;cursor:zoom-in}
-.hero .cap{padding-block:18px 26px}
-.hero .lede{max-width:40em;margin:0 auto;font-size:16px;color:#dfe9d8;text-align:center}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
-nav .wrap{display:flex;gap:8px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
-nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:99px;background:var(--paper);white-space:nowrap}
-nav a.on{background:var(--lake);border-color:var(--lake);color:#fff}
-section{padding-block:clamp(40px,7vw,88px);border-bottom:1px solid var(--line)}
-.ch{font-size:14px;color:var(--lake);font-weight:700;margin-bottom:6px}
-h2{font-size:clamp(28px,5vw,44px);font-weight:900;margin-bottom:.4em}
-.deck{font-family:"Noto Serif TC",serif;font-size:clamp(18px,2.4vw,22px);color:var(--mute);max-width:34em;margin-bottom:1.4em}
-h3{font-size:22px;margin:1.6em 0 .5em}
-h4{font-family:"Noto Serif TC",serif;font-size:19px;margin:1.2em 0 .3em}
-.two{display:grid;gap:clamp(20px,4vw,48px);grid-template-columns:minmax(0,1fr)}
-@media(min-width:860px){.two{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
-figure{margin:0 0 22px}
-figure img{cursor:zoom-in}
-figcaption{font-size:13.5px;color:var(--mute);line-height:1.6;margin-top:8px}
-.pics{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:10px;align-items:start}
-.quote{border-left:3px solid var(--amber);padding:4px 0 4px 16px;font-family:"Noto Serif TC",serif;font-size:18px;margin:1.2em 0}
-.quote cite{display:block;font:13.5px/1.6 "Noto Sans TC",sans-serif;color:var(--mute);font-style:normal;margin-top:6px}
-.note{background:var(--lakebg);border-radius:10px;padding:16px 18px;font-size:15.5px;margin:1.2em 0}
-.note.g{background:var(--leafbg)}
-.small{font-size:14px;color:var(--mute)}
-.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--lake)}
-.tl>li{position:relative;padding:0 0 34px 24px}
-.tl>li::before{content:"";position:absolute;left:-8px;top:10px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:3px solid var(--lake)}
-.yr{font-family:"Noto Serif TC",serif;font-weight:900;font-size:30px;color:var(--lake);line-height:1.2}
-.era{font-size:14px;color:var(--mute)}
-.tl h3{margin:.2em 0 .5em}
-.people{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
-.person{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.person img{border-radius:0}
-.person .b{padding:16px 18px 20px}
-.person .y{font-family:"Noto Serif TC",serif;font-weight:900;font-size:26px;color:var(--lake);line-height:1.1}
-.person .n{font-family:"Noto Serif TC",serif;font-weight:700;font-size:21px}
-.person .r{font-size:14px;color:var(--mute)}
-.person .say{display:inline-block;background:var(--leafbg);color:var(--leaf);font-weight:700;font-size:14.5px;border-radius:8px;padding:4px 10px;margin:10px 0}
-.person .d{font-size:13.5px;color:var(--mute);margin-top:4px}
-.person p{font-size:15.5px;line-height:1.75;margin:.3em 0 .6em}
-.tags{font-size:13px;color:var(--leaf)}
-.poem{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:14px 0}
-.poem .t{font-family:"Noto Serif TC",serif;font-size:19px;font-weight:700}
-.poem .who{font-size:14px;color:var(--mute);margin-bottom:10px}
-.poem .v{font-family:"Noto Serif TC",serif;font-size:18px;line-height:2;margin:0 0 10px}
-.poem .m{font-size:13.5px;color:var(--mute);line-height:1.6}
-.ev{border-top:1px dashed var(--line);padding-top:14px;margin-top:18px}
-.ev .when{font-family:"Noto Serif TC",serif;color:var(--lake);font-weight:700;font-size:15px}
-.facts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));margin:1.2em 0}
-.facts div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
-.facts b{display:block;font-family:"Noto Serif TC",serif;font-size:28px;color:var(--lake);line-height:1.2;white-space:nowrap}
-.facts span{font-size:14px;color:var(--mute)}
-.mini{list-style:none;padding:0;margin:0}
-.mini li{display:grid;grid-template-columns:5.4em minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:15.5px}
-.mini b{font-family:"Noto Serif TC",serif;color:var(--lake);white-space:nowrap}
-.ask{background:var(--leafbg);border-radius:14px;padding:18px 20px;margin:1.2em 0}
-.ask b{display:block;font-family:"Noto Serif TC",serif;font-size:18px;margin-bottom:6px}
-details{margin-top:10px}
-summary{cursor:pointer;color:var(--lake);font-weight:700;font-size:15px}
-.opts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
-.opts span{border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:5px 12px;font-size:14.5px}
-.end{background:#14352a;color:#e8f1ea;border:0}
-.end h2,.end h3{color:#fff}
-.end .deck,.end .small{color:#bcd3c4}
-.end .ask{background:#1d4636}
-.end .opts span{background:transparent;border-color:#4f7a63}
-.end .mini li{border-color:#2f5a45}
-.end .mini b{color:#9fd0e8}
-.end summary{color:#9fd0e8}
-.src{font-size:14px;color:var(--mute)}
-.src li{margin-bottom:4px}
-footer{padding-block:28px;font-size:13px;color:var(--mute)}
-#lb{position:fixed;inset:0;z-index:50;background:rgba(10,14,12,.94);display:flex;flex-direction:column}
-#lb[hidden]{display:none}
-#lb .bar{display:flex;justify-content:flex-end;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 8px}
-#lb button{font:inherit;font-size:16px;color:#fff;background:rgba(255,255,255,.14);border:0;border-radius:99px;padding:8px 16px;min-height:44px;cursor:pointer}
-#lb .sc{flex:1;overflow:auto;display:flex;align-items:flex-start;justify-content:center;padding:8px}
-#lb img{width:auto;max-width:100%;height:auto;background:transparent;border-radius:0;cursor:zoom-in}
-#lb img.big{max-width:none;width:220%;cursor:zoom-out}
-#lb p{color:#d7dfd8;font-size:14px;line-height:1.6;margin:0;padding:10px 16px calc(env(safe-area-inset-bottom,0px) + 14px);max-height:30vh;overflow:auto}
-</style>
+<style>:root{color-scheme:light dark;--bg:light-dark(#f6f2ea,#121815);--paper:light-dark(#fffdf8,#1a221e);--ink:light-dark(#1f2620,#e9eee6);--mute:light-dark(#5b6459,#a8b2a6);--line:light-dark(#ddd5c6,#2d3832);--lake:light-dark(#1f5f86,#7cbbe0);--lakebg:light-dark(#e3eef4,#16303d);--leaf:light-dark(#2f6b3a,#86c58f);--leafbg:light-dark(#e6efe1,#1b2d20);--amber:light-dark(#b8661c,#f0a95a)} :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark} *{box-sizing:border-box;min-width:0} html{scroll-behavior:smooth;scroll-padding-top:64px} body{background:var(--bg);color:var(--ink);font:17px/1.8 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip;margin:0} h1,h2,h3,.serif{font-family:"Noto Serif TC",serif} h1,h2,h3{line-height:1.3;letter-spacing:.01em;margin:0} p{margin:0 0 1em} img{display:block;width:100%;height:auto;border-radius:6px;background:var(--line)} .wrap{max-width:1180px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))} .hero{background:#2f4a2c;color:#eef3e8} .hero img{border-radius:0;max-width:980px;margin:0 auto;background:#2f4a2c;cursor:zoom-in} .hero .cap{padding-block:18px 26px} .hero .lede{max-width:40em;margin:0 auto;font-size:16px;color:#dfe9d8;text-align:center} .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap} nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)} body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10} nav .wrap{display:flex;gap:8px;overflow-x:auto;padding-block:10px;scrollbar-width:none} nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:99px;background:var(--paper);white-space:nowrap} nav a.on{background:var(--lake);border-color:var(--lake);color:#fff} section{padding-block:clamp(40px,7vw,88px);border-bottom:1px solid var(--line)} .ch{font-size:14px;color:var(--lake);font-weight:700;margin-bottom:6px} h2{font-size:clamp(28px,5vw,44px);font-weight:900;margin-bottom:.4em} .deck{font-family:"Noto Serif TC",serif;font-size:clamp(18px,2.4vw,22px);color:var(--mute);max-width:34em;margin-bottom:1.4em} h3{font-size:22px;margin:1.6em 0 .5em} h4{font-family:"Noto Serif TC",serif;font-size:19px;margin:1.2em 0 .3em} .two{display:grid;gap:clamp(20px,4vw,48px);grid-template-columns:minmax(0,1fr)} @media(min-width:860px){.two{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}} figure{margin:0 0 22px} figure img{cursor:zoom-in} figcaption{font-size:13.5px;color:var(--mute);line-height:1.6;margin-top:8px} .pics{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:10px;align-items:start} .quote{border-left:3px solid var(--amber);padding:4px 0 4px 16px;font-family:"Noto Serif TC",serif;font-size:18px;margin:1.2em 0} .quote cite{display:block;font:13.5px/1.6 "Noto Sans TC",sans-serif;color:var(--mute);font-style:normal;margin-top:6px} .note{background:var(--lakebg);border-radius:10px;padding:16px 18px;font-size:15.5px;margin:1.2em 0} .note.g{background:var(--leafbg)} .small{font-size:14px;color:var(--mute)} .tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--lake)} .tl>li{position:relative;padding:0 0 34px 24px} .tl>li::before{content:"";position:absolute;left:-8px;top:10px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:3px solid var(--lake)} .yr{font-family:"Noto Serif TC",serif;font-weight:900;font-size:30px;color:var(--lake);line-height:1.2} .era{font-size:14px;color:var(--mute)} .tl h3{margin:.2em 0 .5em} .people{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))} .person{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden} .person img{border-radius:0} .person .b{padding:16px 18px 20px} .person .y{font-family:"Noto Serif TC",serif;font-weight:900;font-size:26px;color:var(--lake);line-height:1.1} .person .n{font-family:"Noto Serif TC",serif;font-weight:700;font-size:21px} .person .r{font-size:14px;color:var(--mute)} .person .say{display:inline-block;background:var(--leafbg);color:var(--leaf);font-weight:700;font-size:14.5px;border-radius:8px;padding:4px 10px;margin:10px 0} .person .d{font-size:13.5px;color:var(--mute);margin-top:4px} .person p{font-size:15.5px;line-height:1.75;margin:.3em 0 .6em} .tags{font-size:13px;color:var(--leaf)} .poem{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:14px 0} .poem .t{font-family:"Noto Serif TC",serif;font-size:19px;font-weight:700} .poem .who{font-size:14px;color:var(--mute);margin-bottom:10px} .poem .v{font-family:"Noto Serif TC",serif;font-size:18px;line-height:2;margin:0 0 10px} .poem .m{font-size:13.5px;color:var(--mute);line-height:1.6} .ev{border-top:1px dashed var(--line);padding-top:14px;margin-top:18px} .ev .when{font-family:"Noto Serif TC",serif;color:var(--lake);font-weight:700;font-size:15px} .facts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));margin:1.2em 0} .facts div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px} .facts b{display:block;font-family:"Noto Serif TC",serif;font-size:28px;color:var(--lake);line-height:1.2;white-space:nowrap} .facts span{font-size:14px;color:var(--mute)} .mini{list-style:none;padding:0;margin:0} .mini li{display:grid;grid-template-columns:5.4em minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:15.5px} .mini b{font-family:"Noto Serif TC",serif;color:var(--lake);white-space:nowrap} .ask{background:var(--leafbg);border-radius:14px;padding:18px 20px;margin:1.2em 0} .ask b{display:block;font-family:"Noto Serif TC",serif;font-size:18px;margin-bottom:6px} details{margin-top:10px} summary{cursor:pointer;color:var(--lake);font-weight:700;font-size:15px} .opts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px} .opts span{border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:5px 12px;font-size:14.5px} .end{background:#14352a;color:#e8f1ea;border:0} .end h2,.end h3{color:#fff} .end .deck,.end .small{color:#bcd3c4} .end .ask{background:#1d4636} .end .opts span{background:transparent;border-color:#4f7a63} .end .mini li{border-color:#2f5a45} .end .mini b{color:#9fd0e8} .end summary{color:#9fd0e8} .src{font-size:14px;color:var(--mute)} .src li{margin-bottom:4px} footer{padding-block:28px;font-size:13px;color:var(--mute)} #lb{position:fixed;inset:0;z-index:50;background:rgba(10,14,12,.94);display:flex;flex-direction:column} #lb[hidden]{display:none} #lb .bar{display:flex;justify-content:flex-end;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 8px} #lb button{font:inherit;font-size:16px;color:#fff;background:rgba(255,255,255,.14);border:0;border-radius:99px;padding:8px 16px;min-height:44px;cursor:pointer} #lb .sc{flex:1;overflow:auto;display:flex;align-items:flex-start;justify-content:center;padding:8px} #lb img{width:auto;max-width:100%;height:auto;background:transparent;border-radius:0;cursor:zoom-in} #lb img.big{max-width:none;width:220%;cursor:zoom-out} #lb p{color:#d7dfd8;font-size:14px;line-height:1.6;margin:0;padding:10px 16px calc(env(safe-area-inset-bottom,0px) + 14px);max-height:30vh;overflow:auto}</style>
 <style>body{margin:0}img{max-width:100%}</style>
 </head>
 <body>
@@ -601,34 +501,7 @@ footer{padding-block:28px;font-size:13px;color:var(--mute)}
 
 <div id="lb" hidden><div class="bar"><button type="button" id="lbx">關閉 ✕</button></div><div class="sc"><img id="lbi" alt=""></div><p id="lbc"></p></div>
 
-<script>{
-const P=[
- ['p1','1645','荷治時期','穆申雅','在家中負責農耕與織布','狹長的潭水是新港社與大目降社之間的天然邊界','1645年12月26日　陰','在紅毛人到來之前，我和家人時常在埔姜頭（永康舊稱）獵鹿、跟漢人以物換物，最常換取布料；紅毛人來了之後，把這套叫做「贌社」的制度套在我們頭上，賺的錢都被紅毛人和大贌商拿走，我們反而變成了在自己土地上被剝削的人。','#荷蘭時期 #西拉雅族 #以物換物 #獵場 #水鹿'],
- ['p2','1670','明鄭時期','謝松福','明鄭時期將軍','移居東畔，一磚一瓦開墾家園','1670年10月20日　雨','我隨軍隊從漳州、泉州一帶來到此處，因此地汲水容易、灌溉方便，我決定在此開拓荒地，建起謝姓家族的家園。這潭如黃金，可滿足生活所需，也能捕魚，我與弟兄們長年在此，徵收港潭稅、採捕小船，有時遇上旱災，為了灌溉農地，我們便向上天祈雨，為果腹求生存啊！','#明鄭時期 #東寧王國 #將軍 #開墾 #聚落 #港潭稅收'],
- ['p3','1685','清國時期','阿發','漁夫、漁網設備出租與維護','看吧，這都是我捕捉的鯽魚！','1685年8月6日　晴','我住在網寮附近，靠著捕捉鯽魚維生，最近政府官員開始向我收取稅金，日子越來越艱辛！不過，幫忙其他漁民搭建魚寮、曬漁網，倒是不用繳稅。','#清國 #漁夫 #鯽魚稅 #網寮'],
- ['p4','1778','清國時期','林朝甫','詩人','臺邑八景的風景太美了！','1778年3月6日　寒','自從湖心亭修葺完，我與朋友們時常到鯽魚潭「釣月」，白日與夜晚的風景截然不同，我不禁感慨，世上竟有如此壯觀、動人的絕妙風景，偉哉，簡直是臺邑絕景、臺灣府第一景色！','#清國 #文人雅士 #湖心亭'],
- ['p5','1918','日本時代','田中健郎','蔗農','我們蔗田的土質非常好的土質非常好，製糖一定很棒！','1918年7月10日　暑','（原文為日文，以下為中譯）我原本種植五穀雜糧，在政策推動下，日本政府鼓勵我來到這裡種植甘蔗，土壤十分肥沃，是一塊寶地。收成後的甘蔗，會交由製糖會社，由糖鐵送至糖廠，希望收成順利！','#日本時代 #農夫 #甘蔗 #台江內海浮覆'],
- ['p6','1940','日本時代','倉木可彥','臺南農校老師','我的學生將會是農業生產人才！','1940年1月1日　寒','（以下為日文翻譯為中文）新年快樂！遠方的家人，您們好嗎？第一次在臺灣過新年，自從去年我來到臺南農校教書，發現臺灣農業發展的現況，需要透過教育來改善。請別擔心我，學校提供我日式宿舍居住，像是在家鄉那樣。最近，我帶領學生一起植樹造林，將學校周圍的荒地化為綠地，希望您們可以來看看！','#日本時代 #農校 #宿舍'],
- ['p7','1990','民國時期','陳建功','崑山國小總務處職員','千年草籽，萬年魚卵','1990年11月30日　陰','第一期校舍興工之日，機具喧囂，頗有敲鑼打鼓的熱鬧。方才開掘，地底的泉水便如噴泉般湧出。此情此景，驀地喚起我心中居民所傳誦的俗諺：「千年草籽，萬年魚卵。」按捺不住心意，我旋即與李憲三校長同往工地察看。俯身凝視，那湧動的水光中，依稀見得細微的身影在自在游動。正如俗諺所云，生氣蓬勃的景象映入眼簾。','#民國時期 #大灣 #崑山國小 #創校']
-];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('peopleList').innerHTML=P.map(p=>`<article class="person"><img loading="lazy" src="img/${p[0]}.jpg" data-full="img/${p[0]}full.jpg" alt="${esc(p[3])}的插畫" data-cap="${esc(p[1]+'｜'+p[2]+'｜'+p[3])}"><div class="b"><div class="y">${p[1]}</div><div class="r">${esc(p[2])}</div><div class="n">${esc(p[3])}</div><div class="r">${esc(p[4])}</div><div class="say">「${esc(p[5])}」</div><div class="d">生活誌｜${esc(p[6])}</div><p>${esc(p[7])}</p><div class="tags">${esc(p[8])}</div></div></article>`).join('');
-const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc');
-const close=()=>{lb.hidden=true;lbi.src='';lbi.classList.remove('big');document.body.style.overflow=''};
-document.addEventListener('click',e=>{const im=e.target.closest('main img, header img');if(!im)return;
-  lbi.src=im.dataset.full||im.currentSrc||im.src;lbi.alt=im.alt;
-  const fc=im.closest('figure')?.querySelector('figcaption');lbc.textContent=fc?fc.textContent:(im.dataset.cap||im.alt);
-  lb.hidden=false;document.body.style.overflow='hidden'});
-lbi.addEventListener('click',e=>{e.stopPropagation();lbi.classList.toggle('big')});
-document.getElementById('lbx').addEventListener('click',close);
-lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('sc'))close()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)close()});
-const chips=[...document.querySelectorAll('#chips a')];
-const secs=chips.map(a=>document.querySelector(a.getAttribute('href')));
-const bar=document.getElementById('chips');
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);chips.forEach((c,j)=>c.classList.toggle('on',j===i));bar.scrollTo({left:chips[i].offsetLeft-bar.clientWidth/2+chips[i].offsetWidth/2,behavior:'smooth'});}})},{rootMargin:'-45% 0px -50% 0px'});
-secs.forEach(s=>s&&io.observe(s));
-}</script>
+<script>{const e=[["p1","1645","荷治時期","穆申雅","在家中負責農耕與織布","狹長的潭水是新港社與大目降社之間的天然邊界","1645年12月26日　陰","在紅毛人到來之前，我和家人時常在埔姜頭（永康舊稱）獵鹿、跟漢人以物換物，最常換取布料；紅毛人來了之後，把這套叫做「贌社」的制度套在我們頭上，賺的錢都被紅毛人和大贌商拿走，我們反而變成了在自己土地上被剝削的人。","#荷蘭時期 #西拉雅族 #以物換物 #獵場 #水鹿"],["p2","1670","明鄭時期","謝松福","明鄭時期將軍","移居東畔，一磚一瓦開墾家園","1670年10月20日　雨","我隨軍隊從漳州、泉州一帶來到此處，因此地汲水容易、灌溉方便，我決定在此開拓荒地，建起謝姓家族的家園。這潭如黃金，可滿足生活所需，也能捕魚，我與弟兄們長年在此，徵收港潭稅、採捕小船，有時遇上旱災，為了灌溉農地，我們便向上天祈雨，為果腹求生存啊！","#明鄭時期 #東寧王國 #將軍 #開墾 #聚落 #港潭稅收"],["p3","1685","清國時期","阿發","漁夫、漁網設備出租與維護","看吧，這都是我捕捉的鯽魚！","1685年8月6日　晴","我住在網寮附近，靠著捕捉鯽魚維生，最近政府官員開始向我收取稅金，日子越來越艱辛！不過，幫忙其他漁民搭建魚寮、曬漁網，倒是不用繳稅。","#清國 #漁夫 #鯽魚稅 #網寮"],["p4","1778","清國時期","林朝甫","詩人","臺邑八景的風景太美了！","1778年3月6日　寒","自從湖心亭修葺完，我與朋友們時常到鯽魚潭「釣月」，白日與夜晚的風景截然不同，我不禁感慨，世上竟有如此壯觀、動人的絕妙風景，偉哉，簡直是臺邑絕景、臺灣府第一景色！","#清國 #文人雅士 #湖心亭"],["p5","1918","日本時代","田中健郎","蔗農","我們蔗田的土質非常好的土質非常好，製糖一定很棒！","1918年7月10日　暑","（原文為日文，以下為中譯）我原本種植五穀雜糧，在政策推動下，日本政府鼓勵我來到這裡種植甘蔗，土壤十分肥沃，是一塊寶地。收成後的甘蔗，會交由製糖會社，由糖鐵送至糖廠，希望收成順利！","#日本時代 #農夫 #甘蔗 #台江內海浮覆"],["p6","1940","日本時代","倉木可彥","臺南農校老師","我的學生將會是農業生產人才！","1940年1月1日　寒","（以下為日文翻譯為中文）新年快樂！遠方的家人，您們好嗎？第一次在臺灣過新年，自從去年我來到臺南農校教書，發現臺灣農業發展的現況，需要透過教育來改善。請別擔心我，學校提供我日式宿舍居住，像是在家鄉那樣。最近，我帶領學生一起植樹造林，將學校周圍的荒地化為綠地，希望您們可以來看看！","#日本時代 #農校 #宿舍"],["p7","1990","民國時期","陳建功","崑山國小總務處職員","千年草籽，萬年魚卵","1990年11月30日　陰","第一期校舍興工之日，機具喧囂，頗有敲鑼打鼓的熱鬧。方才開掘，地底的泉水便如噴泉般湧出。此情此景，驀地喚起我心中居民所傳誦的俗諺：「千年草籽，萬年魚卵。」按捺不住心意，我旋即與李憲三校長同往工地察看。俯身凝視，那湧動的水光中，依稀見得細微的身影在自在游動。正如俗諺所云，生氣蓬勃的景象映入眼簾。","#民國時期 #大灣 #崑山國小 #創校"]],t=e=>String(e).replace(/[&<>"']/g,e=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[e]));document.getElementById("peopleList").innerHTML=e.map(e=>`<article class="person"><img loading="lazy" src="img/${e[0]}.jpg" data-full="img/${e[0]}full.jpg" alt="${t(e[3])}的插畫" data-cap="${t(e[1]+"｜"+e[2]+"｜"+e[3])}"><div class="b"><div class="y">${e[1]}</div><div class="r">${t(e[2])}</div><div class="n">${t(e[3])}</div><div class="r">${t(e[4])}</div><div class="say">「${t(e[5])}」</div><div class="d">生活誌｜${t(e[6])}</div><p>${t(e[7])}</p><div class="tags">${t(e[8])}</div></div></article>`).join("");const s=document.getElementById("lb"),c=document.getElementById("lbi"),i=document.getElementById("lbc"),n=()=>{s.hidden=!0,c.src="",c.classList.remove("big"),document.body.style.overflow=""};document.addEventListener("click",e=>{const t=e.target.closest("main img, header img");if(!t)return;c.src=t.dataset.full||t.currentSrc||t.src,c.alt=t.alt;const n=t.closest("figure")?.querySelector("figcaption");i.textContent=n?n.textContent:t.dataset.cap||t.alt,s.hidden=!1,document.body.style.overflow="hidden"}),c.addEventListener("click",e=>{e.stopPropagation(),c.classList.toggle("big")}),document.getElementById("lbx").addEventListener("click",n),s.addEventListener("click",e=>{(e.target===s||e.target.classList.contains("sc"))&&n()}),document.addEventListener("keydown",e=>{"Escape"!==e.key||s.hidden||n()});const d=[...document.querySelectorAll("#chips a")],l=d.map(e=>document.querySelector(e.getAttribute("href"))),o=document.getElementById("chips"),a=new IntersectionObserver(e=>{e.forEach(e=>{if(e.isIntersecting){const t=l.indexOf(e.target);d.forEach((e,s)=>e.classList.toggle("on",s===t)),o.scrollTo({left:d[t].offsetLeft-o.clientWidth/2+d[t].offsetWidth/2,behavior:"smooth"})}})},{rootMargin:"-45% 0px -50% 0px"});l.forEach(e=>e&&a.observe(e))}</script>
 
 <script src="memo.js" defer></script>
 </body>
