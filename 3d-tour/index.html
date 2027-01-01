@@ -493,7 +493,7 @@ const railG=new THREE.Group();scene.add(railG);
  const crown=new THREE.InstancedMesh(geo,new THREE.MeshLambertMaterial({map:leafT}),T.length*5),trunk=new THREE.InstancedMesh(new THREE.CylinderGeometry(.09,.14,1.3,8),LM(0x6b5a48),T.length),o=new THREE.Object3D(),col=new THREE.Color();
  T.forEach(([x,z,h],i)=>{o.rotation.set(0,i,0);o.scale.set(1,1,1);o.position.set(x*S,.6,z*S);o.updateMatrix();trunk.setMatrixAt(i,o.matrix);[[.26,.62,.17],[.42,.68,.17],[.58,.6,.16],[.74,.45,.15],[.88,.26,.12]].forEach(([u,r,v],k)=>{o.rotation.set(0,i*1.3+k*2,0);o.scale.set(r,h*v,r);o.position.set(x*S+Math.sin(i*3+k)*.05,h*u,z*S+Math.cos(i*5+k)*.05);o.updateMatrix();crown.setMatrixAt(i*5+k,o.matrix);col.setHSL(.33,.12,.82+((i*7+k*3)%5)*.045);crown.setColorAt(i*5+k,col)})});
  crown.castShadow=trunk.castShadow=true;crown.receiveShadow=true;scene.add(crown,trunk)}
-// 外門正面八卦窗：窗心有「陳」字（花格樣式為示意）
+// 外門正面八卦窗：窗心有「陳」字（窗心用 2026.6 現場照）
 {const g8=walls.children.filter(m=>m.geometry&&m.geometry.type==='CylinderGeometry'&&m.geometry.parameters.radialSegments===8&&Math.abs(m.geometry.parameters.radiusTop-.55)<.01);
  const octT=sign(512,512,(x,W,H)=>{x.clearRect(0,0,W,H);const P=(r,i)=>[W/2+r*Math.cos(Math.PI/8+i*Math.PI/4),H/2+r*Math.sin(Math.PI/8+i*Math.PI/4)],oc=r=>{x.beginPath();for(let i=0;i<8;i++)x[i?'lineTo':'moveTo'](...P(r,i));x.closePath()},C='#b3a184',D='#8d7c62';
   oc(252);x.fillStyle='#14100c';x.fill();x.save();oc(250);x.clip();x.lineCap='round';x.lineJoin='round';
@@ -503,7 +503,7 @@ const railG=new THREE.Group();scene.add(railG);
   x.fillStyle=D;for(const [R,n] of[[190,44],[144,34],[244,52]])for(let k=0;k<n;k++){const a=(k+.5)/n*Math.PI*2;x.beginPath();x.arc(W/2+R*Math.cos(a),H/2+R*Math.sin(a),5,0,7);x.fill()}
   x.restore();oc(246);x.lineWidth=12;x.strokeStyle=C;x.stroke();
   x.beginPath();x.arc(W/2,H/2,92,0,7);x.fillStyle='#14100c';x.fill();x.lineWidth=11;x.strokeStyle=C;x.stroke();x.beginPath();x.arc(W/2,H/2,76,0,7);x.lineWidth=4;x.strokeStyle=D;x.stroke();word(x,'陳',W/2,H/2+6,112,'#c9b896',0)});
- octT.alphaTest=.5;g8.forEach(m=>{for(const s of[-1,1]){const f=new THREE.Mesh(new THREE.PlaneGeometry(1.12,1.12),octT);f.rotation.y=-s*Math.PI/2;f.position.set(m.position.x-s*.06+(s>0?0:.02),m.position.y,m.position.z);walls.add(f)}});console.log('oct windows',g8.length)}
+ octT.alphaTest=.5;g8.forEach(m=>{for(const s of[-1,1]){const f=new THREE.Mesh(new THREE.CircleGeometry(.565,8,Math.PI/8),mapM(tx(m.position.z<14.07?'octwin-n':'octwin-s')));f.rotation.y=-s*Math.PI/2;f.position.set(m.position.x-s*.06+(s>0?0:.02),m.position.y,m.position.z);walls.add(f)}});console.log('oct windows',g8.length)}
 // 兩側廂房朝天井的門：補上藍色門扇，關著時看不到室內的柱子；點一下可以打開
 {const blue=LM(0x2b5f95),dark=LM(0x1f4a78);let n=0;
  W.door.forEach(([o,a,b,c,t])=>{if(o!=='h'||!(c<430||c>2400)||c<60||c>2790||b-a<60||isSite(o,a,b,c))return;const g=c<1400?1:-1,top=((b-a)>200?280:250)-9,z0=levelAt((a+b)/2,c+20),x0=a+9,x1=b-9,two=x1-x0>150,w=two?(x1-x0)/2:x1-x0;
@@ -630,6 +630,11 @@ for(const [hz,sg,cz] of[[8.40,1,889],[19.74,-1,1925]]){const y0=levelAt(760,cz)*
 {const bl=LM(0x1f4f86),dk=LM(0x1f4a78),mk=(x,z,ax,sg,w,y0)=>{const h=2.41-y0,G=new THREE.Group();G.position.set(x,y0,z);const b=(t,hh,ww,m,yy)=>{const q=new THREE.Mesh(ax==='z'?new THREE.BoxGeometry(ww,hh,t):new THREE.BoxGeometry(t,hh,ww),m);q.position.set(ax==='z'?sg*w/2:0,yy,ax==='z'?0:sg*w/2);q.castShadow=true;G.add(q)};b(.05,h,w,bl,h/2);b(.064,h*.34,w*.8,dk,h*.25);b(.064,h*.42,w*.8,dk,h*.71);return G};
  {const y=levelAt(1003,30)*S;door([1003,8],'z',[{g:mk(9.75,.082,'z',1,.28,y),a:1.5},{g:mk(10.31,.082,'z',-1,.28,y),a:-1.5}])}
  {const y=levelAt(3490,487)*S;door([3507,487],'x',[{g:mk(35.072,4.49,'x',1,.42,y),a:1.5},{g:mk(35.072,5.25,'x',-1,.42,y),a:-1.5}])}}
+{const gold='#d8a21c',col=(x,z,r)=>{const H=zoneH(x,z),z0=levelAt(x,z),h=(H-z0)*.6,q=new THREE.Mesh(new THREE.CylinderGeometry((r+.6)*S,(r+1.6)*S,h*S,20),stoneColM);q.position.set(x*S,(z0+h/2)*S,z*S);q.castShadow=true;cols.add(q);const u=new THREE.Mesh(new THREE.CylinderGeometry(r*S*.9,r*S,(H-z0-h)*S,20),colMat);u.position.set(x*S,(z0+h+(H-z0-h)/2)*S,z*S);cols.add(u);const c=new THREE.Mesh(new THREE.CylinderGeometry((r+4)*S,(r+1.2)*S,12*S,16),stoneColM);c.position.set(x*S,(z0+h-6)*S,z*S);cols.add(c);const p=new THREE.Mesh(new THREE.CylinderGeometry((r+5)*S,(r+7)*S,30*S,12),plinthMat);p.position.set(x*S,(z0+15)*S,z*S);cols.add(p)};
+ col(1712,1116,12);col(1712,1697,12);
+ for(const [x,z,r,t] of[[1660.1,1079.5,15,'裔蕃台島廟祀春秋'],[1660.9,1734.4,15,'祖稼歷山宗傳孝悌'],[1712,1116,12,'潁川衍派歷四千年'],[1712,1697,12,'寶嶼傳宗經三百載'],[1760.8,1153.6,15,'績太常官之禮書'],[1760.8,1659.1,15,'因統領府為家廟']]){
+  const n=t.length,H=zoneH(x,z),z0=levelAt(x,z),h=(H-z0)*.6,ph=Math.min(n*19,h-70),m=sign(96,Math.round(96*ph/19),(c,W,Hh)=>{c.clearRect(0,0,W,Hh);word(c,t,W/2,Hh/2,Math.round(Hh/n*.8),gold,Hh/n,true)});m.alphaTest=.35;
+  const f=new THREE.Mesh(new THREE.PlaneGeometry(.19,ph*S),m);f.rotation.y=-Math.PI/2;f.position.set((x-r-3.4)*S,(z0+h*.56)*S,z*S);walls.add(f)}}
 // ---------- 走動與開門 ----------
 let hero=null,mv=null,nearV=false,picked=false;const me=()=>tp()?hero.position:cam.position,tp=()=>!!hero&&!nearV&&hero.visible;
 let walkOn=false,lastN=0;const ray=new THREE.Raycaster(),flat=scene.background;
